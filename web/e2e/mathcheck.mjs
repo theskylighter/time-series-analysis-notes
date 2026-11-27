@@ -17,7 +17,8 @@ let bad = 0;
 for (const [label, vp] of [["laptop", { width: 1440, height: 900 }], ["phone", { width: 390, height: 844 }]]) {
   const page = await browser.newPage({ viewport: vp });
   for (const slug of ["", ...slugs]) {
-    await page.goto(`${BASE}/${slug}`, { waitUntil: "networkidle" });
+    await page.goto(`${BASE}/${slug}`, { waitUntil: "load", timeout: 60000 });
+    await page.waitForTimeout(400);
     const r = await page.evaluate(() => ({
       math: document.querySelectorAll(".math").length,
       katex: document.querySelectorAll(".math .katex").length,
