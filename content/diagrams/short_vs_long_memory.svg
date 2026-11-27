@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330" width="100%" style="max-width:560px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif" role="img" aria-labelledby="t_short_memory_vs_long_memory d_short_memory_vs_long_memory">
+<title id="t_short_memory_vs_long_memory">Short memory vs long memory</title>
+<desc id="d_short_memory_vs_long_memory">ACF for lags 1 to 100. AR(1) with phi 2/3 falls to almost zero by lag 10; fractionally integrated noise with d 0.4 is still 0.267 at lag 100.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18181b"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="52.0" y1="256.0" x2="422.0" y2="256.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="46.0" y="260.5" font-size="13" text-anchor="end" fill="#63636b">0.0</text>
+<line x1="52.0" y1="198.9" x2="422.0" y2="198.9" stroke="#e4e4e7" stroke-width="1" />
+<text x="46.0" y="203.4" font-size="13" text-anchor="end" fill="#63636b">0.2</text>
+<line x1="52.0" y1="141.7" x2="422.0" y2="141.7" stroke="#e4e4e7" stroke-width="1" />
+<text x="46.0" y="146.2" font-size="13" text-anchor="end" fill="#63636b">0.4</text>
+<line x1="52.0" y1="84.6" x2="422.0" y2="84.6" stroke="#e4e4e7" stroke-width="1" />
+<text x="46.0" y="89.1" font-size="13" text-anchor="end" fill="#63636b">0.6</text>
+<text x="52.0" y="273.0" font-size="13" text-anchor="middle" fill="#63636b">1</text>
+<text x="141.7" y="273.0" font-size="13" text-anchor="middle" fill="#63636b">25</text>
+<text x="235.1" y="273.0" font-size="13" text-anchor="middle" fill="#63636b">50</text>
+<text x="328.6" y="273.0" font-size="13" text-anchor="middle" fill="#63636b">75</text>
+<text x="422.0" y="273.0" font-size="13" text-anchor="middle" fill="#63636b">100</text>
+<path d="M52.0,65.5 L55.7,129.0 L59.5,171.3 L63.2,199.6 L66.9,218.4 L70.7,230.9 L74.4,239.3 L78.2,244.9 L81.9,248.6 L85.6,251.0 L89.4,252.7 L93.1,253.8 L96.8,254.5 L100.6,255.0 L104.3,255.3 L108.1,255.6 L111.8,255.7 L115.5,255.8 L119.3,255.9 L123.0,255.9 L126.7,255.9 L130.5,256.0 L134.2,256.0 L138.0,256.0 L141.7,256.0 L145.4,256.0 L149.2,256.0 L152.9,256.0 L156.6,256.0 L160.4,256.0 L164.1,256.0 L167.9,256.0 L171.6,256.0 L175.3,256.0 L179.1,256.0 L182.8,256.0 L186.5,256.0 L190.3,256.0 L194.0,256.0 L197.8,256.0 L201.5,256.0 L205.2,256.0 L209.0,256.0 L212.7,256.0 L216.4,256.0 L220.2,256.0 L223.9,256.0 L227.7,256.0 L231.4,256.0 L235.1,256.0 L238.9,256.0 L242.6,256.0 L246.3,256.0 L250.1,256.0 L253.8,256.0 L257.6,256.0 L261.3,256.0 L265.0,256.0 L268.8,256.0 L272.5,256.0 L276.2,256.0 L280.0,256.0 L283.7,256.0 L287.5,256.0 L291.2,256.0 L294.9,256.0 L298.7,256.0 L302.4,256.0 L306.1,256.0 L309.9,256.0 L313.6,256.0 L317.4,256.0 L321.1,256.0 L324.8,256.0 L328.6,256.0 L332.3,256.0 L336.0,256.0 L339.8,256.0 L343.5,256.0 L347.3,256.0 L351.0,256.0 L354.7,256.0 L358.5,256.0 L362.2,256.0 L365.9,256.0 L369.7,256.0 L373.4,256.0 L377.2,256.0 L380.9,256.0 L384.6,256.0 L388.4,256.0 L392.1,256.0 L395.8,256.0 L399.6,256.0 L403.3,256.0 L407.1,256.0 L410.8,256.0 L414.5,256.0 L418.3,256.0 L422.0,256.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M52.0,65.5 L55.7,89.3 L59.5,102.2 L63.2,110.7 L66.9,117.0 L70.7,122.0 L74.4,126.0 L78.2,129.5 L81.9,132.4 L85.6,135.0 L89.4,137.3 L93.1,139.3 L96.8,141.2 L100.6,142.9 L104.3,144.4 L108.1,145.8 L111.8,147.2 L115.5,148.4 L119.3,149.6 L123.0,150.6 L126.7,151.7 L130.5,152.6 L134.2,153.5 L138.0,154.4 L141.7,155.2 L145.4,156.0 L149.2,156.8 L152.9,157.5 L156.6,158.2 L160.4,158.8 L164.1,159.5 L167.9,160.1 L171.6,160.7 L175.3,161.2 L179.1,161.8 L182.8,162.3 L186.5,162.8 L190.3,163.3 L194.0,163.8 L197.8,164.3 L201.5,164.7 L205.2,165.2 L209.0,165.6 L212.7,166.0 L216.4,166.4 L220.2,166.8 L223.9,167.2 L227.7,167.6 L231.4,167.9 L235.1,168.3 L238.9,168.6 L242.6,169.0 L246.3,169.3 L250.1,169.6 L253.8,169.9 L257.6,170.2 L261.3,170.5 L265.0,170.8 L268.8,171.1 L272.5,171.4 L276.2,171.7 L280.0,172.0 L283.7,172.2 L287.5,172.5 L291.2,172.8 L294.9,173.0 L298.7,173.3 L302.4,173.5 L306.1,173.8 L309.9,174.0 L313.6,174.2 L317.4,174.5 L321.1,174.7 L324.8,174.9 L328.6,175.1 L332.3,175.3 L336.0,175.5 L339.8,175.7 L343.5,175.9 L347.3,176.2 L351.0,176.3 L354.7,176.5 L358.5,176.7 L362.2,176.9 L365.9,177.1 L369.7,177.3 L373.4,177.5 L377.2,177.7 L380.9,177.8 L384.6,178.0 L388.4,178.2 L392.1,178.4 L395.8,178.5 L399.6,178.7 L403.3,178.8 L407.1,179.0 L410.8,179.2 L414.5,179.3 L418.3,179.5 L422.0,179.6" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="85.6" cy="135.0" r="4" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<text x="85.6" y="126.0" font-size="12" text-anchor="middle" fill="#18181b" font-weight="600">0.424</text>
+<circle cx="235.1" cy="168.3" r="4" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<text x="235.1" y="159.3" font-size="12" text-anchor="middle" fill="#18181b" font-weight="600">0.307</text>
+<circle cx="422.0" cy="179.6" r="4" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<text x="422.0" y="170.6" font-size="12" text-anchor="end" fill="#18181b" font-weight="600">0.267</text>
+<circle cx="85.6" cy="251.0" r="4" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="91.6" y="244.0" font-size="12" text-anchor="start" fill="#2563eb" font-weight="600">0.017</text>
+<rect x="14.0" y="14.0" width="14.0" height="14.0" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<text x="34.0" y="26.0" font-size="14" text-anchor="start" fill="#18181b">AR(1), φ = 2/3: ρ<tspan font-size="10" dy="4">k</tspan><tspan dy="-4">​</tspan> = (2/3)<tspan font-size="10" dy="-6">k</tspan><tspan dy="6">​</tspan></text>
+<rect x="240.0" y="14.0" width="14.0" height="14.0" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<text x="260.0" y="26.0" font-size="14" text-anchor="start" fill="#18181b">FI(0.4): ρ<tspan font-size="10" dy="4">k</tspan><tspan dy="-4">​</tspan> ≈ 0.67k<tspan font-size="10" dy="-6">−0.2</tspan><tspan dy="6">​</tspan></text>
+<text x="422.0" y="292.0" font-size="13" text-anchor="end" fill="#63636b">lag k</text>
+<text x="14.0" y="318.0" font-size="13" text-anchor="start" fill="#63636b">Same ρ<tspan font-size="10" dy="4">1</tspan><tspan dy="-4">​</tspan> = 0.667. AR(1) is gone by lag 10; FI(0.4) lingers.</text>
+</svg>

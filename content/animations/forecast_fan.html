@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forecast fan for an AR(1)</title>
+<link rel="stylesheet" href="player.css">
+<script src="player.js"></script>
+<style>
+  .band { fill: var(--soft); stroke: var(--plus); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .mu { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 6 4; }
+  .lim { stroke: var(--minus); stroke-width: 1.6; stroke-dasharray: 6 4; }
+  .grid { stroke: var(--line); stroke-width: 1; }
+  .tick { font-size: 13px; fill: var(--muted) !important; }
+  .fc { fill: var(--plus); }
+  .obs { fill: var(--fg); }
+  .vbar { fill: var(--plus); }
+  .val { font-size: 12px; text-anchor: middle; }
+  .note { font-size: 13px; font-weight: 600; fill: var(--minus) !important; }
+  #fan .tick { font-size: 15px; } #fan .val { font-size: 14px; } #fan .note { font-size: 15px; } #fan .lbl { font-size: 15px; }
+</style>
+</head>
+<body>
+<div id="root"><figure role="group" aria-label="AR(1) forecasts and their widening 95 percent band">
+  <div class="panels">
+    <div class="panel wide"><h3>Forecasts and 95% band</h3><svg id="fan" viewBox="0 0 460 300"></svg></div>
+    <div class="panel"><h3>Forecast-error variance</h3><svg id="var" viewBox="0 0 300 300"></svg></div>
+  </div>
+  <figcaption class="visually-hidden">
+    Model Y_t = 2 + 0.6 Y_(t-1) + a_t with sigma squared 1 and last value 8. Forecasts for lead times 1 to 5 are
+    6.8, 6.08, 5.648, 5.389 and 5.233, moving toward the mean 5. The error variance is 1, 1.36, 1.4896, 1.5363, 1.5531,
+    adding 0.36 to the power l-1 each step, and it levels off at 1.5625, the variance of the series. The 95 percent band
+    widens from (4.84, 8.76) to the limit (2.55, 7.45).
+  </figcaption>
+</figure></div>
+<script>
+(function () {
+  const { el, clamp, ease, lerp } = Explainer;
+  const PHI = 0.6, MU = 5, YN = 8, L = 10;
+  const fc = (l) => MU + (YN - MU) * Math.pow(PHI, l);                         // forecast
+  const v = (l) => (1 - Math.pow(PHI * PHI, l)) / (1 - PHI * PHI);             // Var e_n(l), sigma^2 = 1
+  const hw = (l) => 1.96 * Math.sqrt(v(l));
+  const GAMMA0 = 1 / (1 - PHI * PHI);                                           // 1.5625
+
+  const SEG = [1, 1, 1, 1, 1, 1.6];
+  const tot = SEG.reduce((a, b) => a + b, 0);
+  const segStart = []; { let a = 0; for (const s of SEG) { segStart.push(a / tot); a += s; } }
+  const stops = [0, ...SEG.map((_, i) => (i + 1 < SEG.length ? segStart[i + 1] : 1))];
+  const locate = (t) => {
+    let i = SEG.length - 1;
+    while (i > 0 && t <= segStart[i] + 1e-9) i--;
+    const end = i + 1 < SEG.length ? segStart[i + 1] : 1;
+    return { i, q: clamp((t - segStart[i]) / (end - segStart[i])) };
+  };
+  // Continuous horizon reached at time t: steps 1-5 add one lead time each, step 6 runs from 5 to 10.
+  function horizon(t) {
+    if (t <= 1e-9) return { h: 0, limit: 0 };
+    const { i, q } = locate(t);
+    if (i < 5) return { h: i + ease(q), limit: 0 };
+    return { h: 5 + 5 * ease(clamp(q / 0.75)), limit: clamp((q - 0.75) / 0.25) };
+  }
+
+  const fan = document.getElementById("fan"), vs = document.getElementById("var");
+  const X0 = 50, XW = 390, Y0 = 20, YH = 230;
+  const X = (l) => X0 + (l / L) * XW, Y = (y) => Y0 + YH - ((y - 2) / 8) * YH;   // y in [2, 10]
+  function drawFan(H) {
+    fan.innerHTML = "";
+    for (const g of [2, 4, 6, 8, 10]) {
+      el("line", { x1: X0, x2: X0 + XW, y1: Y(g), y2: Y(g), class: "grid" }, fan);
+      el("text", { x: X0 - 8, y: Y(g) + 4, class: "tick", "text-anchor": "end" }, fan).textContent = g;
+    }
+    for (let l = 0; l <= L; l += 2) el("text", { x: X(l), y: Y0 + YH + 18, class: "tick", "text-anchor": "middle" }, fan).textContent = l;
+    el("text", { x: X0 + XW, y: Y0 + YH + 36, class: "tick", "text-anchor": "end" }, fan).textContent = "lead time l";
+    el("line", { x1: X0, x2: X0 + XW, y1: Y(MU), y2: Y(MU), class: "mu" }, fan);
+    el("text", { x: X0 + XW - 4, y: Y(MU) - 6, class: "tick", "text-anchor": "end" }, fan).textContent = "μ = 5";
+    // band polygon from l = 0 to H, sampled finely; band uses the step-wise variance at integer l, linear in between
+    const hwAt = (x) => { const a = Math.floor(x), b = Math.min(a + 1, L); return a === b ? hw(a) : lerp(hw(a), hw(b), x - a); };
+    const fAt = (x) => { const a = Math.floor(x), b = Math.min(a + 1, L); return a === b ? fc(a) : lerp(fc(a), fc(b), x - a); };
+    if (H > 0) {
+      const pts = [], low = [];
+      const N = Math.max(2, Math.ceil(H * 8));
+      for (let k = 0; k <= N; k++) { const x = (H * k) / N; pts.push([X(x), Y(fAt(x) + hwAt(x))]); low.push([X(x), Y(fAt(x) - hwAt(x))]); }
+      el("path", { d: "M" + pts.concat(low.reverse()).map((p) => p.join(",")).join(" L") + " Z", class: "band" }, fan);
+      const line = []; for (let k = 0; k <= N; k++) { const x = (H * k) / N; line.push([X(x), Y(fAt(x))]); }
+      el("path", { d: "M" + line.map((p) => p.join(",")).join(" L"), class: "trace" }, fan);
+    }
+    el("circle", { cx: X(0), cy: Y(YN), r: 5, class: "obs" }, fan);
+    const yl = el("text", { x: X(0) - 4, y: Y(8.9), class: "lbl" }, fan); yl.textContent = "y";
+    el("tspan", { "font-size": "10", dy: "4" }, yl).textContent = "n";
+    el("tspan", { dy: "-4" }, yl).textContent = " = 8";
+    for (let l = 1; l <= Math.floor(H + 1e-9); l++) {
+      el("circle", { cx: X(l), cy: Y(fc(l)), r: 4, class: "fc" }, fan);
+      if (l <= 3) el("text", { x: X(l) + 6, y: Y(fc(l)) - 9, class: "val", "text-anchor": "start" }, fan).textContent = fc(l).toFixed(l === 1 ? 1 : l === 2 ? 2 : 3);
+    }
+  }
+  function drawLimit(a) {
+    if (a <= 0) return;
+    const g = el("g", { opacity: a }, fan);
+    for (const y of [MU + 1.96 * Math.sqrt(GAMMA0), MU - 1.96 * Math.sqrt(GAMMA0)]) el("line", { x1: X0, x2: X0 + XW, y1: Y(y), y2: Y(y), class: "lim" }, g);
+    el("text", { x: X(10) - 4, y: Y(7.45) + 18, class: "note", "text-anchor": "end" }, g).textContent = "limit 5 ± 1.96√1.5625 = 5 ± 2.45";
+  }
+  const VX0 = 46, VW = 236, VY0 = 30, VH = 200;
+  const VY = (x) => VY0 + VH - (x / 1.8) * VH;
+  function drawVar(H, lim) {
+    vs.innerHTML = "";
+    for (const g of [0, 0.5, 1, 1.5]) {
+      el("line", { x1: VX0, x2: VX0 + VW, y1: VY(g), y2: VY(g), class: "grid" }, vs);
+      el("text", { x: VX0 - 6, y: VY(g) + 4, class: "tick", "text-anchor": "end" }, vs).textContent = g;
+    }
+    const step = VW / L;
+    for (let l = 1; l <= L; l++) {
+      const grow = clamp(H - (l - 1));
+      if (grow <= 0) continue;
+      const cx = VX0 + step * (l - 0.5), h = v(l) * grow;
+      // stack: old part (v(l-1)) plus the new term 0.36^(l-1)
+      const old = v(l - 1);
+      el("rect", { x: cx - 8, y: VY(Math.min(h, old)), width: 16, height: VY(0) - VY(Math.min(h, old)), class: "vbar", opacity: 0.45 }, vs);
+      if (h > old) el("rect", { x: cx - 8, y: VY(h), width: 16, height: VY(old) - VY(h), class: "vbar" }, vs);
+      if (grow >= 1 && l <= 2) el("text", { x: cx, y: VY(v(l)) - 6, class: "val" }, vs).textContent = v(l).toFixed(l === 1 ? 0 : 2);
+      el("text", { x: cx, y: VY0 + VH + 16, class: "tick", "text-anchor": "middle" }, vs).textContent = l;
+    }
+    el("text", { x: VX0 + VW, y: VY0 + VH + 34, class: "tick", "text-anchor": "end" }, vs).textContent = "l";
+    el("text", { x: VX0 + VW, y: VY0 + VH + 52, class: "tick", "text-anchor": "end" }, vs).textContent = "dark top = the new term 0.36^(l−1)";
+    if (lim > 0) {
+      const g = el("g", { opacity: lim }, vs);
+      el("line", { x1: VX0, x2: VX0 + VW, y1: VY(GAMMA0), y2: VY(GAMMA0), class: "lim" }, g);
+      el("text", { x: VX0 + 4, y: VY(GAMMA0) - 8, class: "note" }, g).textContent = "γ₀ = 1/0.64 = 1.5625";
+    }
+  }
+  const cap = (l) => `Var = ${v(l).toFixed(4)}, 95% PI (${(fc(l) - hw(l)).toFixed(2)}, ${(fc(l) + hw(l)).toFixed(2)}).`;
+  Explainer({
+    stops,
+    captions: [
+      "<b>Start.</b> Y<sub>t</sub> = 2 + 0.6Y<sub>t−1</sub> + a<sub>t</sub>, σ<sub>a</sub>² = 1, last value y<sub>n</sub> = 8. The mean is μ = 2/(1 − 0.6) = 5 (dashed line).",
+      "<b>l = 1.</b> Ŷ<sub>n</sub>(1) = 2 + 0.6(8) = 6.8. The error is only the next shock a<sub>n+1</sub>, so " + cap(1),
+      "<b>l = 2.</b> Ŷ<sub>n</sub>(2) = 2 + 0.6(6.8) = 6.08. One more shock enters with weight ψ<sub>1</sub> = 0.6, adding 0.36: " + cap(2),
+      "<b>l = 3.</b> Ŷ<sub>n</sub>(3) = 5.648: the gap to 5 keeps shrinking by 0.6. The variance adds 0.6<sup>4</sup> = 0.1296: " + cap(3),
+      "<b>l = 4.</b> Ŷ<sub>n</sub>(4) = 5.389. The added terms are getting tiny: " + cap(4),
+      "<b>l = 5.</b> Ŷ<sub>n</sub>(5) = 5.233. " + cap(5),
+      "<b>Far ahead.</b> The forecast settles on μ = 5 and the variance on σ<sub>a</sub>²/(1 − 0.6²) = 1.5625 = γ<sub>0</sub>, the series' own variance. Band: 5 ± 2.45 = (2.55, 7.45). Far ahead you know nothing beyond the mean.",
+    ],
+    render(t) {
+      const { h, limit } = horizon(t);
+      drawFan(h); drawLimit(limit); drawVar(h, limit);
+    },
+  });
+})();
+</script>
+</body>
+</html>

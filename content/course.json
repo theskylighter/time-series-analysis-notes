@@ -1,0 +1,111 @@
+{
+  "title": "Time Series Analysis — Study Guide",
+  "chapters": [
+    {
+      "title": "Chapter 1 · What Is a Time Series?",
+      "lessons": [
+        { "slug": "01_1_why_time_series", "title": "Why Time Series Is Different", "syllabus": "Midsem · L1" },
+        { "slug": "01_2_four_functions", "title": "Mean, Variance and Autocovariance Functions", "syllabus": "Midsem · L2" },
+        { "slug": "01_3_stationarity", "title": "Stationarity: Strict and Weak", "syllabus": "Midsem · L3" }
+      ]
+    },
+    {
+      "title": "Chapter 2 · The Derivation Toolkit",
+      "lessons": [
+        { "slug": "02_1_white_noise", "title": "White Noise and the Future-News Rule", "syllabus": "Connected" },
+        { "slug": "02_2_shock_bookkeeping", "title": "Shock Bookkeeping: Covariance of Shock Lists", "syllabus": "Connected" },
+        { "slug": "02_3_multiply_and_expect", "title": "Multiply and Take Expectations", "syllabus": "Connected" },
+        { "slug": "02_4_unrolling", "title": "Unrolling Recursions and Geometric Series", "syllabus": "Connected" },
+        { "slug": "02_5_mean_variance_tricks", "title": "Three Shortcuts: Means, Stationary Variance, Sums", "syllabus": "Connected" }
+      ]
+    },
+    {
+      "title": "Chapter 3 · Decomposition",
+      "lessons": [
+        { "slug": "03_1_components", "title": "Trend, Season, Cycle and Noise", "syllabus": "Midsem · L6" },
+        { "slug": "03_2_ratio_to_moving_average", "title": "Moving-Average Trend and Seasonal Indices", "syllabus": "Midsem · L6" }
+      ]
+    },
+    {
+      "title": "Chapter 4 · The Basic Processes",
+      "lessons": [
+        { "slug": "04_1_ma_processes", "title": "Moving-Average Processes MA(q)", "syllabus": "Midsem · L7–9" },
+        { "slug": "04_2_ar1_random_walk", "title": "AR(1) and the Random Walk", "syllabus": "Midsem · L7–9" },
+        { "slug": "04_3_backshift_roots", "title": "The Backshift Operator, Stationarity and Invertibility", "syllabus": "Midsem · L7" },
+        { "slug": "04_4_ar2_yule_walker", "title": "AR(2) and the Yule–Walker Equations", "syllabus": "Midsem · L8–9" },
+        { "slug": "04_5_arma_weights", "title": "ARMA(1,1), ψ-Weights and π-Weights", "syllabus": "Midsem · L7–9" }
+      ]
+    },
+    {
+      "title": "Chapter 5 · Reading ACF and PACF",
+      "lessons": [
+        { "slug": "05_1_sample_acf", "title": "The Sample ACF and the Correlogram", "syllabus": "Midsem · L8" },
+        { "slug": "05_2_pacf_identification", "title": "The PACF and Model Identification", "syllabus": "Midsem · L8–9" },
+        { "slug": "p1_midsem_problem_sheet", "title": "Practice 1 · Midsem Problem Sheet, Solved", "syllabus": "Practice" }
+      ]
+    },
+    {
+      "title": "Chapter 6 · Non-Stationarity and SARIMA",
+      "lessons": [
+        { "slug": "06_1_differencing_trends", "title": "Differencing Away Trends", "syllabus": "Module 3 · L11" },
+        { "slug": "06_2_unit_roots", "title": "Random Walks and Unit Roots", "syllabus": "Module 3 · L13" },
+        { "slug": "06_3_unit_root_tests", "title": "ADF, KPSS and Variance-Ratio Tests", "syllabus": "Module 3 · L13" },
+        { "slug": "06_4_cycles_seasonality", "title": "Cycles, Seasonality and Seasonal Differencing", "syllabus": "Module 3 · L12–14" },
+        { "slug": "06_5_arima_sarima", "title": "ARIMA, SARIMA and the Airline Model", "syllabus": "Module 3 · L11, L14" }
+      ]
+    },
+    {
+      "title": "Chapter 7 · Box–Jenkins: Identify, Estimate, Check",
+      "lessons": [
+        { "slug": "07_1_information_criteria", "title": "Choosing p and q: ACF, PACF, AIC and BIC", "syllabus": "Module 4 · L16" },
+        { "slug": "07_2_estimation", "title": "Estimation: Yule–Walker, Least Squares, MLE", "syllabus": "Module 4 · L17" },
+        { "slug": "07_3_diagnostics", "title": "Diagnostic Checking of Residuals", "syllabus": "Module 4 · L18–19" }
+      ]
+    },
+    {
+      "title": "Chapter 8 · Forecasting",
+      "lessons": [
+        { "slug": "08_1_mmse_forecasts", "title": "The Best Forecast and Its Error", "syllabus": "Module 5 · L21–22" },
+        { "slug": "08_2_accuracy_measures", "title": "Scoring Forecasts: MSE, MAPE, Theil's U", "syllabus": "Module 5 · L22" },
+        { "slug": "08_3_exponential_smoothing", "title": "Moving Averages and Exponential Smoothing", "syllabus": "Module 5 · L23" },
+        { "slug": "08_4_holt_winters", "title": "Holt and Holt–Winters", "syllabus": "Module 5 · L24" },
+        { "slug": "p2_practice_6_8", "title": "Practice 2 · Chapters 6–8", "syllabus": "Practice" }
+      ]
+    },
+    {
+      "title": "Chapter 9 · Long Memory",
+      "lessons": [
+        { "slug": "09_1_persistence", "title": "Short Memory vs Long Memory", "syllabus": "Module 6 · L26" },
+        { "slug": "09_2_arfima", "title": "Fractional Differencing and ARFIMA", "syllabus": "Module 6 · L27" },
+        { "slug": "09_3_hurst", "title": "The Hurst Exponent and R/S Analysis", "syllabus": "Module 6 · L28" },
+        { "slug": "09_4_periodogram_gph", "title": "The Periodogram and the GPH Estimator", "syllabus": "Module 6 · L29" }
+      ]
+    },
+    {
+      "title": "Chapter 10 · Many Series at Once",
+      "lessons": [
+        { "slug": "10_1_matrix_toolkit", "title": "Covariance Matrices and Eigenvalues", "syllabus": "Module 7 · L31" },
+        { "slug": "10_2_cross_covariance", "title": "Cross-Covariance and Vector White Noise", "syllabus": "Module 7 · L32" },
+        { "slug": "10_3_vma", "title": "Vector MA Processes", "syllabus": "Module 7 · L33" },
+        { "slug": "10_4_var", "title": "Vector Autoregression (VAR)", "syllabus": "Module 7 · L33–34" }
+      ]
+    },
+    {
+      "title": "Chapter 11 · Cointegration and Causality",
+      "lessons": [
+        { "slug": "11_1_spurious_cointegration", "title": "Spurious Regression and Cointegration", "syllabus": "Module 8 · L36" },
+        { "slug": "11_2_ecm", "title": "The Error Correction Model", "syllabus": "Module 8 · L37" },
+        { "slug": "11_3_cointegration_tests", "title": "Testing for Cointegration", "syllabus": "Module 8 · L38" },
+        { "slug": "11_4_granger_causality", "title": "Granger Causality", "syllabus": "Module 8 · L39" },
+        { "slug": "p3_practice_9_11", "title": "Practice 3 · Chapters 9–11", "syllabus": "Practice" }
+      ]
+    },
+    {
+      "title": "Final Revision",
+      "lessons": [
+        { "slug": "p4_mock_endterm", "title": "Mock Endterm Paper", "syllabus": "Practice" },
+        { "slug": "p5_formula_sheet", "title": "Formula Sheet", "syllabus": "Revision" }
+      ]
+    }
+  ]
+}

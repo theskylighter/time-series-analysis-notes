@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 447" width="100%" style="max-width:560px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif" role="img" aria-labelledby="t_ar_roots_and_the_unit_circle d_ar_roots_and_the_unit_circle">
+<title id="t_ar_roots_and_the_unit_circle">AR roots and the unit circle</title>
+<desc id="d_ar_roots_and_the_unit_circle">Roots of the AR polynomial plotted in the complex plane. Roots outside the unit circle (A, B, C) mean stationary; D has a root exactly at z = 1 (unit root) and E has a root at 0.87 inside the circle.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18181b"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="20" y="36" width="400" height="220" fill="#dbe6fd" opacity="0.55"/>
+<circle cx="220.0" cy="146.0" r="60.6" fill="#fde2e2" stroke="#18181b" stroke-width="2"/>
+<line x1="20.0" y1="146.0" x2="420.0" y2="146.0" stroke="#63636b" stroke-width="1" />
+<line x1="220.0" y1="36.0" x2="220.0" y2="256.0" stroke="#63636b" stroke-width="1" />
+<text x="98.8" y="161.0" font-size="12" text-anchor="middle" fill="#63636b">−2</text>
+<text x="341.2" y="161.0" font-size="12" text-anchor="middle" fill="#63636b">2</text>
+<text x="401.8" y="161.0" font-size="12" text-anchor="middle" fill="#63636b">3</text>
+<text x="416.0" y="138.0" font-size="13" text-anchor="end" fill="#63636b">Re z</text>
+<text x="225.0" y="50.0" font-size="13" text-anchor="start" fill="#63636b">Im z</text>
+<text x="212.7" y="112.4" font-size="11" text-anchor="middle" fill="#dc2626" font-weight="600">inside:</text>
+<text x="212.7" y="125.8" font-size="11" text-anchor="middle" fill="#dc2626" font-weight="600">not stationary</text>
+<text x="26.0" y="52.0" font-size="13" text-anchor="start" fill="#2563eb" font-weight="600">outside: stationary</text>
+<circle cx="306.6" cy="146.0" r="5" fill="#15803d" stroke="#ffffff" stroke-width="1.2"/>
+<text x="306.6" y="135.0" font-size="13" text-anchor="middle" fill="#18181b" font-weight="700">A</text>
+<circle cx="47.9" cy="146.0" r="5" fill="#15803d" stroke="#ffffff" stroke-width="1.2"/>
+<text x="45.9" y="135.0" font-size="13" text-anchor="end" fill="#18181b" font-weight="700">B</text>
+<circle cx="291.1" cy="146.0" r="5" fill="#15803d" stroke="#ffffff" stroke-width="1.2"/>
+<text x="291.1" y="167.0" font-size="13" text-anchor="middle" fill="#18181b" font-weight="700">B</text>
+<circle cx="292.7" cy="191.7" r="5" fill="#15803d" stroke="#ffffff" stroke-width="1.2"/>
+<text x="302.7" y="187.7" font-size="13" text-anchor="start" fill="#18181b" font-weight="700">C</text>
+<circle cx="292.7" cy="100.3" r="5" fill="#15803d" stroke="#ffffff" stroke-width="1.2"/>
+<text x="302.7" y="110.3" font-size="13" text-anchor="start" fill="#18181b" font-weight="700">C</text>
+<circle cx="280.6" cy="146.0" r="6" fill="#ffffff" stroke="#dc2626" stroke-width="2.4"/>
+<text x="269.6" y="137.0" font-size="13" text-anchor="end" fill="#18181b" font-weight="700">D</text>
+<line x1="386.0" y1="180.0" x2="412.0" y2="180.0" stroke="#15803d" stroke-width="2" marker-end="url(#arr)" />
+<text x="382.0" y="185.0" font-size="12" text-anchor="end" fill="#15803d" font-weight="600">D: z = 5</text>
+<circle cx="46.0" cy="146.0" r="5" fill="#15803d" stroke="#ffffff" stroke-width="1.2"/>
+<text x="46.0" y="167.0" font-size="13" text-anchor="middle" fill="#18181b" font-weight="700">E</text>
+<path d="M267.7774965689073,141.0 L277.7774965689073,151.0 M267.7774965689073,151.0 L277.7774965689073,141.0" stroke="#dc2626" stroke-width="2.4"/>
+<text x="262.8" y="167.0" font-size="13" text-anchor="end" fill="#18181b" font-weight="700">E</text>
+<text x="14.0" y="286.0" font-size="14" text-anchor="start" fill="#18181b" font-weight="700">A</text>
+<text x="34.0" y="286.0" font-size="14" text-anchor="start" fill="#18181b">AR(1), φ = 0.7</text>
+<text x="426.0" y="286.0" font-size="14" text-anchor="end" fill="#15803d" font-weight="600">|z| = 1.429</text>
+<text x="14.0" y="307.0" font-size="14" text-anchor="start" fill="#18181b" font-weight="700">B</text>
+<text x="34.0" y="307.0" font-size="14" text-anchor="start" fill="#18181b">AR(2), (0.5, 0.3)</text>
+<text x="426.0" y="307.0" font-size="14" text-anchor="end" fill="#15803d" font-weight="600">|z| = 2.84, 1.174</text>
+<text x="14.0" y="328.0" font-size="14" text-anchor="start" fill="#18181b" font-weight="700">C</text>
+<text x="34.0" y="328.0" font-size="14" text-anchor="start" fill="#18181b">AR(2), (1.2, −0.5)</text>
+<text x="426.0" y="328.0" font-size="14" text-anchor="end" fill="#15803d" font-weight="600">|z| = 1.414</text>
+<text x="14.0" y="349.0" font-size="14" text-anchor="start" fill="#18181b" font-weight="700">D</text>
+<text x="34.0" y="349.0" font-size="14" text-anchor="start" fill="#18181b">(1 − 0.2B)(1 − B): unit root</text>
+<text x="426.0" y="349.0" font-size="14" text-anchor="end" fill="#dc2626" font-weight="600">|z| = 5, 1</text>
+<text x="14.0" y="370.0" font-size="14" text-anchor="start" fill="#18181b" font-weight="700">E</text>
+<text x="34.0" y="370.0" font-size="14" text-anchor="start" fill="#18181b">AR(2), (0.8, 0.4)</text>
+<text x="426.0" y="370.0" font-size="14" text-anchor="end" fill="#dc2626" font-weight="600">|z| = 2.871, 0.871</text>
+<text x="14.0" y="395.0" font-size="13" text-anchor="start" fill="#63636b">C: roots 1.2 ± 0.748i, modulus √2 = 1.414 (not 2, as one slide says).</text>
+<text x="14.0" y="414.0" font-size="13" text-anchor="start" fill="#63636b">R and FPP3 plot the inverse roots 1/z instead: they must lie</text>
+<text x="14.0" y="433.0" font-size="13" text-anchor="start" fill="#63636b">INSIDE the circle. Same condition, seen from the other side.</text>
+</svg>

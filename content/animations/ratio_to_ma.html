@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratio to moving average, step by step</title>
+<link rel="stylesheet" href="player.css">
+<script src="player.js"></script>
+<style>
+  .grid { stroke: var(--line); stroke-width: 1; }
+  .tick { font-size: 13px; fill: var(--muted) !important; }
+  .win { fill: var(--soft); stroke: var(--plus); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .ma { fill: var(--minus); }
+  .tr { fill: var(--plus); }
+  .trline { fill: none; stroke: var(--plus); stroke-width: 2.5; }
+  .obs { fill: var(--fg); }
+  .val { font-size: 13px; text-anchor: middle; font-weight: 600; }
+  .mav { font-size: 13px; text-anchor: middle; font-weight: 700; fill: var(--minus) !important; }
+  .trv { font-size: 13px; text-anchor: middle; font-weight: 700; fill: var(--plus) !important; }
+  .th { font-size: 13px; font-weight: 700; fill: var(--muted) !important; }
+  .td { font-size: 15px; }
+  .tdb { font-size: 15px; font-weight: 700; fill: var(--plus) !important; }
+  #ser .tick { font-size: 15px; } #ser .val, #ser .mav, #ser .trv { font-size: 15px; }
+  .arrowc { stroke: var(--plus); stroke-width: 1.6; fill: none; }
+</style>
+</head>
+<body>
+<div id="root"><figure role="group" aria-label="Ratio to moving average for quarterly sales">
+  <div class="panels">
+    <div class="panel wide"><h3>Sales, 4-quarter averages and centred trend</h3><svg id="ser" viewBox="0 0 460 300"></svg></div>
+    <div class="panel"><h3>Ratios and seasonal indices</h3><svg id="tab" viewBox="0 0 300 300"></svg></div>
+  </div>
+  <figcaption class="visually-hidden">
+    Quarterly sales 30, 45, 60, 35, 34, 50, 66, 40, 38, 56, 72, 44. A four-quarter window gives averages 42.5, 43.5, 44.75,
+    46.25, 47.5, 48.5, 50, 51.5, 52.5, which sit between quarters at t = 2.5 to 10.5. Averaging neighbours centres them:
+    T3 = 43 up to T10 = 52. The ratios Y/T are 1.395, 0.793, 0.747, 1.067, 1.375, 0.812, 0.749, 1.077. Averaged by quarter
+    they are 0.748, 1.072, 1.385, 0.8025 (sum 4.0075); scaled by 4/4.0075 the seasonal indices are 0.747, 1.070, 1.382, 0.801.
+  </figcaption>
+</figure></div>
+<script>
+(function () {
+  const { el, clamp, ease, lerp } = Explainer;
+  const Y = [30, 45, 60, 35, 34, 50, 66, 40, 38, 56, 72, 44];
+  const MA = []; for (let k = 0; k + 4 <= 12; k++) MA.push((Y[k] + Y[k + 1] + Y[k + 2] + Y[k + 3]) / 4);   // at t = k + 2.5
+  const T = {}; for (let k = 0; k + 1 < MA.length; k++) T[k + 3] = (MA[k] + MA[k + 1]) / 2;                  // t = 3..10
+  const r3 = (x) => Math.round(x * 1000) / 1000;
+  const RATIO = {}; for (let t = 3; t <= 10; t++) RATIO[t] = r3(Y[t - 1] / T[t]);
+  const qOf = (t) => ((t - 1) % 4) + 1;
+  const MEAN = {}; for (let q = 1; q <= 4; q++) { const v = Object.keys(RATIO).filter((t) => qOf(+t) === q).map((t) => RATIO[t]); MEAN[q] = v.reduce((a, b) => a + b, 0) / v.length; }
+  const SUM = [1, 2, 3, 4].reduce((a, q) => a + MEAN[q], 0);
+  const IDX = {}; for (let q = 1; q <= 4; q++) IDX[q] = MEAN[q] * 4 / SUM;
+  const trim = (x, d) => x.toFixed(d).replace(/0+$/, "").replace(/\.$/, "");
+
+  const SEG = [1, 1, 1, 2, 1.2, 1.2];
+  const tot = SEG.reduce((a, b) => a + b, 0);
+  const segStart = []; { let a = 0; for (const s of SEG) { segStart.push(a / tot); a += s; } }
+  const stops = [0, ...SEG.map((_, i) => (i + 1 < SEG.length ? segStart[i + 1] : 1))];
+  const locate = (t) => {
+    let i = SEG.length - 1;
+    while (i > 0 && t <= segStart[i] + 1e-9) i--;
+    const end = i + 1 < SEG.length ? segStart[i + 1] : 1;
+    return { i, q: clamp((t - segStart[i]) / (end - segStart[i])) };
+  };
+  // win: left edge (1..9) of the 4-quarter window, or null; nMA: averages shown; nT: centred values shown (from t = 3)
+  function state(t) {
+    const S = { win: null, winA: 0, nMA: 0, nT: 0, centreArrows: 0, ratios: 0, idx: 0 };
+    if (t <= 1e-9) return S;
+    const { i, q } = locate(t);
+    if (i === 0) { S.win = 1; S.winA = ease(clamp(q / 0.4)); S.nMA = q > 0.6 ? 1 : 0; return S; }
+    if (i === 1) { S.win = lerp(1, 2, ease(clamp(q / 0.5))); S.winA = 1; S.nMA = q > 0.6 ? 2 : 1; return S; }
+    if (i === 2) { S.win = 2; S.winA = 1 - ease(clamp(q / 0.5)); S.nMA = 2; S.centreArrows = ease(clamp(q / 0.6)); S.nT = q > 0.6 ? 1 : 0; return S; }
+    if (i === 3) {
+      const p = clamp(q / 0.9), pos = lerp(3, 9, p);
+      S.win = pos; S.winA = p < 1 ? 1 : 0; S.nMA = Math.max(2, Math.min(9, Math.floor(pos + 1e-9)));
+      S.nT = Math.max(1, S.nMA - 1); return S;
+    }
+    S.nMA = 9; S.nT = 8;
+    if (i === 4) { S.ratios = clamp(q / 0.8); return S; }
+    S.ratios = 1; S.idx = clamp(q / 0.8); return S;
+  }
+
+  const ser = document.getElementById("ser"), tab = document.getElementById("tab");
+  const X0 = 44, XW = 400, X = (t) => X0 + ((t - 0.5) / 12) * XW;
+  const YY = (v) => 24 + 220 - ((v - 25) / 55) * 220;   // 25..80
+  function drawSeries(S) {
+    ser.innerHTML = "";
+    for (const g of [30, 40, 50, 60, 70]) {
+      el("line", { x1: X0, x2: X0 + XW, y1: YY(g), y2: YY(g), class: "grid" }, ser);
+      el("text", { x: X0 - 6, y: YY(g) + 4, class: "tick", "text-anchor": "end" }, ser).textContent = g;
+    }
+    for (let t = 1; t <= 12; t++) el("text", { x: X(t), y: 262, class: "tick", "text-anchor": "middle" }, ser).textContent = t;
+    for (let y = 0; y < 3; y++) el("text", { x: X(2.5 + 4 * y), y: 282, class: "tick", "text-anchor": "middle" }, ser).textContent = "year " + (y + 1);
+    if (S.win !== null && S.winA > 0)
+      el("rect", { x: X(S.win - 0.45), y: 20, width: X(S.win + 3.45) - X(S.win - 0.45), height: 228, rx: 6, class: "win", opacity: S.winA }, ser);
+    el("path", { d: "M" + Y.map((v, i) => `${X(i + 1)},${YY(v)}`).join(" L"), fill: "none", stroke: "currentColor", "stroke-width": 1.2, opacity: 0.35 }, ser);
+    for (let t = 1; t <= 12; t++) el("circle", { cx: X(t), cy: YY(Y[t - 1]), r: 4, class: "obs" }, ser);
+    if (S.nT === 0) for (let t = 1; t <= 5; t++) el("text", { x: X(t), y: YY(Y[t - 1]) - 9, class: "val" }, ser).textContent = Y[t - 1];
+    for (let k = 0; k < S.nMA; k++) {
+      const x = X(k + 2.5), y = YY(MA[k]);
+      el("path", { d: `M${x},${y - 6} L${x + 6},${y} L${x},${y + 6} L${x - 6},${y} Z`, class: "ma" }, ser);
+      if (k < 2 && S.nT < 2) { el("line", { x1: x, x2: x, y1: y + 7, y2: YY(28.5), stroke: "currentColor", "stroke-width": 1, "stroke-dasharray": "2 3", opacity: 0.5 }, ser); el("text", { x, y: YY(26.3), class: "mav" }, ser).textContent = MA[k]; }
+    }
+    if (S.centreArrows > 0) {
+      const g = el("g", { opacity: S.centreArrows }, ser);
+      el("path", { d: `M${X(2.5)},${YY(MA[0]) + 9} L${X(2.5)},${YY(43) + 20} L${X(3.5)},${YY(43) + 20} L${X(3.5)},${YY(MA[1]) + 9} M${X(3)},${YY(43) + 20} L${X(3)},${YY(43) + 7}`, class: "arrowc" }, g);
+    }
+    if (S.nT > 0) {
+      const pts = [];
+      for (let t = 3; t < 3 + S.nT; t++) pts.push(`${X(t)},${YY(T[t])}`);
+      if (S.nT > 1) el("path", { d: "M" + pts.join(" L"), class: "trline" }, ser);
+      for (let t = 3; t < 3 + S.nT; t++) el("rect", { x: X(t) - 4.5, y: YY(T[t]) - 4.5, width: 9, height: 9, class: "tr" }, ser);
+      if (S.nT === 1) el("text", { x: X(3), y: YY(43) - 12, class: "trv" }, ser).textContent = "T₃ = 43";
+      if (S.nT === 8) {
+        el("text", { x: X(3), y: YY(43) + 22, class: "trv" }, ser).textContent = "43";
+        el("text", { x: X(10), y: YY(52) + 22, class: "trv" }, ser).textContent = "52";
+      }
+    }
+  }
+  function drawTable(S) {
+    tab.innerHTML = "";
+    const cx = [14, 44, 176, 246];
+    ["Q", "ratios Y/T", "mean", "index"].forEach((h, k) => el("text", { x: cx[k], y: 32, class: "th" }, tab).textContent = h);
+    el("line", { x1: 10, x2: 292, y1: 42, y2: 42, class: "grid" }, tab);
+    for (let q = 1; q <= 4; q++) {
+      const y = 42 + 40 * q;
+      el("text", { x: cx[0], y, class: "td" }, tab).textContent = "Q" + q;
+      const ts = Object.keys(RATIO).map(Number).filter((t) => qOf(t) === q).sort((a, b) => a - b);
+      const shown = ts.filter((t) => (t - 3) / 8 < S.ratios - 1e-9);
+      el("text", { x: cx[1], y, class: "td" }, tab).textContent = shown.map((t) => RATIO[t].toFixed(3)).join(", ");
+      if (S.idx > 0) {
+        const g = el("g", { opacity: S.idx }, tab);
+        el("text", { x: cx[2], y, class: "td" }, g).textContent = trim(MEAN[q], 4);
+        el("text", { x: cx[3], y, class: "tdb" }, g).textContent = IDX[q].toFixed(3);
+      }
+    }
+    if (S.idx > 0) {
+      const g = el("g", { opacity: S.idx }, tab);
+      el("line", { x1: 10, x2: 292, y1: 222, y2: 222, class: "grid" }, g);
+      el("text", { x: cx[0], y: 246, class: "td" }, g).textContent = "sum of means " + trim(SUM, 4);
+      el("text", { x: cx[0], y: 270, class: "td" }, g).textContent = "index = mean × 4/" + trim(SUM, 4);
+      el("text", { x: cx[0], y: 292, class: "tdb" }, g).textContent = "indices now sum to 4.000";
+    }
+  }
+  Explainer({
+    stops,
+    captions: [
+      "<b>The data.</b> Quarterly sales over three years. Season and growth are mixed together: Q3 is always high, and everything rises each year.",
+      "<b>A window one year long.</b> (30 + 45 + 60 + 35)/4 = 42.5. Four consecutive quarters contain one of each season, so the seasonal ups and downs cancel. The average belongs to the middle of the window, t = 2.5, <i>between</i> Q2 and Q3.",
+      "<b>Slide one quarter.</b> (45 + 60 + 35 + 34)/4 = 43.5, centred at t = 3.5. Neither average sits on an actual quarter.",
+      "<b>Centre them.</b> Average the two neighbours: T<sub>3</sub> = (42.5 + 43.5)/2 = 43, which sits exactly on t = 3. This is the 2×4 moving average.",
+      "<b>Slide to the end.</b> Nine 4-quarter averages (42.5 to 52.5) give eight centred trend values T<sub>3</sub> = 43 to T<sub>10</sub> = 52. You lose two quarters at each end.",
+      "<b>Ratios.</b> Divide each value by its trend: Y<sub>3</sub>/T<sub>3</sub> = 60/43 = 1.395, 35/44.125 = 0.793, … Each quarter now has two ratios, one per year.",
+      "<b>Average and normalise.</b> Mean per quarter: 0.748, 1.072, 1.385, 0.8025, summing to 4.0075. Multiply by 4/4.0075 so they average exactly 1: seasonal indices <b>0.747, 1.070, 1.382, 0.801</b>.",
+    ],
+    render(t) { const S = state(t); drawSeries(S); drawTable(S); },
+  });
+})();
+</script>
+</body>
+</html>

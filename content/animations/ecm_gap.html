@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error correction: the gap closes</title>
+<link rel="stylesheet" href="player.css">
+<script src="player.js"></script>
+<style>
+  .grid { stroke: var(--line); stroke-width: 1; }
+  .tick { font-size: 14px; fill: var(--muted) !important; }
+  .eq { stroke: var(--minus); stroke-width: 2.2; stroke-dasharray: 7 5; }
+  .ypath { fill: none; stroke: var(--plus); stroke-width: 3; stroke-linejoin: round; }
+  .ydot { fill: var(--plus); }
+  .gapline { stroke: var(--minus); stroke-width: 2; }
+  .gbar { fill: var(--minus); }
+  .gbar.old { opacity: 0.45; }
+  .val { font-size: 13px; text-anchor: middle; font-weight: 600; }
+  .note { font-size: 14px; font-weight: 700; fill: var(--minus) !important; }
+  .hl { stroke: var(--fg); stroke-width: 1.4; stroke-dasharray: 4 3; }
+  #lev .tick, #gap .tick { font-size: 15px; }
+</style>
+</head>
+<body>
+<div id="root"><figure role="group" aria-label="Error correction after a shock">
+  <div class="panels">
+    <div class="panel wide"><h3>Levels: Y and its equilibrium 2X</h3><svg id="lev" viewBox="0 0 460 280"></svg></div>
+    <div class="panel"><h3>The gap (ECT) each period</h3><svg id="gap" viewBox="0 0 300 280"></svg></div>
+  </div>
+  <figcaption class="visually-hidden">
+    ECM with alpha 0.2 and long-run relation Y = 2X, with X held fixed at 10 so the equilibrium is 20. A shock pushes Y down
+    to 10, a gap of 10. Each period Y closes 20 percent of the remaining gap: gaps 10, 8, 6.4, 5.12, 4.10, 3.28 and 1.07 after
+    10 periods. The half-life is ln 0.5 / ln 0.8 = 3.11 periods.
+  </figcaption>
+</figure></div>
+<script>
+(function () {
+  const { el, clamp, ease, lerp } = Explainer;
+  const A = 0.2, EQ = 20, G0 = 10, TMAX = 10;
+  const gapAt = (k) => G0 * Math.pow(1 - A, k);                 // gap after k periods
+  const HALF = Math.log(0.5) / Math.log(1 - A);                  // 3.106
+  const SEG = [1, 1.2, 1.2, 1.2, 2];
+  const tot = SEG.reduce((a, b) => a + b, 0);
+  const segStart = []; { let a = 0; for (const s of SEG) { segStart.push(a / tot); a += s; } }
+  const stops = [0, ...SEG.map((_, i) => (i + 1 < SEG.length ? segStart[i + 1] : 1))];
+  const locate = (t) => {
+    let i = SEG.length - 1;
+    while (i > 0 && t <= segStart[i] + 1e-9) i--;
+    const end = i + 1 < SEG.length ? segStart[i + 1] : 1;
+    return { i, q: clamp((t - segStart[i]) / (end - segStart[i])) };
+  };
+  // shock: 0..1 how far the drop has happened; k: periods of correction (continuous); half: half-life marker opacity
+  function state(t) {
+    if (t <= 1e-9) return { shock: 0, k: 0, half: 0 };
+    const { i, q } = locate(t);
+    if (i === 0) return { shock: ease(clamp(q / 0.6)), k: 0, half: 0 };
+    if (i <= 3) return { shock: 1, k: (i - 1) + ease(clamp(q / 0.7)), half: i === 3 ? clamp((q - 0.7) / 0.3) : 0 };
+    return { shock: 1, k: 3 + 7 * ease(clamp(q / 0.85)), half: 1 };
+  }
+  const lev = document.getElementById("lev"), gap = document.getElementById("gap");
+  const LX0 = 44, LW = 400, LX = (p) => LX0 + ((p + 2) / (TMAX + 2)) * LW;
+  const LY = (v) => 20 + 210 - ((v - 6) / 18) * 210;             // 6..24
+  function drawLevels(S) {
+    lev.innerHTML = "";
+    for (const g of [10, 15, 20]) {
+      el("line", { x1: LX0, x2: LX0 + LW, y1: LY(g), y2: LY(g), class: "grid" }, lev);
+      el("text", { x: LX0 - 6, y: LY(g) + 5, class: "tick", "text-anchor": "end" }, lev).textContent = g;
+    }
+    for (const p of [-2, 0, 2, 4, 6, 8, 10]) el("text", { x: LX(p), y: 252, class: "tick", "text-anchor": "middle" }, lev).textContent = p < 0 ? "\u2212" + (-p) : p;
+    el("text", { x: LX0 + LW, y: 272, class: "tick", "text-anchor": "end" }, lev).textContent = "period";
+    el("line", { x1: LX0, x2: LX0 + LW, y1: LY(EQ), y2: LY(EQ), class: "eq" }, lev);
+    el("text", { x: LX0 + LW, y: LY(EQ) - 9, class: "note", "text-anchor": "end" }, lev).textContent = "equilibrium 2X = 20";
+    // Y path: 20 at periods -2, -1; at 0 drops to 20 - 10*shock; then 20 - gapAt(k)
+    const pts = [[LX(-2), LY(EQ)], [LX(-1), LY(EQ)], [LX(0), LY(EQ - G0 * S.shock)]];
+    const K = Math.floor(S.k + 1e-9);
+    for (let k = 1; k <= K; k++) pts.push([LX(k), LY(EQ - gapAt(k))]);
+    const frac = S.k - K;
+    if (frac > 1e-6) pts.push([LX(K + frac), LY(EQ - lerp(gapAt(K), gapAt(K + 1), frac))]);
+    el("path", { d: "M" + pts.map((p) => p.join(",")).join(" L"), class: "ypath" }, lev);
+    pts.forEach((p, n) => { if (n !== pts.length - 1 || frac <= 1e-6) el("circle", { cx: p[0], cy: p[1], r: 4, class: "ydot" }, lev); });
+    if (S.shock > 0) {
+      const cur = pts[pts.length - 1];
+      el("line", { x1: cur[0], x2: cur[0], y1: LY(EQ), y2: cur[1], class: "gapline" }, lev);
+      const g = EQ - (S.k > 0 ? (frac > 1e-6 ? lerp(gapAt(K), gapAt(K + 1), frac) : gapAt(K)) : G0 * S.shock);
+      el("text", { x: cur[0] + (S.k > 6 ? -8 : 8), y: S.k > 6 ? cur[1] + 26 : (LY(EQ) + cur[1]) / 2 + 5, class: "note", "text-anchor": S.k > 6 ? "end" : "start" }, lev).textContent = "gap " + (EQ - g).toFixed(2);
+      el("text", { x: LX(0) - 6, y: LY(EQ - G0) + 22, class: "tick", "text-anchor": "middle" }, lev).textContent = "shock";
+    }
+  }
+  const GX0 = 40, GW = 250, GY = (v) => 20 + 200 - (v / 11) * 200;
+  function drawGap(S) {
+    gap.innerHTML = "";
+    for (const g of [0, 5, 10]) {
+      el("line", { x1: GX0, x2: GX0 + GW, y1: GY(g), y2: GY(g), class: "grid" }, gap);
+      el("text", { x: GX0 - 6, y: GY(g) + 5, class: "tick", "text-anchor": "end" }, gap).textContent = g;
+    }
+    const step = GW / (TMAX + 1);
+    for (let k = 0; k <= TMAX; k++) {
+      const cx = GX0 + step * (k + 0.5);
+      if (k % 2 === 0) el("text", { x: cx, y: 242, class: "tick", "text-anchor": "middle" }, gap).textContent = k;
+      const grow = k === 0 ? S.shock : clamp(S.k - (k - 1));
+      if (grow <= 0) continue;
+      const h = gapAt(k) * (k === 0 ? grow : 1);
+      el("rect", { x: cx - 8, y: GY(h), width: 16, height: GY(0) - GY(h), class: "gbar", opacity: k === 0 ? 1 : grow }, gap);
+      if (k <= 3 && grow >= 1) el("text", { x: cx, y: GY(h) - 6, class: "val" }, gap).textContent = trim(gapAt(k));
+    }
+    el("text", { x: GX0 + GW, y: 262, class: "tick", "text-anchor": "end" }, gap).textContent = "period";
+    if (S.half > 0) {
+      const g = el("g", { opacity: S.half }, gap);
+      el("line", { x1: GX0, x2: GX0 + GW, y1: GY(5), y2: GY(5), class: "hl" }, g);
+      const hx = GX0 + step * (HALF + 0.5);
+      el("line", { x1: hx, x2: hx, y1: GY(5), y2: GY(0), class: "hl" }, g);
+      el("text", { x: GX0 + GW, y: GY(5) - 26, class: "note", "text-anchor": "end" }, g).textContent = "half-life";
+      el("text", { x: GX0 + GW, y: GY(5) - 8, class: "note", "text-anchor": "end" }, g).textContent = "ln 0.5/ln 0.8 = " + HALF.toFixed(2);
+    }
+  }
+  function trim(x) { return x.toFixed(2).replace(/0+$/, "").replace(/\.$/, ""); }
+  Explainer({
+    stops,
+    captions: [
+      "<b>In equilibrium.</b> ∇Y<sub>t</sub> = 0.2(2X<sub>t−1</sub> − Y<sub>t−1</sub>) + 0.3∇X<sub>t</sub> + ε<sub>t</sub>. Hold X fixed at 10 (∇X = 0), so the long-run target is 2X = 20 and Y sits on it.",
+      "<b>A shock.</b> Y drops to 10. The error correction term 2X − Y = 10 is positive: Y is below where the leash wants it.",
+      "<b>Period 1.</b> ∇Y = 0.2 × 10 = 2, so Y rises to 12. The gap is now 8: 20% of it closed.",
+      "<b>Period 2.</b> ∇Y = 0.2 × 8 = 1.6, Y = 13.6, gap 6.4. Each step closes 20% of <i>what is left</i>, so the steps shrink.",
+      "<b>Period 3 and the half-life.</b> Gap 5.12. Half the gap is gone after h = ln 0.5/ln(1 − 0.2) = 3.11 periods.",
+      "<b>The long run.</b> g<sub>t</sub> = 0.8<sup>t</sup> × 10: 4.10, 3.28, …, 1.07 after 10 periods. A bigger α closes it faster (α = 0.25: half-life 2.41); α &gt; 1 would overshoot.",
+    ],
+    render(t) { const S = state(t); drawLevels(S); drawGap(S); },
+  });
+})();
+</script>
+</body>
+</html>

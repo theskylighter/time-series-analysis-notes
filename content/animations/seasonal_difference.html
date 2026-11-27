@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seasonal differencing, step by step</title>
+<link rel="stylesheet" href="player.css">
+<script src="player.js"></script>
+<style>
+  .panel.full { flex: 1 1 100%; }
+  .panel.full svg { max-width: 600px; margin: 0 auto; }
+  .grid { stroke: var(--line); stroke-width: 1; }
+  .tick { font-size: 14px; fill: var(--muted) !important; }
+  .q { font-size: 13px; font-weight: 700; text-anchor: middle; }
+  .arc { fill: none; stroke: var(--minus); stroke-width: 2; }
+  .bar { fill: var(--plus); }
+  .zero { fill: var(--minus); }
+  .val { font-size: 14px; text-anchor: middle; font-weight: 600; }
+  .yr { fill: var(--soft); }
+</style>
+</head>
+<body>
+<div id="root"><figure role="group" aria-label="Seasonal difference of quarterly data">
+  <div class="panels">
+    <div class="panel full"><h3>Quarterly data Y<sub>t</sub></h3><svg id="top" viewBox="0 0 460 230"></svg></div>
+    <div class="panel full"><h3 id="h2">Seasonal difference: today minus the same quarter last year</h3><svg id="bot" viewBox="0 0 460 150"></svg></div>
+  </div>
+  <figcaption class="visually-hidden">
+    Quarterly data 10, 14, 8, 12, 12, 16, 10, 14, 14, 18, 12, 16 (trend 0.5 per quarter plus a fixed pattern).
+    Each value minus the value four quarters earlier gives 2, 2, 2, 2, 2, 2, 2, 2: the seasonal pattern cancels and only
+    the yearly rise 4 times 0.5 = 2 is left. One more ordinary difference gives zeros.
+  </figcaption>
+</figure></div>
+<script>
+(function () {
+  const { el, clamp, ease } = Explainer;
+  const Y = [10, 14, 8, 12, 12, 16, 10, 14, 14, 18, 12, 16];      // t = 1..12, from the lesson
+  const D4 = Y.map((y, i) => (i >= 4 ? y - Y[i - 4] : null));     // 2 for t = 5..12
+  const SEG = [1, 1.6, 1.8, 1.2];
+  const tot = SEG.reduce((a, b) => a + b, 0);
+  const segStart = []; { let a = 0; for (const s of SEG) { segStart.push(a / tot); a += s; } }
+  const stops = [0, ...SEG.map((_, i) => (i + 1 < SEG.length ? segStart[i + 1] : 1))];
+  const locate = (t) => {
+    let i = SEG.length - 1;
+    while (i > 0 && t <= segStart[i] + 1e-9) i--;
+    const end = i + 1 < SEG.length ? segStart[i + 1] : 1;
+    return { i, q: clamp((t - segStart[i]) / (end - segStart[i])) };
+  };
+  // How far each difference t = 5..12 has appeared (0..1), and how far the second difference has appeared.
+  function state(t) {
+    const shown = new Array(13).fill(0); let second = 0;
+    if (t <= 1e-9) return { shown, second };
+    const { i, q } = locate(t);
+    const groups = [[5], [6, 7, 8], [9, 10, 11, 12]];
+    for (let g = 0; g < 3; g++) {
+      if (g < i) groups[g].forEach((k) => (shown[k] = 1));
+      else if (g === i) groups[g].forEach((k, n) => { shown[k] = clamp((q - n / groups[g].length) * groups[g].length / 0.9); });
+    }
+    if (i === 3) { for (let k = 5; k <= 12; k++) shown[k] = 1; second = ease(clamp(q / 0.8)); }
+    return { shown, second };
+  }
+  const top = document.getElementById("top"), bot = document.getElementById("bot");
+  const X0 = 44, XW = 400, X = (t) => X0 + ((t - 0.5) / 12) * XW;
+  const TY = (v) => 40 + 150 - ((v - 6) / 14) * 150;           // values 6..20
+  const BY = (v) => 20 + 90 - ((v + 0.5) / 3) * 90;             // -0.5..2.5
+  const QCOL = ["#2563eb", "#ea580c", "#15803d", "#7c3aed"];
+  function drawTop(S) {
+    top.innerHTML = "";
+    el("rect", { x: X(4.5), y: 32, width: X(8.5) - X(4.5), height: 166, class: "yr" }, top);
+    for (const g of [8, 12, 16, 20]) {
+      el("line", { x1: X0, x2: X0 + XW, y1: TY(g), y2: TY(g), class: "grid" }, top);
+      el("text", { x: X0 - 6, y: TY(g) + 5, class: "tick", "text-anchor": "end" }, top).textContent = g;
+    }
+    el("path", { d: "M" + Y.map((v, i) => `${X(i + 1)},${TY(v)}`).join(" L"), class: "trace", style: "stroke-width:2" }, top);
+    for (let i = 0; i < 12; i++) {
+      el("circle", { cx: X(i + 1), cy: TY(Y[i]), r: 5.5, fill: QCOL[i % 4] }, top);
+      el("text", { x: X(i + 1), y: TY(Y[i]) - 10, class: "val" }, top).textContent = Y[i];
+      el("text", { x: X(i + 1), y: 218, class: "q", style: "fill:" + QCOL[i % 4] }, top).textContent = "Q" + ((i % 4) + 1);
+    }
+    for (let t = 5; t <= 12; t++) {
+      const a = S.shown[t]; if (a <= 0) continue;
+      const x1 = X(t - 4), x2 = X(t), y1 = TY(Y[t - 5]) - 18, y2 = TY(Y[t - 1]) - 18, top_ = Math.min(y1, y2) - 26;
+      el("path", { d: `M${x1},${y1} C${x1},${top_} ${x2},${top_} ${x2},${y2}`, class: "arc", opacity: Math.min(1, a * 1.5), "stroke-dasharray": "4 3" }, top);
+    }
+  }
+  function drawBot(S) {
+    bot.innerHTML = "";
+    for (const g of [0, 2]) {
+      el("line", { x1: X0, x2: X0 + XW, y1: BY(g), y2: BY(g), class: "grid" }, bot);
+      el("text", { x: X0 - 6, y: BY(g) + 5, class: "tick", "text-anchor": "end" }, bot).textContent = g;
+    }
+    for (let t = 1; t <= 12; t++) el("text", { x: X(t), y: 140, class: "tick", "text-anchor": "middle" }, bot).textContent = "t" + t;
+    for (let t = 5; t <= 12; t++) {
+      const a = S.shown[t]; if (a <= 0) continue;
+      const h = D4[t - 1] * ease(clamp(a)) * (1 - S.second);
+      el("rect", { x: X(t) - 11, y: BY(h), width: 22, height: BY(0) - BY(h), class: "bar" }, bot);
+      if (a >= 1 && S.second < 0.5) el("text", { x: X(t), y: BY(h) - 6, class: "val" }, bot).textContent = "2";
+      if (S.second >= 0.5) {
+        if (t > 5) {
+          el("circle", { cx: X(t), cy: BY(0), r: 5, class: "zero" }, bot);
+          el("text", { x: X(t), y: BY(0) - 10, class: "val" }, bot).textContent = "0";
+        }
+      }
+    }
+    document.getElementById("h2").innerHTML = S.second >= 0.5
+      ? "One more ordinary difference: ∇∇<sub>4</sub>Y<sub>t</sub> = 0"
+      : "Seasonal difference ∇<sub>4</sub>Y<sub>t</sub> = Y<sub>t</sub> − Y<sub>t−4</sub>";
+  }
+  Explainer({
+    stops,
+    captions: [
+      "<b>The data.</b> 10, 14, 8, 12 | 12, 16, 10, 14 | 14, 18, 12, 16: a trend of 0.5 per quarter plus the same pattern every year. Shaded blocks are years; colours are quarters.",
+      "<b>First seasonal difference.</b> ∇<sub>4</sub>Y<sub>5</sub> = Y<sub>5</sub> − Y<sub>1</sub> = 12 − 10 = 2. Compare each quarter with the <i>same</i> quarter last year, so the seasonal effect is subtracted from itself.",
+      "<b>The rest of year 2.</b> 16 − 14, 10 − 8, 14 − 12: every difference is 2. The zig-zag is gone.",
+      "<b>Year 3.</b> 14 − 12, 18 − 16, 12 − 10, 16 − 14: again 2. What is left is the yearly rise, 4 × 0.5 = 2. Eight values from twelve: you lose s = 4 at the start.",
+      "<b>Then ∇∇<sub>4</sub>.</b> One ordinary difference of the constant 2 gives 0, 0, … Notation trap: ∇<sub>4</sub> = 1 − B<sup>4</sup> (one lag-4 difference) is not ∇<sup>4</sup> = (1 − B)<sup>4</sup> (four lag-1 differences).",
+    ],
+    render(t) { const S = state(t); drawTop(S); drawBot(S); },
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 536" width="100%" style="max-width:560px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif" role="img" aria-labelledby="t_box_jenkins_loop d_box_jenkins_loop">
+<title id="t_box_jenkins_loop">Box-Jenkins loop</title>
+<desc id="d_box_jenkins_loop">Flowchart: plot and transform, make stationary, identify, estimate, diagnose; if the residuals are not white noise go back to identify, otherwise forecast.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18181b"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="80.0" y="16.0" width="340.0" height="50.0" rx="8" fill="#f4f4f5" stroke="#63636b" stroke-width="1.5" />
+<text x="94.0" y="37.0" font-size="15" text-anchor="start" fill="#18181b" font-weight="700">1. Plot and transform</text>
+<text x="94.0" y="56.0" font-size="13" text-anchor="start" fill="#63636b">log if the spread grows with the level</text>
+<rect x="80.0" y="92.0" width="340.0" height="50.0" rx="8" fill="#f4f4f5" stroke="#63636b" stroke-width="1.5" />
+<text x="94.0" y="113.0" font-size="15" text-anchor="start" fill="#18181b" font-weight="700">2. Make it stationary</text>
+<text x="94.0" y="132.0" font-size="13" text-anchor="start" fill="#63636b">difference: choose d and D (ADF, KPSS)</text>
+<rect x="80.0" y="168.0" width="340.0" height="50.0" rx="8" fill="#dbe6fd" stroke="#2563eb" stroke-width="1.5" />
+<text x="94.0" y="189.0" font-size="15" text-anchor="start" fill="#18181b" font-weight="700">3. Identify</text>
+<text x="94.0" y="208.0" font-size="13" text-anchor="start" fill="#63636b">ACF/PACF cut-offs; compare AIC, BIC</text>
+<rect x="80.0" y="244.0" width="340.0" height="50.0" rx="8" fill="#dbe6fd" stroke="#2563eb" stroke-width="1.5" />
+<text x="94.0" y="265.0" font-size="15" text-anchor="start" fill="#18181b" font-weight="700">4. Estimate</text>
+<text x="94.0" y="284.0" font-size="13" text-anchor="start" fill="#63636b">Yule–Walker, least squares, MLE</text>
+<rect x="80.0" y="320.0" width="340.0" height="50.0" rx="8" fill="#dbe6fd" stroke="#2563eb" stroke-width="1.5" />
+<text x="94.0" y="341.0" font-size="15" text-anchor="start" fill="#18181b" font-weight="700">5. Diagnose the residuals</text>
+<text x="94.0" y="360.0" font-size="13" text-anchor="start" fill="#63636b">residual ACF, Ljung–Box Q, normality</text>
+<rect x="120.0" y="396.0" width="260.0" height="40.0" rx="20" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8" />
+<text x="250.0" y="421.0" font-size="15" text-anchor="middle" fill="#18181b" font-weight="700">Residuals white noise?</text>
+<line x1="250.0" y1="66.0" x2="250.0" y2="90.0" stroke="#18181b" stroke-width="1.6" marker-end="url(#arr)" />
+<line x1="250.0" y1="142.0" x2="250.0" y2="166.0" stroke="#18181b" stroke-width="1.6" marker-end="url(#arr)" />
+<line x1="250.0" y1="218.0" x2="250.0" y2="242.0" stroke="#18181b" stroke-width="1.6" marker-end="url(#arr)" />
+<line x1="250.0" y1="294.0" x2="250.0" y2="318.0" stroke="#18181b" stroke-width="1.6" marker-end="url(#arr)" />
+<line x1="250.0" y1="370.0" x2="250.0" y2="394.0" stroke="#18181b" stroke-width="1.6" marker-end="url(#arr)" />
+<line x1="250.0" y1="436.0" x2="250.0" y2="470.0" stroke="#18181b" stroke-width="1.6" marker-end="url(#arr)" />
+<text x="258.0" y="458.0" font-size="14" text-anchor="start" fill="#15803d" font-weight="700">yes</text>
+<rect x="80.0" y="472.0" width="340.0" height="50.0" rx="8" fill="#ecfdf3" stroke="#15803d" stroke-width="1.5" />
+<text x="94.0" y="493.0" font-size="15" text-anchor="start" fill="#18181b" font-weight="700">6. Forecast</text>
+<text x="94.0" y="512.0" font-size="13" text-anchor="start" fill="#63636b">ŷ<tspan font-size="10" dy="4">n</tspan><tspan dy="-4">​</tspan>(l) with ±1.96 sd intervals</text>
+<path d="M120,416 L18,416 L18,193.0 L78,193.0" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round" marker-end="url(#arro)"/>
+<text x="26.0" y="296.5" font-size="13" text-anchor="start" fill="#ea580c" font-weight="700">no:</text>
+<text x="26.0" y="313.5" font-size="13" text-anchor="start" fill="#ea580c">try</text>
+<text x="26.0" y="330.5" font-size="13" text-anchor="start" fill="#ea580c">other</text>
+<text x="26.0" y="347.5" font-size="13" text-anchor="start" fill="#ea580c">p, q</text>
+</svg>

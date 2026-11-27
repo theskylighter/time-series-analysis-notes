@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 579" width="100%" style="max-width:560px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif" role="img" aria-labelledby="t_ar_2_stationarity_triangle d_ar_2_stationarity_triangle">
+<title id="t_ar_2_stationarity_triangle">AR(2) stationarity triangle</title>
+<desc id="d_ar_2_stationarity_triangle">The (phi1, phi2) plane. The triangle with corners (-2,-1), (2,-1), (0,1) is the stationary region; below the parabola phi2 = -phi1^2/4 the roots are complex. Six example points A to F, three inside (stationary) and three outside.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18181b"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<line x1="79.7" y1="44.0" x2="79.7" y2="344.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="79.7" y="362.0" font-size="14" text-anchor="middle" fill="#63636b">−2</text>
+<line x1="158.9" y1="44.0" x2="158.9" y2="344.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="158.9" y="362.0" font-size="14" text-anchor="middle" fill="#63636b">−1</text>
+<line x1="238.0" y1="44.0" x2="238.0" y2="344.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="238.0" y="362.0" font-size="14" text-anchor="middle" fill="#63636b">0</text>
+<line x1="317.1" y1="44.0" x2="317.1" y2="344.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="317.1" y="362.0" font-size="14" text-anchor="middle" fill="#63636b">1</text>
+<line x1="396.3" y1="44.0" x2="396.3" y2="344.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="396.3" y="362.0" font-size="14" text-anchor="middle" fill="#63636b">2</text>
+<line x1="56.0" y1="298.7" x2="420.0" y2="298.7" stroke="#e4e4e7" stroke-width="1" />
+<text x="48.0" y="303.7" font-size="14" text-anchor="end" fill="#63636b">−1</text>
+<line x1="56.0" y1="185.5" x2="420.0" y2="185.5" stroke="#e4e4e7" stroke-width="1" />
+<text x="48.0" y="190.5" font-size="14" text-anchor="end" fill="#63636b">0</text>
+<line x1="56.0" y1="72.3" x2="420.0" y2="72.3" stroke="#e4e4e7" stroke-width="1" />
+<text x="48.0" y="77.3" font-size="14" text-anchor="end" fill="#63636b">1</text>
+<polygon points="79.7,298.7 396.3,298.7 238.0,72.3" fill="#dbe6fd" stroke="#2563eb" stroke-width="2"/>
+<polygon points="79.7,298.7 83.7,293.1 87.7,287.7 91.6,282.4 95.6,277.2 99.5,272.2 103.5,267.3 107.4,262.6 111.4,258.0 115.3,253.5 119.3,249.2 123.3,245.0 127.2,241.0 131.2,237.1 135.1,233.3 139.1,229.7 143.0,226.3 147.0,222.9 151.0,219.8 154.9,216.7 158.9,213.8 162.8,211.1 166.8,208.4 170.7,206.0 174.7,203.6 178.7,201.4 182.6,199.4 186.6,197.5 190.5,195.7 194.5,194.1 198.4,192.6 202.4,191.2 206.3,190.0 210.3,189.0 214.3,188.1 218.2,187.3 222.2,186.6 226.1,186.1 230.1,185.8 234.0,185.6 238.0,185.5 242.0,185.6 245.9,185.8 249.9,186.1 253.8,186.6 257.8,187.3 261.7,188.1 265.7,189.0 269.7,190.0 273.6,191.2 277.6,192.6 281.5,194.1 285.5,195.7 289.4,197.5 293.4,199.4 297.3,201.4 301.3,203.6 305.3,206.0 309.2,208.4 313.2,211.1 317.1,213.8 321.1,216.7 325.0,219.8 329.0,222.9 333.0,226.3 336.9,229.7 340.9,233.3 344.8,237.1 348.8,241.0 352.7,245.0 356.7,249.2 360.7,253.5 364.6,258.0 368.6,262.6 372.5,267.3 376.5,272.2 380.4,277.2 384.4,282.4 388.3,287.7 392.3,293.1 396.3,298.7" fill="#fde3d3" stroke="none"/>
+<path d="M79.7,298.7 L83.7,293.1 L87.7,287.7 L91.6,282.4 L95.6,277.2 L99.5,272.2 L103.5,267.3 L107.4,262.6 L111.4,258.0 L115.3,253.5 L119.3,249.2 L123.3,245.0 L127.2,241.0 L131.2,237.1 L135.1,233.3 L139.1,229.7 L143.0,226.3 L147.0,222.9 L151.0,219.8 L154.9,216.7 L158.9,213.8 L162.8,211.1 L166.8,208.4 L170.7,206.0 L174.7,203.6 L178.7,201.4 L182.6,199.4 L186.6,197.5 L190.5,195.7 L194.5,194.1 L198.4,192.6 L202.4,191.2 L206.3,190.0 L210.3,189.0 L214.3,188.1 L218.2,187.3 L222.2,186.6 L226.1,186.1 L230.1,185.8 L234.0,185.6 L238.0,185.5 L242.0,185.6 L245.9,185.8 L249.9,186.1 L253.8,186.6 L257.8,187.3 L261.7,188.1 L265.7,189.0 L269.7,190.0 L273.6,191.2 L277.6,192.6 L281.5,194.1 L285.5,195.7 L289.4,197.5 L293.4,199.4 L297.3,201.4 L301.3,203.6 L305.3,206.0 L309.2,208.4 L313.2,211.1 L317.1,213.8 L321.1,216.7 L325.0,219.8 L329.0,222.9 L333.0,226.3 L336.9,229.7 L340.9,233.3 L344.8,237.1 L348.8,241.0 L352.7,245.0 L356.7,249.2 L360.7,253.5 L364.6,258.0 L368.6,262.6 L372.5,267.3 L376.5,272.2 L380.4,277.2 L384.4,282.4 L388.3,287.7 L392.3,293.1 L396.3,298.7" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<line x1="238.0" y1="44.0" x2="238.0" y2="344.0" stroke="#63636b" stroke-width="1" />
+<line x1="56.0" y1="185.5" x2="420.0" y2="185.5" stroke="#63636b" stroke-width="1" />
+<text x="420.0" y="382.0" font-size="16" text-anchor="end" fill="#18181b" font-weight="700">φ<tspan font-size="12" dy="4">1</tspan><tspan dy="-4">​</tspan></text>
+<text x="10.0" y="48.0" font-size="16" text-anchor="start" fill="#18181b" font-weight="700">φ<tspan font-size="12" dy="4">2</tspan><tspan dy="-4">​</tspan></text>
+<text x="206.3" y="176.5" font-size="14" text-anchor="middle" fill="#2563eb" font-weight="600">real roots</text>
+<text x="238.0" y="255.7" font-size="14" text-anchor="middle" fill="#ea580c" font-weight="600">complex roots:</text>
+<text x="238.0" y="272.7" font-size="14" text-anchor="middle" fill="#ea580c" font-weight="600">damped waves</text>
+<text x="271.2" y="94.9" font-size="13" text-anchor="start" fill="#2563eb">φ<tspan font-size="10" dy="4">1</tspan><tspan dy="-4">​</tspan> + φ<tspan font-size="10" dy="4">2</tspan><tspan dy="-4">​</tspan> = 1</text>
+<text x="204.8" y="94.9" font-size="13" text-anchor="end" fill="#2563eb">φ<tspan font-size="10" dy="4">2</tspan><tspan dy="-4">​</tspan> − φ<tspan font-size="10" dy="4">1</tspan><tspan dy="-4">​</tspan> = 1</text>
+<text x="147.0" y="316.7" font-size="13" text-anchor="middle" fill="#2563eb">φ<tspan font-size="10" dy="4">2</tspan><tspan dy="-4">​</tspan> = −1</text>
+<text x="352.7" y="316.7" font-size="13" text-anchor="middle" fill="#ea580c">φ<tspan font-size="10" dy="4">2</tspan><tspan dy="-4">​</tspan> = −φ<tspan font-size="10" dy="4">1</tspan><tspan dy="-4">​</tspan>²/4</text>
+<circle cx="277.6" cy="151.5" r="5.5" fill="#15803d" stroke="#ffffff" stroke-width="1.5"/>
+<text x="268.6" y="168.5" font-size="15" text-anchor="end" fill="#18181b" font-weight="700">A</text>
+<circle cx="333.0" cy="242.1" r="5.5" fill="#15803d" stroke="#ffffff" stroke-width="1.5"/>
+<text x="342.0" y="257.1" font-size="15" text-anchor="start" fill="#18181b" font-weight="700">B</text>
+<circle cx="190.5" cy="145.9" r="5.5" fill="#15803d" stroke="#ffffff" stroke-width="1.5"/>
+<text x="181.5" y="137.9" font-size="15" text-anchor="end" fill="#18181b" font-weight="700">C</text>
+<path d="M296.304347826087,135.22641509433964 L306.304347826087,145.22641509433964 M296.304347826087,145.22641509433964 L306.304347826087,135.22641509433964" stroke="#dc2626" stroke-width="2.6"/>
+<text x="310.3" y="134.2" font-size="15" text-anchor="start" fill="#18181b" font-weight="700">D</text>
+<path d="M256.7391304347826,305.0377358490566 L266.7391304347826,315.0377358490566 M256.7391304347826,315.0377358490566 L266.7391304347826,305.0377358490566" stroke="#dc2626" stroke-width="2.6"/>
+<text x="270.7" y="315.0" font-size="15" text-anchor="start" fill="#18181b" font-weight="700">E</text>
+<path d="M161.7826086956522,146.54716981132077 L171.7826086956522,156.54716981132077 M161.7826086956522,156.54716981132077 L171.7826086956522,146.54716981132077" stroke="#dc2626" stroke-width="2.6"/>
+<text x="157.8" y="167.5" font-size="15" text-anchor="end" fill="#18181b" font-weight="700">F</text>
+<text x="42.0" y="410.0" font-size="14" text-anchor="start" fill="#18181b" font-weight="700">(φ<tspan font-size="10" dy="4">1</tspan><tspan dy="-4">​</tspan>, φ<tspan font-size="10" dy="4">2</tspan><tspan dy="-4">​</tspan>)</text>
+<text x="150.0" y="410.0" font-size="14" text-anchor="start" fill="#18181b" font-weight="700">root moduli |z|</text>
+<text x="426.0" y="410.0" font-size="14" text-anchor="end" fill="#18181b" font-weight="700">verdict</text>
+<text x="14.0" y="431.0" font-size="14" text-anchor="start" fill="#18181b" font-weight="700">A</text>
+<text x="42.0" y="431.0" font-size="14" text-anchor="start" fill="#18181b">(0.5, 0.3)</text>
+<text x="150.0" y="431.0" font-size="14" text-anchor="start" fill="#18181b">2.84, 1.174</text>
+<text x="426.0" y="431.0" font-size="14" text-anchor="end" fill="#15803d" font-weight="600">stationary</text>
+<text x="14.0" y="452.0" font-size="14" text-anchor="start" fill="#18181b" font-weight="700">B</text>
+<text x="42.0" y="452.0" font-size="14" text-anchor="start" fill="#18181b">(1.2, −0.5)</text>
+<text x="150.0" y="452.0" font-size="14" text-anchor="start" fill="#18181b">1.414, 1.414 (complex)</text>
+<text x="426.0" y="452.0" font-size="14" text-anchor="end" fill="#15803d" font-weight="600">stationary</text>
+<text x="14.0" y="473.0" font-size="14" text-anchor="start" fill="#18181b" font-weight="700">C</text>
+<text x="42.0" y="473.0" font-size="14" text-anchor="start" fill="#18181b">(−0.6, 0.35)</text>
+<text x="150.0" y="473.0" font-size="14" text-anchor="start" fill="#18181b">2.752, 1.038</text>
+<text x="426.0" y="473.0" font-size="14" text-anchor="end" fill="#15803d" font-weight="600">stationary</text>
+<text x="14.0" y="494.0" font-size="14" text-anchor="start" fill="#18181b" font-weight="700">D</text>
+<text x="42.0" y="494.0" font-size="14" text-anchor="start" fill="#18181b">(0.8, 0.4)</text>
+<text x="150.0" y="494.0" font-size="14" text-anchor="start" fill="#18181b">2.871, 0.871</text>
+<text x="426.0" y="494.0" font-size="14" text-anchor="end" fill="#dc2626" font-weight="600">not stationary</text>
+<text x="14.0" y="515.0" font-size="14" text-anchor="start" fill="#18181b" font-weight="700">E</text>
+<text x="42.0" y="515.0" font-size="14" text-anchor="start" fill="#18181b">(0.3, −1.1)</text>
+<text x="150.0" y="515.0" font-size="14" text-anchor="start" fill="#18181b">0.953, 0.953 (complex)</text>
+<text x="426.0" y="515.0" font-size="14" text-anchor="end" fill="#dc2626" font-weight="600">not stationary</text>
+<text x="14.0" y="536.0" font-size="14" text-anchor="start" fill="#18181b" font-weight="700">F</text>
+<text x="42.0" y="536.0" font-size="14" text-anchor="start" fill="#18181b">(−0.9, 0.3)</text>
+<text x="150.0" y="536.0" font-size="14" text-anchor="start" fill="#18181b">3.863, 0.863</text>
+<text x="426.0" y="536.0" font-size="14" text-anchor="end" fill="#dc2626" font-weight="600">not stationary</text>
+<text x="14.0" y="563.0" font-size="13" text-anchor="start" fill="#63636b">B: a slide says “modulus 2”; it is √2 = 1.414.</text>
+</svg>

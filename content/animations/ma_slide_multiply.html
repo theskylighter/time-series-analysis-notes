@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide and multiply: the ACF of an MA(2)</title>
+<link rel="stylesheet" href="player.css">
+<script src="player.js"></script>
+<style>
+  .box-a { fill: var(--n-tint); stroke: var(--plus); stroke-width: 1.5; }
+  .box-b { fill: var(--p-tint); stroke: var(--minus); stroke-width: 1.5; }
+  .shared { fill: var(--soft); stroke: var(--plus); stroke-width: 1; stroke-dasharray: 3 3; }
+  .coef { font-size: 17px; font-weight: 700; text-anchor: middle; }
+  .colhead { font-size: 15px; text-anchor: middle; fill: var(--muted) !important; }
+  .rowlab { font-size: 17px; font-weight: 700; text-anchor: end; }
+  .prod { font-size: 15px; text-anchor: middle; }
+  .sum { font-size: 17px; font-weight: 700; text-anchor: middle; }
+  .bar-pos { fill: var(--plus); }
+  .bar-neg { fill: var(--minus); }
+  .val { font-size: 12px; text-anchor: middle; }
+  .tick { font-size: 12px; text-anchor: middle; fill: var(--muted) !important; }
+  .grid { stroke: var(--line); stroke-width: 1; }
+  .note { font-size: 13px; text-anchor: middle; fill: var(--minus) !important; font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="root"><figure role="group" aria-label="Slide and multiply: computing the ACF of an MA(2) process">
+  <div class="panels">
+    <div class="panel wide"><h3>Shock lists</h3><svg id="lists" viewBox="0 0 460 290"></svg></div>
+    <div class="panel"><h3>The ACF so far</h3><svg id="acf" viewBox="0 0 300 300"></svg></div>
+  </div>
+  <figcaption class="visually-hidden">
+    X_t = Z_t + 0.7 Z_(t-1) - 0.2 Z_(t-2) is written as a row of three shock boxes with coefficients -0.2, 0.7 and 1.
+    A second copy of the row, for X_(t+k), slides one column to the right per lag. At each lag the shocks that appear in
+    both rows are multiplied and added: lag 0 gives 1 + 0.49 + 0.04 = 1.53, lag 1 gives 0.7 - 0.14 = 0.56 (rho 0.366),
+    lag 2 gives -0.2 (rho -0.131), and at lag 3 the rows no longer overlap, so the autocovariance is 0. The ACF therefore
+    cuts off after lag q = 2.
+  </figcaption>
+</figure></div>
+<script>
+(function () {
+  const { el, clamp, ease, lerp } = Explainer;
+  const TH = [1, 0.7, -0.2];                 // theta_0, theta_1, theta_2
+  const G0 = 1.53;                           // sum of squares, computed in VISUALS_PLAN.md script
+  const GAM = [1.53, 0.56, -0.2, 0, 0, 0];
+  const RHO = [1, 0.366, -0.131, 0, 0, 0];
+  const NC = 6, X0 = 92, CW = 60, BW = 50, BH = 40;
+  const YA = 72, YB = 140;
+  const colX = (c) => X0 + c * CW;           // left edge of column c (c = 0 is Z_{t-2})
+  // Coefficient of column c in X_t, and in X_{t+k}
+  const coefA = (c) => (c >= 0 && c <= 2 ? TH[2 - c] : null);
+  const coefB = (c, k) => { const j = 2 - c + k; return j >= 0 && j <= 2 ? TH[j] : null; };
+  const fmt = (v) => (v < 0 ? "−" : "") + Math.abs(v).toString();
+  const f2 = (v) => (v < 0 ? "−" : "") + Math.abs(v).toFixed(2);
+
+  // Subscripted label helper: base + subscript
+  function sub(parent, x, y, base, s, cls, anchor) {
+    const t = el("text", { x, y, class: cls }, parent);
+    if (anchor) t.setAttribute("text-anchor", anchor);
+    t.appendChild(document.createTextNode(base));
+    const ts = el("tspan", { "font-size": "11", dy: "4" }, t);
+    ts.textContent = s;
+    return t;
+  }
+  const lists = document.getElementById("lists"), acf = document.getElementById("acf");
+  const headLab = ["t−2", "t−1", "t", "t+1", "t+2", "t+3"];
+
+  // Phases: 0 products at lag 0, 1..3 slide to lag 1..3, 4 summary
+  const SEG = [1, 1.3, 1.3, 1.3, 1.1];
+  const tot = SEG.reduce((a, b) => a + b, 0);
+  const segStart = []; { let a = 0; for (const s of SEG) { segStart.push(a / tot); a += s; } }
+  const stops = [0, ...SEG.map((_, i) => (i + 1 < SEG.length ? segStart[i + 1] : 1))];
+  const locate = (t) => {
+    let i = SEG.length - 1;
+    while (i > 0 && t <= segStart[i] + 1e-9) i--;
+    const end = i + 1 < SEG.length ? segStart[i + 1] : 1;
+    return { i, q: clamp((t - segStart[i]) / (end - segStart[i])) };
+  };
+
+  // State as a pure function of t
+  function state(t) {
+    if (t <= 1e-9) return { kpos: 0, k: 0, prodShown: 0, bars: [0, 0, 0, 0, 0, 0], summary: 0 };
+    const { i, q } = locate(t);
+    const bars = [0, 0, 0, 0, 0, 0];
+    if (i === 0) {
+      const p = clamp(q / 0.8); bars[0] = ease(p);
+      return { kpos: 0, k: 0, prodShown: p, bars, summary: 0 };
+    }
+    if (i <= 3) {
+      for (let j = 0; j < i; j++) bars[j] = 1;
+      const slide = ease(clamp(q / 0.45));
+      const p = clamp((q - 0.5) / 0.4);
+      bars[i] = ease(p);
+      return { kpos: lerp(i - 1, i, slide), k: i, prodShown: slide >= 1 ? p : 0, bars, summary: 0 };
+    }
+    for (let j = 0; j < 6; j++) bars[j] = 1;
+    return { kpos: 3, k: 3, prodShown: 1, bars, summary: ease(clamp(q / 0.7)) };
+  }
+
+  function drawLists(S) {
+    lists.innerHTML = "";
+    // Column headings: which shock each column is
+    for (let c = 0; c < NC; c++) sub(lists, colX(c) + BW / 2, 34, "Z", headLab[c], "colhead");
+    const k = S.k, settled = Math.abs(S.kpos - Math.round(S.kpos)) < 1e-6;
+    // Shared-column highlight
+    if (settled && S.prodShown > 0) {
+      for (let c = 0; c < NC; c++) if (coefA(c) !== null && coefB(c, k) !== null)
+        el("rect", { x: colX(c) - 4, y: YA - 8, width: BW + 8, height: YB + BH - YA + 16, rx: 8, class: "shared", opacity: S.prodShown }, lists);
+    }
+    // Row A: X_t
+    sub(lists, X0 - 14, YA + 26, "X", "t", "rowlab");
+    for (let c = 0; c < 3; c++) {
+      el("rect", { x: colX(c), y: YA, width: BW, height: BH, rx: 6, class: "box-a" }, lists);
+      el("text", { x: colX(c) + BW / 2, y: YA + 25, class: "coef" }, lists).textContent = fmt(coefA(c));
+    }
+    // Row B: X_{t+k}, sliding
+    const kr = Math.round(S.kpos);
+    sub(lists, X0 - 14, YB + 26, "X", settled ? (kr === 0 ? "t" : "t+" + kr) : "t+k", "rowlab");
+    for (let j = 0; j < 3; j++) {
+      const x = colX(2 - j) + S.kpos * CW;
+      el("rect", { x, y: YB, width: BW, height: BH, rx: 6, class: "box-b" }, lists);
+      el("text", { x: x + BW / 2, y: YB + 25, class: "coef" }, lists).textContent = fmt(TH[j]);
+    }
+    // Products and their sum
+    if (settled && S.prodShown > 0) {
+      const g = el("g", { opacity: S.prodShown }, lists);
+      const terms = [];
+      for (let c = 0; c < NC; c++) {
+        const a = coefA(c), b = coefB(c, k);
+        if (a !== null && b !== null) {
+          const p = Math.round(a * b * 1e4) / 1e4;
+          terms.push(p);
+          el("text", { x: colX(c) + BW / 2, y: YB + BH + 26, class: "prod" }, g).textContent = fmt(p);
+        }
+      }
+      const s = el("text", { x: 230, y: 262, class: "sum" }, g);
+      if (terms.length) {
+        el("text", { x: X0 - 14, y: YB + BH + 26, class: "prod small", "text-anchor": "end" }, g).textContent = "product";
+        const expr = terms.map((v, n) => (n === 0 ? fmt(v) : (v < 0 ? "− " : "+ ") + Math.abs(v))).join(" ");
+        s.textContent = "γ(" + k + ")/σ² = " + expr + (terms.length > 1 ? " = " + f2(GAM[k]) : "");
+      } else {
+        s.textContent = "no shared shock: γ(3) = 0";
+      }
+    }
+  }
+
+  // ACF chart panel
+  const AX = 50, AW = 230, AY0 = 190, AS = 130;     // baseline y for rho = 0, 130 px per unit
+  const yOf = (r) => AY0 - r * AS;
+  function drawAcf(S) {
+    acf.innerHTML = "";
+    for (const r of [1, 0.5, -0.5]) {
+      el("line", { x1: AX, x2: AX + AW, y1: yOf(r), y2: yOf(r), class: "grid" }, acf);
+      el("text", { x: AX - 8, y: yOf(r) + 4, class: "tick", "text-anchor": "end" }, acf).textContent = (r < 0 ? "−" : "") + Math.abs(r);
+    }
+    el("line", { x1: AX, x2: AX + AW, y1: AY0, y2: AY0, class: "axis" }, acf);
+    el("text", { x: AX - 8, y: AY0 + 4, class: "tick", "text-anchor": "end" }, acf).textContent = "0";
+    el("text", { x: 18, y: 26, class: "lbl" }, acf).textContent = "ρ(k)";
+    const bw = 22, step = AW / 6;
+    for (let k = 0; k < 6; k++) {
+      const cx = AX + step * (k + 0.5);
+      el("text", { x: cx, y: AY0 + 86, class: "tick" }, acf).textContent = k;
+      const h = RHO[k] * S.bars[k];
+      if (S.bars[k] > 0) {
+        if (Math.abs(RHO[k]) > 0) {
+          const y = Math.min(yOf(h), AY0);
+          el("rect", { x: cx - bw / 2, y, width: bw, height: Math.abs(h) * AS, class: RHO[k] > 0 ? "bar-pos" : "bar-neg" }, acf);
+        } else {
+          el("circle", { cx, cy: AY0, r: 4, class: "dot", opacity: S.bars[k] }, acf);
+        }
+        if (S.bars[k] >= 1) {
+          const ty = RHO[k] >= 0 ? yOf(RHO[k]) - 7 : yOf(RHO[k]) + 16;
+          el("text", { x: cx, y: RHO[k] === 0 ? AY0 - 10 : ty, class: "val" }, acf).textContent = RHO[k] === 0 ? "0" : k === 0 ? "1" : (RHO[k] < 0 ? "−" : "") + Math.abs(RHO[k]).toFixed(3);
+        }
+      }
+    }
+    el("text", { x: AX + AW / 2, y: AY0 + 104, class: "tick" }, acf).textContent = "lag k";
+    if (S.summary > 0) {
+      const xq = AX + step * 2.5 + step / 2;
+      const g = el("g", { opacity: S.summary }, acf);
+      el("line", { x1: xq, x2: xq, y1: yOf(1.05), y2: AY0 - 2, stroke: "currentColor", class: "ghost" }, g);
+      el("text", { x: AX + step * 4.5, y: yOf(0.62), class: "note" }, g).textContent = "zero for k > q = 2";
+      el("text", { x: AX + step * 4.5, y: yOf(0.62) + 17, class: "note" }, g).textContent = "(cut-off)";
+    }
+  }
+
+  Explainer({
+    stops,
+    captions: [
+      "<b>Write each value as a list of shocks.</b> X<sub>t</sub> = Z<sub>t</sub> + 0.7Z<sub>t−1</sub> − 0.2Z<sub>t−2</sub>. Each box is one shock with its coefficient. The orange row is a second value of the series; at lag 0 it is X<sub>t</sub> itself.",
+      "<b>Lag 0: multiply the shocks that line up.</b> 1² + 0.7² + (−0.2)² = 1.53, so γ(0) = 1.53σ². That is the variance, and ρ(0) = 1.",
+      "<b>Slide one place: lag 1.</b> X<sub>t+1</sub> shares Z<sub>t</sub> and Z<sub>t−1</sub> with X<sub>t</sub>. (1)(0.7) + (0.7)(−0.2) = 0.56, so ρ(1) = 0.56 / 1.53 = 0.366.",
+      "<b>Lag 2.</b> Only Z<sub>t</sub> is still shared: (1)(−0.2) = −0.2, so ρ(2) = −0.2 / 1.53 = −0.131.",
+      "<b>Lag 3: no overlap.</b> The two lists have no shock in common. Different shocks are uncorrelated, so every product is zero and γ(3) = 0.",
+      "<b>The cut-off.</b> An MA(q) list is q + 1 shocks long, so beyond lag q = 2 the lists never overlap: ρ(k) = 0 for every k &gt; 2. In general γ(k) = σ² Σ θ<sub>j</sub>θ<sub>j+k</sub>.",
+    ],
+    render(t) { const S = state(t); drawLists(S); drawAcf(S); },
+  });
+})();
+</script>
+</body>
+</html>

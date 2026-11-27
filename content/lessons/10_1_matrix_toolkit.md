@@ -1,0 +1,191 @@
+**When you study several series together, every number from the one-series world becomes a matrix: the variance $\sigma^2$ becomes a covariance matrix $\Sigma$, and the AR coefficient $\phi$ becomes a matrix $\Phi$ whose eigenvalues decide whether shocks die out.** This lesson gives you only the matrix tools the rest of the chapter needs, with a one-line proof for each.
+
+## The Problem: A Series That Looks Like Pure Noise
+
+Take two independent white-noise series $X_t, e_t \sim WN(0,1)$ and build
+
+$$Y_t = 0.8X_{t-1} + e_t.$$
+
+Study $Y$ on its own. $Y_t$ and $Y_{t-1}$ contain completely different shocks ($X_{t-1}, e_t$ versus $X_{t-2}, e_{t-1}$), so by [shock bookkeeping](/02_2_shock_bookkeeping) their covariance is zero. $Y$ is white noise. Its own past is useless, the best forecast is its mean $0$, and the forecast error has variance
+
+$$\text{Var}(Y_{t+1}) = 0.8^2(1) + 1 = 1.64.$$
+
+Now let yourself look at $X$ too. At time $t$ you already know $X_t$, so forecast $\hat Y_{t+1} = 0.8X_t$. The only thing you miss is $e_{t+1}$, so the error variance is $1$.
+
+The error variance fell from $1.64$ to $1$, a cut of $1 - 1/1.64 \approx 39\%$. A one-series analysis would never see it. What's missing from our toolkit?
+
+- A way to store "how every series relates to every other series" in one object.
+- Rules to compute variances of combinations like $0.5X_1 + 0.5X_2$ without expanding by hand.
+- A way to tell whether a system of series that feed into each other is stable.
+
+All three are matrix tools. If your linear algebra is rusty, the next section is all you need.
+
+## Matrix Notation in Five Minutes
+
+- A **vector** is a column of numbers: $X = \begin{pmatrix} X_1 \\ X_2 \end{pmatrix}$. In this chapter, capitals like $X_t$ and $Y_t$ usually stand for vectors.
+- The **transpose** $X'$ turns a column into a row: $X' = (X_1,\ X_2)$. For a matrix, rows become columns.
+- **Multiplying** a row by a column gives one number: $a'X = a_1X_1 + a_2X_2$. Multiplying a column by a row gives a whole matrix: $XX'$ has entry $(i,j)$ equal to $X_iX_j$.
+- Order matters: $AB \ne BA$ in general, and $(AB)' = B'A'$ (the order flips when you transpose).
+- The **identity** $I$ has 1s on the diagonal and 0s elsewhere; $IA = A$.
+- For a $2\times 2$ matrix $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$: the **trace** is $\text{tr}A = a + d$, the **determinant** is $|A| = ad - bc$, and the **inverse** is $A^{-1} = \frac{1}{ad-bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$ (swap the diagonal, negate the off-diagonal, divide by the determinant).
+
+## The Covariance Matrix Σ
+
+For a random vector $X$ with mean vector $\mu = E(X)$, the **covariance matrix** (also called the dispersion matrix) is
+
+$$\Sigma = E\big[(X-\mu)(X-\mu)'\big].$$
+
+Because $(X-\mu)(X-\mu)'$ has entry $(i,j)$ equal to $(X_i-\mu_i)(X_j-\mu_j)$, the entry $\sigma_{ij}$ of $\Sigma$ is $\text{Cov}(X_i, X_j)$. So **variances sit on the diagonal and covariances off it**:
+
+$$\Sigma = \begin{pmatrix} \text{Var}(X_1) & \text{Cov}(X_1,X_2) \\ \text{Cov}(X_2,X_1) & \text{Var}(X_2) \end{pmatrix}.$$
+
+:::analogy
+Think of $\Sigma$ as a seating chart for a class. Each student's own seat (the diagonal) records how much they fidget alone. Each off-diagonal seat records how much two students fidget together. One table holds the whole room's behaviour, instead of a separate sheet per pair.
+:::
+
+### Four properties, each with a one-line proof
+
+1. **Symmetric:** $\sigma_{ij} = \sigma_{ji}$, because $\text{Cov}(X_i,X_j) = \text{Cov}(X_j,X_i)$. So $\Sigma = \Sigma'$.
+2. **Linear transformations:** for a constant matrix $A$ and vector $b$,
+
+$$\text{Cov}(AX + b) = A\Sigma A'.$$
+
+*Proof.* The mean of $AX+b$ is $A\mu + b$, so the deviation is $AX + b - (A\mu + b) = A(X-\mu)$. Then $E\big[A(X-\mu)(X-\mu)'A'\big] = A\,E\big[(X-\mu)(X-\mu)'\big]A' = A\Sigma A'$. The constant $b$ vanishes because shifting does not change spread, and $A$ comes out of the expectation because it is not random.
+
+3. **Variance of a combination:** take $A = a'$ (a single row). Then
+
+$$\text{Var}(a'X) = a'\Sigma a = \sum_i\sum_j a_ia_j\sigma_{ij}.$$
+
+This is the matrix version of $\text{Var}(aX_1 + bX_2) = a^2\sigma_{11} + b^2\sigma_{22} + 2ab\sigma_{12}$.
+
+4. **Positive semi-definite (PSD):** $a'\Sigma a \ge 0$ for every vector $a$. *Proof:* $a'\Sigma a = \text{Var}(a'X)$, and a variance cannot be negative. Consequences: every eigenvalue of $\Sigma$ is $\ge 0$ and $|\Sigma| \ge 0$.
+
+The **correlation matrix** divides each entry by the two standard deviations: $\rho_{ij} = \frac{\sigma_{ij}}{\sqrt{\sigma_{ii}\sigma_{jj}}}$, written $R = D^{-1/2}\Sigma D^{-1/2}$ with $D = \text{diag}(\sigma_{11}, \dots, \sigma_{pp})$.
+
+### Discover it with small numbers
+
+Let $\Sigma = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$ (the slides' Solved Example 6).
+
+| Quantity | Working | Value |
+|---|---|---|
+| $\rho_{12}$ | $\frac{2}{\sqrt{5\times 2}}$ | $0.632$ |
+| $\text{Var}(X_1 + X_2)$ | $5 + 2 + 2(2)$ | $11$ |
+| $\text{Var}(X_1 - X_2)$ | $5 + 2 - 2(2)$ | $3$ |
+| Portfolio $a = (0.5, 0.5)'$ | $0.25(5) + 0.25(2) + 2(0.25)(2)$ | $2.75$ |
+
+**Which matrices can be covariance matrices?** Check symmetry, then PSD (for $2\times 2$: diagonal entries $\ge 0$ and determinant $\ge 0$).
+
+- $\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$: symmetric, but $|A| = 1 - 4 = -3 < 0$, so it has a negative eigenvalue. **No.**
+- $\begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$: not symmetric. **No.**
+- $\begin{pmatrix} 4 & -2 \\ -2 & 3 \end{pmatrix}$: symmetric, $4 > 0$, $|C| = 12 - 4 = 8 > 0$. **Yes.**
+
+## Eigenvalues: Directions a Matrix Only Stretches
+
+Most vectors get turned *and* stretched when you multiply them by a matrix $A$. An **eigenvector** $q$ is special: $A$ only stretches it, by a factor $\lambda$ (the **eigenvalue**):
+
+$$Aq = \lambda q.$$
+
+Rewrite as $(A - \lambda I)q = 0$. A non-zero $q$ can solve this only if $A - \lambda I$ is singular, that is $|A - \lambda I| = 0$. For a $2\times 2$ matrix:
+
+$$|A - \lambda I| = (a-\lambda)(d-\lambda) - bc = \lambda^2 - (\text{tr}A)\lambda + |A|.$$
+
+So you only need the trace and the determinant. And because the quadratic factors as $(\lambda - \lambda_1)(\lambda-\lambda_2)$, matching coefficients gives two free checks: $\lambda_1 + \lambda_2 = \text{tr}A$ and $\lambda_1\lambda_2 = |A|$.
+
+### Worked example: a VAR coefficient matrix
+
+$\Phi = \begin{pmatrix} 0.5 & 0.2 \\ 0.3 & 0.4 \end{pmatrix}$ (you will meet it again in [VAR](/10_4_var)).
+
+1. $\text{tr}\Phi = 0.9$, $|\Phi| = 0.20 - 0.06 = 0.14$.
+2. $\lambda^2 - 0.9\lambda + 0.14 = 0$ gives $\lambda_1 = 0.7$, $\lambda_2 = 0.2$. Check: $0.7 + 0.2 = 0.9$, $0.7 \times 0.2 = 0.14$.
+3. Eigenvector for $0.7$: first row of $(\Phi - 0.7I)q = 0$ is $-0.2q_1 + 0.2q_2 = 0$, so $q_1 = (1, 1)'$.
+4. Eigenvector for $0.2$: first row is $0.3q_1 + 0.2q_2 = 0$, so $q_2 = (2, -3)'$.
+
+### Why powers become easy
+
+Put the eigenvectors side by side as columns of $Q$ and the eigenvalues on the diagonal of $\Lambda$. Then $AQ = Q\Lambda$, so $A = Q\Lambda Q^{-1}$. Now square it:
+
+$$A^2 = Q\Lambda Q^{-1}\,Q\Lambda Q^{-1} = Q\Lambda^2Q^{-1}.$$
+
+The middle $Q^{-1}Q$ cancels to $I$. Repeating, $A^m = Q\Lambda^mQ^{-1}$, and $\Lambda^m$ just raises each diagonal entry to the power $m$.
+
+For $\Phi$ above, $Q = \begin{pmatrix} 1 & 2 \\ 1 & -3 \end{pmatrix}$ and $Q^{-1} = \begin{pmatrix} 0.6 & 0.4 \\ 0.2 & -0.2 \end{pmatrix}$, which gives
+
+$$\Phi^m = \begin{pmatrix} 0.6(0.7)^m + 0.4(0.2)^m & 0.4(0.7)^m - 0.4(0.2)^m \\ 0.6(0.7)^m - 0.6(0.2)^m & 0.4(0.7)^m + 0.6(0.2)^m \end{pmatrix}.$$
+
+At $m = 2$ this gives $\begin{pmatrix} 0.31 & 0.18 \\ 0.27 & 0.22 \end{pmatrix}$, the same as multiplying $\Phi\Phi$ directly.
+
+**Why a time-series student cares.** A VAR(1) $Y_t = \Phi Y_{t-1} + e_t$ iterates to $Y_{t+m} = \Phi^mY_t + \dots$, so a shock today is multiplied by $\Phi^m$ after $m$ periods. That dies out exactly when every $|\lambda_i| < 1$. The largest $|\lambda|$ sets the speed: here $(0.2)^m$ vanishes quickly and the decay follows $(0.7)^m$. This is the matrix version of "$|\phi| < 1$" from [AR(1)](/04_2_ar1_random_walk).
+
+## Symmetric Matrices and Principal Components
+
+Covariance matrices are symmetric, and symmetric matrices have extra structure: **real eigenvalues and orthogonal eigenvectors**, so $Q^{-1} = Q'$ (no inverse needed once the eigenvectors have unit length).
+
+### The proof is two lines
+
+Take $Aq_1 = \lambda_1q_1$ and $Aq_2 = \lambda_2q_2$ with $\lambda_1 \ne \lambda_2$ and $A = A'$. Compute the number $q_2'Aq_1$ in two ways:
+
+$$q_2'Aq_1 = \lambda_1\,q_2'q_1 \quad\text{and}\quad q_2'Aq_1 = (A'q_2)'q_1 = (Aq_2)'q_1 = \lambda_2\,q_2'q_1.$$
+
+Subtract: $(\lambda_1 - \lambda_2)\,q_2'q_1 = 0$. Since $\lambda_1 \ne \lambda_2$, we get $q_2'q_1 = 0$: the eigenvectors are perpendicular. The step that needs symmetry is $A' = A$.
+
+Contrast: $\Phi$ above is not symmetric, and $(1,1)\cdot(2,-3) = -1 \ne 0$, so its $Q^{-1}$ had to be computed by hand.
+
+### Principal components: the direction of most variance
+
+Back to $\Sigma = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$. Trace $7$, determinant $6$, so $\lambda^2 - 7\lambda + 6 = 0$ gives $\lambda = 6, 1$. The eigenvectors are $\frac{1}{\sqrt 5}(2, 1)'$ and $\frac{1}{\sqrt 5}(1, -2)'$, perpendicular as promised.
+
+Because $\text{Var}(q'X) = q'\Sigma q = \lambda\,q'q = \lambda$ for a unit eigenvector, the combination $q_1'X$ has variance $6$, the **largest possible** for any unit-length weight vector, and $q_2'X$ has variance $1$, the smallest. The top eigenvector points along the direction in which the data spreads most. That is a **principal component**.
+
+The lecture's real example: for daily returns of DAX, SMI, CAC and FTSE, the $4\times 4$ correlation matrix has eigenvalues $2.966, 0.429, 0.362, 0.243$. They add up to $4 = \text{tr}R$, and the top one carries $2.966/4 = 74.1\%$ of the total. Its eigenvector has nearly equal weights $(0.52, 0.49, 0.51, 0.48)$: one "European market factor" moves all four indices together.
+
+:::key
+- $\Sigma = E[(X-\mu)(X-\mu)']$: variances on the diagonal, covariances off it; symmetric and PSD.
+- $\text{Cov}(AX + b) = A\Sigma A'$; special case $\text{Var}(a'X) = a'\Sigma a$.
+- PSD because $a'\Sigma a$ is a variance, so eigenvalues $\ge 0$ and $|\Sigma| \ge 0$.
+- $2\times 2$ eigenvalues: $\lambda^2 - (\text{tr}A)\lambda + |A| = 0$; check with sum = trace, product = determinant.
+- $A^m = Q\Lambda^mQ^{-1}$. Shocks in a VAR(1) die out iff all $|\lambda_i| < 1$.
+- Symmetric matrices have orthogonal eigenvectors; the top eigenvector of $\Sigma$ is the direction of maximum variance.
+:::
+
+:::mistakes
+- Writing $\text{Cov}(AX) = A^2\Sigma$ or $A'\Sigma A$. The order is $A\Sigma A'$: $A$ on the left, its transpose on the right.
+- Forgetting the factor 2 on the covariance term in $\text{Var}(X_1 + X_2) = \sigma_{11} + \sigma_{22} + 2\sigma_{12}$.
+- Accepting a symmetric matrix as a covariance matrix without checking the determinant. $\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$ would give a negative variance for $X_1 - X_2$.
+- Assuming eigenvectors are orthogonal for any matrix. Only symmetric matrices guarantee it.
+- Thinking "all entries of $\Phi$ are below 1" means stable. Stability depends on the eigenvalues, not the entries.
+:::
+
+:::exam
+- "Find the eigenvalues and eigenvectors of $A$; verify $|A|$ and $\text{tr}A$; write $A^m$ in closed form." (Slide practice Q1.)
+- "Given $\Sigma$, find $\rho_{12}$, $\text{Var}(2X_1 + X_2)$, $\text{Cov}(X_1 + X_2, X_1 - X_2)$." Use $a'\Sigma b$.
+- "Show that $\text{Cov}(AX+b) = A\Sigma A'$ and that $\Sigma$ is positive semi-definite." One line each, as above.
+- "Which of these can be a covariance matrix?" Check symmetry, then the determinant and diagonal.
+:::
+
+:::def
+For a random vector $X$ with mean $\mu$, the **covariance (dispersion) matrix** is $\Sigma = E[(X-\mu)(X-\mu)']$, with $\sigma_{ii} = \text{Var}(X_i)$ and $\sigma_{ij} = \text{Cov}(X_i,X_j)$. It is symmetric and positive semi-definite, and $\text{Cov}(AX+b) = A\Sigma A'$. An **eigenvalue** $\lambda$ and **eigenvector** $q \ne 0$ of a square matrix $A$ satisfy $Aq = \lambda q$; if $A = Q\Lambda Q^{-1}$ then $A^m = Q\Lambda^mQ^{-1}$.
+:::
+
+## Quick Check
+
+:::q Q1 · Find the eigenvalues and eigenvectors of $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$, and write $A^m$.
+:::ans
+$\text{tr}A = 7$, $|A| = 10$, so $\lambda^2 - 7\lambda + 10 = 0$ gives $\lambda = 5, 2$ (sum 7, product 10). For $\lambda = 5$: $-q_1 + q_2 = 0$, so $q_1 = (1,1)'$. For $\lambda = 2$: $2q_1 + q_2 = 0$, so $q_2 = (1,-2)'$. With $Q = \begin{pmatrix} 1 & 1 \\ 1 & -2 \end{pmatrix}$, $Q^{-1} = \frac13\begin{pmatrix} 2 & 1 \\ 1 & -1 \end{pmatrix}$ and
+
+$$A^m = \frac13\begin{pmatrix} 2\cdot 5^m + 2^m & 5^m - 2^m \\ 2\cdot 5^m - 2\cdot 2^m & 5^m + 2\cdot 2^m \end{pmatrix}.$$
+
+At $m = 1$ this returns $A$.
+:::
+:::
+
+:::q Q2 · $\Sigma = \begin{pmatrix} 9 & -3 \\ -3 & 4 \end{pmatrix}$. Find $\rho_{12}$, $\text{Var}(2X_1 + X_2)$ and $\text{Cov}(X_1 + X_2,\ X_1 - X_2)$.
+:::ans
+$\rho_{12} = \frac{-3}{\sqrt{36}} = -0.5$. $\text{Var}(2X_1 + X_2) = 4(9) + 4 + 2(2)(1)(-3) = 28$. $\text{Cov}(a'X, b'X) = a'\Sigma b$ with $a = (1,1)'$, $b = (1,-1)'$: the cross terms cancel and it equals $\sigma_{11} - \sigma_{22} = 9 - 4 = 5$.
+:::
+:::
+
+:::q Q3 · A $2\times 2$ coefficient matrix has trace $1.5$ and determinant $0.5$. Is the VAR(1) built on it stable?
+:::ans
+The eigenvalues solve $\lambda^2 - 1.5\lambda + 0.5 = 0$, so $\lambda = 1$ and $0.5$. One eigenvalue sits **on** the unit circle, so $\Phi^m$ does not die out: shocks along that eigenvector never fade. The system is not stationary (it has a unit root), even though the other direction decays.
+:::
+:::

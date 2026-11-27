@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320" width="100%" style="max-width:560px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif" role="img" aria-labelledby="t_fractional_differencing_weights d_fractional_differencing_weights">
+<title id="t_fractional_differencing_weights">Fractional differencing weights</title>
+<desc id="d_fractional_differencing_weights">Weights pi_j of (1 - B)^d for j = 0 to 10. d = 1 subtracts all of yesterday and nothing older; d = 0.4 subtracts 0.4 of yesterday, 0.12 of the day before, and a little of every older value.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18181b"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="14.0" y="14.0" width="14.0" height="14.0" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<text x="34.0" y="26.0" font-size="14" text-anchor="start" fill="#18181b">d = 0.4: (1 − B)<tspan font-size="10" dy="-6">0.4</tspan><tspan dy="6">​</tspan></text>
+<rect x="240.0" y="14.0" width="14.0" height="14.0" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<text x="260.0" y="26.0" font-size="14" text-anchor="start" fill="#18181b">d = 1: 1 − B</text>
+<line x1="52.0" y1="245.2" x2="426.0" y2="245.2" stroke="#e4e4e7" stroke-width="1" />
+<text x="46.0" y="249.7" font-size="13" text-anchor="end" fill="#63636b">−1</text>
+<line x1="52.0" y1="197.6" x2="426.0" y2="197.6" stroke="#e4e4e7" stroke-width="1" />
+<text x="46.0" y="202.1" font-size="13" text-anchor="end" fill="#63636b">−0.5</text>
+<line x1="52.0" y1="150.0" x2="426.0" y2="150.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="46.0" y="154.5" font-size="13" text-anchor="end" fill="#63636b">0</text>
+<line x1="52.0" y1="102.4" x2="426.0" y2="102.4" stroke="#e4e4e7" stroke-width="1" />
+<text x="46.0" y="106.9" font-size="13" text-anchor="end" fill="#63636b">0.5</text>
+<line x1="52.0" y1="54.8" x2="426.0" y2="54.8" stroke="#e4e4e7" stroke-width="1" />
+<text x="46.0" y="59.3" font-size="13" text-anchor="end" fill="#63636b">1</text>
+<rect x="56.0" y="54.8" width="12.0" height="95.2" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="70.0" y="54.8" width="12.0" height="95.2" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<text x="69.0" y="267.0" font-size="13" text-anchor="middle" fill="#63636b">0</text>
+<rect x="90.0" y="150.0" width="12.0" height="38.1" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="104.0" y="150.0" width="12.0" height="95.2" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<text x="103.0" y="267.0" font-size="13" text-anchor="middle" fill="#63636b">1</text>
+<rect x="124.0" y="150.0" width="12.0" height="11.4" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<text x="137.0" y="267.0" font-size="13" text-anchor="middle" fill="#63636b">2</text>
+<rect x="158.0" y="150.0" width="12.0" height="6.1" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<text x="171.0" y="267.0" font-size="13" text-anchor="middle" fill="#63636b">3</text>
+<rect x="192.0" y="150.0" width="12.0" height="4.0" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<text x="205.0" y="267.0" font-size="13" text-anchor="middle" fill="#63636b">4</text>
+<rect x="226.0" y="150.0" width="12.0" height="2.9" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<text x="239.0" y="267.0" font-size="13" text-anchor="middle" fill="#63636b">5</text>
+<rect x="260.0" y="150.0" width="12.0" height="2.2" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<text x="273.0" y="267.0" font-size="13" text-anchor="middle" fill="#63636b">6</text>
+<rect x="294.0" y="150.0" width="12.0" height="1.7" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<text x="307.0" y="267.0" font-size="13" text-anchor="middle" fill="#63636b">7</text>
+<rect x="328.0" y="150.0" width="12.0" height="1.4" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<text x="341.0" y="267.0" font-size="13" text-anchor="middle" fill="#63636b">8</text>
+<rect x="362.0" y="150.0" width="12.0" height="1.2" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<text x="375.0" y="267.0" font-size="13" text-anchor="middle" fill="#63636b">9</text>
+<rect x="396.0" y="150.0" width="12.0" height="1.0" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<text x="409.0" y="267.0" font-size="13" text-anchor="middle" fill="#63636b">10</text>
+<text x="96.0" y="204.1" font-size="11" text-anchor="end" fill="#2563eb" font-weight="600">−0.4</text>
+<text x="137.0" y="177.4" font-size="11" text-anchor="middle" fill="#2563eb" font-weight="600">−0.12</text>
+<text x="171.0" y="172.1" font-size="11" text-anchor="middle" fill="#2563eb" font-weight="600">−0.064</text>
+<line x1="52.0" y1="150.0" x2="426.0" y2="150.0" stroke="#63636b" stroke-width="1.2" />
+<text x="426.0" y="286.0" font-size="13" text-anchor="end" fill="#63636b">j (lag)</text>
+<text x="14.0" y="308.0" font-size="13" text-anchor="start" fill="#63636b">π<tspan font-size="10" dy="4">j</tspan><tspan dy="-4">​</tspan> = π<tspan font-size="10" dy="4">j−1</tspan><tspan dy="-4">​</tspan>(j − 1 − d)/j: small negative weights that never reach 0.</text>
+</svg>
