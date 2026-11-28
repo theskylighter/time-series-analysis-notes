@@ -1,8 +1,9 @@
 """Depth lint: flags Quick Check answers that are too thin to learn from.
 
 Standard (tasks/lessons.md): every answer is a full, step-by-step solution, not a one-line result.
-An answer is "thin" when it has fewer than MIN_LINES non-empty lines, or when it states a numerical
-result without any shown step (no "Step", table, aligned block or list).
+An answer is "thin" when it computes or derives something (contains "=") and has fewer than MIN_LINES
+non-empty lines, or states a result without any shown step (no "Step", table, aligned block or list).
+Purely verbal answers (no "=") are exempt.
 """
 from __future__ import annotations
 
@@ -26,6 +27,8 @@ def thin_answers(text: str) -> list[tuple[str, str]]:
         title = next((t for pos, t in reversed(qs) if pos < m.start()), "?")
         shows_work = (re.search(r"\*\*Step|\|---|\\begin\{aligned\}|^\s*(-|\d+\.)\s", body, re.M)
                       or len(re.findall(r"^\*\*[^*]+\*\*", body, re.M)) >= 2)
+        if "=" not in body:
+            continue  # a purely verbal explanation: no working to show
         if len(lines) < MIN_LINES:
             out.append((title, f"{len(lines)} line(s)"))
         elif not shows_work:

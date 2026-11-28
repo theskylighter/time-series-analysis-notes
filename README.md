@@ -33,6 +33,7 @@ npm run build                         # typecheck + production build into web/di
 npm run e2e                           # browser tests (needs Chrome; starts its own preview server)
 python tools/sitegen.py check         # run every code example and compare with its ```output block
 python tools/sitegen.py check 01_     # only lessons whose file name contains "01_"
+python tools/sitegen.py lint          # list Quick Check answers without step-by-step working (must print 0)
 ```
 
 After editing a lesson, run `export` again (or restart `npm run dev`).

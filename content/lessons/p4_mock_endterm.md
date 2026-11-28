@@ -8,7 +8,13 @@
 
 :::q A1 · Classify $(1+0.6B)(1-B)Y_t=(1-B+0.25B^2)e_t$ as ARIMA(p,d,q). Is it stationary? Invertible? (STAT 520)
 :::ans
-ARIMA(1,1,2). Not stationary: the factor $(1-B)$ is a unit root. Invertible: $1-B+0.25B^2=(1-0.5B)^2$, a double root at $z=2$, outside the unit circle. See [The Backshift Operator, Stationarity and Invertibility](/04_3_backshift_roots).
+**Step 1. Unit roots:** one factor $(1 - B)$, so $d = 1$. **Not stationary.**
+
+**Step 2. Other AR factor:** $(1 + 0.6B)$, so $p = 1$.
+
+**Step 3. MA part:** $1 - B + 0.25B^2 = (1 - 0.5B)^2$ (check: $1 - 0.5B - 0.5B + 0.25B^2$ ✓), degree 2, so $q = 2$; a double root at $z = 2$, outside the unit circle: **invertible**.
+
+**Answer:** **ARIMA(1,1,2)**, not stationary, invertible. See [The Backshift Operator, Stationarity and Invertibility](/04_3_backshift_roots).
 :::
 :::
 
@@ -20,7 +26,11 @@ Under $H_0$ the regressor $Y_{t-1}$ is a random walk, not a stationary series, s
 
 :::q A3 · Write AIC and BIC. For which sample sizes does BIC penalise extra parameters more?
 :::ans
-$\text{AIC}=n\ln\hat\sigma^2+2M$, $\text{BIC}=n\ln\hat\sigma^2+M\ln n$. BIC's fee per parameter, $\ln n$, exceeds 2 when $n>e^2\approx7.39$, so for any realistic sample. See [Choosing p and q](/07_1_information_criteria).
+**Step 1. Formulas:** $\text{AIC} = n\ln\hat\sigma^2 + 2M$ and $\text{BIC} = n\ln\hat\sigma^2 + M\ln n$, where $M$ is the number of parameters.
+
+**Step 2. Compare the fees:** BIC charges $\ln n$ per parameter, AIC charges 2. $\ln n > 2$ exactly when $n > e^2 \approx 7.39$.
+
+**Answer:** BIC is stricter for every sample with $n \ge 8$, that is, any realistic sample. See [Choosing p and q](/07_1_information_criteria).
 :::
 :::
 
@@ -32,7 +42,11 @@ $0.5Y_t$, and $\sigma^2$: the one-step error is just the next shock $e_{t+1}$. S
 
 :::q A5 · If $a_t+b_t=c_t$ and all three are I(1), give a cointegrating vector for $(a,b,c)'$. (MSE 2026)
 :::ans
-$(1,1,-1)'$, since $a_t+b_t-c_t=0$, which is trivially I(0). See [Spurious Regression and Cointegration](/11_1_spurious_cointegration).
+**Step 1. Rearrange the identity:** $a_t + b_t - c_t = 0$ for every $t$.
+
+**Step 2. Check:** a constant is trivially I(0), so this combination of three I(1) series is stationary.
+
+**Answer:** $\boxed{(1, 1, -1)'}$ (or any non-zero multiple). See [Spurious Regression and Cointegration](/11_1_spurious_cointegration).
 :::
 :::
 
@@ -50,19 +64,33 @@ A spurious regression. $R^2>DW$ with DW near zero means the residuals behave lik
 
 :::q A8 · A series has Hurst exponent $H=0.3$. Find $d$ and describe the series.
 :::ans
-$d=H-\tfrac12=-0.2$: anti-persistent, mean-reverting; high values tend to be followed by low ones. See [The Hurst Exponent and R/S Analysis](/09_3_hurst).
+**Step 1. Link:** $d = H - \frac12 = 0.3 - 0.5 = -0.2$.
+
+**Step 2. Sign:** $d < 0$ means small negative autocorrelations at all lags.
+
+**Answer:** $\boxed{d = -0.2}$: **anti-persistent**, mean-reverting; high values tend to be followed by low ones. See [The Hurst Exponent and R/S Analysis](/09_3_hurst).
 :::
 :::
 
 :::q A9 · Four interest rates share one common stochastic trend. What is the cointegration rank?
 :::ans
-$r=k-(\text{number of trends})=4-1=3$.
+**Step 1. Rule:** common trends $= k - r$, so $r = k - (\text{number of trends})$.
+
+**Step 2. Substitute:** $r = 4 - 1 = 3$.
+
+**Answer:** $\boxed{r = 3}$ cointegrating relations.
 :::
 :::
 
 :::q A10 · Is a vector whose components are each white noise always vector white noise? Give an example.
 :::ans
-No. With $u_t$ white noise, $Y_t=(u_t,\,u_{t-1})'$ has white-noise components, but $\gamma_{12}(1)=\text{Cov}(u_t,u_t)=1\ne0$: component 1 today *is* component 2 tomorrow. See [Cross-Covariance and Vector White Noise](/10_2_cross_covariance).
+**Step 1. Example:** $u_t$ white noise, $Y_t = (u_t,\,u_{t-1})'$.
+
+**Step 2. Each component alone** is white noise.
+
+**Step 3. Cross-covariance at lag 1:** $\gamma_{12}(1) = \text{Cov}(u_t, u_t) = 1 \ne 0$: component 1 today *is* component 2 tomorrow.
+
+**Answer:** **no**: vector white noise also needs zero cross-covariances at non-zero lags. See [Cross-Covariance and Vector White Noise](/10_2_cross_covariance).
 :::
 :::
 
