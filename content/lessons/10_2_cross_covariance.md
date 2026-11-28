@@ -1,5 +1,7 @@
 **The cross-covariance $\gamma_{ij}(l)$ measures how series $i$ today moves with series $j$ some $l$ steps later. Unlike an ordinary autocovariance it is not symmetric in $l$, and that asymmetry is exactly what tells you which series leads.** This lesson defines it, proves the one symmetry it does have, and builds vector white noise from it.
 
+*You need:* [10.1 The Matrix Toolkit](/10_1_matrix_toolkit) and [2.2 Shock Bookkeeping](/02_2_shock_bookkeeping).
+
 ## The Problem: The Covariance Matrix Is Blind to Time
 
 The covariance matrix $\Sigma$ from [the matrix toolkit](/10_1_matrix_toolkit) only compares the series **at the same moment**. Suppose sales of umbrellas today respond to rainfall *two days ago*. Then:
@@ -76,6 +78,10 @@ Let $X_t, e_t \sim WN(0,1)$ be independent and $Y_t = X_{t-2} + e_t$. Find $\tex
 $$\text{Corr}(Y_{t+2}, X_t) = \frac{1}{\sqrt{2\times 1}} = 0.707.$$
 
 A single spike at $+2$: **$X$ leads $Y$ by 2 periods**. In the $\gamma_{ij}$ notation with $y_1 = X$, $y_2 = Y$, this is $\rho_{12}(2) = 0.707$, while $\rho_{21}(2) = 0$. The plot is lopsided, unlike an ACF, which is always symmetric in $k$.
+
+Here is what "x leads y" looks like on paths, and in the cross-correlations:
+
+<<SVG:lead_lag>>
 
 ## Stationarity Must Hold Jointly
 
@@ -155,18 +161,49 @@ For a jointly stationary vector process $Y_t$ with mean $\mu$, the **cross-covar
 
 :::q Q1 · $X_t \sim WN(0,1)$ and $Y_t = X_t + 0.5X_{t-1}$. Find $\text{Corr}(Y_{t+k}, X_t)$ for all $k$. Who leads?
 :::ans
-$\text{Var}(Y) = 1 + 0.25 = 1.25$. $Y_{t+k} = X_{t+k} + 0.5X_{t+k-1}$ contains $X_t$ when $k = 0$ (coefficient 1) or $k = 1$ (coefficient 0.5). So the correlation is $1/\sqrt{1.25} = 0.894$ at $k = 0$, $0.5/\sqrt{1.25} = 0.447$ at $k = 1$, and $0$ elsewhere. Non-zero at a positive lag: **$X$ leads $Y$** (plus a same-time link).
+**Step 1. Variances:** $\text{Var}(X) = 1$; $\text{Var}(Y) = 1 + 0.5^2 = 1.25$ (two uncorrelated shocks).
+
+**Step 2. Which $Y_{t+k}$ contain $X_t$?** $Y_{t+k} = X_{t+k} + 0.5X_{t+k-1}$:
+- $k = 0$: $Y_t = X_t + 0.5X_{t-1}$ contains $X_t$ with weight 1, so $\text{Cov} = 1$;
+- $k = 1$: $Y_{t+1} = X_{t+1} + 0.5X_t$ contains $X_t$ with weight 0.5, so $\text{Cov} = 0.5$;
+- any other $k$: $X_t$ is not in $Y_{t+k}$, so $\text{Cov} = 0$ (white noise).
+
+**Step 3. Correlations** (divide by $\sqrt{1 \times 1.25} = 1.118$):
+- $k = 0$: $1/1.118 = 0.894$
+- $k = 1$: $0.5/1.118 = 0.447$
+- otherwise 0.
+
+**Answer:** non-zero at $k = 0$ and at the positive lag $k = 1$: **$X$ leads $Y$** (plus a same-time link).
 :::
 :::
 
 :::q Q2 · A stationary bivariate process has $\Gamma(0) = \text{diag}(1, 4)$ and $\Gamma(1) = \begin{pmatrix} 0.3 & 0.5 \\ 0.1 & 0.2 \end{pmatrix}$. Find $\Gamma(-1)$ and $\rho(1)$. Who leads?
 :::ans
-$\Gamma(-1) = \Gamma(1)' = \begin{pmatrix} 0.3 & 0.1 \\ 0.5 & 0.2 \end{pmatrix}$. With $V^{-1/2} = \text{diag}(1, \tfrac12)$, divide entry $(i,j)$ by $\sqrt{\gamma_{ii}(0)\gamma_{jj}(0)}$: $\rho(1) = \begin{pmatrix} 0.30 & 0.25 \\ 0.05 & 0.05 \end{pmatrix}$. $\rho_{12}(1) = 0.25$ is much larger than $\rho_{21}(1) = 0.05$, so $y_1$ mainly leads $y_2$, with weak feedback.
+**Step 1. Symmetry rule:** $\Gamma(-1) = \Gamma(1)'$ (swap rows and columns):
+$$\Gamma(-1) = \begin{pmatrix} 0.3 & 0.1 \\ 0.5 & 0.2 \end{pmatrix}.$$
+
+**Step 2. Scale to correlations.** Divide entry $(i, j)$ by $\sqrt{\gamma_{ii}(0)\gamma_{jj}(0)}$ with $\gamma_{11}(0) = 1$, $\gamma_{22}(0) = 4$:
+- $(1,1)$: $0.3/\sqrt{1 \cdot 1} = 0.30$
+- $(1,2)$: $0.5/\sqrt{1 \cdot 4} = 0.25$
+- $(2,1)$: $0.1/\sqrt{4 \cdot 1} = 0.05$
+- $(2,2)$: $0.2/\sqrt{4 \cdot 4} = 0.05$
+
+$$\rho(1) = \begin{pmatrix} 0.30 & 0.25 \\ 0.05 & 0.05 \end{pmatrix}.$$
+
+**Step 3. Read it:** $\rho_{12}(1) = 0.25$ is much larger than $\rho_{21}(1) = 0.05$.
+
+**Answer:** $y_1$ mainly **leads** $y_2$, with weak feedback.
 :::
 :::
 
 :::q Q3 · Each of $y_{1t}$ and $y_{2t}$ passes a white-noise test on its own. Can you conclude the pair is vector white noise?
 :::ans
-No. You must also check the cross-correlations at non-zero lags. The pair $(u_t, u_{t-1})'$ has two white-noise components but $\gamma_{12}(1) = 1$: the first component predicts the second perfectly one step later.
+**Step 1. What vector white noise needs:** $\Gamma(l) = 0$ for every $l \ne 0$: the own autocovariances **and** the cross-covariances at non-zero lags.
+
+**Step 2. What the separate tests check:** only the diagonal entries $\gamma_{11}(l)$, $\gamma_{22}(l)$.
+
+**Step 3. Counterexample.** Let $u_t$ be white noise and take $y_{1t} = u_t$, $y_{2t} = u_{t-1}$. Each is white noise on its own, but $\text{Cov}(y_{2,t+1}, y_{1t}) = \text{Cov}(u_t, u_t) = 1$: the first component predicts the second perfectly one step later.
+
+**Answer:** **no**. You must also check the cross-correlations at non-zero lags.
 :::
 :::

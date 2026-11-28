@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 318" width="100%" style="max-width:560px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif" role="img" aria-labelledby="t_a_var_1_two_series_that_feed_each_other d_a_var_1_two_series_that_feed_each_other">
+<title id="t_a_var_1_two_series_that_feed_each_other">A VAR(1): two series that feed each other</title>
+<desc id="d_a_var_1_two_series_that_feed_each_other">Eighty values of y1 and y2 from the VAR(1) with delta = (2, 1), Phi = [[0.6, 0], [0.2, 0.5]] and identity noise covariance. y1 hovers around its mean 5 and y2 around 4; because y2 depends on y1&#x27;s past, y2 tends to follow y1&#x27;s swings one step later.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18181b"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="22.0" font-size="13" text-anchor="start" fill="#18181b" font-weight="700">y<tspan font-size="10" dy="4">1t</tspan><tspan dy="-4">​</tspan> (blue, mean 5) and y<tspan font-size="10" dy="4">2t</tspan><tspan dy="-4">​</tspan> (orange, mean 4)</text>
+<line x1="52.0" y1="240.0" x2="428.0" y2="240.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="244.0" font-size="12" text-anchor="end" fill="#63636b">0</text>
+<line x1="52.0" y1="195.6" x2="428.0" y2="195.6" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="199.6" font-size="12" text-anchor="end" fill="#63636b">2</text>
+<line x1="52.0" y1="151.1" x2="428.0" y2="151.1" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="155.1" font-size="12" text-anchor="end" fill="#63636b">4</text>
+<line x1="52.0" y1="106.7" x2="428.0" y2="106.7" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="110.7" font-size="12" text-anchor="end" fill="#63636b">6</text>
+<line x1="52.0" y1="62.2" x2="428.0" y2="62.2" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="66.2" font-size="12" text-anchor="end" fill="#63636b">8</text>
+<text x="52.0" y="255.0" font-size="12" text-anchor="middle" fill="#63636b">1</text>
+<text x="147.2" y="255.0" font-size="12" text-anchor="middle" fill="#63636b">21</text>
+<text x="242.4" y="255.0" font-size="12" text-anchor="middle" fill="#63636b">41</text>
+<text x="337.6" y="255.0" font-size="12" text-anchor="middle" fill="#63636b">61</text>
+<text x="428.0" y="255.0" font-size="12" text-anchor="middle" fill="#63636b">80</text>
+<line x1="52.0" y1="128.9" x2="428.0" y2="128.9" stroke="#2563eb" stroke-width="1" stroke-dasharray="4 4" />
+<line x1="52.0" y1="151.1" x2="428.0" y2="151.1" stroke="#ea580c" stroke-width="1" stroke-dasharray="4 4" />
+<path d="M52.0,128.9 L56.8,142.1 L61.5,113.7 L66.3,79.4 L71.0,87.1 L75.8,135.5 L80.6,129.8 L85.3,133.7 L90.1,119.1 L94.8,115.3 L99.6,162.3 L104.4,182.4 L109.1,163.4 L113.9,144.0 L118.6,117.9 L123.4,104.7 L128.2,88.0 L132.9,96.1 L137.7,157.2 L142.4,133.2 L147.2,101.3 L151.9,100.9 L156.7,106.2 L161.5,93.2 L166.2,92.6 L171.0,81.1 L175.7,102.5 L180.5,127.3 L185.3,150.4 L190.0,146.5 L194.8,122.9 L199.5,74.9 L204.3,103.7 L209.1,138.0 L213.8,136.3 L218.6,140.9 L223.3,132.3 L228.1,109.0 L232.9,82.2 L237.6,70.4 L242.4,84.7 L247.1,112.4 L251.9,150.0 L256.7,121.7 L261.4,145.7 L266.2,124.7 L270.9,135.7 L275.7,136.1 L280.5,177.7 L285.2,156.4 L290.0,159.7 L294.7,178.6 L299.5,184.7 L304.3,152.1 L309.0,161.2 L313.8,111.0 L318.5,118.6 L323.3,111.0 L328.1,100.5 L332.8,96.1 L337.6,95.4 L342.3,106.5 L347.1,138.0 L351.8,127.3 L356.6,165.8 L361.4,174.3 L366.1,150.6 L370.9,91.5 L375.6,151.8 L380.4,187.8 L385.2,176.2 L389.9,190.8 L394.7,171.7 L399.4,167.4 L404.2,156.2 L409.0,129.6 L413.7,90.0 L418.5,110.0 L423.2,119.4 L428.0,136.8" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M52.0,151.1 L56.8,137.1 L61.5,123.8 L66.3,143.0 L71.0,145.3 L75.8,155.5 L80.6,175.0 L85.3,138.3 L90.1,133.0 L94.8,144.0 L99.6,122.8 L104.4,138.8 L109.1,152.6 L113.9,166.2 L118.6,190.2 L123.4,206.1 L128.2,185.1 L132.9,126.4 L137.7,139.2 L142.4,130.8 L147.2,128.4 L151.9,131.8 L156.7,134.3 L161.5,134.6 L166.2,99.8 L171.0,125.9 L175.7,112.6 L180.5,167.3 L185.3,146.9 L190.0,161.3 L194.8,183.1 L199.5,165.4 L204.3,102.2 L209.1,132.7 L213.8,165.1 L218.6,146.6 L223.3,152.4 L228.1,110.5 L232.9,173.3 L237.6,135.7 L242.4,153.5 L247.1,148.2 L251.9,118.9 L256.7,139.5 L261.4,114.0 L266.2,112.3 L270.9,77.6 L275.7,72.3 L280.5,106.3 L285.2,194.5 L290.0,205.5 L294.7,201.2 L299.5,178.9 L304.3,170.2 L309.0,176.0 L313.8,177.7 L318.5,173.9 L323.3,140.8 L328.1,132.9 L332.8,141.1 L337.6,161.5 L342.3,130.4 L347.1,119.0 L351.8,164.1 L356.6,194.0 L361.4,172.9 L366.1,143.8 L370.9,162.4 L375.6,182.4 L380.4,186.7 L385.2,152.3 L389.9,166.7 L394.7,174.3 L399.4,124.4 L404.2,144.7 L409.0,148.5 L413.7,176.8 L418.5,167.6 L423.2,135.8 L428.0,185.3" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="16.0" y="284.0" font-size="12" text-anchor="start" fill="#63636b">y₂ = 1 + 0.2y₁(t−1) + 0.5y₂(t−1) + e₂: a high y₁ pushes y₂ up next period.</text>
+<text x="16.0" y="301.0" font-size="12" text-anchor="start" fill="#63636b">y₁ ignores y₂ (the 0 in Φ), so the influence runs one way.</text>
+</svg>

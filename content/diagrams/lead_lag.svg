@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 400" width="100%" style="max-width:560px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif" role="img" aria-labelledby="t_x_leads_y_by_3_steps_paths_and_cross_correlations d_x_leads_y_by_3_steps_paths_and_cross_correlations">
+<title id="t_x_leads_y_by_3_steps_paths_and_cross_correlations">x leads y by 3 steps: paths and cross-correlations</title>
+<desc id="d_x_leads_y_by_3_steps_paths_and_cross_correlations">Top: x_t, an AR(1), and y_t, which copies x three steps later plus noise. Every bump in x reappears in y three steps on. Bottom: the sample cross-correlation Corr(y_(t+k), x_t) for k from -8 to 8 peaks at k = 3.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18181b"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="22.0" font-size="13" text-anchor="start" fill="#18181b" font-weight="700">x<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan> (blue) and y<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan> = x<tspan font-size="10" dy="4">t−3</tspan><tspan dy="-4">​</tspan> + noise (orange)</text>
+<line x1="52.0" y1="186.0" x2="428.0" y2="186.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="190.0" font-size="12" text-anchor="end" fill="#63636b">−3</text>
+<line x1="52.0" y1="111.0" x2="428.0" y2="111.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="115.0" font-size="12" text-anchor="end" fill="#63636b">0</text>
+<line x1="52.0" y1="36.0" x2="428.0" y2="36.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="40.0" font-size="12" text-anchor="end" fill="#63636b">3</text>
+<text x="52.0" y="201.0" font-size="12" text-anchor="middle" fill="#63636b">1</text>
+<text x="179.5" y="201.0" font-size="12" text-anchor="middle" fill="#63636b">21</text>
+<text x="306.9" y="201.0" font-size="12" text-anchor="middle" fill="#63636b">41</text>
+<text x="428.0" y="201.0" font-size="12" text-anchor="middle" fill="#63636b">60</text>
+<line x1="52.0" y1="111.0" x2="428.0" y2="111.0" stroke="#63636b" stroke-width="1.1" />
+<path d="M52.0,122.9 L58.4,111.4 L64.7,93.8 L71.1,108.5 L77.5,87.3 L83.9,65.5 L90.2,59.9 L96.6,54.5 L103.0,51.8 L109.4,29.5 L115.7,50.5 L122.1,68.5 L128.5,70.5 L134.8,98.7 L141.2,129.8 L147.6,139.7 L154.0,124.4 L160.3,111.9 L166.7,138.8 L173.1,163.8 L179.5,153.5 L185.8,144.0 L192.2,134.9 L198.6,115.7 L204.9,92.4 L211.3,93.8 L217.7,88.0 L224.1,114.2 L230.4,134.0 L236.8,122.8 L243.2,107.4 L249.6,95.5 L255.9,89.5 L262.3,81.9 L268.7,76.2 L275.1,117.6 L281.4,128.6 L287.8,115.1 L294.2,103.2 L300.5,132.3 L306.9,105.0 L313.3,114.5 L319.7,117.5 L326.0,110.6 L332.4,97.3 L338.8,126.7 L345.2,104.4 L351.5,104.9 L357.9,120.3 L364.3,122.3 L370.6,157.6 L377.0,155.0 L383.4,138.5 L389.8,142.7 L396.1,138.9 L402.5,133.1 L408.9,125.5 L415.3,102.9 L421.6,105.7 L428.0,111.8" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M52.0,132.3 L58.4,119.3 L64.7,120.2 L71.1,122.5 L77.5,119.2 L83.9,98.2 L90.2,113.9 L96.6,77.0 L103.0,67.6 L109.4,69.6 L115.7,44.3 L122.1,68.3 L128.5,30.1 L134.8,48.1 L141.2,68.1 L147.6,76.7 L154.0,101.4 L160.3,131.6 L166.7,131.5 L173.1,142.7 L179.5,116.5 L185.8,135.7 L192.2,164.5 L198.6,165.1 L204.9,143.7 L211.3,139.5 L217.7,109.4 L224.1,83.2 L230.4,95.3 L236.8,106.2 L243.2,116.1 L249.6,140.1 L255.9,116.9 L262.3,94.6 L268.7,94.8 L275.1,75.5 L281.4,72.8 L287.8,74.1 L294.2,124.6 L300.5,125.9 L306.9,126.2 L313.3,95.1 L319.7,129.1 L326.0,93.9 L332.4,111.3 L338.8,132.1 L345.2,104.8 L351.5,90.3 L357.9,111.3 L364.3,112.2 L370.6,112.3 L377.0,118.4 L383.4,129.3 L389.8,164.1 L396.1,159.5 L402.5,114.6 L408.9,144.6 L415.3,144.3 L421.6,134.4 L428.0,123.9" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="16.0" y="232.0" font-size="13" text-anchor="start" fill="#18181b" font-weight="700">Cross-correlation Corr(y<tspan font-size="10" dy="4">t+k</tspan><tspan dy="-4">​</tspan>, x<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan>): peak at k = 3</text>
+<line x1="52.0" y1="317.4" x2="428.0" y2="317.4" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="321.4" font-size="12" text-anchor="end" fill="#63636b">0</text>
+<line x1="52.0" y1="281.7" x2="428.0" y2="281.7" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="285.7" font-size="12" text-anchor="end" fill="#63636b">0.5</text>
+<line x1="52.0" y1="246.0" x2="428.0" y2="246.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="250.0" font-size="12" text-anchor="end" fill="#63636b">1</text>
+<text x="67.1" y="361.0" font-size="12" text-anchor="middle" fill="#63636b">−8</text>
+<text x="153.6" y="361.0" font-size="12" text-anchor="middle" fill="#63636b">−4</text>
+<text x="240.0" y="361.0" font-size="12" text-anchor="middle" fill="#63636b">0</text>
+<text x="304.8" y="361.0" font-size="12" text-anchor="middle" fill="#63636b">3</text>
+<text x="412.9" y="361.0" font-size="12" text-anchor="middle" fill="#63636b">8</text>
+<line x1="52.0" y1="317.4" x2="428.0" y2="317.4" stroke="#63636b" stroke-width="1.1" />
+<rect x="60.6" y="317.4" width="13.0" height="23.0" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="82.3" y="317.4" width="13.0" height="21.5" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="103.9" y="317.4" width="13.0" height="17.5" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="125.5" y="317.4" width="13.0" height="12.2" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="147.1" y="317.4" width="13.0" height="9.3" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="168.7" y="316.7" width="13.0" height="0.8" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="190.3" y="309.0" width="13.0" height="8.4" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="211.9" y="298.8" width="13.0" height="18.6" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="233.5" y="288.3" width="13.0" height="29.2" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="255.1" y="276.6" width="13.0" height="40.8" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="276.7" y="264.5" width="13.0" height="52.9" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="298.3" y="249.2" width="13.0" height="68.3" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="320.0" y="266.8" width="13.0" height="50.6" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="341.6" y="284.6" width="13.0" height="32.9" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="363.2" y="291.6" width="13.0" height="25.8" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="384.8" y="301.3" width="13.0" height="16.2" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="406.4" y="308.9" width="13.0" height="8.5" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<text x="16.0" y="378.0" font-size="12" text-anchor="start" fill="#63636b">A peak at a positive k means x moves first: x leads y by k steps.</text>
+</svg>

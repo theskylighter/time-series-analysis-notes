@@ -1,5 +1,7 @@
 **When you study several series together, every number from the one-series world becomes a matrix: the variance $\sigma^2$ becomes a covariance matrix $\Sigma$, and the AR coefficient $\phi$ becomes a matrix $\Phi$ whose eigenvalues decide whether shocks die out.** This lesson gives you only the matrix tools the rest of the chapter needs, with a one-line proof for each.
 
+*You need:* [0.3 Covariance](/00_3_covariance) (covariance of sums) and how to multiply two $2 \times 2$ matrices (row of the first times column of the second).
+
 ## The Problem: A Series That Looks Like Pure Noise
 
 Take two independent white-noise series $X_t, e_t \sim WN(0,1)$ and build
@@ -186,22 +188,49 @@ For a random vector $X$ with mean $\mu$, the **covariance (dispersion) matrix** 
 
 :::q Q1 · Find the eigenvalues and eigenvectors of $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$, and write $A^m$.
 :::ans
-$\text{tr}A = 7$, $|A| = 10$, so $\lambda^2 - 7\lambda + 10 = 0$ gives $\lambda = 5, 2$ (sum 7, product 10). For $\lambda = 5$: $-q_1 + q_2 = 0$, so $q_1 = (1,1)'$. For $\lambda = 2$: $2q_1 + q_2 = 0$, so $q_2 = (1,-2)'$. With $Q = \begin{pmatrix} 1 & 1 \\ 1 & -2 \end{pmatrix}$, $Q^{-1} = \frac13\begin{pmatrix} 2 & 1 \\ 1 & -1 \end{pmatrix}$ and
+**Step 1. Characteristic equation.** For a $2 \times 2$ matrix, $\lambda^2 - (\text{tr}A)\lambda + |A| = 0$. Here $\text{tr}A = 4 + 3 = 7$ and $|A| = 4(3) - 1(2) = 10$:
+$$\lambda^2 - 7\lambda + 10 = 0 \;\Rightarrow\; (\lambda - 5)(\lambda - 2) = 0 \;\Rightarrow\; \lambda = 5, 2.$$
+Check: sum $7 = $ trace, product $10 = $ determinant. ✓
+
+**Step 2. Eigenvector for $\lambda = 5$.** Solve $(A - 5I)q = 0$: $A - 5I = \begin{pmatrix} -1 & 1 \\ 2 & -2 \end{pmatrix}$, first row $-q_1 + q_2 = 0$, so $q = (1, 1)'$. Check: $A(1,1)' = (5, 5)' = 5(1,1)'$. ✓
+
+**Step 3. Eigenvector for $\lambda = 2$.** $A - 2I = \begin{pmatrix} 2 & 1 \\ 2 & 1 \end{pmatrix}$, so $2q_1 + q_2 = 0$: $q = (1, -2)'$. Check: $A(1,-2)' = (2, -4)' = 2(1,-2)'$. ✓
+
+**Step 4. Diagonalise.** $Q = \begin{pmatrix} 1 & 1 \\ 1 & -2 \end{pmatrix}$ (eigenvectors as columns), $|Q| = -2 - 1 = -3$, so $Q^{-1} = \frac{1}{-3}\begin{pmatrix} -2 & -1 \\ -1 & 1 \end{pmatrix} = \frac13\begin{pmatrix} 2 & 1 \\ 1 & -1 \end{pmatrix}$.
+
+**Step 5. Power.** $A^m = Q\,\text{diag}(5^m, 2^m)\,Q^{-1}$. First $Q\,\text{diag}(5^m, 2^m) = \begin{pmatrix} 5^m & 2^m \\ 5^m & -2\cdot2^m \end{pmatrix}$; then multiply by $Q^{-1}$:
 
 $$A^m = \frac13\begin{pmatrix} 2\cdot 5^m + 2^m & 5^m - 2^m \\ 2\cdot 5^m - 2\cdot 2^m & 5^m + 2\cdot 2^m \end{pmatrix}.$$
 
-At $m = 1$ this returns $A$.
+**Check at $m = 1$:** $\frac13\begin{pmatrix} 12 & 3 \\ 6 & 9 \end{pmatrix} = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix} = A$. ✓
 :::
 :::
 
 :::q Q2 · $\Sigma = \begin{pmatrix} 9 & -3 \\ -3 & 4 \end{pmatrix}$. Find $\rho_{12}$, $\text{Var}(2X_1 + X_2)$ and $\text{Cov}(X_1 + X_2,\ X_1 - X_2)$.
 :::ans
-$\rho_{12} = \frac{-3}{\sqrt{36}} = -0.5$. $\text{Var}(2X_1 + X_2) = 4(9) + 4 + 2(2)(1)(-3) = 28$. $\text{Cov}(a'X, b'X) = a'\Sigma b$ with $a = (1,1)'$, $b = (1,-1)'$: the cross terms cancel and it equals $\sigma_{11} - \sigma_{22} = 9 - 4 = 5$.
+**Step 1. Read $\Sigma$:** $\text{Var}(X_1) = 9$, $\text{Var}(X_2) = 4$, $\text{Cov}(X_1, X_2) = -3$.
+
+**Step 2. Correlation:** $\rho_{12} = \dfrac{-3}{\sqrt{9}\sqrt{4}} = \dfrac{-3}{6} = -0.5$.
+
+**Step 3. Variance of $2X_1 + X_2$** (lesson 0.2):
+$$2^2(9) + 1^2(4) + 2(2)(1)(-3) = 36 + 4 - 12 = 28.$$
+
+**Step 4. Covariance of the sum and difference** (multiply out every term with every term):
+$$\text{Cov}(X_1, X_1) - \text{Cov}(X_1, X_2) + \text{Cov}(X_2, X_1) - \text{Cov}(X_2, X_2) = 9 - (-3) + (-3) - 4 = 5.$$
+The two cross terms cancel, leaving $\sigma_{11} - \sigma_{22}$.
+
+**Answer:** $\boxed{\rho_{12} = -0.5,\; \text{Var} = 28,\; \text{Cov} = 5}$.
 :::
 :::
 
 :::q Q3 · A $2\times 2$ coefficient matrix has trace $1.5$ and determinant $0.5$. Is the VAR(1) built on it stable?
 :::ans
-The eigenvalues solve $\lambda^2 - 1.5\lambda + 0.5 = 0$, so $\lambda = 1$ and $0.5$. One eigenvalue sits **on** the unit circle, so $\Phi^m$ does not die out: shocks along that eigenvector never fade. The system is not stationary (it has a unit root), even though the other direction decays.
+**Step 1. Eigenvalues** from $\lambda^2 - (\text{tr})\lambda + \det = 0$: $\lambda^2 - 1.5\lambda + 0.5 = 0$.
+
+**Step 2. Solve:** $(\lambda - 1)(\lambda - 0.5) = 0$, so $\lambda = 1$ and $0.5$. (Check: sum 1.5, product 0.5.)
+
+**Step 3. Compare with the unit circle.** $|0.5| < 1$ is fine, but $\lambda = 1$ sits **on** the unit circle: $\Phi^m$ keeps a part that never shrinks, so shocks along that eigenvector never fade.
+
+**Answer:** **not stable** (a unit root in one direction), even though the other direction decays.
 :::
 :::
