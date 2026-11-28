@@ -2,7 +2,7 @@
 
 **Notes that teach you to derive things yourself, not just recognise them.** They cover the whole course: the midsem syllabus (stationarity, MA/AR/ARMA, ACF/PACF) and the endterm modules (non-stationarity and SARIMA, Box–Jenkins, forecasting, long memory, multivariate models, cointegration and causality).
 
-The exams in this course ask **"show that…" derivations**, not just definitions. Almost every one of those proofs is built from a handful of small, reusable moves. So Chapter 2 teaches those moves first. After that, each new model is "the same moves again".
+The exams in this course ask **"show that…" derivations**, not just definitions. Almost every one of those proofs is built from a handful of small, reusable moves. So Chapter 0 teaches the probability basics from zero (expectation, variance, covariance, white noise), and Chapter 2 teaches those moves. After that, each new model is "the same moves again".
 
 Every lesson follows the same rhythm:
 
@@ -19,7 +19,7 @@ Every lesson follows the same rhythm:
 ## How to study
 
 :::tip
-Do Chapter 2 properly, including every Quick Check, before anything else. It is the shortest chapter and it pays back in every later one. Then go in order: each chapter uses the moves from the earlier ones.
+Start with **Chapter 0** unless you can already compute $E$, $\text{Var}$ and $\text{Cov}$ of something like $e_t + 0.8e_{t-1}$ step by step. Every later derivation is built from those rules. Then do Chapter 2 properly, including every Quick Check: it pays back in every later chapter. After that, go in order.
 :::
 
 :::note

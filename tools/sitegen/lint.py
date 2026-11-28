@@ -1,0 +1,49 @@
+"""Depth lint: flags Quick Check answers that are too thin to learn from.
+
+Standard (tasks/lessons.md): every answer is a full, step-by-step solution, not a one-line result.
+An answer is "thin" when it has fewer than MIN_LINES non-empty lines, or when it states a numerical
+result without any shown step (no "Step", table, aligned block or list).
+"""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+from . import config
+
+MIN_LINES = 3
+ANS_RE = re.compile(r"^:::ans\s*\n(.*?)\n:::\s*$", re.S | re.M)
+Q_RE = re.compile(r"^:::q\s+(.*)$", re.M)
+
+
+def thin_answers(text: str) -> list[tuple[str, str]]:
+    """Return (question title, reason) for each thin answer in one lesson."""
+    out = []
+    qs = [(m.start(), m.group(1)) for m in Q_RE.finditer(text)]
+    for m in ANS_RE.finditer(text):
+        body = m.group(1)
+        lines = [l for l in body.splitlines() if l.strip()]
+        title = next((t for pos, t in reversed(qs) if pos < m.start()), "?")
+        shows_work = (re.search(r"\*\*Step|\|---|\\begin\{aligned\}|^\s*(-|\d+\.)\s", body, re.M)
+                      or len(re.findall(r"^\*\*[^*]+\*\*", body, re.M)) >= 2)
+        if len(lines) < MIN_LINES:
+            out.append((title, f"{len(lines)} line(s)"))
+        elif not shows_work:
+            out.append((title, "no visible steps"))
+    return out
+
+
+def lint(filter_text: str | None = None) -> int:
+    total = 0
+    for path in sorted(config.LESSONS_DIR.glob("*.md")):
+        if filter_text and filter_text not in path.name:
+            continue
+        bad = thin_answers(path.read_text(encoding="utf-8"))
+        n = len(ANS_RE.findall(path.read_text(encoding="utf-8")))
+        if bad:
+            total += len(bad)
+            print(f"{path.stem}: {len(bad)}/{n} thin")
+            for title, why in bad:
+                print(f"    - {title[:70]}  ({why})")
+    print(f"{total} thin answer(s)")
+    return total

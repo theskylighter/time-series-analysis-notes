@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 430" width="100%" style="max-width:560px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif" role="img" aria-labelledby="t_expectation_is_the_balance_point d_expectation_is_the_balance_point">
+<title id="t_expectation_is_the_balance_point">Expectation is the balance point</title>
+<desc id="d_expectation_is_the_balance_point">Bar charts of a fair die (each face probability 1/6, balance point 3.5) and of a game that pays minus 2 with probability 0.8 and plus 10 with probability 0.2 (balance point 0.4).</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18181b"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-size="15" text-anchor="start" fill="#18181b" font-weight="700">Fair die: each face has probability 1/6</text>
+<line x1="52.0" y1="154.0" x2="428.0" y2="154.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="158.0" font-size="12" text-anchor="end" fill="#63636b">0</text>
+<line x1="52.0" y1="77.6" x2="428.0" y2="77.6" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="81.6" font-size="12" text-anchor="end" fill="#63636b">1/6</text>
+<text x="93.1" y="169.0" font-size="12" text-anchor="middle" fill="#63636b">1</text>
+<text x="151.9" y="169.0" font-size="12" text-anchor="middle" fill="#63636b">2</text>
+<text x="210.6" y="169.0" font-size="12" text-anchor="middle" fill="#63636b">3</text>
+<text x="269.4" y="169.0" font-size="12" text-anchor="middle" fill="#63636b">4</text>
+<text x="328.1" y="169.0" font-size="12" text-anchor="middle" fill="#63636b">5</text>
+<text x="386.9" y="169.0" font-size="12" text-anchor="middle" fill="#63636b">6</text>
+<rect x="77.0" y="77.6" width="32.3" height="76.4" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="135.7" y="77.6" width="32.3" height="76.4" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="194.5" y="77.6" width="32.3" height="76.4" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="253.2" y="77.6" width="32.3" height="76.4" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="312.0" y="77.6" width="32.3" height="76.4" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="370.7" y="77.6" width="32.3" height="76.4" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<path d="M240.0,176.0 L231.0,190.0 L249.0,190.0 Z" fill="#ea580c"/>
+<text x="240.0" y="206.0" font-size="13" text-anchor="middle" fill="#ea580c" font-weight="600">E(X) = 3.5</text>
+<text x="16.0" y="232.0" font-size="15" text-anchor="start" fill="#18181b" font-weight="700">Game: lose 2 (prob 0.8) or win 10 (prob 0.2)</text>
+<line x1="52.0" y1="340.0" x2="428.0" y2="340.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="344.0" font-size="12" text-anchor="end" fill="#63636b">0</text>
+<line x1="52.0" y1="300.0" x2="428.0" y2="300.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="304.0" font-size="12" text-anchor="end" fill="#63636b">0.4</text>
+<line x1="52.0" y1="260.0" x2="428.0" y2="260.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="264.0" font-size="12" text-anchor="end" fill="#63636b">0.8</text>
+<text x="90.9" y="355.0" font-size="12" text-anchor="middle" fill="#63636b">−2</text>
+<text x="142.8" y="355.0" font-size="12" text-anchor="middle" fill="#63636b">0</text>
+<text x="194.6" y="355.0" font-size="12" text-anchor="middle" fill="#63636b">2</text>
+<text x="246.5" y="355.0" font-size="12" text-anchor="middle" fill="#63636b">4</text>
+<text x="298.3" y="355.0" font-size="12" text-anchor="middle" fill="#63636b">6</text>
+<text x="350.2" y="355.0" font-size="12" text-anchor="middle" fill="#63636b">8</text>
+<text x="402.1" y="355.0" font-size="12" text-anchor="middle" fill="#63636b">10</text>
+<rect x="81.8" y="260.0" width="18.2" height="80.0" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<text x="90.9" y="256.0" font-size="12" text-anchor="middle" fill="#18181b">0.8</text>
+<rect x="393.0" y="320.0" width="18.2" height="20.0" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<text x="402.1" y="316.0" font-size="12" text-anchor="middle" fill="#18181b">0.2</text>
+<path d="M153.1,362.0 L144.1,376.0 L162.1,376.0 Z" fill="#ea580c"/>
+<text x="153.1" y="392.0" font-size="13" text-anchor="middle" fill="#ea580c" font-weight="600">E(X) = 0.4</text>
+<text x="16.0" y="420.0" font-size="12" text-anchor="start" fill="#63636b">Put each probability as a weight at its value; E(X) is where the bar balances.</text>
+</svg>

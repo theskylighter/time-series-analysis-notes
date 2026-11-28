@@ -1,5 +1,7 @@
 **A series is stationary when its behaviour does not depend on when you look at it: cut out any stretch, hide the time axis, and you cannot tell which era it came from.** In practice "stationary" means *weakly* stationary: constant mean, constant finite variance, and covariances that depend only on the gap between two times.
 
+*You need:* [the four functions](/01_2_four_functions) and the rules for sums of shocks from [lesson 0.4](/00_4_white_noise).
+
 ## The Problem: One Observation per Time Point
 
 In [the four functions](/01_2_four_functions) every time point had its own mean $\mu_t$, its own variance $\sigma_t^2$, and every pair of times its own covariance $\gamma_{t,s}$. But you observe **one** path, so you have exactly one number at each $t$.
@@ -51,15 +53,34 @@ The slides give a checklist. One failure is enough to reject; all three must pas
 2. Compute $\text{Var}(Y_t)$. Is it finite and free of $t$?
 3. Compute $\text{Cov}(Y_t, Y_{t+k})$. Does it depend only on $k$?
 
-Run it on the slide exercise $Y_t = 3 + e_t - 0.5e_{t-1}$, with $e_t$ white noise of variance $\sigma^2$:
+Run it on the slide exercise $Y_t = 3 + e_t - 0.5e_{t-1}$, with $e_t \sim WN(0, \sigma^2)$.
 
-1. **Mean:** $E(Y_t) = 3 + 0 - 0.5 \times 0 = 3$. Constant.
-2. **Variance:** $e_t$ and $e_{t-1}$ are uncorrelated, so $\text{Var}(Y_t) = \sigma^2 + 0.25\sigma^2 = 1.25\sigma^2$. Constant and finite.
-3. **Covariance:** $Y_t$ contains $e_t, e_{t-1}$; $Y_{t+1}$ contains $e_{t+1}, e_t$. They share only $e_t$, with coefficients $1$ (in $Y_t$) and $-0.5$ (in $Y_{t+1}$), so $\gamma_1 = -0.5\sigma^2$. For $k \ge 2$ nothing is shared: $\gamma_k = 0$. Only $k$ appears.
+**Check 1. Mean.**
 
-All three pass: **weakly stationary**, with $\rho_1 = -0.5/1.25 = -0.4$. (Step 3 is [shock bookkeeping](/02_2_shock_bookkeeping).) Notice the constant 3 changed the mean and nothing else.
+$$\begin{aligned} E(Y_t) &= E(3) + E(e_t) - 0.5\,E(e_{t-1}) && \text{expectation of a sum} \\ &= 3 + 0 - 0.5 \times 0 = 3 && E(e) = 0 \end{aligned}$$
 
-Now the same checklist on more processes:
+No $t$ in the answer: constant. ✓
+
+**Check 2. Variance.** The constant 3 drops out; the weights on the shocks are $1$ and $-0.5$:
+
+$$\begin{aligned} \text{Var}(Y_t) &= \text{Var}(e_t) + (-0.5)^2\,\text{Var}(e_{t-1}) + 2(1)(-0.5)\,\text{Cov}(e_t, e_{t-1}) \\ &= \sigma^2 + 0.25\sigma^2 + 0 = 1.25\sigma^2 && \text{different times: Cov} = 0 \end{aligned}$$
+
+Finite and free of $t$. ✓
+
+**Check 3. Covariance.** Write the shifted values and line up the shocks:
+
+$$Y_t = 3 + e_t - 0.5e_{t-1}, \quad Y_{t+1} = 3 + e_{t+1} - 0.5e_t, \quad Y_{t+2} = 3 + e_{t+2} - 0.5e_{t+1}.$$
+
+- Lag 1: the only shared shock is $e_t$, with weight $1$ in $Y_t$ and $-0.5$ in $Y_{t+1}$. So $\gamma_1 = (1)(-0.5)\sigma^2 = -0.5\sigma^2$.
+- Lag $k \ge 2$: $Y_{t+k}$ only contains shocks dated $t+1$ or later, $Y_t$ only $t$ or earlier. Nothing shared, so $\gamma_k = 0$.
+
+Only $k$ appears, never $t$. ✓
+
+All three pass: **weakly stationary**, with $\rho_1 = \dfrac{-0.5\sigma^2}{1.25\sigma^2} = -0.4$. Notice the constant 3 changed the mean and nothing else.
+
+Now the same checklist on more processes. First look at them; each panel is built from the same shocks:
+
+<<SVG:process_gallery>>
 
 | Process | Mean | Variance | Covariance | Verdict |
 |---|---|---|---|---|
@@ -71,22 +92,45 @@ Now the same checklist on more processes:
 | $(-1)^t e_t$ | 0 | $\sigma^2$ | 0 for $k \ne 0$ | stationary |
 | $\cos(\omega t + U)$ | 0 | $\tfrac12$ | $\tfrac12\cos(\omega k)$ | stationary |
 
-Two surprises worth remembering. The random walk passes the mean test and still fails. And $(-1)^t e_t$, which flips sign every period, is stationary: flipping the sign of white noise leaves its mean (0), variance ($\sigma^2$) and covariances (0) unchanged.
+Rows 3, 4, 5 and 7 were derived in [lesson 1.2](/01_2_four_functions). Here is row 6, because it surprises people.
+
+**Worked: $Y_t = (-1)^t e_t$.** At a fixed time, $(-1)^t$ is just the number $+1$ or $-1$.
+
+1. Mean: $E(Y_t) = (-1)^t E(e_t) = (-1)^t \times 0 = 0$. ✓
+2. Variance: $\text{Var}(Y_t) = [(-1)^t]^2\,\text{Var}(e_t) = 1 \times \sigma^2 = \sigma^2$, because $(\pm1)^2 = 1$. ✓
+3. Covariance, $k \ge 1$: $\text{Cov}(Y_t, Y_{t+k}) = (-1)^t(-1)^{t+k}\,\text{Cov}(e_t, e_{t+k}) = (\pm 1) \times 0 = 0$. ✓
+
+Two surprises worth remembering. The random walk passes the mean test and still fails. And $(-1)^t e_t$, which has $t$ in its formula, is stationary: flipping the sign of white noise leaves its mean (0), variance ($\sigma^2$) and covariances (0) unchanged.
 
 ## How Strict and Weak Relate
 
 **Strict + finite variance ⇒ weak.** If every distribution is shift-invariant, so are its mean, variance and covariances, provided they exist.
 
-**Strict ⇏ weak: the Cauchy example.** Take $Y_t$ i.i.d. Cauchy. Identical, independent draws are strictly stationary (the joint law is a product of identical pieces, unchanged by any shift). But a Cauchy variable has **no finite variance** (not even a mean), so condition 2 fails. On the slides, the running sample variance of Cauchy draws never settles while that of normal draws settles near 1.
+**Strict ⇏ weak: the Cauchy example.** The **Cauchy** distribution looks like a bell curve but with tails so heavy that the integral for its mean does not converge: it has **no mean and no variance**. Take $Y_t$ i.i.d. Cauchy. Identical, independent draws are strictly stationary (the joint law is a product of identical pieces, unchanged by any shift). But a Cauchy variable has **no finite variance** (not even a mean), so condition 2 fails. On the slides, the running sample variance of Cauchy draws never settles while that of normal draws settles near 1.
 
 **Weak ⇏ strict: the odd/even example.** Let the $Y_t$ be independent with
 
 - $t$ odd: $Y_t \sim N(0, 1)$;
 - $t$ even: $Y_t \sim \text{Exp}(1) - 1$.
 
-Both distributions have mean 0 and variance 1, and independence makes all covariances 0. So the series is **weakly stationary**. But the shape changes with $t$: the normal is symmetric (skewness 0), the shifted exponential is skewed (skewness 2). Even simple probabilities differ: $P(Y_t > 1) = 0.159$ at odd $t$ but $e^{-2} = 0.135$ at even $t$. So it is **not strictly stationary**. (The midsem recap uses $\pm1$ coin flips at odd times instead; the logic is identical.)
+*Step 1. Means.* $N(0, 1)$ has mean 0. $\text{Exp}(1)$ has mean 1, so $\text{Exp}(1) - 1$ has mean $1 - 1 = 0$. Constant. ✓
 
-**The Gaussian case: weak ⇔ strict.** If every joint distribution is multivariate normal, then it is completely fixed by its mean vector and covariance matrix. Under weak stationarity these are $\mu\mathbf{1}$ and $[\gamma_{|t_i - t_j|}]$, which do not change when all times shift by $k$. So the whole distribution does not change. Example: an AR(1) with $\phi = 0.6$ and normal shocks has $\mu = 0$, $\gamma_0 = \sigma^2/(1 - 0.36) = 1.5625\sigma^2$, $\rho_k = 0.6^k$; weak stationarity already gives strict.
+*Step 2. Variances.* $N(0, 1)$ has variance 1. $\text{Exp}(1)$ has variance 1, and subtracting 1 does not change it. Constant and finite. ✓
+
+*Step 3. Covariances.* The $Y_t$ are independent, so $\text{Cov}(Y_t, Y_s) = 0$ for $t \ne s$. Depends on nothing. ✓
+
+So the series is **weakly stationary**. But the **shape** changes with $t$:
+
+<<SVG:odd_even_densities>>
+
+The normal is symmetric (skewness 0); the shifted exponential is skewed (skewness 2). Even a simple probability differs:
+
+- odd $t$: $P(Y_t > 1) = P(Z > 1) = 0.159$ (normal table);
+- even $t$: $P(Y_t > 1) = P(\text{Exp}(1) > 2) = e^{-2} = 0.135$.
+
+The distribution of $Y_1$ is not the distribution of $Y_2$, so a shift by one step changes it: **not strictly stationary**. (The midsem recap uses $\pm1$ coin flips at odd times instead; the logic is identical.)
+
+**The Gaussian case: weak ⇔ strict.** If every joint distribution is multivariate normal, then it is completely fixed by its mean vector and covariance matrix. Under weak stationarity these are $\mu\mathbf{1}$ and $[\gamma_{|t_i - t_j|}]$, which do not change when all times shift by $k$. So the whole distribution does not change. Example (you will meet this model in [lesson 4.2](/04_2_ar1_random_walk)): an AR(1) with $\phi = 0.6$ and normal shocks has $\mu = 0$, $\gamma_0 = \sigma^2/(1 - 0.36) = 1.5625\sigma^2$, $\rho_k = 0.6^k$; weak stationarity already gives strict.
 
 | | Strict | Weak |
 |---|---|---|
@@ -153,18 +197,55 @@ A process $\{Y_t\}$ is **strictly stationary** if for all $n$, all times $t_1, \
 
 :::q Q1 · Is $Y_t = e_t + 0.1t$ stationary? If not, transform it.
 :::ans
-$E(Y_t) = 0.1t$ depends on $t$: **not stationary** (trend). Either subtract $0.1t$ (detrend, leaving $e_t$), or difference: $Y_t - Y_{t-1} = 0.1 + e_t - e_{t-1}$, which has constant mean $0.1$, variance $2\sigma^2$, $\gamma_1 = -\sigma^2$ and $\gamma_k = 0$ for $k \ge 2$: stationary.
+**Step 1. Check the mean.** $0.1t$ is a constant at fixed $t$:
+$$E(Y_t) = E(e_t) + 0.1t = 0.1t.$$
+It depends on $t$, so condition 1 fails: **not stationary** (a linear trend).
+
+**Step 2. Fix 1, detrend.** Subtract the known line: $Y_t - 0.1t = e_t$, which is white noise, so stationary.
+
+**Step 3. Fix 2, difference.** Let $D_t = Y_t - Y_{t-1}$:
+$$D_t = (e_t + 0.1t) - (e_{t-1} + 0.1(t-1)) = 0.1 + e_t - e_{t-1}.$$
+Run the checklist on $D_t$:
+
+- Mean: $0.1 + 0 - 0 = 0.1$, constant. ✓
+- Variance: weights $1, -1$: $\sigma^2(1 + 1) = 2\sigma^2$, constant. ✓
+- Lag 1: $D_{t+1} = 0.1 + e_{t+1} - e_t$. Shared shock $e_t$: weight $1$ in $D_t$, $-1$ in $D_{t+1}$, so $\gamma_1 = -\sigma^2$. Lag $k \ge 2$: no shared shock, $\gamma_k = 0$. ✓
+
+**Answer:** not stationary; either $Y_t - 0.1t$ or the difference $Y_t - Y_{t-1}$ (mean 0.1, variance $2\sigma^2$, $\gamma_1 = -\sigma^2$) is stationary.
 :::
 :::
 
 :::q Q2 · $Y_t = A\cos(\omega t) + B\sin(\omega t)$, with $A, B$ uncorrelated, mean 0, variance 1. Is it stationary?
 :::ans
-$E(Y_t) = 0$. $\text{Var}(Y_t) = \cos^2(\omega t) + \sin^2(\omega t) = 1$. $\text{Cov}(Y_t, Y_{t+k}) = \cos(\omega t)\cos(\omega(t+k)) + \sin(\omega t)\sin(\omega(t+k)) = \cos(\omega k)$, which depends only on $k$. So **yes**, weakly stationary with $\gamma_k = \cos(\omega k)$.
+At a fixed $t$, $\cos(\omega t)$ and $\sin(\omega t)$ are just numbers. The randomness is in $A$ and $B$.
+
+**Step 1. Mean:**
+$$E(Y_t) = \cos(\omega t)E(A) + \sin(\omega t)E(B) = 0 + 0 = 0. \;✓$$
+
+**Step 2. Variance.** Weights $\cos(\omega t)$ and $\sin(\omega t)$, and $\text{Cov}(A, B) = 0$:
+$$\text{Var}(Y_t) = \cos^2(\omega t)\,\text{Var}(A) + \sin^2(\omega t)\,\text{Var}(B) = \cos^2(\omega t) + \sin^2(\omega t) = 1. \;✓$$
+
+**Step 3. Covariance.** Multiply out $\text{Cov}\big(A\cos(\omega t) + B\sin(\omega t),\; A\cos(\omega(t+k)) + B\sin(\omega(t+k))\big)$. The $A$-with-$B$ pairs vanish because $\text{Cov}(A, B) = 0$; $\text{Cov}(A, A) = \text{Cov}(B, B) = 1$:
+$$\gamma = \cos(\omega t)\cos(\omega(t+k)) + \sin(\omega t)\sin(\omega(t+k)).$$
+
+**Step 4. Simplify** with $\cos X\cos Y + \sin X\sin Y = \cos(X - Y)$, where $X - Y = -\omega k$:
+$$\gamma = \cos(-\omega k) = \cos(\omega k).$$
+Only $k$ appears. ✓
+
+**Answer:** **yes**, weakly stationary with $\mu = 0$, $\gamma_0 = 1$ and $\gamma_k = \cos(\omega k)$.
 :::
 :::
 
 :::q Q3 · $Y_t$ is a Gaussian, weakly stationary series. What more can you conclude?
 :::ans
-It is **strictly** stationary. Every joint distribution is multivariate normal, which is fixed by its means and covariances; these are $\mu$ and $\gamma_{|t_i - t_j|}$, which do not change under a time shift, so neither does the distribution.
+**Step 1.** Gaussian means every joint distribution of $(Y_{t_1}, \dots, Y_{t_n})$ is multivariate normal.
+
+**Step 2.** A multivariate normal distribution is completely fixed by its mean vector and covariance matrix.
+
+**Step 3.** Under weak stationarity the means are all $\mu$ and the covariances are $\gamma_{|t_i - t_j|}$, which depend only on the gaps. Shifting every time by $k$ keeps the gaps, so it keeps the means and covariances.
+
+**Step 4.** Same means and covariances means the same normal distribution.
+
+**Answer:** it is **strictly** stationary too.
 :::
 :::

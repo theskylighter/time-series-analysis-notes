@@ -272,6 +272,12 @@ details.ans[open] summary { color: var(--accent); border-color: color-mix(in srg
 /* ---------- maths (KaTeX) ---------- */
 .math.display { margin: 14px 0; overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
 .box .math.display { margin: 10px 0; }
+/* still wider than the column after shrinking: fade the right edge so it reads as scrollable */
+.math.display.math-scrolls {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+          mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  padding-right: 20px;
+}
 /* a long inline formula scrolls inside itself instead of widening the page */
 .math:not(.display) { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: bottom; }
 .math-error { color: var(--muted); font-family: var(--mono, monospace); }

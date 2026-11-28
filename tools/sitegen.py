@@ -3,6 +3,7 @@
 
   python tools/sitegen.py export           write web/src/data/lessons.json (run before the web app)
   python tools/sitegen.py check [FILTER]   run every code example and compare with its ```output block
+  python tools/sitegen.py lint [FILTER]    list Quick Check answers too thin to learn from (exit 1 if any)
 """
 from __future__ import annotations
 
@@ -12,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from sitegen import config, export, validator  # noqa: E402
+from sitegen import config, export, lint, validator  # noqa: E402
 
 
 def cmd_export(_args: argparse.Namespace) -> int:
@@ -26,6 +27,10 @@ def cmd_check(args: argparse.Namespace) -> int:
     return 1 if validator.check(args.filter) else 0
 
 
+def cmd_lint(args: argparse.Namespace) -> int:
+    return 1 if lint.lint(args.filter) else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -33,6 +38,9 @@ def main(argv: list[str] | None = None) -> int:
     p_check = sub.add_parser("check", help="run every code example (cpp needs g++, python needs python)")
     p_check.add_argument("filter", nargs="?", help="only lessons whose file name contains this text")
     p_check.set_defaults(func=cmd_check)
+    p_lint = sub.add_parser("lint", help="flag Quick Check answers without step-by-step working")
+    p_lint.add_argument("filter", nargs="?", help="only lessons whose file name contains this text")
+    p_lint.set_defaults(func=cmd_lint)
     args = parser.parse_args(argv)
     return args.func(args)
 

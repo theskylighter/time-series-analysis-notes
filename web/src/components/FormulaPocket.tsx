@@ -4,7 +4,7 @@ import { Lightbulb, Lock, Sigma, X } from "lucide-react";
 import { course, findLesson, lessonPath } from "../course";
 import { formulaById, formulas, usePocket } from "../formulas";
 import { useMediaQuery, useStoredBoolean } from "../hooks";
-import { renderMath } from "../math";
+import { fitDisplayMath, renderMath } from "../math";
 import { storageKey } from "../site";
 import type { Formula } from "../types";
 
@@ -62,13 +62,7 @@ export function FormulaPocket() {
   useEffect(() => {
     if (!open) return;
     renderMath(panelRef.current);
-    panelRef.current?.querySelectorAll<HTMLElement>(".pocket-card-body .math.display").forEach((el) => {
-      el.style.fontSize = "";
-      const inner = el.querySelector<HTMLElement>(".katex");
-      if (!inner) return;
-      const ratio = el.clientWidth / inner.scrollWidth;
-      if (ratio < 1) el.style.fontSize = `${Math.max(0.6, ratio * 0.97) * 0.9}em`;
-    });
+    fitDisplayMath(panelRef.current, ".pocket-card-body .math.display", 0.6, 0.9);
   }, [open, ids, showAll, hints, isPhone]);
 
   // Close on Escape, on navigation, and (on larger screens) on a click outside.

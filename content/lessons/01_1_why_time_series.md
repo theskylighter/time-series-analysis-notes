@@ -1,5 +1,7 @@
 **In a time series the order of the numbers carries information, because neighbouring values depend on each other.** Ordinary statistics assumes independent data; time series analysis is the study of that dependence, and the rest of this course is about describing it, modelling it and using it to forecast.
 
+*You need:* [Chapter 0](/00_1_expectation), especially [correlation](/00_3_covariance).
+
 ## The Problem: Two Lists of 100 Numbers
 
 Your professor opens the course with two lists, each of 100 numbers:
@@ -25,19 +27,52 @@ Think of the pages of a novel versus a bag of Scrabble tiles. Shake the bag and 
 
 ## Discover It with Small Numbers
 
-How do you *measure* "neighbours depend on each other"? Pair each value with the next one and see whether they move together. The number that does this is the **lag-1 sample autocorrelation**:
+How do you *measure* "neighbours depend on each other"? You already know the tool: the **correlation** from [lesson 0.3](/00_3_covariance). Pair each value with the **next** one, $(y_1, y_2), (y_2, y_3), \dots$, and ask whether the pairs move together. That correlation of a series with its own next value is the **lag-1 sample autocorrelation**:
 
 $$r_1 = \frac{\sum_{t=1}^{n-1}(y_t - \bar y)(y_{t+1} - \bar y)}{\sum_{t=1}^{n}(y_t - \bar y)^2}$$
 
-Take the slides' six closing prices $100, 102, 101, 105, 107, 106$.
+- The **numerator** is the covariance idea: multiply each deviation by the **next** deviation and add.
+- The **denominator** is the variance idea: the sum of squared deviations. It scales $r_1$ to lie between $-1$ and $1$.
 
-1. Mean: $\bar y = 621/6 = 103.5$.
-2. Deviations: $-3.5, -1.5, -2.5, 1.5, 3.5, 2.5$.
-3. Denominator (squares): $12.25 + 2.25 + 6.25 + 2.25 + 12.25 + 6.25 = 41.5$.
-4. Numerator (neighbour products): $5.25 + 3.75 - 3.75 + 5.25 + 8.75 = 19.25$.
-5. $r_1 = 19.25/41.5 = 0.46$. Positive: above-average days tend to follow above-average days.
+The picture first. The die rolls jump with no memory; the price stays close to where it was the day before:
 
-Now **shuffle** the same six numbers into $100, 105, 101, 107, 102, 106$. The mean (103.5) and the sum of squares (41.5) are unchanged. But the neighbour products become $-26.75$ in total, so $r_1 = -26.75/41.5 = -0.64$.
+<<SVG:die_vs_stock>>
+
+**Worked example.** Take the slides' six closing prices $100, 102, 101, 105, 107, 106$.
+
+*Step 1. Mean:* $\bar y = \dfrac{100 + 102 + 101 + 105 + 107 + 106}{6} = \dfrac{621}{6} = 103.5$.
+
+*Step 2. Deviations, squares and neighbour products:*
+
+| $t$ | $y_t$ | $y_t - 103.5$ | $(y_t - 103.5)^2$ | $(y_t - \bar y)(y_{t+1} - \bar y)$ |
+|---|---|---|---|---|
+| 1 | 100 | $-3.5$ | 12.25 | $(-3.5)(-1.5) = 5.25$ |
+| 2 | 102 | $-1.5$ | 2.25 | $(-1.5)(-2.5) = 3.75$ |
+| 3 | 101 | $-2.5$ | 6.25 | $(-2.5)(1.5) = -3.75$ |
+| 4 | 105 | $1.5$ | 2.25 | $(1.5)(3.5) = 5.25$ |
+| 5 | 107 | $3.5$ | 12.25 | $(3.5)(2.5) = 8.75$ |
+| 6 | 106 | $2.5$ | 6.25 | (no next value) |
+| **sum** | | | **41.5** | **19.25** |
+
+There are $n - 1 = 5$ neighbour products, because the last value has no next value.
+
+*Step 3. Divide:* $r_1 = \dfrac{19.25}{41.5} = 0.46$.
+
+Positive: four of the five neighbour products are positive, so above-average days tend to follow above-average days.
+
+**Now shuffle** the same six numbers into $100, 105, 101, 107, 102, 106$:
+
+| $t$ | $y_t$ | $y_t - 103.5$ | neighbour product |
+|---|---|---|---|
+| 1 | 100 | $-3.5$ | $(-3.5)(1.5) = -5.25$ |
+| 2 | 105 | $1.5$ | $(1.5)(-2.5) = -3.75$ |
+| 3 | 101 | $-2.5$ | $(-2.5)(3.5) = -8.75$ |
+| 4 | 107 | $3.5$ | $(3.5)(-1.5) = -5.25$ |
+| 5 | 102 | $-1.5$ | $(-1.5)(2.5) = -3.75$ |
+| 6 | 106 | $2.5$ | — |
+| **sum** | | | **$-26.75$** |
+
+The denominator is unchanged (same numbers, so the same squares: 41.5), but now $r_1 = \dfrac{-26.75}{41.5} = -0.64$. Every product is negative: the shuffled series zig-zags.
 
 | Version | Mean | $\sum (y-\bar y)^2$ | $r_1$ |
 |---|---|---|---|
@@ -130,18 +165,45 @@ A **time series** is a sequence of observations $X_t, X_{t+h}, X_{t+2h}, \dots$ 
 
 :::q Q1 · Compute $r_1$ for $y = 10, 12, 11, 14, 15$ (slide exercise).
 :::ans
-$\bar y = 12.4$. Deviations $-2.4, -0.4, -1.4, 1.6, 2.6$. Sum of squares $= 17.2$. Neighbour products: $0.96 + 0.56 - 2.24 + 4.16 = 3.44$. So $r_1 = 3.44/17.2 = 0.20$: weakly positive.
+**Step 1. Mean:** $\bar y = \dfrac{10 + 12 + 11 + 14 + 15}{5} = \dfrac{62}{5} = 12.4$.
+
+**Step 2. Table:**
+
+| $t$ | $y_t$ | $y_t - 12.4$ | square | product with next deviation |
+|---|---|---|---|---|
+| 1 | 10 | $-2.4$ | 5.76 | $(-2.4)(-0.4) = 0.96$ |
+| 2 | 12 | $-0.4$ | 0.16 | $(-0.4)(-1.4) = 0.56$ |
+| 3 | 11 | $-1.4$ | 1.96 | $(-1.4)(1.6) = -2.24$ |
+| 4 | 14 | $1.6$ | 2.56 | $(1.6)(2.6) = 4.16$ |
+| 5 | 15 | $2.6$ | 6.76 | — |
+| **sum** | | | **17.2** | **3.44** |
+
+**Step 3. Divide:** $r_1 = \dfrac{3.44}{17.2} = 0.20$.
+
+**Answer:** $\boxed{r_1 = 0.20}$, weakly positive.
 :::
 :::
 
 :::q Q2 · A meter records every 15 minutes. Find $h$ and $1/h$ in days.
 :::ans
-$h = 15$ minutes $= \frac{15}{1440} = \frac1{96}$ day, so $1/h = 96$ observations per day. Same unit first, then invert.
+**Step 1. Convert to the same unit.** One day has $24 \times 60 = 1440$ minutes.
+
+**Step 2. The gap:** $h = 15 \text{ minutes} = \dfrac{15}{1440} \text{ day} = \dfrac{1}{96} \text{ day}$.
+
+**Step 3. Invert:** $1/h = 96$ observations per day. (Check: 4 per hour × 24 hours = 96.)
+
+**Answer:** $\boxed{h = \tfrac{1}{96} \text{ day}, \; 1/h = 96 \text{ per day}}$.
 :::
 :::
 
 :::q Q3 · Classify: (a) monthly unemployment in 10 states over 5 years; (b) GDP growth of the G20 in 2023; (c) hourly electricity demand of one city.
 :::ans
-(a) **Panel**: many states, many months. (b) **Cross-sectional**: many countries, one year. (c) **Time series**: one city, many hours.
+Ask two questions for each: how many units, how many time points?
+
+| | Units | Time points | Type |
+|---|---|---|---|
+| (a) | 10 states | 60 months | **Panel** |
+| (b) | 20 countries | 1 year | **Cross-sectional** |
+| (c) | 1 city | many hours | **Time series** |
 :::
 :::

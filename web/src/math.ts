@@ -13,3 +13,21 @@ export function renderMath(root: ParentNode | null | undefined): void {
     }
   });
 }
+
+/**
+ * Shrink display formulas under root that are wider than their box, down to `min` of their size,
+ * so the whole formula (including the "why" notes beside each step) stays visible. A formula that
+ * is still too wide keeps scrolling sideways and gets the `math-scrolls` class (a fade edge).
+ * Hidden formulas (inside a closed answer) have no width yet and are skipped; call again on open.
+ */
+export function fitDisplayMath(root: ParentNode | null | undefined, selector = ".math.display", min = 0.8, base = 1): void {
+  root?.querySelectorAll<HTMLElement>(selector).forEach((el) => {
+    const inner = el.querySelector<HTMLElement>(".katex");
+    if (!inner || el.clientWidth === 0) return;
+    el.style.fontSize = base === 1 ? "" : `${base}em`;
+    el.classList.remove("math-scrolls");
+    const ratio = el.clientWidth / inner.scrollWidth;
+    if (ratio < 1) el.style.fontSize = `${Math.max(min, ratio * 0.97) * base}em`;
+    el.classList.toggle("math-scrolls", el.scrollWidth > el.clientWidth + 1);
+  });
+}

@@ -3,7 +3,7 @@ import "katex/dist/katex.min.css";
 import { Link, Navigate, useLocation, useNavigate, useOutletContext, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookMarked, Clock } from "lucide-react";
 import { collectFormula, usePocket } from "../formulas";
-import { renderMath } from "../math";
+import { fitDisplayMath, renderMath } from "../math";
 import { findLesson, HOME_SLUG, lessonOrder, lessonPath } from "../course";
 import type { LayoutContext } from "./Layout";
 import { NotFound } from "./NotFound";
@@ -38,7 +38,19 @@ export function LessonPage() {
   }, [hash, slug, key]);
 
   // Render TeX spans (written as $...$ and $$...$$ in the lessons) with KaTeX.
-  useEffect(() => renderMath(bodyRef.current), [slug, pathname]);
+  // Then shrink wide formulas to fit (again on resize, and when a hidden answer is opened).
+  useEffect(() => {
+    const root = bodyRef.current;
+    renderMath(root);
+    fitDisplayMath(root);
+    const refit = () => fitDisplayMath(root);
+    window.addEventListener("resize", refit);
+    root?.addEventListener("toggle", refit, true);
+    return () => {
+      window.removeEventListener("resize", refit);
+      root?.removeEventListener("toggle", refit, true);
+    };
+  }, [slug, pathname]);
 
   // Formula pocket: a formula box is collected once the reader has it on screen (most of it,
   // or half the screen's height for a tall box). Each box is labelled once it is collected.

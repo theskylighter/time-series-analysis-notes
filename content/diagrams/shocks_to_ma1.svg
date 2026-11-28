@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 400" width="100%" style="max-width:560px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif" role="img" aria-labelledby="t_building_y_t_e_t_0_8_e_t_1_from_shocks d_building_y_t_e_t_0_8_e_t_1_from_shocks">
+<title id="t_building_y_t_e_t_0_8_e_t_1_from_shocks">Building Y_t = e_t + 0.8 e_(t-1) from shocks</title>
+<desc id="d_building_y_t_e_t_0_8_e_t_1_from_shocks">Top: thirty white-noise shocks as bars. Bottom: the series Y_t = e_t + 0.8 e_(t-1). Because neighbouring values share one shock, Y is smoother than the shocks: a high value tends to be followed by another high value.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18181b"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="24.0" font-size="15" text-anchor="start" fill="#18181b" font-weight="700">The shocks e<tspan font-size="11" dy="4">t</tspan><tspan dy="-4">​</tspan> (white noise)</text>
+<line x1="52.0" y1="132.3" x2="428.0" y2="132.3" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="136.3" font-size="12" text-anchor="end" fill="#63636b">−2</text>
+<line x1="52.0" y1="93.0" x2="428.0" y2="93.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="97.0" font-size="12" text-anchor="end" fill="#63636b">0</text>
+<line x1="52.0" y1="53.7" x2="428.0" y2="53.7" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="57.7" font-size="12" text-anchor="end" fill="#63636b">2</text>
+<text x="60.7" y="163.0" font-size="12" text-anchor="middle" fill="#63636b">1</text>
+<text x="172.0" y="163.0" font-size="12" text-anchor="middle" fill="#63636b">10</text>
+<text x="295.7" y="163.0" font-size="12" text-anchor="middle" fill="#63636b">20</text>
+<text x="419.3" y="163.0" font-size="12" text-anchor="middle" fill="#63636b">30</text>
+<line x1="52.0" y1="93.0" x2="428.0" y2="93.0" stroke="#63636b" stroke-width="1.1" />
+<rect x="56.9" y="93.0" width="7.4" height="26.0" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="69.3" y="93.0" width="7.4" height="4.9" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="81.7" y="84.7" width="7.4" height="8.3" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="94.1" y="70.7" width="7.4" height="22.3" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="106.4" y="90.8" width="7.4" height="2.2" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="118.8" y="93.0" width="7.4" height="10.9" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="131.2" y="93.0" width="7.4" height="15.4" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="143.5" y="78.3" width="7.4" height="14.7" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="155.9" y="60.9" width="7.4" height="32.1" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="168.3" y="87.6" width="7.4" height="5.4" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="180.6" y="93.0" width="7.4" height="24.2" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="193.0" y="93.0" width="7.4" height="18.8" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="205.4" y="61.6" width="7.4" height="31.4" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="217.7" y="89.0" width="7.4" height="4.0" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="230.1" y="93.0" width="7.4" height="34.0" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="242.5" y="93.0" width="7.4" height="1.6" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="254.8" y="93.0" width="7.4" height="22.8" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="267.2" y="93.0" width="7.4" height="12.4" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="279.6" y="93.0" width="7.4" height="9.6" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="291.9" y="93.0" width="7.4" height="14.0" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="304.3" y="82.1" width="7.4" height="10.9" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="316.7" y="93.0" width="7.4" height="1.2" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="329.1" y="93.0" width="7.4" height="11.6" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="341.4" y="85.0" width="7.4" height="8.0" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="353.8" y="76.7" width="7.4" height="16.3" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="366.2" y="93.0" width="7.4" height="32.3" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="378.5" y="93.0" width="7.4" height="5.0" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="390.9" y="93.0" width="7.4" height="19.3" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="403.3" y="93.0" width="7.4" height="3.4" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="415.6" y="93.0" width="7.4" height="25.3" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<text x="16.0" y="200.0" font-size="15" text-anchor="start" fill="#18181b" font-weight="700">Y<tspan font-size="11" dy="4">t</tspan><tspan dy="-4">​</tspan> = e<tspan font-size="11" dy="4">t</tspan><tspan dy="-4">​</tspan> + 0.8e<tspan font-size="11" dy="4">t−1</tspan><tspan dy="-4">​</tspan></text>
+<line x1="52.0" y1="324.0" x2="428.0" y2="324.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="328.0" font-size="12" text-anchor="end" fill="#63636b">−3</text>
+<line x1="52.0" y1="274.0" x2="428.0" y2="274.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="278.0" font-size="12" text-anchor="end" fill="#63636b">0</text>
+<line x1="52.0" y1="224.0" x2="428.0" y2="224.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="228.0" font-size="12" text-anchor="end" fill="#63636b">3</text>
+<text x="60.7" y="349.0" font-size="12" text-anchor="middle" fill="#63636b">1</text>
+<text x="172.0" y="349.0" font-size="12" text-anchor="middle" fill="#63636b">10</text>
+<text x="295.7" y="349.0" font-size="12" text-anchor="middle" fill="#63636b">20</text>
+<text x="419.3" y="349.0" font-size="12" text-anchor="middle" fill="#63636b">30</text>
+<line x1="52.0" y1="274.0" x2="428.0" y2="274.0" stroke="#63636b" stroke-width="1.1" />
+<path d="M60.7,306.8 L73.0,295.8 L85.4,270.3 L97.8,249.5 L110.1,257.0 L122.5,281.7 L134.9,294.4 L147.2,272.0 L159.6,236.8 L172.0,247.7 L184.3,290.9 L196.7,306.4 L209.1,260.1 L221.4,249.3 L233.8,300.2 L246.2,298.5 L258.6,294.5 L270.9,300.0 L283.3,290.5 L295.7,292.4 L308.0,274.3 L320.4,267.7 L332.8,284.7 L345.1,275.0 L357.5,254.7 L369.9,290.3 L382.2,300.2 L394.6,293.8 L407.0,290.0 L419.3,297.8" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="60.7" cy="306.8" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="73.0" cy="295.8" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="85.4" cy="270.3" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="97.8" cy="249.5" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="110.1" cy="257.0" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="122.5" cy="281.7" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="134.9" cy="294.4" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="147.2" cy="272.0" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="159.6" cy="236.8" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="172.0" cy="247.7" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="184.3" cy="290.9" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="196.7" cy="306.4" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="209.1" cy="260.1" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="221.4" cy="249.3" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="233.8" cy="300.2" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="246.2" cy="298.5" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="258.6" cy="294.5" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="270.9" cy="300.0" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="283.3" cy="290.5" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="295.7" cy="292.4" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="308.0" cy="274.3" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="320.4" cy="267.7" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="332.8" cy="284.7" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="345.1" cy="275.0" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="357.5" cy="254.7" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="369.9" cy="290.3" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="382.2" cy="300.2" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="394.6" cy="293.8" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="407.0" cy="290.0" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<circle cx="419.3" cy="297.8" r="2.5" fill="#7c3aed" stroke="none" stroke-width="1.5"/>
+<text x="16.0" y="386.0" font-size="12" text-anchor="start" fill="#63636b">Y<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan> and Y<tspan font-size="10" dy="4">t+1</tspan><tspan dy="-4">​</tspan> both contain e<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan>, so neighbours move together.</text>
+</svg>
