@@ -1,5 +1,7 @@
 **To find the seasonal pattern, first estimate the trend with a moving average whose window is exactly one season long (so the season averages out), then compare each value with that trend. The ratios (or differences), averaged by season and rescaled, are the seasonal indices.** This is the classical "ratio-to-moving-average" method, and the professor's quarterly sales example is worked here step by step.
 
+*You need:* [3.1 Trend, Season, Cycle and Noise](/03_1_components) (additive versus multiplicative).
+
 ## The Problem: Season and Trend Hide Each Other
 
 Here are three years of quarterly sales (the slides' example):
@@ -50,15 +52,34 @@ The two end quarters are the **same** quarter of different years (for example Q1
 
 ### Step 1. Four-quarter moving averages
 
-$$\frac{30 + 45 + 60 + 35}{4} = 42.5, \qquad \frac{45 + 60 + 35 + 34}{4} = 43.5, \quad\dots$$
+Number the quarters $t = 1, \dots, 12$ (the data in time order: 30, 45, 60, 35, 34, 50, 66, 40, 38, 56, 72, 44). Slide a 4-quarter window one step at a time:
 
-All nine: $42.5,\ 43.5,\ 44.75,\ 46.25,\ 47.5,\ 48.5,\ 50,\ 51.5,\ 52.5$. They sit at times $2.5, 3.5, \dots, 10.5$, between quarters.
+| Window | Values | Sum | Average | Sits at |
+|---|---|---|---|---|
+| $t = 1$–$4$ | 30, 45, 60, 35 | 170 | 42.5 | 2.5 |
+| $t = 2$–$5$ | 45, 60, 35, 34 | 174 | 43.5 | 3.5 |
+| $t = 3$–$6$ | 60, 35, 34, 50 | 179 | 44.75 | 4.5 |
+| $t = 4$–$7$ | 35, 34, 50, 66 | 185 | 46.25 | 5.5 |
+| $t = 5$–$8$ | 34, 50, 66, 40 | 190 | 47.5 | 6.5 |
+| $t = 6$–$9$ | 50, 66, 40, 38 | 194 | 48.5 | 7.5 |
+| $t = 7$–$10$ | 66, 40, 38, 56 | 200 | 50 | 8.5 |
+| $t = 8$–$11$ | 40, 38, 56, 72 | 206 | 51.5 | 9.5 |
+| $t = 9$–$12$ | 38, 56, 72, 44 | 210 | 52.5 | 10.5 |
+
+A shortcut for the sums: each new window drops the oldest value and adds the next one. From 170: $170 - 30 + 34 = 174$, then $174 - 45 + 50 = 179$, and so on.
+
+Each average sits in the **middle** of its window. The middle of quarters 1 to 4 is 2.5, between quarters.
 
 ### Step 2. Centre them
 
 Average neighbouring pairs:
 
-$$T_3 = \frac{42.5 + 43.5}{2} = 43, \qquad T_4 = \frac{43.5 + 44.75}{2} = 44.125, \quad\dots$$
+Average neighbouring pairs. The average of the values at 2.5 and 3.5 sits at 3:
+
+| $t$ | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|
+| pair | 42.5, 43.5 | 43.5, 44.75 | 44.75, 46.25 | 46.25, 47.5 | 47.5, 48.5 | 48.5, 50 | 50, 51.5 | 51.5, 52.5 |
+| $T_t$ | 43 | 44.125 | 45.5 | 46.875 | 48 | 49.25 | 50.75 | 52 |
 
 You get trend values for $t = 3$ to $t = 10$ only. Two quarters are lost at each end, because the window needs two quarters on each side.
 
@@ -87,7 +108,7 @@ In the multiplicative model $Y = T \times S \times I$, dividing by the trend lea
 
 ### Step 5. Normalise so the indices average exactly 1
 
-Four quarterly indices should sum to 4 (average 1), but these sum to $4.0075$. Multiply each by $\frac{4}{4.0075} = 0.99813$:
+Four quarterly indices should sum to 4 (average 1), but these sum to $0.748 + 1.072 + 1.385 + 0.8025 = 4.0075$. Multiply each by $\frac{4}{4.0075} = 0.99813$, for example Q3: $1.385 \times 0.99813 = 1.382$:
 
 | | Q1 | Q2 | Q3 | Q4 | Sum |
 |---|---|---|---|---|---|
@@ -107,11 +128,13 @@ Divide each value by its quarter's index, $Y_t/S$:
 | Year 2 | 45.5 | 46.7 | 47.8 | 49.9 |
 | Year 3 | 50.9 | 52.3 | 52.1 | 54.9 |
 
-The zig-zag is gone. What remains is trend plus noise, growing steadily by roughly 1.3 per quarter. This is the "seasonally adjusted" series that newspapers report.
+For example Year 1 Q3: $60/1.382 = 43.4$. The zig-zag is gone. What remains is trend plus noise, growing steadily by roughly 1.3 per quarter:
+
+<<SVG:sales_trend_deseason>> This is the "seasonally adjusted" series that newspapers report.
 
 ### Step 7. Forecast (trend × season)
 
-Trend slope from the centred MA: $\frac{52 - 43}{7} = 1.286$ per quarter (from $t = 3$ to $t = 10$). For Q1 of year 4 ($t = 13$, three quarters after $t = 10$):
+Trend slope from the centred MA: it rises from 43 (at $t = 3$) to 52 (at $t = 10$), that is by 9 over 7 quarters, so $\frac{52 - 43}{10 - 3} = \frac{9}{7} = 1.286$ per quarter. For Q1 of year 4 ($t = 13$, three quarters after $t = 10$):
 
 $$\hat T_{13} = 52 + 3(1.286) = 55.86, \qquad \hat Y_{13} = \hat T_{13} \times S_1 = 55.86 \times 0.747 = 41.7.$$
 
@@ -170,18 +193,44 @@ The **ratio-to-moving-average method** estimates the trend by a centred moving a
 
 :::q Q1 · Raw quarterly ratio-to-MA averages are 0.90, 1.05, 1.20, 0.95. Normalise them.
 :::ans
-They sum to $4.10$, not 4. Multiply each by $\frac{4}{4.10} = 0.9756$: $0.878,\ 1.024,\ 1.171,\ 0.927$, which sum to 4.
+**Step 1. Sum:** $0.90 + 1.05 + 1.20 + 0.95 = 4.10$. Four quarterly indices should sum to 4.
+
+**Step 2. Scaling factor:** $\dfrac{4}{4.10} = 0.9756$.
+
+**Step 3. Multiply each:**
+
+| | Q1 | Q2 | Q3 | Q4 | Sum |
+|---|---|---|---|---|---|
+| raw | 0.90 | 1.05 | 1.20 | 0.95 | 4.10 |
+| × 0.9756 | 0.878 | 1.024 | 1.171 | 0.927 | 4.000 |
+
+**Answer:** $\boxed{0.878,\; 1.024,\; 1.171,\; 0.927}$.
 :::
 :::
 
 :::q Q2 · Quarterly data starts 20, 30, 40, 10, 24, 34. Find the first centred trend value and the first seasonal ratio.
 :::ans
-First two 4-quarter averages: $\frac{20+30+40+10}{4} = 25$ (at $t = 2.5$) and $\frac{30+40+10+24}{4} = 26$ (at $t = 3.5$). Centred: $T_3 = \frac{25+26}{2} = 25.5$. Ratio: $Y_3/T_3 = 40/25.5 = 1.569$, so this Q3 is about 57% above trend (one observation; you would average it with other Q3 ratios before normalising).
+**Step 1. First two 4-quarter averages:**
+$$\frac{20 + 30 + 40 + 10}{4} = \frac{100}{4} = 25 \;(\text{at } t = 2.5), \qquad \frac{30 + 40 + 10 + 24}{4} = \frac{104}{4} = 26 \;(\text{at } t = 3.5).$$
+
+**Step 2. Centre:** $T_3 = \dfrac{25 + 26}{2} = 25.5$, at $t = 3$.
+
+**Step 3. Ratio at $t = 3$** (the value there is 40):
+$$\frac{Y_3}{T_3} = \frac{40}{25.5} = 1.569.$$
+
+**Answer:** $\boxed{T_3 = 25.5,\; Y_3/T_3 = 1.569}$: this Q3 is about 57% above trend. It is one observation; you would average it with the other Q3 ratios before normalising.
 :::
 :::
 
 :::q Q3 · Why does a 2×4 moving average not distort the seasonal pattern, even though its weights are unequal?
 :::ans
-Its weights are $\frac18, \frac14, \frac14, \frac14, \frac18$ on five consecutive quarters. The two end quarters are the same season one year apart, so together they get $\frac18 + \frac18 = \frac14$. Every season therefore gets total weight exactly $\frac14$: the seasonal effects still cancel completely, and only the trend survives.
+**Step 1. Write it out.** Averaging the 4-term averages at $t - 0.5$ and $t + 0.5$:
+$$\frac12\Big[\frac{y_{t-2} + y_{t-1} + y_t + y_{t+1}}{4} + \frac{y_{t-1} + y_t + y_{t+1} + y_{t+2}}{4}\Big] = \frac18y_{t-2} + \frac14y_{t-1} + \frac14y_t + \frac14y_{t+1} + \frac18y_{t+2}.$$
+
+**Step 2. Which quarters are these?** Five consecutive quarters, so $y_{t-2}$ and $y_{t+2}$ are the **same** quarter, one year apart.
+
+**Step 3. Total weight per quarter:** that quarter gets $\frac18 + \frac18 = \frac14$; each of the other three gets $\frac14$.
+
+**Answer:** every season gets total weight exactly $\frac14$, so the seasonal effects still cancel completely and only the trend survives.
 :::
 :::

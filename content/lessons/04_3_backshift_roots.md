@@ -1,5 +1,7 @@
 **The backshift operator $B$ turns every ARMA equation into polynomials, and you can add, multiply and factor them as if $B$ were an ordinary number. A model is stationary when all roots of its AR polynomial lie outside the unit circle, and invertible when all roots of its MA polynomial do; the reason is simply that each factor $(1 - aB)$ behaves like an AR(1) with coefficient $a$.** A root exactly at 1 is a unit root, and you can spot it by plugging in $B = 1$.
 
+*You need:* [2.4 Unrolling and the Geometric Series](/02_4_unrolling), [4.1 MA Processes](/04_1_ma_processes) (invertibility) and [4.2 AR(1)](/04_2_ar1_random_walk). You will also solve quadratics: for $az^2 + bz + c = 0$, $z = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$.
+
 ## The Problem: Is This Model Stationary?
 
 Midsem Problem Sheet Q7 gives you
@@ -73,7 +75,19 @@ $$1 - \phi_1B - \phi_2B^2 = (1 - aB)(1 - bB).$$
 
 The model is then two AR(1) filters applied one after the other. Each one needs its coefficient inside the unit circle, $|a| < 1$ and $|b| < 1$, which means both roots $1/a$ and $1/b$ lie outside it. The same argument works for any order (and for complex $a$, $b$, where $|\cdot|$ is the modulus). **That's the whole reason. No mystery.**
 
-**Worked example** (slide): $Y_t = 0.5Y_{t-1} + 0.3Y_{t-2} + e_t$. Solve $1 - 0.5z - 0.3z^2 = 0$: roots $z = 1.174$ and $z = -2.840$. Both have $|z| > 1$, so the model is stationary. Their reciprocals, $a = 0.852$ and $b = -0.352$, are the two "AR(1) coefficients" hidden inside: $1 - 0.5B - 0.3B^2 = (1 - 0.852B)(1 + 0.352B)$.
+**Worked example** (slide): $Y_t = 0.5Y_{t-1} + 0.3Y_{t-2} + e_t$.
+
+*Step 1. Write the AR polynomial.* Move the AR terms left: $(1 - 0.5B - 0.3B^2)Y_t = e_t$. Replace $B$ by $z$: $\phi(z) = 1 - 0.5z - 0.3z^2$.
+
+*Step 2. Solve $\phi(z) = 0$.* Multiply by $-1$ and order the terms: $0.3z^2 + 0.5z - 1 = 0$, so $a = 0.3$, $b = 0.5$, $c = -1$:
+
+$$z = \frac{-0.5 \pm \sqrt{0.5^2 - 4(0.3)(-1)}}{2(0.3)} = \frac{-0.5 \pm \sqrt{0.25 + 1.2}}{0.6} = \frac{-0.5 \pm 1.204}{0.6}.$$
+
+So $z = \dfrac{0.704}{0.6} = 1.174$ and $z = \dfrac{-1.704}{0.6} = -2.840$.
+
+*Step 3. Compare with 1.* $|1.174| > 1$ and $|-2.840| > 1$: both roots lie outside the unit circle, so the model is **stationary**.
+
+*Step 4. The hidden AR(1) pieces.* The reciprocals of the roots, $a = 1/1.174 = 0.852$ and $b = 1/(-2.840) = -0.352$, are the two "AR(1) coefficients" inside: $1 - 0.5B - 0.3B^2 = (1 - 0.852B)(1 + 0.352B)$. Check by multiplying out: $1 + 0.352B - 0.852B - 0.852 \times 0.352B^2 = 1 - 0.5B - 0.3B^2$. ✓
 
 Here are the roots of this example (B) and four other models, plotted against the unit circle.
 
@@ -91,8 +105,10 @@ $$\phi(1) = 1 - \phi_1 - \dots - \phi_p = 0 \;\Longleftrightarrow\; \text{unit r
 *Derive it:* treat $B$ as a number and plug in $B = 1$. If the AR polynomial vanishes, $(1 - B)$ is a factor.
 :::
 
-- $1 - 1.9B + 0.9B^2$: $1 - 1.9 + 0.9 = 0$, so it factors as $(1 - B)(1 - 0.9B)$. Roots $1$ and $1.11$. Differencing once leaves a stationary AR(1) in $\nabla Y_t$.
-- $Y_t = 1.5Y_{t-1} - 0.5Y_{t-2} + e_t$ (Madras School of Economics 2026): $1 - 1.5 + 0.5 = 0$, so $1 - 1.5B + 0.5B^2 = (1 - B)(1 - 0.5B)$: **ARIMA(1,1,0)**.
+- $1 - 1.9B + 0.9B^2$: $1 - 1.9 + 0.9 = 0$, so $(1 - B)$ is a factor. The other factor is $(1 - 0.9B)$; check: $(1 - B)(1 - 0.9B) = 1 - 0.9B - B + 0.9B^2 = 1 - 1.9B + 0.9B^2$. ✓ Roots $1$ and $1/0.9 = 1.11$. Differencing once leaves a stationary AR(1) in $\nabla Y_t$:
+
+<<SVG:unit_root_path>>
+- $Y_t = 1.5Y_{t-1} - 0.5Y_{t-2} + e_t$ (Madras School of Economics 2026): the polynomial is $1 - 1.5B + 0.5B^2$, and $1 - 1.5 + 0.5 = 0$, so $(1 - B)$ is a factor. Check: $(1 - B)(1 - 0.5B) = 1 - 0.5B - B + 0.5B^2 = 1 - 1.5B + 0.5B^2$. ✓ One unit root ($d = 1$) and one stationary AR factor ($p = 1$): **ARIMA(1,1,0)**.
 
 **Counting the ARIMA order:** remove every $(1 - B)$ factor first. The number removed is $d$; the AR factors left give $p$; the MA polynomial gives $q$. In Q7, $(1 - 0.2B)(1 - B)X_t = (1 - 0.5B)Z_t$ has $p = 1$, $d = 1$, $q = 1$: **ARIMA(1,1,1)**, not ARIMA(2,1,0) or ARIMA(2,0,1).
 
@@ -138,7 +154,7 @@ $$\phi_1^2 + 4\phi_2 < 0.$$
 *Derive it:* the discriminant of $m^2 - \phi_1m - \phi_2 = 0$ is negative.
 :::
 
-That needs $\phi_2 < 0$, and it is the lower part of the triangle, below the curve $\phi_2 = -\phi_1^2/4$. Complex roots come as a conjugate pair with the same modulus. Since the product of the two roots is $-1/\phi_2$, that modulus is
+That needs $\phi_2 < 0$, and it is the lower part of the triangle, below the curve $\phi_2 = -\phi_1^2/4$. Complex roots come as a conjugate pair $z$ and $\bar z$ with the same modulus, and $z\bar z = |z|^2$. For a quadratic $az^2 + bz + c$ the product of the roots is $c/a$; here $\phi(z) = -\phi_2z^2 - \phi_1z + 1$, so the product is $\dfrac{1}{-\phi_2}$. Then $|z|^2 = \dfrac{1}{-\phi_2}$ and the modulus is
 
 $$|z| = \frac{1}{\sqrt{-\phi_2}}.$$
 
@@ -154,7 +170,7 @@ The derivation of $\cos\omega$ is in [AR(2) and the Yule–Walker Equations](/04
 
 | $(\phi_1, \phi_2)$ | $\phi_1^2 + 4\phi_2$ | modulus $1/\sqrt{-\phi_2}$ | $\cos\omega$ | $\omega$ (rad) | period $P$ |
 |---|---|---|---|---|---|
-| (1.2, −0.5) | −0.56 | 1.414 | 0.849 | 0.558 | 11.3 |
+| (1.2, −0.5) | $1.44 - 2 = -0.56$ | $1/\sqrt{0.5} = 1.414$ | $\frac{1.2}{2(0.707)} = 0.849$ | 0.558 | $\frac{6.283}{0.558} = 11.3$ |
 | (1.2, −0.7) | −1.36 | 1.195 | 0.717 | 0.771 | 8.15 |
 | (1.2, −0.85), midsem Q10(c) | −1.96 | 1.085 | 0.651 | 0.862 | 7.29 |
 
@@ -178,7 +194,7 @@ Two free facts:
 - An MA($q$) is **always stationary** (its AR polynomial is just 1, with no roots).
 - An AR($p$) is **always invertible** (its MA polynomial is just 1).
 
-**Midsem Q6.** $X_t = Z_t - 1.3Z_{t-1} + 0.4Z_{t-2} = (1 - 1.3B + 0.4B^2)Z_t$. It is an MA(2), so it is stationary automatically. For invertibility, factor: $1 - 1.3z + 0.4z^2 = (1 - 0.5z)(1 - 0.8z)$, roots $z = 2$ and $z = 1.25$, both outside the unit circle: **invertible**. (Older notes called this a "stationarity" check; it is the MA polynomial, so it is invertibility.)
+**Midsem Q6.** $X_t = Z_t - 1.3Z_{t-1} + 0.4Z_{t-2} = (1 - 1.3B + 0.4B^2)Z_t$. It is an MA(2), so it is stationary automatically. For invertibility, factor the MA polynomial: $1 - 1.3z + 0.4z^2 = (1 - 0.5z)(1 - 0.8z)$. Check: $1 - 0.8z - 0.5z + 0.4z^2 = 1 - 1.3z + 0.4z^2$. ✓ Each factor is zero when $z = 1/0.5 = 2$ or $z = 1/0.8 = 1.25$; both are outside the unit circle: **invertible**. (Older notes called this a "stationarity" check; it is the MA polynomial, so it is invertibility.)
 
 ## The Proof Is What You Just Did
 
@@ -222,19 +238,52 @@ The **backshift operator** is defined by $B^kY_t = Y_{t-k}$. An ARMA($p, q$) mod
 
 :::q Q1 · Is the AR(2) with $\phi = (0.6, 0.5)$ stationary? And with $\phi = (0.4, -0.3)$? Real or complex roots for the second?
 :::ans
-$(0.6, 0.5)$: $\phi_1 + \phi_2 = 1.1 > 1$, so **not stationary** (roots $0.936$ and $-2.136$; one is inside the unit circle).
-$(0.4, -0.3)$: $0.1 < 1$, $\phi_2 - \phi_1 = -0.7 < 1$, $|\phi_2| = 0.3 < 1$: **stationary**. $\phi_1^2 + 4\phi_2 = 0.16 - 1.2 = -1.04 < 0$, so the roots are **complex** (modulus $1/\sqrt{0.3} = 1.83$) and the ACF is a damped wave.
+**Model 1, $\phi = (0.6, 0.5)$. Step 1. Triangle test:**
+- $\phi_1 + \phi_2 = 0.6 + 0.5 = 1.1$. Must be $< 1$: **fails**.
+
+So it is **not stationary**. Check with the roots: $1 - 0.6z - 0.5z^2 = 0$, that is $0.5z^2 + 0.6z - 1 = 0$, so $z = \dfrac{-0.6 \pm \sqrt{0.36 + 2}}{1} = -0.6 \pm 1.536$, giving $0.936$ and $-2.136$. The root $0.936$ is **inside** the unit circle.
+
+**Model 2, $\phi = (0.4, -0.3)$. Step 1. Triangle test:**
+- $\phi_1 + \phi_2 = 0.1 < 1$ ✓
+- $\phi_2 - \phi_1 = -0.3 - 0.4 = -0.7 < 1$ ✓
+- $|\phi_2| = 0.3 < 1$ ✓
+
+All three hold: **stationary**.
+
+**Step 2. Real or complex?** $\phi_1^2 + 4\phi_2 = 0.16 - 1.2 = -1.04 < 0$: **complex** roots.
+
+**Step 3. Modulus:** $1/\sqrt{-\phi_2} = 1/\sqrt{0.3} = 1.83 > 1$, consistent with stationarity.
+
+**Answer:** $(0.6, 0.5)$ is **not stationary**; $(0.4, -0.3)$ is **stationary with complex roots**, so its ACF is a damped wave.
 :::
 :::
 
 :::q Q2 · (STAT 520) Classify $(1 + 0.6B)(1 - B)Y_t = (1 - B + 0.25B^2)e_t$. Stationary? Invertible?
 :::ans
-AR side: one $(1 - B)$ factor, so $d = 1$; the factor $(1 + 0.6B)$ gives $p = 1$ (root $-1.67$, outside). MA side: $1 - B + 0.25B^2 = (1 - 0.5B)^2$, so $q = 2$, with a double root at $z = 2$. **ARIMA(1,1,2)**. Not stationary (unit root). Invertible (MA roots $2 > 1$).
+**Step 1. Unit roots.** The AR side contains one factor $(1 - B)$, so $d = 1$.
+
+**Step 2. Remaining AR part.** $(1 + 0.6B)$ is one factor, so $p = 1$. Its root solves $1 + 0.6z = 0$: $z = -1/0.6 = -1.67$, outside the unit circle.
+
+**Step 3. MA part.** $1 - B + 0.25B^2$ has degree 2, so $q = 2$. Factor it: $(1 - 0.5B)^2 = 1 - B + 0.25B^2$ ✓. Double root at $z = 1/0.5 = 2$, outside the unit circle.
+
+**Step 4. Conclusions.**
+- **ARIMA(1,1,2)**.
+- **Not stationary**: there is a unit root.
+- **Invertible**: the MA roots ($z = 2$) lie outside the unit circle.
 :::
 :::
 
 :::q Q3 · Midsem Q8(c). Write $X_t = 0.5X_{t-1} + Z_t - 1.3Z_{t-1} + 0.4Z_{t-2}$ in $B$ notation. Stationary? Invertible?
 :::ans
-$(1 - 0.5B)X_t = (1 - 1.3B + 0.4B^2)Z_t$: an ARMA(1,2). AR root $z = 2 > 1$: **stationary**. MA polynomial $(1 - 0.5z)(1 - 0.8z)$, roots $2$ and $1.25$, both $> 1$: **invertible**.
+**Step 1. Move AR terms left:** $X_t - 0.5X_{t-1} = Z_t - 1.3Z_{t-1} + 0.4Z_{t-2}$.
+
+**Step 2. B notation:**
+$$(1 - 0.5B)X_t = (1 - 1.3B + 0.4B^2)Z_t \qquad \text{(ARMA(1,2))}.$$
+
+**Step 3. Stationarity (AR polynomial).** $1 - 0.5z = 0$ gives $z = 2$. $|2| > 1$: **stationary**.
+
+**Step 4. Invertibility (MA polynomial).** $1 - 1.3z + 0.4z^2 = (1 - 0.5z)(1 - 0.8z)$, roots $z = 2$ and $z = 1.25$, both $> 1$: **invertible**.
+
+**Answer:** ARMA(1,2), **stationary and invertible**.
 :::
 :::

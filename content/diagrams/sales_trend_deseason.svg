@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 318" width="100%" style="max-width:560px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif" role="img" aria-labelledby="t_quarterly_sales_the_centred_moving_average_and_the_deseasonalised_series d_quarterly_sales_the_centred_moving_average_and_the_deseasonalised_series">
+<title id="t_quarterly_sales_the_centred_moving_average_and_the_deseasonalised_series">Quarterly sales, the centred moving average and the deseasonalised series</title>
+<desc id="d_quarterly_sales_the_centred_moving_average_and_the_deseasonalised_series">The slides&#x27; 12 quarters of sales zig-zag between about 30 and 72. The centred 4-quarter moving average (trend, quarters 3 to 10) rises smoothly from 43 to 52. Dividing each value by its seasonal index gives the deseasonalised series, which follows the trend without the zig-zag.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18181b"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="22.0" font-size="15" text-anchor="start" fill="#18181b" font-weight="700">Slide sales data: three views</text>
+<line x1="52.0" y1="220.0" x2="428.0" y2="220.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="224.0" font-size="12" text-anchor="end" fill="#63636b">30</text>
+<line x1="52.0" y1="180.0" x2="428.0" y2="180.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="184.0" font-size="12" text-anchor="end" fill="#63636b">40</text>
+<line x1="52.0" y1="140.0" x2="428.0" y2="140.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="144.0" font-size="12" text-anchor="end" fill="#63636b">50</text>
+<line x1="52.0" y1="100.0" x2="428.0" y2="100.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="104.0" font-size="12" text-anchor="end" fill="#63636b">60</text>
+<line x1="52.0" y1="60.0" x2="428.0" y2="60.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="64.0" font-size="12" text-anchor="end" fill="#63636b">70</text>
+<text x="67.7" y="255.0" font-size="12" text-anchor="middle" fill="#63636b">1</text>
+<text x="99.0" y="255.0" font-size="12" text-anchor="middle" fill="#63636b">2</text>
+<text x="130.3" y="255.0" font-size="12" text-anchor="middle" fill="#63636b">3</text>
+<text x="161.7" y="255.0" font-size="12" text-anchor="middle" fill="#63636b">4</text>
+<text x="193.0" y="255.0" font-size="12" text-anchor="middle" fill="#63636b">5</text>
+<text x="224.3" y="255.0" font-size="12" text-anchor="middle" fill="#63636b">6</text>
+<text x="255.7" y="255.0" font-size="12" text-anchor="middle" fill="#63636b">7</text>
+<text x="287.0" y="255.0" font-size="12" text-anchor="middle" fill="#63636b">8</text>
+<text x="318.3" y="255.0" font-size="12" text-anchor="middle" fill="#63636b">9</text>
+<text x="349.7" y="255.0" font-size="12" text-anchor="middle" fill="#63636b">10</text>
+<text x="381.0" y="255.0" font-size="12" text-anchor="middle" fill="#63636b">11</text>
+<text x="412.3" y="255.0" font-size="12" text-anchor="middle" fill="#63636b">12</text>
+<path d="M67.7,220.0 L99.0,160.0 L130.3,100.0 L161.7,200.0 L193.0,204.0 L224.3,140.0 L255.7,76.0 L287.0,180.0 L318.3,188.0 L349.7,116.0 L381.0,52.0 L412.3,164.0" fill="none" stroke="#63636b" stroke-width="1.3" stroke-linejoin="round"/>
+<circle cx="67.7" cy="220.0" r="3" fill="#63636b" stroke="none" stroke-width="1.5"/>
+<circle cx="99.0" cy="160.0" r="3" fill="#63636b" stroke="none" stroke-width="1.5"/>
+<circle cx="130.3" cy="100.0" r="3" fill="#63636b" stroke="none" stroke-width="1.5"/>
+<circle cx="161.7" cy="200.0" r="3" fill="#63636b" stroke="none" stroke-width="1.5"/>
+<circle cx="193.0" cy="204.0" r="3" fill="#63636b" stroke="none" stroke-width="1.5"/>
+<circle cx="224.3" cy="140.0" r="3" fill="#63636b" stroke="none" stroke-width="1.5"/>
+<circle cx="255.7" cy="76.0" r="3" fill="#63636b" stroke="none" stroke-width="1.5"/>
+<circle cx="287.0" cy="180.0" r="3" fill="#63636b" stroke="none" stroke-width="1.5"/>
+<circle cx="318.3" cy="188.0" r="3" fill="#63636b" stroke="none" stroke-width="1.5"/>
+<circle cx="349.7" cy="116.0" r="3" fill="#63636b" stroke="none" stroke-width="1.5"/>
+<circle cx="381.0" cy="52.0" r="3" fill="#63636b" stroke="none" stroke-width="1.5"/>
+<circle cx="412.3" cy="164.0" r="3" fill="#63636b" stroke="none" stroke-width="1.5"/>
+<path d="M67.7,179.4 L99.0,171.8 L130.3,166.3 L161.7,165.2 L193.0,157.9 L224.3,153.1 L255.7,149.0 L287.0,140.2 L318.3,136.5 L349.7,130.7 L381.0,131.6 L412.3,120.3" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="67.7" cy="179.4" r="2.5" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<circle cx="99.0" cy="171.8" r="2.5" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<circle cx="130.3" cy="166.3" r="2.5" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<circle cx="161.7" cy="165.2" r="2.5" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<circle cx="193.0" cy="157.9" r="2.5" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<circle cx="224.3" cy="153.1" r="2.5" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<circle cx="255.7" cy="149.0" r="2.5" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<circle cx="287.0" cy="140.2" r="2.5" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<circle cx="318.3" cy="136.5" r="2.5" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<circle cx="349.7" cy="130.7" r="2.5" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<circle cx="381.0" cy="131.6" r="2.5" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<circle cx="412.3" cy="120.3" r="2.5" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<path d="M130.3,168.0 L161.7,163.5 L193.0,158.0 L224.3,152.5 L255.7,148.0 L287.0,143.0 L318.3,137.0 L349.7,132.0" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="16.0" y="284.0" font-size="12" text-anchor="start" fill="#63636b">Grey: data. Blue: centred MA trend (quarters 3 to 10 only).</text>
+<text x="16.0" y="302.0" font-size="12" text-anchor="start" fill="#63636b">Orange: data ÷ seasonal index. Horizontal: quarter number.</text>
+</svg>

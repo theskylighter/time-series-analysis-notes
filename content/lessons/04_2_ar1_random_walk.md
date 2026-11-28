@@ -1,5 +1,7 @@
 **An AR(1) remembers a fixed fraction $\phi$ of yesterday's deviation from its mean. If $|\phi| < 1$ that memory fades and the series is stationary; if $\phi = 1$ nothing is ever forgotten, and you get a random walk.** This lesson derives the mean, variance and ACF of AR(1), and shows exactly where the random walk breaks.
 
+*You need:* [2.1 The Future-News Rule](/02_1_white_noise), [2.3 Multiply and Take Expectations](/02_3_multiply_and_expect), [2.4 Unrolling](/02_4_unrolling) and [2.5 Three Shortcuts](/02_5_mean_variance_tricks). This lesson puts them together.
+
 ## The Problem: Memory That Never Ends
 
 An MA(1) only remembers one old shock, so [shock bookkeeping](/02_2_shock_bookkeeping) handles it in two lines. Now take
@@ -33,11 +35,31 @@ A cup of tea cooling in a room. Every minute it loses a fixed fraction of its *e
 A common but misleading reading is "$\phi = 0.9$ means today is 90% of yesterday". It is 90% of yesterday's **deviation from the mean**. With a mean of 10 and yesterday at 12, the best guess for today is $10 + 0.9 \times 2 = 11.8$, not $0.9 \times 12$.
 :::
 
+## Discover It: An AR(1) Path by Hand
+
+Take $\phi = 0.5$, $c = 0$, $Y_0 = 0$ and the same shocks as the MA(1) example in [lesson 4.1](/04_1_ma_processes). Each day: half of yesterday's value, plus today's shock.
+
+| $t$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| $e_t$ | 0.5 | −1.2 | 0.8 | 1.5 | −0.7 | 0.3 | −0.4 | 1.1 |
+| $0.5Y_{t-1}$ | 0 | 0.25 | −0.475 | 0.163 | 0.831 | 0.066 | 0.183 | −0.109 |
+| $Y_t$ | 0.5 | −0.95 | 0.325 | 1.663 | 0.131 | 0.366 | −0.217 | 0.991 |
+
+For example $Y_4 = 0.5 \times 0.325 + 1.5 = 0.1625 + 1.5 = 1.663$, and then $Y_5 = 0.5 \times 1.663 - 0.7 = 0.831 - 0.7 = 0.131$.
+
+Compare with the MA(1) table: there $e_4 = 1.5$ affected $Y_4$ and $Y_5$ and then vanished. Here it keeps echoing: $1.5$ in $Y_4$, $0.75$ of it in $Y_5$, $0.375$ in $Y_6$, $0.1875$ in $Y_7$, halving each day but never exactly zero. That is why the AR(1) ACF never cuts off.
+
+Here is what longer paths look like for three values of $\phi$, with the exact ACF of each:
+
+<<SVG:ar1_paths_acf>>
+
 ## How It Works: Four Results, Four Moves
 
 ### 1. The mean (take expectations)
 
 If the series is stationary, $E(Y_t) = E(Y_{t-1}) = \mu$. Take expectations of the whole equation:
+
+$$\begin{aligned} E(Y_t) &= c + \phi\,E(Y_{t-1}) + E(e_t) && \text{expectation of each term} \\ \mu &= c + \phi\mu + 0 && \text{stationarity; } E(e_t) = 0 \\ \mu - \phi\mu &= c \;\Rightarrow\; \mu(1 - \phi) = c && \text{collect } \mu \end{aligned}$$
 
 :::formula ar1-mean | Mean of AR(1)
 $$\mu = c + \phi\mu + 0 \quad\Rightarrow\quad \mu = \frac{c}{1-\phi}.$$
@@ -45,13 +67,15 @@ $$\mu = c + \phi\mu + 0 \quad\Rightarrow\quad \mu = \frac{c}{1-\phi}.$$
 *Derive it:* take $E$ of both sides; stationarity makes $E(Y_t) = E(Y_{t-1}) = \mu$.
 :::
 
-With $Y_t = 3 + 0.7Y_{t-1} + e_t$: $\mu = 3/0.3 = 10$. The constant 3 is not the mean; the feedback multiplies it up.
+With $Y_t = 3 + 0.7Y_{t-1} + e_t$: $\mu = 3/(1 - 0.7) = 3/0.3 = 10$. The constant 3 is not the mean; the feedback multiplies it up.
 
 ### 2. Unroll it: AR(1) is secretly MA(∞)
 
 Substitute the equation into itself (take $c = 0$ to keep it clean):
 
-$$Y_t = e_t + \phi Y_{t-1} = e_t + \phi(e_{t-1} + \phi Y_{t-2}) = e_t + \phi e_{t-1} + \phi^2 Y_{t-2} = \cdots$$
+$$\begin{aligned} Y_t &= e_t + \phi Y_{t-1} \\ &= e_t + \phi(e_{t-1} + \phi Y_{t-2}) = e_t + \phi e_{t-1} + \phi^2 Y_{t-2} && \text{replace } Y_{t-1} \\ &= e_t + \phi e_{t-1} + \phi^2(e_{t-2} + \phi Y_{t-3}) = e_t + \phi e_{t-1} + \phi^2 e_{t-2} + \phi^3 Y_{t-3} && \text{replace } Y_{t-2} \end{aligned}$$
+
+Keep going and the pattern continues:
 
 $$Y_t = e_t + \phi e_{t-1} + \phi^2 e_{t-2} + \phi^3 e_{t-3} + \cdots$$
 
@@ -69,19 +93,25 @@ $$\gamma_0 = \sigma^2(1 + \phi^2 + \phi^4 + \cdots) = \frac{\sigma^2}{1-\phi^2}.
 
 **Using stationarity directly.** $Y_{t-1}$ only contains past shocks, so it is uncorrelated with today's shock $e_t$. Then
 
-$$\text{Var}(Y_t) = \phi^2\,\text{Var}(Y_{t-1}) + \sigma^2,$$
+$$\begin{aligned} \text{Var}(Y_t) &= \text{Var}(\phi Y_{t-1}) + \text{Var}(e_t) + 2\,\text{Cov}(\phi Y_{t-1}, e_t) && \text{variance of a sum} \\ &= \phi^2\,\text{Var}(Y_{t-1}) + \sigma^2 + 2\phi \times 0 && \text{future-news rule} \end{aligned}$$
 
 and stationarity says $\text{Var}(Y_t) = \text{Var}(Y_{t-1}) = \gamma_0$, so $\gamma_0 = \phi^2\gamma_0 + \sigma^2$, which gives the same answer.
 
-With $\phi = 0.6$, $\sigma^2 = 1$: $\gamma_0 = 1/0.64 = 1.5625$. As $\phi \to 1$ the variance blows up: the series wanders further and further.
+Solving: $\gamma_0 - \phi^2\gamma_0 = \sigma^2$, so $\gamma_0(1 - \phi^2) = \sigma^2$ and $\gamma_0 = \sigma^2/(1 - \phi^2)$.
+
+With $\phi = 0.6$, $\sigma^2 = 1$: $\gamma_0 = 1/(1 - 0.36) = 1/0.64 = 1.5625$. As $\phi \to 1$ the variance blows up: the series wanders further and further.
 
 ### 4. The ACF (multiply and take expectations)
 
 Multiply $Y_t = \phi Y_{t-1} + e_t$ by $Y_{t-k}$ (with $k \ge 1$) and take expectations:
 
-$$\gamma_k = \phi\,\gamma_{k-1} + E(e_t Y_{t-k}) = \phi\,\gamma_{k-1}.$$
+$$\begin{aligned} E(Y_tY_{t-k}) &= \phi\,E(Y_{t-1}Y_{t-k}) + E(e_t Y_{t-k}) \\ \gamma_k &= \phi\,\gamma_{k-1} + 0 \end{aligned}$$
 
-The last term is zero because $Y_{t-k}$ is built from shocks before time $t$. Repeating, $\gamma_k = \phi^k\gamma_0$, so
+$E(Y_{t-1}Y_{t-k})$ is $\gamma_{k-1}$ because the two times are $k - 1$ apart. The last term is zero because $Y_{t-k}$ is built from shocks before time $t$ (future-news rule). Now apply the recursion repeatedly:
+
+$$\gamma_1 = \phi\gamma_0, \qquad \gamma_2 = \phi\gamma_1 = \phi^2\gamma_0, \qquad \gamma_3 = \phi\gamma_2 = \phi^3\gamma_0, \qquad \dots, \qquad \gamma_k = \phi^k\gamma_0.$$
+
+Divide by $\gamma_0$:
 
 :::formula ar1-acf | ACF of AR(1)
 $$\rho_k = \phi^k.$$
@@ -116,9 +146,9 @@ $$\text{Corr}(Y_t, Y_{t+k}) = \frac{t\sigma^2}{\sqrt{t\sigma^2\,(t+k)\sigma^2}} 
 *Derive it:* $Y_t$ is a sum of $t$ shocks, so $\text{Var}(Y_t) = t\sigma^2$, and $Y_t$, $Y_{t+k}$ share exactly $t$ of them.
 :::
 
-For $t = 100$, $k = 10$: $\sqrt{100/110} = 0.95$. Values far apart are still almost perfectly correlated. **A sample ACF that dies extremely slowly is the fingerprint of a random walk.**
+(The derivation, step by step, is in [lesson 1.2](/01_2_four_functions).) For $t = 100$, $k = 10$: $\sqrt{100/110} = \sqrt{0.909} = 0.95$. Values far apart are still almost perfectly correlated. **A sample ACF that dies extremely slowly is the fingerprint of a random walk.**
 
-- **The fix:** difference it. $\nabla Y_t = Y_t - Y_{t-1} = e_t$, which is white noise.
+- **The fix:** difference it. $\nabla Y_t = Y_t - Y_{t-1} = (Y_{t-1} + e_t) - Y_{t-1} = e_t$, which is white noise.
 - **Best forecast:** today's value. Future steps average zero, so there is no pull back toward anything.
 
 :::key
@@ -149,18 +179,44 @@ An **AR(1) process** is $Y_t = c + \phi Y_{t-1} + e_t$ with $e_t \sim WN(0,\sigm
 
 :::q Q1 · $Y_t = 4 + 0.6Y_{t-1} + e_t$, $e_t \sim WN(0, 9)$. Find the mean, variance and $\rho_2$.
 :::ans
-$\mu = 4/0.4 = 10$. $\gamma_0 = 9/(1-0.36) = 9/0.64 = 14.0625$. $\rho_2 = 0.6^2 = 0.36$.
+**Given:** $c = 4$, $\phi = 0.6$ ($|\phi| < 1$, so stationary), $\sigma^2 = 9$.
+
+**Step 1. Mean.** Take $E$ of both sides, with $E(Y_t) = E(Y_{t-1}) = \mu$:
+$$\mu = 4 + 0.6\mu \;\Rightarrow\; 0.4\mu = 4 \;\Rightarrow\; \mu = 10.$$
+
+**Step 2. Variance.** The constant drops out and $\text{Cov}(Y_{t-1}, e_t) = 0$ (future news):
+$$\gamma_0 = 0.6^2\gamma_0 + 9 \;\Rightarrow\; (1 - 0.36)\gamma_0 = 9 \;\Rightarrow\; \gamma_0 = \frac{9}{0.64} = 14.0625.$$
+
+**Step 3. ACF.** Multiply-and-expect gives $\rho_k = \phi\rho_{k-1}$, so $\rho_1 = 0.6$ and $\rho_2 = 0.6 \times 0.6 = 0.36$.
+
+**Answer:** $\boxed{\mu = 10,\; \gamma_0 = 14.0625,\; \rho_2 = 0.36}$.
 :::
 :::
 
 :::q Q2 · An AR(1) has $\rho_1 = -0.8$. Describe its ACF.
 :::ans
-$\phi = \rho_1 = -0.8$, so $\rho_k = (-0.8)^k$: $-0.8, 0.64, -0.512, \dots$. It alternates in sign and decays slowly. The series tends to flip between above and below its mean.
+**Step 1. Find $\phi$.** For AR(1), $\rho_1 = \phi^1 = \phi$, so $\phi = -0.8$.
+
+**Step 2. Compute a few values** with $\rho_k = \phi^k$:
+
+| $k$ | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| $(-0.8)^k$ | $-0.8$ | $0.64$ | $-0.512$ | $0.410$ |
+
+**Step 3. Describe.** The sign flips every lag (odd powers of a negative number are negative), and the size shrinks by a factor 0.8 each lag.
+
+**Answer:** an ACF that **alternates in sign and decays slowly**. The series tends to flip between above and below its mean.
 :::
 :::
 
 :::q Q3 · Why does the derivation $\gamma_0 = \phi^2\gamma_0 + \sigma^2$ fail for the random walk?
 :::ans
-It assumes $\text{Var}(Y_t) = \text{Var}(Y_{t-1})$, which is true only for a stationary series. For a random walk the variance grows each step, so $\text{Var}(Y_t) = \text{Var}(Y_{t-1}) + \sigma^2$. With $\phi = 1$, the equation $\gamma_0 = \gamma_0 + \sigma^2$ has no solution, which is the algebra telling you there is no stationary variance.
+**Step 1. What the derivation assumes.** It replaces both $\text{Var}(Y_t)$ and $\text{Var}(Y_{t-1})$ by the same $\gamma_0$. That is only allowed if the series is stationary.
+
+**Step 2. What actually happens for a random walk.** With $\phi = 1$: $\text{Var}(Y_t) = \text{Var}(Y_{t-1}) + \sigma^2$. The variance grows by $\sigma^2$ every step: $\sigma^2, 2\sigma^2, 3\sigma^2, \dots$
+
+**Step 3. Try to force it anyway.** Setting both equal to $\gamma_0$ gives $\gamma_0 = \gamma_0 + \sigma^2$, that is $0 = \sigma^2$. Impossible.
+
+**Answer:** the equation has no solution because there **is** no constant variance. The algebra is telling you the random walk is not stationary.
 :::
 :::

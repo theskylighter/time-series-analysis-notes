@@ -1,5 +1,7 @@
 **Almost every series you meet is a mixture of four things: a slow trend, a seasonal pattern with a fixed calendar period, longer irregular cycles, and leftover noise. Decomposition pulls them apart so you can study, remove or forecast each one, and the first decision is whether the pieces add or multiply.** That choice is made by looking at one thing: do the seasonal swings grow with the level of the series?
 
+*You need:* [1.1 Why Time Series Is Different](/01_1_why_time_series) and [1.3 Stationarity](/01_3_stationarity) (why a trend or a fixed calendar pattern breaks it).
+
 ## The Problem: One Line, Four Stories
 
 A shop's quarterly sales jump from 400 to 520 between Q2 and Q3. Was Q3 a good quarter? You cannot tell from the raw number, because four different effects are mixed into it:
@@ -28,7 +30,9 @@ where $\oplus$ is either "plus" or "times" (decided below).
 | Cyclical | $C_t$ | up-and-down swings of **irregular** length, usually longer than a year | business cycles, the roughly 11-year sunspot cycle, lynx numbers |
 | Irregular | $I_t$ | what is left: unpredictable noise | a strike, a freak storm |
 
-The slides' mnemonic is **TSCI**: Trend, Season, Cycle, Irregular.
+The slides' mnemonic is **TSCI**: Trend, Season, Cycle, Irregular. Here is a made-up monthly series pulled apart into its pieces (no cycle, to keep it simple):
+
+<<SVG:components_stack>>
 
 ### Seasonal versus cyclical: the one comparison examiners love
 
@@ -91,6 +95,10 @@ Additive effects $-20, 0, +30, -10$ (they sum to 0):
 | 100 | 80 | 100 | 130 | 90 | 50 |
 | 400 | 380 | 400 | 430 | 390 | 50 |
 
+Here are the two versions over twelve years, with the trend rising from 100 to 400:
+
+<<SVG:additive_vs_mult>>
+
 In the first year the two series are identical. Later, the multiplicative swing has grown four-fold with the level, while the additive swing stays at 50. **That is the whole diagnostic:**
 
 - swings stay the same size as the level changes → **additive**;
@@ -122,7 +130,13 @@ Once you have the components, any one of them can be recovered by dividing (mult
 
 **Slide exercise.** In a multiplicative model $Y_t = 180$, $T_t = 140$, $S_t = 1.25$. Find $I_t$.
 
-$$I_t = \frac{Y_t}{T_t \times S_t} = \frac{180}{140 \times 1.25} = \frac{180}{175} = 1.029.$$
+*Step 1. Write the model and solve it for $I_t$.* With no cycle, $Y_t = T_t \times S_t \times I_t$. Divide both sides by $T_t \times S_t$:
+
+$$I_t = \frac{Y_t}{T_t \times S_t}.$$
+
+*Step 2. Substitute:*
+
+$$I_t = \frac{180}{140 \times 1.25} = \frac{180}{175} = 1.029.$$
 
 So this value is about 2.9% above what trend and season predict. Note what $T_t \times S_t = 175$ means: the "expected" value for this period.
 
@@ -165,18 +179,39 @@ So always plot the remainder. A remainder that fans out, or that is still autoco
 
 :::q Q1 · Quarterly ice-cream sales: Q3 is 40 units above trend in 2015 (level about 200) and 160 units above trend in 2025 (level about 800). Additive or multiplicative?
 :::ans
-**Multiplicative.** The Q3 effect grew four-fold as the level grew four-fold: it is about 20% of the level both times ($40/200 = 160/800 = 0.2$), so $S_{Q3} \approx 1.2$. Take logs, or use a multiplicative decomposition.
+**Step 1. Compare the size of the Q3 effect in units:** 40 in 2015, 160 in 2025. Not constant, so not additive.
+
+**Step 2. Compare it as a percentage of the level:**
+$$\frac{40}{200} = 0.20, \qquad \frac{160}{800} = 0.20.$$
+Constant: Q3 is 20% above trend both times.
+
+**Step 3. Conclude.** A seasonal effect that is a fixed percentage of the level is multiplicative, with $S_{Q3} \approx 1.2$.
+
+**Answer:** **multiplicative**. Take logs, or use a multiplicative decomposition.
 :::
 :::
 
 :::q Q2 · In a multiplicative model, the trend is 250, the seasonal index for this month is 0.8 and the actual value is 210. Is this month better or worse than expected, and by how much?
 :::ans
-Expected value $= T \times S = 250 \times 0.8 = 200$. Irregular $I = 210/200 = 1.05$: the month is **5% better** than trend and season predict. Note that $210 < 250$, so the raw value is below trend, but that is only the seasonal dip; after adjusting for it, the month did well.
+**Step 1. Expected value from trend and season:** $T \times S = 250 \times 0.8 = 200$.
+
+**Step 2. Irregular part:** solve $Y = T \times S \times I$ for $I$:
+$$I = \frac{Y}{T \times S} = \frac{210}{200} = 1.05.$$
+
+**Step 3. Read it:** $I = 1.05$ means 5% above what trend and season predict.
+
+**Answer:** **5% better than expected.** The raw value 210 is below the trend (250), but that is only this month's seasonal dip (index 0.8); after adjusting for it, the month did well.
 :::
 :::
 
 :::q Q3 · Why must additive seasonal effects sum to zero over a year?
 :::ans
-They are deviations around the level for each part of the year. If they summed to, say, $+12$ over four quarters, then on average the "seasonal" part would add $3$ per quarter every year, which is not a seasonal pattern at all but a shift in level; it belongs in the trend. Forcing the sum to zero (or the multiplicative average to one) keeps the level in $T_t$ and only the within-year shape in $S_t$.
+**Step 1. What a seasonal effect means.** In $Y_t = T_t + S_t + I_t$, $S_t$ is how far this part of the year sits above or below the level.
+
+**Step 2. Suppose they did not sum to zero**, say quarterly effects summing to $+12$. Then over every year the "season" adds $12/4 = 3$ per quarter on average.
+
+**Step 3. That is not a seasonal pattern.** A constant $+3$ in every quarter of every year is a shift in the level, so it belongs in the trend $T_t$, not in $S_t$.
+
+**Answer:** forcing the sum to zero (or the multiplicative indices to average one) keeps the **level** in $T_t$ and only the **within-year shape** in $S_t$.
 :::
 :::

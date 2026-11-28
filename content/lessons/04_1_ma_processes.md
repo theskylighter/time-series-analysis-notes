@@ -1,5 +1,7 @@
 **A moving-average process MA($q$) builds today's value from today's shock plus fixed fractions of the last $q$ shocks. It forgets everything older than $q$ steps, so it is always stationary and its ACF stops dead after lag $q$.** This lesson derives its mean, variance and ACF, and explains why the slides always choose the invertible MA ($|\theta| < 1$) when two models fit equally well.
 
+*You need:* [0.4 Sums of Shocks](/00_4_white_noise) (Rules A, B, C) and [2.2 Shock Bookkeeping](/02_2_shock_bookkeeping).
+
 ## The Problem: An Echo of Recent News
 
 Suppose a supermarket's daily sales deviate from normal because of "news": a festival, a rainy day, a viral post. A big surprise today also nudges tomorrow's sales, because some customers come back the next day. After that, the effect is gone. As a model:
@@ -49,15 +51,19 @@ Take $\theta = 0.5$, $c = 0$ and the slide's shocks $e_1, \dots, e_8 = 0.5, -1.2
 
 Look at $t = 4$ and $t = 5$. $Y_4 = 1.9$ is large because $e_4 = 1.5$ is large. $Y_5$ is almost zero although $e_5 = -0.7$ is negative, because half of $e_4$ is still inside it. **That reused shock is the correlation between neighbours.** $Y_4$ and $Y_6$ share nothing, so they are unrelated.
 
+Here is what longer paths look like, with the ACF each model produces. A positive $\theta$ makes neighbours move together; a negative $\theta$ makes the path zig-zag. In every case the ACF is exactly 0 after lag $q$:
+
+<<SVG:ma_paths_acf>>
+
 ## How It Works: Mean, Variance, ACF
 
 All three results use [shock bookkeeping](/02_2_shock_bookkeeping): write the list of shocks, and only shocks appearing in both values contribute to a covariance.
 
 ### 1. Mean (take expectations)
 
-Every shock has mean zero, so
+Take $E$ of every term (expectation of a sum, constants come out). Every shock has mean zero, so
 
-$$E(Y_t) = c + E(e_t) + \theta_1 E(e_{t-1}) + \dots + \theta_q E(e_{t-q}) = c.$$
+$$E(Y_t) = c + E(e_t) + \theta_1 E(e_{t-1}) + \dots + \theta_q E(e_{t-q}) = c + 0 + 0 + \dots + 0 = c.$$
 
 Unlike AR models (where the mean is $c/(1-\phi)$), the constant in an MA **is** the mean.
 
@@ -71,7 +77,13 @@ $$\gamma_0 = \text{Var}(Y_t) = \sigma^2(1 + \theta_1^2 + \theta_2^2 + \dots + \t
 *Derive it:* the shocks are uncorrelated, so the variance of the sum is the sum of the variances: $\sigma^2$ times each coefficient squared.
 :::
 
-Example (slide): MA(3) with $\theta = (0.5, 0.4, 0.3)$, $\sigma^2 = 1$ gives $\gamma_0 = 1 + 0.25 + 0.16 + 0.09 = 1.5$.
+For MA(1), written out with every term (lesson 0.2):
+
+$$\begin{aligned} \text{Var}(e_t + \theta e_{t-1}) &= \text{Var}(e_t) + \theta^2\,\text{Var}(e_{t-1}) + 2\theta\,\text{Cov}(e_t, e_{t-1}) && \text{variance of a sum} \\ &= \sigma^2 + \theta^2\sigma^2 + 2\theta \times 0 && \text{white noise: different times uncorrelated} \\ &= (1 + \theta^2)\sigma^2 \end{aligned}$$
+
+With more terms every cross term vanishes for the same reason, leaving one $\theta_j^2\sigma^2$ per shock.
+
+Example (slide): MA(3) with $\theta = (0.5, 0.4, 0.3)$, $\sigma^2 = 1$ gives $\gamma_0 = 1 + 0.5^2 + 0.4^2 + 0.3^2 = 1 + 0.25 + 0.16 + 0.09 = 1.5$.
 
 ### 3. MA(1) autocovariances
 
@@ -83,7 +95,9 @@ Line up the lists:
 | $Y_{t-1}$ | — | 1 | $\theta$ |
 | $Y_{t-2}$ | — | — | 1 |
 
-- $Y_t$ and $Y_{t-1}$ share only $e_{t-1}$, with coefficients $\theta$ and $1$: $\gamma_1 = \theta\sigma^2$.
+- $Y_t$ and $Y_{t-1}$ share only $e_{t-1}$, with coefficients $\theta$ and $1$: $\gamma_1 = \theta\sigma^2$. Written out, multiplying every term by every term:
+
+$$\begin{aligned} \gamma_1 &= \text{Cov}(e_t + \theta e_{t-1},\; e_{t-1} + \theta e_{t-2}) \\ &= \text{Cov}(e_t, e_{t-1}) + \theta\,\text{Cov}(e_t, e_{t-2}) + \theta\,\text{Cov}(e_{t-1}, e_{t-1}) + \theta^2\,\text{Cov}(e_{t-1}, e_{t-2}) \\ &= 0 + 0 + \theta\sigma^2 + 0 = \theta\sigma^2 \end{aligned}$$
 - $Y_t$ and $Y_{t-2}$ share nothing: $\gamma_2 = 0$, and $\gamma_k = 0$ for every $k \ge 2$.
 
 :::formula ma1-acf | ACF of MA(1)
@@ -104,7 +118,12 @@ $Y_t = e_t + \theta_1 e_{t-1} + \theta_2 e_{t-2}$ and $Y_{t-1} = e_{t-1} + \thet
 
 $$\rho_1 = \frac{\theta_1(1+\theta_2)}{1+\theta_1^2+\theta_2^2}, \qquad \rho_2 = \frac{\theta_2}{1+\theta_1^2+\theta_2^2}.$$
 
-Slide example, $\theta = (0.8, 0.5)$, $\sigma^2 = 1$: $\gamma_0 = 1.89$, $\gamma_1 = 0.8 \times 1.5 = 1.2$, $\gamma_2 = 0.5$, so $\rho_1 = 0.635$, $\rho_2 = 0.265$, then zeros.
+Slide example, $\theta = (0.8, 0.5)$, $\sigma^2 = 1$:
+
+- $\gamma_0 = 1 + 0.8^2 + 0.5^2 = 1 + 0.64 + 0.25 = 1.89$;
+- $\gamma_1 = 0.8(1 + 0.5) = 0.8 \times 1.5 = 1.2$;
+- $\gamma_2 = 0.5$;
+- $\rho_1 = 1.2/1.89 = 0.635$, $\rho_2 = 0.5/1.89 = 0.265$, then zeros.
 
 ### 5. General MA(q): slide and multiply
 
@@ -155,14 +174,18 @@ Compute $\rho_1$ for two different models:
 
 $$\frac{1/\theta}{1 + 1/\theta^2} = \frac{\theta}{\theta^2 + 1}.$$
 
-So $\theta$ and $1/\theta$ always give the same $\rho_1$. From the ACF alone (which is all a data analyst sees) you cannot tell them apart. You also see it when you estimate $\theta$ from a sample by solving $\frac{\theta}{1+\theta^2} = r_1$: with $r_1 = 0.45$ the quadratic $0.45\theta^2 - \theta + 0.45 = 0$ gives $\theta = 0.627$ or $1.596$, and the two roots multiply to 1.
+Step by step: $\dfrac{1/\theta}{1 + 1/\theta^2} \times \dfrac{\theta^2}{\theta^2} = \dfrac{\theta^2/\theta}{\theta^2 + \theta^2/\theta^2} = \dfrac{\theta}{\theta^2 + 1}$. So $\theta$ and $1/\theta$ always give the same $\rho_1$. From the ACF alone (which is all a data analyst sees) you cannot tell them apart. You also see it when you estimate $\theta$ from a sample by solving $\frac{\theta}{1+\theta^2} = r_1$: with $r_1 = 0.45$ the quadratic $0.45\theta^2 - \theta + 0.45 = 0$ gives $\theta = 0.627$ or $1.596$, and the two roots multiply to 1.
 
-**Which one do we keep?** The one that lets us **recover the shocks from the data**. Rearrange $Y_t = e_t + \theta e_{t-1}$ as $e_t = Y_t - \theta e_{t-1}$ and substitute repeatedly ([unrolling](/02_4_unrolling)):
+**Which one do we keep?** The one that lets us **recover the shocks from the data**. Rearrange $Y_t = e_t + \theta e_{t-1}$ as $e_t = Y_t - \theta e_{t-1}$. The same holds one step earlier, $e_{t-1} = Y_{t-1} - \theta e_{t-2}$, and so on. Substitute repeatedly ([unrolling](/02_4_unrolling)):
 
-$$e_t = Y_t - \theta Y_{t-1} + \theta^2 Y_{t-2} - \theta^3 Y_{t-3} + \cdots$$
+$$\begin{aligned} e_t &= Y_t - \theta e_{t-1} \\ &= Y_t - \theta(Y_{t-1} - \theta e_{t-2}) = Y_t - \theta Y_{t-1} + \theta^2 e_{t-2} \\ &= Y_t - \theta Y_{t-1} + \theta^2(Y_{t-2} - \theta e_{t-3}) = Y_t - \theta Y_{t-1} + \theta^2 Y_{t-2} - \theta^3 e_{t-3} \\ &= Y_t - \theta Y_{t-1} + \theta^2 Y_{t-2} - \theta^3 Y_{t-3} + \cdots \end{aligned}$$
+
+The leftover term $\theta^n e_{t-n}$ disappears only if $|\theta| < 1$.
 
 - $\theta = 0.5$: weights $1, -0.5, 0.25, -0.125, 0.0625, \dots$ shrink. Old data matter less and less; the sum converges. Today's shock can be computed from the observed past.
 - $\theta = 2$: weights $1, -2, 4, -8, 16, \dots$ explode. The sum makes no sense; the shocks cannot be recovered.
+
+<<SVG:inversion_weights>>
 
 A model whose shocks can be recovered this way is called **invertible**: it can be written as an AR($\infty$) in the observed values. For an MA(1) the condition is $|\theta| < 1$. The general test (roots of $\theta(z)$ outside the unit circle) is in [The Backshift Operator](/04_3_backshift_roots).
 
@@ -212,18 +235,52 @@ A **moving-average process of order $q$**, MA($q$), is $Y_t = c + e_t + \theta_1
 
 :::q Q1 · MA(2) with $\theta = (0.6, -0.3)$, $\sigma^2 = 1$. Find $\gamma_0, \gamma_1, \gamma_2, \rho_1, \rho_2$.
 :::ans
-List $(1, 0.6, -0.3)$. $\gamma_0 = 1 + 0.36 + 0.09 = 1.45$. Slide by one: $(1)(0.6) + (0.6)(-0.3) = 0.42$, so $\gamma_1 = 0.42$ (equivalently $\theta_1(1+\theta_2) = 0.6 \times 0.7$). Slide by two: $(1)(-0.3)$, so $\gamma_2 = -0.3$. Then $\rho_1 = 0.42/1.45 = 0.290$ and $\rho_2 = -0.3/1.45 = -0.207$; $\rho_k = 0$ for $k \ge 3$.
+**Given:** $Y_t = e_t + 0.6e_{t-1} - 0.3e_{t-2}$, coefficient list $(1, 0.6, -0.3)$, $\sigma^2 = 1$.
+
+**Step 1. Variance** (sum of squared weights):
+$$\gamma_0 = 1^2 + 0.6^2 + (-0.3)^2 = 1 + 0.36 + 0.09 = 1.45.$$
+
+**Step 2. Lag 1.** $Y_{t+1} = e_{t+1} + 0.6e_t - 0.3e_{t-1}$. Shared shocks with $Y_t$: $e_t$ (weights 1 and 0.6) and $e_{t-1}$ (weights 0.6 and $-0.3$):
+$$\gamma_1 = (1)(0.6) + (0.6)(-0.3) = 0.6 - 0.18 = 0.42.$$
+Check: $\theta_1(1 + \theta_2) = 0.6 \times 0.7 = 0.42$. ✓
+
+**Step 3. Lag 2.** $Y_{t+2} = e_{t+2} + 0.6e_{t+1} - 0.3e_t$. Shared: only $e_t$ (weights 1 and $-0.3$):
+$$\gamma_2 = (1)(-0.3) = -0.3.$$
+
+**Step 4. Lag 3 and beyond:** no shared shock, $\gamma_k = 0$.
+
+**Step 5. Divide by $\gamma_0$:** $\rho_1 = 0.42/1.45 = 0.290$, $\rho_2 = -0.3/1.45 = -0.207$.
+
+**Answer:** $\boxed{\gamma_0 = 1.45,\; \gamma_1 = 0.42,\; \gamma_2 = -0.3,\; \rho_1 = 0.290,\; \rho_2 = -0.207}$, and $\rho_k = 0$ for $k \ge 3$.
 :::
 :::
 
 :::q Q2 · An MA(1) is written $Y_t = e_t - 0.5e_{t-1}$ (minus convention). What is $\rho_1$, and is the model invertible?
 :::ans
-The coefficient on $e_{t-1}$ is $-0.5$, so $\rho_1 = \frac{-0.5}{1 + 0.25} = -0.4$. Invertibility depends on the size of the coefficient: $|-0.5| < 1$, so yes. The shocks are recovered as $e_t = Y_t + 0.5Y_{t-1} + 0.25Y_{t-2} + \cdots$, with shrinking weights.
+**Step 1. The weight on $e_{t-1}$** is $-0.5$. Use $\rho_1 = \dfrac{\text{weight}}{1 + \text{weight}^2}$:
+$$\rho_1 = \frac{-0.5}{1 + 0.25} = \frac{-0.5}{1.25} = -0.4.$$
+
+**Step 2. Invertibility.** Rearrange: $e_t = Y_t + 0.5e_{t-1}$, then substitute repeatedly:
+$$e_t = Y_t + 0.5Y_{t-1} + 0.25Y_{t-2} + 0.125Y_{t-3} + \cdots$$
+The weights $0.5^j$ shrink because $|-0.5| < 1$.
+
+**Answer:** $\boxed{\rho_1 = -0.4}$, and **yes, invertible**.
 :::
 :::
 
 :::q Q3 · A sample of $n = 400$ has $r_1 = 0.38$ and every later $r_k$ inside $\pm 0.098$. Propose a model and estimate its parameter.
 :::ans
-Only lag 1 is significant, so the ACF cuts off after lag 1: an **MA(1)**. Solve $\frac{\theta}{1+\theta^2} = 0.38$, that is $0.38\theta^2 - \theta + 0.38 = 0$, giving $\theta = 0.461$ or $2.171$ (they multiply to 1). Choose the invertible root, $\hat\theta = 0.461$.
+**Step 1. Identify.** The band is $\pm 1.96/\sqrt{400} = \pm 0.098$. Only lag 1 is outside it, so the ACF cuts off after lag 1: an **MA(1)**.
+
+**Step 2. Set the theoretical $\rho_1$ equal to the sample value:**
+$$\frac{\theta}{1 + \theta^2} = 0.38 \;\Rightarrow\; \theta = 0.38 + 0.38\theta^2 \;\Rightarrow\; 0.38\theta^2 - \theta + 0.38 = 0.$$
+
+**Step 3. Quadratic formula** with $a = 0.38$, $b = -1$, $c = 0.38$:
+$$\theta = \frac{1 \pm \sqrt{1 - 4(0.38)(0.38)}}{2(0.38)} = \frac{1 \pm \sqrt{1 - 0.5776}}{0.76} = \frac{1 \pm 0.650}{0.76}.$$
+So $\theta = \dfrac{1.650}{0.76} = 2.171$ or $\theta = \dfrac{0.350}{0.76} = 0.461$. They multiply to 1, as expected.
+
+**Step 4. Choose the invertible root**, $|\theta| < 1$.
+
+**Answer:** $\boxed{\text{MA(1)},\; \hat\theta = 0.461}$.
 :::
 :::

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 380" width="100%" style="max-width:560px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif" role="img" aria-labelledby="t_midsem_q7_psi_weights_that_never_die_out d_midsem_q7_psi_weights_that_never_die_out">
+<title id="t_midsem_q7_psi_weights_that_never_die_out">Midsem Q7: psi-weights that never die out</title>
+<desc id="d_midsem_q7_psi_weights_that_never_die_out">Top: psi-weights of (1 - 0.2B)(1 - B)X_t = (1 - 0.5B)Z_t for j = 0 to 10: 1, 0.7, 0.64, 0.628, ... settling at 0.625, so every shock is permanent. Middle: a stationary AR(1) with phi = 0.3 for comparison, weights 0.3 to the j dying out. Bottom: the Q7 pi-weights 1, -0.7, -0.15, -0.075, ... which halve each step: the model is invertible.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18181b"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="28.0" font-size="13" text-anchor="start" fill="#ea580c" font-weight="700">Q7 ψ<tspan font-size="10" dy="4">j</tspan><tspan dy="-4">​</tspan>: settle at 0.625 (unit root: shocks are permanent)</text>
+<line x1="52.0" y1="106.0" x2="428.0" y2="106.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="110.0" font-size="12" text-anchor="end" fill="#63636b">0</text>
+<line x1="52.0" y1="68.5" x2="428.0" y2="68.5" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="72.5" font-size="12" text-anchor="end" fill="#63636b">0.625</text>
+<line x1="52.0" y1="46.0" x2="428.0" y2="46.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="50.0" font-size="12" text-anchor="end" fill="#63636b">1</text>
+<line x1="52.0" y1="68.5" x2="428.0" y2="68.5" stroke="#18181b" stroke-width="1.2" stroke-dasharray="5 4" />
+<rect x="62.9" y="46.0" width="18.5" height="60.0" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="96.5" y="64.0" width="18.5" height="42.0" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="130.1" y="67.6" width="18.5" height="38.4" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="163.6" y="68.3" width="18.5" height="37.7" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="197.2" y="68.5" width="18.5" height="37.5" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="230.8" y="68.5" width="18.5" height="37.5" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="264.3" y="68.5" width="18.5" height="37.5" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="297.9" y="68.5" width="18.5" height="37.5" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="331.5" y="68.5" width="18.5" height="37.5" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="365.1" y="68.5" width="18.5" height="37.5" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="398.6" y="68.5" width="18.5" height="37.5" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<text x="16.0" y="140.0" font-size="13" text-anchor="start" fill="#2563eb" font-weight="700">AR(1), φ = 0.3, ψ<tspan font-size="10" dy="4">j</tspan><tspan dy="-4">​</tspan> = 0.3<tspan font-size="10" dy="-6">j</tspan><tspan dy="6">​</tspan>: die out (stationary)</text>
+<line x1="52.0" y1="218.0" x2="428.0" y2="218.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="222.0" font-size="12" text-anchor="end" fill="#63636b">0</text>
+<line x1="52.0" y1="158.0" x2="428.0" y2="158.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="162.0" font-size="12" text-anchor="end" fill="#63636b">1</text>
+<rect x="62.9" y="158.0" width="18.5" height="60.0" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="96.5" y="200.0" width="18.5" height="18.0" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="130.1" y="212.6" width="18.5" height="5.4" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="163.6" y="216.4" width="18.5" height="1.6" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="197.2" y="217.5" width="18.5" height="0.5" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="230.8" y="217.9" width="18.5" height="0.1" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="264.3" y="218.0" width="18.5" height="0.0" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="297.9" y="218.0" width="18.5" height="0.0" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="331.5" y="218.0" width="18.5" height="0.0" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="365.1" y="218.0" width="18.5" height="0.0" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="398.6" y="218.0" width="18.5" height="0.0" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<text x="16.0" y="252.0" font-size="13" text-anchor="start" fill="#7c3aed" font-weight="700">Q7 π<tspan font-size="10" dy="4">j</tspan><tspan dy="-4">​</tspan>: shrink by half each step (invertible)</text>
+<line x1="52.0" y1="330.0" x2="428.0" y2="330.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="334.0" font-size="12" text-anchor="end" fill="#63636b">−1</text>
+<line x1="52.0" y1="298.6" x2="428.0" y2="298.6" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="302.6" font-size="12" text-anchor="end" fill="#63636b">0</text>
+<line x1="52.0" y1="267.1" x2="428.0" y2="267.1" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="271.1" font-size="12" text-anchor="end" fill="#63636b">1</text>
+<text x="72.1" y="345.0" font-size="12" text-anchor="middle" fill="#63636b">0</text>
+<text x="139.3" y="345.0" font-size="12" text-anchor="middle" fill="#63636b">2</text>
+<text x="206.4" y="345.0" font-size="12" text-anchor="middle" fill="#63636b">4</text>
+<text x="273.6" y="345.0" font-size="12" text-anchor="middle" fill="#63636b">6</text>
+<text x="340.7" y="345.0" font-size="12" text-anchor="middle" fill="#63636b">8</text>
+<text x="407.9" y="345.0" font-size="12" text-anchor="middle" fill="#63636b">10</text>
+<line x1="52.0" y1="298.6" x2="428.0" y2="298.6" stroke="#63636b" stroke-width="1.1" />
+<rect x="62.9" y="267.1" width="18.5" height="31.4" rx="0" fill="#7c3aed" stroke="none" stroke-width="1.2" />
+<rect x="96.5" y="298.6" width="18.5" height="22.0" rx="0" fill="#7c3aed" stroke="none" stroke-width="1.2" />
+<rect x="130.1" y="298.6" width="18.5" height="4.7" rx="0" fill="#7c3aed" stroke="none" stroke-width="1.2" />
+<rect x="163.6" y="298.6" width="18.5" height="2.4" rx="0" fill="#7c3aed" stroke="none" stroke-width="1.2" />
+<rect x="197.2" y="298.6" width="18.5" height="1.2" rx="0" fill="#7c3aed" stroke="none" stroke-width="1.2" />
+<rect x="230.8" y="298.6" width="18.5" height="0.6" rx="0" fill="#7c3aed" stroke="none" stroke-width="1.2" />
+<rect x="264.3" y="298.6" width="18.5" height="0.3" rx="0" fill="#7c3aed" stroke="none" stroke-width="1.2" />
+<rect x="297.9" y="298.6" width="18.5" height="0.1" rx="0" fill="#7c3aed" stroke="none" stroke-width="1.2" />
+<rect x="331.5" y="298.6" width="18.5" height="0.1" rx="0" fill="#7c3aed" stroke="none" stroke-width="1.2" />
+<rect x="365.1" y="298.6" width="18.5" height="0.0" rx="0" fill="#7c3aed" stroke="none" stroke-width="1.2" />
+<rect x="398.6" y="298.6" width="18.5" height="0.0" rx="0" fill="#7c3aed" stroke="none" stroke-width="1.2" />
+<text x="240.0" y="372.0" font-size="12" text-anchor="middle" fill="#63636b">lag j</text>
+</svg>

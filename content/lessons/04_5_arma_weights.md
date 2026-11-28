@@ -1,5 +1,7 @@
 **An ARMA(1,1) has both memory (an AR term) and an echo (an MA term). Its variance and ACF come from multiplying by past values, exactly as for an AR, except that one extra covariance, $E(e_{t-1}Y_t) = (\phi + \theta)\sigma^2$, must be worked out first. Any ARMA can also be rewritten as an MA($\infty$) (ψ-weights) or an AR($\infty$) (π-weights), and you find those weights by multiplying out polynomials in $B$ and matching powers.** The midsem's hardest question (Q7) is exactly this, done correctly here.
 
+*You need:* [2.1 The Future-News Rule](/02_1_white_noise) (especially pattern 3), [2.3 Multiply and Take Expectations](/02_3_multiply_and_expect) and [4.3 The Backshift Operator](/04_3_backshift_roots).
+
 ## The Problem: The Proof Everyone Gets Wrong
 
 $$Y_t = \phi Y_{t-1} + e_t + \theta e_{t-1}$$
@@ -48,7 +50,7 @@ $E(e_tY_{t-1}) = 0$ because $e_t$ is future news for $Y_{t-1}$; $E(e_{t-1}Y_{t-1
 
 Substitute step 2 into step 1:
 
-$$\gamma_0 = \phi^2\gamma_0 + \phi\theta\sigma^2 + \sigma^2 + \phi\theta\sigma^2 + \theta^2\sigma^2 \quad\Rightarrow\quad \gamma_0(1 - \phi^2) = \sigma^2(1 + 2\phi\theta + \theta^2).$$
+$$\begin{aligned} \gamma_0 &= \phi(\phi\gamma_0 + \theta\sigma^2) + \sigma^2 + \theta(\phi + \theta)\sigma^2 && \text{replace } \gamma_1 \\ &= \phi^2\gamma_0 + \phi\theta\sigma^2 + \sigma^2 + \phi\theta\sigma^2 + \theta^2\sigma^2 && \text{multiply out} \\ \gamma_0 - \phi^2\gamma_0 &= \sigma^2(1 + 2\phi\theta + \theta^2) && \text{collect; } \phi\theta \text{ appears twice} \\ \gamma_0(1 - \phi^2) &= \sigma^2(1 + 2\phi\theta + \theta^2) \end{aligned}$$
 
 :::formula arma11-var | Variance of ARMA(1,1)
 $$\gamma_0 = \sigma^2\,\frac{1 + 2\phi\theta + \theta^2}{1 - \phi^2}.$$
@@ -56,7 +58,11 @@ $$\gamma_0 = \sigma^2\,\frac{1 + 2\phi\theta + \theta^2}{1 - \phi^2}.$$
 *Derive it:* multiply by $Y_t$ and by $Y_{t-1}$, take $E$ (using $\psi_1 = \phi + \theta$), and solve the two equations.
 :::
 
-Put this back into step 2 and simplify:
+Put this back into step 2. Use the common denominator $1 - \phi^2$:
+
+$$\begin{aligned} \gamma_1 = \phi\gamma_0 + \theta\sigma^2 &= \sigma^2\,\frac{\phi(1 + 2\phi\theta + \theta^2) + \theta(1 - \phi^2)}{1 - \phi^2} \\ &= \sigma^2\,\frac{\phi + 2\phi^2\theta + \phi\theta^2 + \theta - \phi^2\theta}{1 - \phi^2} = \sigma^2\,\frac{\phi + \theta + \phi^2\theta + \phi\theta^2}{1 - \phi^2} \\ &= \sigma^2\,\frac{(\phi + \theta)(1 + \phi\theta)}{1 - \phi^2} && \text{check: } (\phi+\theta)(1+\phi\theta) = \phi + \phi^2\theta + \theta + \phi\theta^2 \end{aligned}$$
+
+Dividing $\gamma_1$ by $\gamma_0$, the $\sigma^2$ and the $1 - \phi^2$ cancel:
 
 :::formula arma11-acf | Lag-1 autocovariance and ACF of ARMA(1,1)
 $$\gamma_1 = \sigma^2\,\frac{(\phi + \theta)(1 + \phi\theta)}{1 - \phi^2}, \qquad \rho_1 = \frac{(\phi + \theta)(1 + \phi\theta)}{1 + 2\phi\theta + \theta^2}.$$
@@ -74,14 +80,16 @@ $$\gamma_k = \phi\gamma_{k-1}, \qquad \rho_k = \phi\rho_{k-1} = \phi^{k-1}\rho_1
 *Derive it:* from lag 2 on, both shocks in the model are in the future of $Y_{t-k}$, so only the AR part remains.
 :::
 
-So the MA part only affects the **first** lag; after that the AR recursion takes over. The ACF decays geometrically from lag 1 onwards, but starts from $\rho_1$ instead of $\phi$. No cut-off.
+So the MA part only affects the **first** lag; after that the AR recursion takes over. The ACF decays geometrically from lag 1 onwards, but starts from $\rho_1$ instead of $\phi$. No cut-off. Side by side with the AR(1) that has the same $\phi$:
+
+<<SVG:arma11_paths_acf>>
 
 ### Numbers
 
 | $(\phi, \theta)$, $\sigma^2 = 1$ | $\gamma_0$ | $\gamma_1$ | $\rho_1$ | $\rho_2, \rho_3, \rho_4$ |
 |---|---|---|---|---|
-| (0.5, 0.3) | $1.39/0.75 = 1.853$ | $0.8 \times 1.15/0.75 = 1.227$ | 0.662 | 0.331, 0.165, 0.083 |
-| (0.7, 0.5), slides | $1.95/0.51 = 3.824$ | 3.176 | 0.831 | 0.582, 0.407, 0.285 |
+| (0.5, 0.3) | $\frac{1 + 0.3 + 0.09}{0.75} = \frac{1.39}{0.75} = 1.853$ | $\frac{0.8 \times 1.15}{0.75} = 1.227$ | $\frac{0.92}{1.39} = 0.662$ | 0.331, 0.165, 0.083 |
+| (0.7, 0.5), slides | $\frac{1 + 0.7 + 0.25}{0.51} = \frac{1.95}{0.51} = 3.824$ | $\frac{1.2 \times 1.35}{0.51} = 3.176$ | $\frac{1.62}{1.95} = 0.831$ | 0.582, 0.407, 0.285 |
 
 **Independent check.** For $(0.5, 0.3)$ the ψ-weights (found below) are $1, 0.8, 0.4, 0.2, 0.1, \dots$. Shock bookkeeping gives $\gamma_0 = \sigma^2\sum\psi_j^2 = 1 + 0.64 + 0.16 + 0.04 + \dots = 1.853$ and $\gamma_1 = \sigma^2\sum\psi_j\psi_{j+1} = 1.227$. Same answers by a completely different route. With the wrong helper ($\sigma^2$ instead of $(\phi + \theta)\sigma^2$) you would get $\gamma_0 = 1.933$, which fails this check.
 
@@ -102,6 +110,12 @@ $$\phi(B)\,\psi(B) = \theta(B).$$
 ### ARMA(1,1)
 
 $$(1 - \phi B)(1 + \psi_1B + \psi_2B^2 + \cdots) = 1 + \theta B.$$
+
+Multiply out the left side, collecting each power of $B$:
+
+$$\begin{aligned} &1 + \psi_1B + \psi_2B^2 + \psi_3B^3 + \cdots \\ - &\phi B - \phi\psi_1B^2 - \phi\psi_2B^3 - \cdots \\ = &1 + (\psi_1 - \phi)B + (\psi_2 - \phi\psi_1)B^2 + (\psi_3 - \phi\psi_2)B^3 + \cdots \end{aligned}$$
+
+Now match each power with the right side $1 + \theta B$ (which has nothing from $B^2$ on):
 
 | Power | Left side coefficient | Right side | So |
 |---|---|---|---|
@@ -138,7 +152,15 @@ $$\theta(B)\,\pi(B) = \phi(B).$$
 *Derive it:* the AR($\infty$) form $\pi(B)Y_t = e_t$; multiply both sides by $\theta(B)$ and compare with the model.
 :::
 
-For ARMA(1,1): $(1 + \theta B)(1 + \pi_1B + \cdots) = 1 - \phi B$ gives $\pi_1 = -(\phi + \theta)$ and $\pi_j = -\theta\pi_{j-1}$:
+For ARMA(1,1), multiply out $(1 + \theta B)(1 + \pi_1B + \pi_2B^2 + \cdots) = 1 + (\pi_1 + \theta)B + (\pi_2 + \theta\pi_1)B^2 + \cdots$ and match it with $1 - \phi B$:
+
+| Power | Equation | So |
+|---|---|---|
+| $B^1$ | $\pi_1 + \theta = -\phi$ | $\pi_1 = -(\phi + \theta)$ |
+| $B^2$ | $\pi_2 + \theta\pi_1 = 0$ | $\pi_2 = -\theta\pi_1 = \theta(\phi + \theta)$ |
+| $B^j$, $j \ge 2$ | $\pi_j + \theta\pi_{j-1} = 0$ | $\pi_j = -\theta\pi_{j-1}$ |
+
+So
 
 $$\pi(B) = 1 - (\phi + \theta)B + \theta(\phi + \theta)B^2 - \theta^2(\phi + \theta)B^3 + \cdots$$
 
@@ -165,7 +187,7 @@ $$(1 - 0.2B)(1 - B)X_t = (1 - 0.5B)Z_t$$
 | $B^2$ | $\psi_2 - 1.2\psi_1 + 0.2\psi_0 = 0$ | $\psi_2 = 0.84 - 0.2 = 0.64$ |
 | $B^3$ | $\psi_3 - 1.2\psi_2 + 0.2\psi_1 = 0$ | $\psi_3 = 0.768 - 0.14 = 0.628$ |
 
-Continuing: $0.6256,\ 0.62512,\ \dots \to 0.625$.
+Each row: move every known term to the right. For example at $B^2$: $\psi_2 = 1.2\psi_1 - 0.2\psi_0 = 1.2(0.7) - 0.2(1) = 0.84 - 0.2 = 0.64$. Continuing: $\psi_4 = 1.2(0.628) - 0.2(0.64) = 0.7536 - 0.128 = 0.6256$, then $0.62512, \dots \to 0.625$.
 
 **(d) First four π-weights.** Match powers in $(1 - 0.5B)\pi(B) = 1 - 1.2B + 0.2B^2$:
 
@@ -179,6 +201,8 @@ Continuing: $0.6256,\ 0.62512,\ \dots \to 0.625$.
 (If the question counts "four" as $\pi_1$ to $\pi_4$, add $\pi_4 = 0.5\pi_3 = -0.0375$.)
 
 **(e) Is this behaviour expected?** Yes, and it is the point of the question:
+
+<<SVG:q7_weights>>
 
 - The ψ-weights **do not die out**; they settle at $\frac{\theta(1)}{1 - 0.2} = \frac{0.5}{0.8} = 0.625$. A unit root makes every shock **permanent**: 62.5% of any shock stays in the level forever. If your ψ's decay to zero for this model, you have made an error.
 - The π-weights **do** decay (each is half the previous from $\pi_3$ on), because the MA root is outside the unit circle: the model is invertible. They even sum to zero, $1 - 0.7 - 0.15 - 0.075 - \dots = 0$, which is $\pi(1) = \phi(1)/\theta(1) = 0$, another fingerprint of the unit root.
@@ -228,18 +252,51 @@ An **ARMA($p, q$)** process satisfies $\phi(B)Y_t = \theta(B)e_t$. If it is stat
 
 :::q Q1 · ARMA(1,1) with $\phi = 0.6$, $\theta = 0.2$, $\sigma^2 = 1$. Find $\gamma_0$, $\rho_1$ and $\rho_2$.
 :::ans
-$\gamma_0 = \frac{1 + 2(0.12) + 0.04}{1 - 0.36} = \frac{1.28}{0.64} = 2$. $\rho_1 = \frac{(0.8)(1.12)}{1.28} = 0.7$. $\rho_2 = \phi\rho_1 = 0.42$. (Check: $\psi = 1, 0.8, 0.48, 0.288, \dots$ and $\sum\psi_j^2 = 2$.)
+**Step 1. Pieces:** $\phi\theta = 0.12$, $\theta^2 = 0.04$, $\phi^2 = 0.36$, $\phi + \theta = 0.8$, $1 + \phi\theta = 1.12$.
+
+**Step 2. $\gamma_0$:**
+$$\gamma_0 = \frac{1 + 2(0.12) + 0.04}{1 - 0.36} = \frac{1 + 0.24 + 0.04}{0.64} = \frac{1.28}{0.64} = 2.$$
+
+**Step 3. $\rho_1$:**
+$$\rho_1 = \frac{(\phi + \theta)(1 + \phi\theta)}{1 + 2\phi\theta + \theta^2} = \frac{0.8 \times 1.12}{1.28} = \frac{0.896}{1.28} = 0.7.$$
+
+**Step 4. $\rho_2$:** from lag 2 the MA term is future news, so $\rho_2 = \phi\rho_1 = 0.6 \times 0.7 = 0.42$.
+
+**Step 5. Check with ψ-weights:** $\psi = 1,\ 0.8,\ 0.48,\ 0.288, \dots$ ($\psi_1 = \phi + \theta$, then $\times 0.6$). $\sum\psi_j^2 = 1 + \dfrac{0.64}{1 - 0.36} = 1 + 1 = 2$. ✓
+
+**Answer:** $\boxed{\gamma_0 = 2,\; \rho_1 = 0.7,\; \rho_2 = 0.42}$.
 :::
 :::
 
 :::q Q2 · Find the first four ψ-weights of $Y_t = 0.8Y_{t-1} + e_t - 0.4e_{t-1}$.
 :::ans
-Here $\theta = -0.4$ in the plus convention. $\psi_1 = \phi + \theta = 0.4$, then each next weight is $0.8$ times the previous: $\psi = 1,\ 0.4,\ 0.32,\ 0.256$. Matching powers in $(1 - 0.8B)\psi(B) = 1 - 0.4B$ gives the same.
+**Step 1. Polynomials:** $\phi(B) = 1 - 0.8B$ and $\theta(B) = 1 - 0.4B$ (so $\theta = -0.4$ in the plus convention).
+
+**Step 2. Multiply out** $(1 - 0.8B)(1 + \psi_1B + \psi_2B^2 + \psi_3B^3 + \cdots)$:
+$$1 + (\psi_1 - 0.8)B + (\psi_2 - 0.8\psi_1)B^2 + (\psi_3 - 0.8\psi_2)B^3 + \cdots$$
+
+**Step 3. Match with $1 - 0.4B$:**
+
+| Power | Equation | Result |
+|---|---|---|
+| $B^0$ | $\psi_0 = 1$ | 1 |
+| $B^1$ | $\psi_1 - 0.8 = -0.4$ | $\psi_1 = 0.4$ |
+| $B^2$ | $\psi_2 - 0.8(0.4) = 0$ | $\psi_2 = 0.32$ |
+| $B^3$ | $\psi_3 - 0.8(0.32) = 0$ | $\psi_3 = 0.256$ |
+
+**Answer:** $\boxed{\psi = 1,\; 0.4,\; 0.32,\; 0.256}$. Check with the formula $\psi_j = \phi^{j-1}(\phi + \theta)$: $\psi_1 = 0.8 - 0.4 = 0.4$. ✓
 :::
 :::
 
 :::q Q3 · In Q7 the ψ-weights tend to 0.625. Where does that number come from, and what does it mean?
 :::ans
-Strip the unit root: $(1 - B)X_t = W_t$ with $(1 - 0.2B)W_t = (1 - 0.5B)Z_t$. A shock's total effect on $W$ summed over all future periods is $\frac{\theta(1)}{\phi^*(1)} = \frac{1 - 0.5}{1 - 0.2} = 0.625$. Since $X$ is the running sum of $W$, that total becomes a **permanent** shift in the level of $X$: each shock moves $X$ by 62.5% of its size forever. This is why a unit-root process never returns to a fixed mean.
+**Step 1. Strip the unit root.** Let $W_t = (1 - B)X_t = X_t - X_{t-1}$. Then $(1 - 0.2B)W_t = (1 - 0.5B)Z_t$: a stationary ARMA(1,1) for the changes.
+
+**Step 2. Total effect of one shock on $W$.** Add up all of $W$'s ψ-weights. Setting $B = 1$ in $\psi_W(B) = \dfrac{1 - 0.5B}{1 - 0.2B}$ gives that sum:
+$$\frac{1 - 0.5}{1 - 0.2} = \frac{0.5}{0.8} = 0.625.$$
+
+**Step 3. From $W$ to $X$.** $X$ is the running sum of the $W$'s, so the effect of a shock on the **level** of $X$ after $j$ steps is the sum of $W$'s first $j + 1$ weights. That sum climbs to the total, 0.625.
+
+**Answer:** 0.625 is $\theta(1)/\phi^*(1)$, the total effect of a shock on the changes. Each shock moves $X$ **permanently** by 62.5% of its size, which is why a unit-root process never returns to a fixed mean.
 :::
 :::

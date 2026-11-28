@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 486" width="100%" style="max-width:560px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif" role="img" aria-labelledby="t_a_series_and_its_three_components d_a_series_and_its_three_components">
+<title id="t_a_series_and_its_three_components">A series and its three components</title>
+<desc id="d_a_series_and_its_three_components">Six years of a monthly series (top) split into a rising trend, a seasonal wave that repeats every 12 months, and irregular noise. Adding the three bottom panels gives the top panel.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18181b"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="30.0" font-size="13" text-anchor="start" fill="#18181b" font-weight="700">Y<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan> = T<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan> + S<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan> + I<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan>  (what you observe)</text>
+<line x1="52.0" y1="110.0" x2="428.0" y2="110.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="114.0" font-size="12" text-anchor="end" fill="#63636b">40</text>
+<line x1="52.0" y1="77.0" x2="428.0" y2="77.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="81.0" font-size="12" text-anchor="end" fill="#63636b">65</text>
+<line x1="52.0" y1="44.0" x2="428.0" y2="44.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="48.0" font-size="12" text-anchor="end" fill="#63636b">90</text>
+<path d="M52.0,93.9 L57.3,90.1 L62.6,88.0 L67.9,88.0 L73.2,90.5 L78.5,88.8 L83.8,95.8 L89.1,100.7 L94.4,102.3 L99.7,102.7 L105.0,106.7 L110.3,93.8 L115.5,95.8 L120.8,79.7 L126.1,78.7 L131.4,79.6 L136.7,75.7 L142.0,82.5 L147.3,85.5 L152.6,91.8 L157.9,92.5 L163.2,93.5 L168.5,96.7 L173.8,91.6 L179.1,83.2 L184.4,78.9 L189.7,80.0 L195.0,66.6 L200.3,78.6 L205.6,81.7 L210.9,84.3 L216.2,84.2 L221.5,84.3 L226.8,90.6 L232.1,89.0 L237.4,83.1 L242.6,78.8 L247.9,71.8 L253.2,70.6 L258.5,64.5 L263.8,65.5 L269.1,76.3 L274.4,74.9 L279.7,78.9 L285.0,81.2 L290.3,85.8 L295.6,85.2 L300.9,79.8 L306.2,70.0 L311.5,67.9 L316.8,63.3 L322.1,56.3 L327.4,62.3 L332.7,65.9 L338.0,68.5 L343.3,72.5 L348.6,73.6 L353.9,79.6 L359.2,79.5 L364.5,71.3 L369.7,63.4 L375.0,63.2 L380.3,56.2 L385.6,52.2 L390.9,53.3 L396.2,57.0 L401.5,62.6 L406.8,68.8 L412.1,72.5 L417.4,67.9 L422.7,71.9 L428.0,61.4" fill="none" stroke="#18181b" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="16.0" y="138.0" font-size="13" text-anchor="start" fill="#18181b" font-weight="700">Trend T<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan>: slow rise</text>
+<line x1="52.0" y1="218.0" x2="428.0" y2="218.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="222.0" font-size="12" text-anchor="end" fill="#63636b">40</text>
+<line x1="52.0" y1="185.0" x2="428.0" y2="185.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="189.0" font-size="12" text-anchor="end" fill="#63636b">65</text>
+<line x1="52.0" y1="152.0" x2="428.0" y2="152.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="156.0" font-size="12" text-anchor="end" fill="#63636b">90</text>
+<path d="M52.0,204.8 L57.3,204.3 L62.6,203.7 L67.9,203.2 L73.2,202.7 L78.5,202.2 L83.8,201.6 L89.1,201.1 L94.4,200.6 L99.7,200.0 L105.0,199.5 L110.3,199.0 L115.5,198.5 L120.8,197.9 L126.1,197.4 L131.4,196.9 L136.7,196.4 L142.0,195.8 L147.3,195.3 L152.6,194.8 L157.9,194.2 L163.2,193.7 L168.5,193.2 L173.8,192.7 L179.1,192.1 L184.4,191.6 L189.7,191.1 L195.0,190.5 L200.3,190.0 L205.6,189.5 L210.9,189.0 L216.2,188.4 L221.5,187.9 L226.8,187.4 L232.1,186.8 L237.4,186.3 L242.6,185.8 L247.9,185.3 L253.2,184.7 L258.5,184.2 L263.8,183.7 L269.1,183.2 L274.4,182.6 L279.7,182.1 L285.0,181.6 L290.3,181.0 L295.6,180.5 L300.9,180.0 L306.2,179.5 L311.5,178.9 L316.8,178.4 L322.1,177.9 L327.4,177.3 L332.7,176.8 L338.0,176.3 L343.3,175.8 L348.6,175.2 L353.9,174.7 L359.2,174.2 L364.5,173.6 L369.7,173.1 L375.0,172.6 L380.3,172.1 L385.6,171.5 L390.9,171.0 L396.2,170.5 L401.5,170.0 L406.8,169.4 L412.1,168.9 L417.4,168.4 L422.7,167.8 L428.0,167.3" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="16.0" y="246.0" font-size="13" text-anchor="start" fill="#18181b" font-weight="700">Season S<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan>: same 12-month shape every year</text>
+<line x1="52.0" y1="326.0" x2="428.0" y2="326.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="330.0" font-size="12" text-anchor="end" fill="#63636b">−12</text>
+<line x1="52.0" y1="293.0" x2="428.0" y2="293.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="297.0" font-size="12" text-anchor="end" fill="#63636b">0</text>
+<line x1="52.0" y1="260.0" x2="428.0" y2="260.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="264.0" font-size="12" text-anchor="end" fill="#63636b">12</text>
+<line x1="52.0" y1="293.0" x2="428.0" y2="293.0" stroke="#63636b" stroke-width="1.1" />
+<path d="M52.0,293.0 L57.3,282.0 L62.6,273.9 L67.9,271.0 L73.2,273.9 L78.5,282.0 L83.8,293.0 L89.1,304.0 L94.4,312.1 L99.7,315.0 L105.0,312.1 L110.3,304.0 L115.5,293.0 L120.8,282.0 L126.1,273.9 L131.4,271.0 L136.7,273.9 L142.0,282.0 L147.3,293.0 L152.6,304.0 L157.9,312.1 L163.2,315.0 L168.5,312.1 L173.8,304.0 L179.1,293.0 L184.4,282.0 L189.7,273.9 L195.0,271.0 L200.3,273.9 L205.6,282.0 L210.9,293.0 L216.2,304.0 L221.5,312.1 L226.8,315.0 L232.1,312.1 L237.4,304.0 L242.6,293.0 L247.9,282.0 L253.2,273.9 L258.5,271.0 L263.8,273.9 L269.1,282.0 L274.4,293.0 L279.7,304.0 L285.0,312.1 L290.3,315.0 L295.6,312.1 L300.9,304.0 L306.2,293.0 L311.5,282.0 L316.8,273.9 L322.1,271.0 L327.4,273.9 L332.7,282.0 L338.0,293.0 L343.3,304.0 L348.6,312.1 L353.9,315.0 L359.2,312.1 L364.5,304.0 L369.7,293.0 L375.0,282.0 L380.3,273.9 L385.6,271.0 L390.9,273.9 L396.2,282.0 L401.5,293.0 L406.8,304.0 L412.1,312.1 L417.4,315.0 L422.7,312.1 L428.0,304.0" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="16.0" y="354.0" font-size="13" text-anchor="start" fill="#18181b" font-weight="700">Irregular I<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan>: leftover noise</text>
+<line x1="52.0" y1="434.0" x2="428.0" y2="434.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="438.0" font-size="12" text-anchor="end" fill="#63636b">−6</text>
+<line x1="52.0" y1="401.0" x2="428.0" y2="401.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="405.0" font-size="12" text-anchor="end" fill="#63636b">0</text>
+<line x1="52.0" y1="368.0" x2="428.0" y2="368.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="372.0" font-size="12" text-anchor="end" fill="#63636b">6</text>
+<text x="52.0" y="449.0" font-size="12" text-anchor="middle" fill="#63636b">0</text>
+<text x="115.5" y="449.0" font-size="12" text-anchor="middle" fill="#63636b">12</text>
+<text x="179.1" y="449.0" font-size="12" text-anchor="middle" fill="#63636b">24</text>
+<text x="242.6" y="449.0" font-size="12" text-anchor="middle" fill="#63636b">36</text>
+<text x="306.2" y="449.0" font-size="12" text-anchor="middle" fill="#63636b">48</text>
+<text x="369.7" y="449.0" font-size="12" text-anchor="middle" fill="#63636b">60</text>
+<text x="428.0" y="449.0" font-size="12" text-anchor="middle" fill="#63636b">72</text>
+<line x1="52.0" y1="401.0" x2="428.0" y2="401.0" stroke="#63636b" stroke-width="1.1" />
+<path d="M52.0,388.9 L57.3,397.3 L62.6,406.9 L67.9,414.9 L73.2,421.8 L78.5,400.8 L83.8,409.9 L89.1,410.6 L94.4,403.4 L99.7,401.6 L105.0,426.0 L110.3,390.8 L115.5,423.3 L120.8,380.5 L126.1,394.5 L131.4,406.2 L136.7,386.2 L142.0,400.8 L147.3,393.4 L152.6,399.8 L157.9,388.9 L163.2,389.3 L168.5,411.0 L173.8,407.7 L179.1,397.2 L184.4,403.3 L189.7,426.1 L195.0,378.7 L200.3,424.9 L205.6,423.9 L210.9,415.0 L216.2,394.8 L221.5,381.2 L226.8,403.6 L232.1,405.3 L237.4,399.1 L242.6,405.0 L247.9,400.1 L253.2,413.5 L258.5,396.2 L263.8,396.7 L269.1,427.8 L274.4,402.2 L279.7,399.2 L285.0,394.8 L290.3,410.0 L295.6,415.6 L300.9,411.5 L306.2,395.0 L311.5,410.4 L316.8,409.4 L322.1,388.4 L327.4,409.6 L332.7,410.9 L338.0,402.0 L343.3,398.8 L348.6,389.6 L353.9,410.7 L359.2,418.2 L364.5,402.3 L369.7,393.9 L375.0,417.3 L380.3,406.4 L385.6,397.6 L390.9,398.5 L396.2,400.1 L401.5,403.8 L406.8,409.8 L412.1,411.2 L417.4,388.3 L422.7,413.3 L428.0,387.5" fill="none" stroke="#63636b" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="16.0" y="478.0" font-size="12" text-anchor="start" fill="#63636b">Horizontal: month. Read the top line as the sum of the three below it.</text>
+</svg>
