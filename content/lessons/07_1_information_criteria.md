@@ -1,5 +1,7 @@
 **To choose the orders $p$ and $q$, first read the ACF and PACF for cut-offs; when they give no clear answer, fit several candidates and pick the one with the smallest information criterion: fit ($n\ln\hat\sigma^2$) plus a fee per parameter (2 for AIC, $\ln n$ for BIC).** This is step 1 of the Box–Jenkins loop: identify, estimate, check, repeat.
 
+*You need:* [5.2 The PACF and Identification](/05_2_pacf_identification) and natural logs ($\ln$, the button marked "ln" on a calculator).
+
 The whole loop at a glance. This lesson is the Identify box; [Estimation](/07_2_estimation) and [Diagnostic Checking](/07_3_diagnostics) are the next two.
 
 <<SVG:box_jenkins_loop>>
@@ -77,6 +79,10 @@ $$\text{AIC} \equiv n\ln\hat\sigma^2 + 2M.$$
 
 Software that keeps the constants prints different numbers but the **same ranking**. The derivation also explains a rule: **only compare criteria for models fitted to the same series** (same $n$, same differencing $d$). Change the data and $n\ln\hat\sigma^2$ is measuring something else.
 
+Here is the trade-off on real numbers: AR($p$) fits to 192 values from an AR(2). The fit term keeps falling, but past $p = 2$ it falls by less than each parameter's fee:
+
+<<SVG:ic_tradeoff>>
+
 ## AIC vs BIC: Which Penalty Is Bigger?
 
 BIC's fee, $\ln n$, exceeds AIC's fee, $2$, exactly when
@@ -94,7 +100,7 @@ So for any real data set ($n \ge 8$) BIC punishes extra parameters harder and pi
 
 ## Worked Example: Four Candidates, n = 100
 
-Use $\ln 100 = 4.605$ and $\ln\ln 100 = 1.527$ (slide example).
+Use $\ln 100 = 4.605$ and $\ln\ln 100 = 1.527$ (slide example). Each fit term is $n$ times the log of $\hat\sigma^2$; for example AR(1): $\ln 1.80 = 0.5878$, so $100 \times 0.5878 = 58.78$.
 
 | Model | $M$ | $\hat\sigma^2$ | $n\ln\hat\sigma^2$ | AIC | BIC | HQIC |
 |---|---|---|---|---|---|---|
@@ -154,18 +160,49 @@ An **information criterion** scores a fitted model as $n\ln\hat\sigma^2 + cM$, t
 
 :::q Q1 · (Slide practice) $n = 60$. AR(1) has $\hat\sigma^2 = 4.0$; AR(2) has $\hat\sigma^2 = 3.6$. Compute AIC and BIC. Which model?
 :::ans
-$60\ln 4 = 83.18$ and $60\ln 3.6 = 76.86$. AIC: AR(1) $83.18 + 2 = 85.18$; AR(2) $76.86 + 4 = 80.86$. BIC ($\ln 60 = 4.094$): AR(1) $87.27$; AR(2) $76.86 + 8.19 = 85.04$. Both choose **AR(2)**: the fit improves by 6.32, more than either fee.
+**Step 1. Fit terms:** $\ln 4.0 = 1.3863$, so $60 \times 1.3863 = 83.18$. $\ln 3.6 = 1.2809$, so $60 \times 1.2809 = 76.86$.
+
+**Step 2. AIC** (fee 2 per parameter):
+- AR(1): $83.18 + 2(1) = 85.18$
+- AR(2): $76.86 + 2(2) = 80.86$
+
+**Step 3. BIC** (fee $\ln 60 = 4.094$ per parameter):
+- AR(1): $83.18 + 1(4.094) = 87.27$
+- AR(2): $76.86 + 2(4.094) = 76.86 + 8.19 = 85.04$
+
+**Step 4. Compare.** Smaller wins on both: AR(2). The second parameter improves the fit by $83.18 - 76.86 = 6.32$, more than either fee (2 or 4.09).
+
+**Answer:** both criteria choose **AR(2)**.
 :::
 :::
 
 :::q Q2 · Why can't you compare the AIC of an ARMA(1,1) fitted to $Y_t$ with that of an ARMA(1,1) fitted to $\nabla Y_t$?
 :::ans
-$n\ln\hat\sigma^2$ depends on the data being fitted. Differencing changes the series (its scale, hence $\hat\sigma^2$) and drops an observation (changes $n$), so the likelihoods measure fit to different data. Choose $d$ first (plots, unit-root tests, over-differencing check), then compare criteria among models for the same differenced series.
+**Step 1. What AIC measures.** Its fit term $n\ln\hat\sigma^2$ is $-2\ln L$ for **the data being fitted**, up to constants that are the same only when the data are the same.
+
+**Step 2. What differencing changes.**
+- The series itself: $\nabla Y_t$ has a different scale, so its $\hat\sigma^2$ measures something else.
+- The sample size: differencing drops the first observation, so $n$ changes.
+
+**Step 3. Consequence.** The two likelihoods describe fits to different data sets, so their difference says nothing about which model is better.
+
+**Answer:** choose $d$ first (plots, unit-root tests, the over-differencing check), then compare criteria only among models for the **same** differenced series.
 :::
 :::
 
 :::q Q3 · Sample ACF of an MA series: $0.45, 0.30, 0.05, -0.08, 0.03$ with $n = 150$. Propose $q$.
 :::ans
-Band $\pm 1.96/\sqrt{150} = \pm 0.160$. Lags 1 and 2 are outside, lags 3 onward inside: the ACF cuts off after lag 2, so **MA(2)**, provided the PACF tails off.
+**Step 1. Band:** $\pm 1.96/\sqrt{150} = \pm 1.96/12.25 = \pm 0.160$.
+
+**Step 2. Compare each lag:**
+
+| lag | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| $r_k$ | 0.45 | 0.30 | 0.05 | $-0.08$ | 0.03 |
+| outside $\pm 0.160$? | yes | yes | no | no | no |
+
+**Step 3.** Lags 1 and 2 are significant, and everything from lag 3 on is inside: the ACF **cuts off after lag 2**.
+
+**Answer:** **MA(2)**, provided the PACF tails off (if it also cut off, consider an AR instead).
 :::
 :::

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 290" width="100%" style="max-width:560px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif" role="img" aria-labelledby="t_least_squares_the_sum_of_squares_as_a_function_of_phi d_least_squares_the_sum_of_squares_as_a_function_of_phi">
+<title id="t_least_squares_the_sum_of_squares_as_a_function_of_phi">Least squares: the sum of squares as a function of phi</title>
+<desc id="d_least_squares_the_sum_of_squares_as_a_function_of_phi">For the 8-point example x = 2, 3, 1, -1, -3, -2, 1, -1, the conditional sum of squares S(phi) = sum of (x_t - phi x_(t-1)) squared is a parabola in phi with its lowest point at phi = 14/29 = 0.483, where S = 19.24.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18181b"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="22.0" font-size="14" text-anchor="start" fill="#18181b" font-weight="700">S(φ) = Σ (x<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan> − φx<tspan font-size="10" dy="4">t−1</tspan><tspan dy="-4">​</tspan>)² for the 8-point example</text>
+<line x1="52.0" y1="208.9" x2="428.0" y2="208.9" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="212.9" font-size="12" text-anchor="end" fill="#63636b">20</text>
+<line x1="52.0" y1="166.7" x2="428.0" y2="166.7" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="170.7" font-size="12" text-anchor="end" fill="#63636b">30</text>
+<line x1="52.0" y1="124.4" x2="428.0" y2="124.4" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="128.4" font-size="12" text-anchor="end" fill="#63636b">40</text>
+<line x1="52.0" y1="82.2" x2="428.0" y2="82.2" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="86.2" font-size="12" text-anchor="end" fill="#63636b">50</text>
+<line x1="52.0" y1="40.0" x2="428.0" y2="40.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="44.0" font-size="12" text-anchor="end" fill="#63636b">60</text>
+<text x="52.0" y="245.0" font-size="12" text-anchor="middle" fill="#63636b">−0.4</text>
+<text x="146.0" y="245.0" font-size="12" text-anchor="middle" fill="#63636b">0</text>
+<text x="240.0" y="245.0" font-size="12" text-anchor="middle" fill="#63636b">0.4</text>
+<text x="334.0" y="245.0" font-size="12" text-anchor="middle" fill="#63636b">0.8</text>
+<text x="428.0" y="245.0" font-size="12" text-anchor="middle" fill="#63636b">1.2</text>
+<path d="M52.0,116.7 L54.4,118.8 L56.7,121.0 L59.1,123.1 L61.4,125.1 L63.8,127.2 L66.1,129.2 L68.5,131.2 L70.8,133.2 L73.1,135.1 L75.5,137.1 L77.8,139.0 L80.2,140.9 L82.5,142.7 L84.9,144.5 L87.2,146.3 L89.6,148.1 L91.9,149.9 L94.3,151.6 L96.7,153.3 L99.0,155.0 L101.3,156.7 L103.7,158.3 L106.0,159.9 L108.4,161.5 L110.8,163.1 L113.1,164.6 L115.5,166.1 L117.8,167.6 L120.1,169.1 L122.5,170.5 L124.8,171.9 L127.2,173.3 L129.6,174.7 L131.9,176.0 L134.2,177.3 L136.6,178.6 L138.9,179.9 L141.3,181.1 L143.6,182.4 L146.0,183.6 L148.3,184.7 L150.7,185.9 L153.1,187.0 L155.4,188.1 L157.8,189.2 L160.1,190.2 L162.4,191.2 L164.8,192.2 L167.1,193.2 L169.5,194.2 L171.8,195.1 L174.2,196.0 L176.6,196.9 L178.9,197.7 L181.2,198.5 L183.6,199.3 L186.0,200.1 L188.3,200.9 L190.6,201.6 L193.0,202.3 L195.3,203.0 L197.7,203.6 L200.0,204.3 L202.4,204.9 L204.8,205.5 L207.1,206.0 L209.5,206.5 L211.8,207.1 L214.2,207.5 L216.5,208.0 L218.8,208.4 L221.2,208.8 L223.5,209.2 L225.9,209.6 L228.2,209.9 L230.6,210.2 L233.0,210.5 L235.3,210.8 L237.7,211.0 L240.0,211.3 L242.3,211.4 L244.7,211.6 L247.1,211.8 L249.4,211.9 L251.8,212.0 L254.1,212.0 L256.4,212.1 L258.8,212.1 L261.1,212.1 L263.5,212.1 L265.9,212.0 L268.2,211.9 L270.6,211.8 L272.9,211.7 L275.2,211.5 L277.6,211.4 L279.9,211.2 L282.3,210.9 L284.6,210.7 L287.0,210.4 L289.4,210.1 L291.7,209.8 L294.0,209.4 L296.4,209.1 L298.8,208.7 L301.1,208.2 L303.4,207.8 L305.8,207.3 L308.2,206.8 L310.5,206.3 L312.8,205.8 L315.2,205.2 L317.6,204.6 L319.9,204.0 L322.2,203.3 L324.6,202.7 L326.9,202.0 L329.3,201.3 L331.6,200.5 L334.0,199.8 L336.3,199.0 L338.7,198.2 L341.0,197.3 L343.4,196.5 L345.8,195.6 L348.1,194.7 L350.4,193.7 L352.8,192.8 L355.2,191.8 L357.5,190.8 L359.8,189.7 L362.2,188.7 L364.6,187.6 L366.9,186.5 L369.2,185.4 L371.6,184.2 L374.0,183.0 L376.3,181.8 L378.7,180.6 L381.0,179.3 L383.3,178.1 L385.7,176.8 L388.0,175.4 L390.4,174.1 L392.7,172.7 L395.1,171.3 L397.4,169.9 L399.8,168.4 L402.1,166.9 L404.5,165.4 L406.8,163.9 L409.2,162.4 L411.5,160.8 L413.9,159.2 L416.2,157.6 L418.6,155.9 L420.9,154.3 L423.3,152.6 L425.6,150.8 L428.0,149.1" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="259.4" y1="230.0" x2="259.4" y2="212.1" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="4 4" />
+<circle cx="259.4" cy="212.1" r="5" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<text x="259.4" y="198.1" font-size="12" text-anchor="middle" fill="#ea580c" font-weight="600">minimum: φ = 14/29 = 0.483, S = 19.24</text>
+<text x="240.0" y="262.0" font-size="13" text-anchor="middle" fill="#63636b">φ</text>
+<text x="16.0" y="282.0" font-size="12" text-anchor="start" fill="#63636b">Setting dS/dφ = 0 finds the bottom of this parabola.</text>
+</svg>

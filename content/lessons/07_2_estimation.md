@@ -1,5 +1,7 @@
 **Once $p$ and $q$ are chosen, three methods estimate the parameters: Yule–Walker (make the model's autocorrelations match the sample's), least squares (make the one-step errors as small as possible), and maximum likelihood (make the data as probable as possible). For an AR model the last two give the same $\hat\phi$, and all three agree in large samples.** Each method is one idea plus one derivation.
 
+*You need:* [4.2 AR(1)](/04_2_ar1_random_walk), [4.4 Yule–Walker](/04_4_ar2_yule_walker) and one bit of calculus: to find the lowest point of a curve, set its derivative to zero.
+
 ## The Problem: Known Orders, Unknown Numbers
 
 [Choosing p and q](/07_1_information_criteria) told you to fit, say, an AR(1). Now you need actual numbers for $\phi$ and $\sigma^2$ from data such as $y = 12, 13, 11, 9, 7, 8, 11, 9$.
@@ -10,7 +12,12 @@
 
 **Setup.** If the series has a non-zero mean, subtract $\bar Y$ first, fit a zero-mean model to $X_t = Y_t - \bar Y$, and add $\bar Y$ back at the end. In the example, $\bar y = 10$, so
 
-$$x = 2, 3, 1, -1, -3, -2, 1, -1, \qquad \sum x_t^2 = 30, \qquad \sum_{t=2}^{8} x_t x_{t-1} = 14.$$
+$$x = 2, 3, 1, -1, -3, -2, 1, -1.$$
+
+The two sums every method uses:
+
+- squares: $4 + 9 + 1 + 1 + 9 + 4 + 1 + 1 = 30$, so $\sum x_t^2 = 30$;
+- neighbour products $x_tx_{t-1}$: $(3)(2) + (1)(3) + (-1)(1) + (-3)(-1) + (-2)(-3) + (1)(-2) + (-1)(1) = 6 + 3 - 1 + 3 + 6 - 2 - 1 = 14$.
 
 ## Method 1: Yule–Walker (Method of Moments)
 
@@ -92,7 +99,11 @@ $$\frac{dS}{d\phi} = -2\sum_{t=2}^{n} Y_{t-1}(Y_t - \phi Y_{t-1}) = 0 \quad\Righ
 
 This is just the regression slope of $Y_t$ on $Y_{t-1}$ through the origin. The only difference from Yule–Walker is the denominator: it runs over $Y_1, \dots, Y_{n-1}$, leaving out the last observation's square.
 
-**Example:** $\sum_{t=2}^{8} x_{t-1}^2 = 30 - x_8^2 = 29$, so $\hat\phi_{\text{CLS}} = 14/29 = 0.483$ (Yule–Walker: 0.467). The residuals $x_t - 0.483x_{t-1}$ have sum of squares $19.24$, giving $\hat\sigma^2 = 19.24/7 = 2.75$.
+**Example:** $\sum_{t=2}^{8} x_{t-1}^2 = 30 - x_8^2 = 30 - 1 = 29$, so $\hat\phi_{\text{CLS}} = 14/29 = 0.483$ (Yule–Walker: 0.467). The residuals $x_t - 0.483x_{t-1}$ are $2.034, -0.448, -1.483, -2.517, -0.552, 1.966, -1.483$; their squares add to $19.24$, giving $\hat\sigma^2 = 19.24/7 = 2.75$.
+
+The sum of squares as a function of $\phi$ is a parabola, and the derivative step finds its bottom:
+
+<<SVG:ls_curve>>
 
 ## Method 3: Maximum Likelihood
 
@@ -175,20 +186,42 @@ For the 8-point example: Yule–Walker $\hat\phi = 0.467$, conditional LS $0.483
 :::q Q1 · (Madras School of Economics 2026, Q14) A zero-mean stationary series has $\gamma_0 = 4$, $\gamma_1 = 2$, $\gamma_2 = 1$. Find the best linear predictor $\hat Y_{t+1} = \alpha_1 Y_t + \alpha_2 Y_{t-1}$, its MSE and $R^2$.
 :::ans
 The best predictor makes the error $Y_{t+1} - \hat Y_{t+1}$ uncorrelated with everything it used (otherwise you could still improve it).
-Error $\perp Y_t$: $\gamma_1 = \alpha_1\gamma_0 + \alpha_2\gamma_1$, i.e. $2 = 4\alpha_1 + 2\alpha_2$.
-Error $\perp Y_{t-1}$: $\gamma_2 = \alpha_1\gamma_1 + \alpha_2\gamma_0$, i.e. $1 = 2\alpha_1 + 4\alpha_2$.
-Solving: $\alpha_1 = 0.5$, $\alpha_2 = 0$. MSE $= \gamma_0 - \alpha_1\gamma_1 - \alpha_2\gamma_2 = 4 - 1 = 3$, and $R^2 = 1 - \frac34 = 0.25$. These are the Yule–Walker equations again: the series behaves like an AR(1) with $\phi = 0.5$ (indeed $\rho_2 = 0.25 = \rho_1^2$).
+**Step 1. Error uncorrelated with $Y_t$:** $E[(Y_{t+1} - \alpha_1Y_t - \alpha_2Y_{t-1})Y_t] = 0$ gives $\gamma_1 = \alpha_1\gamma_0 + \alpha_2\gamma_1$, i.e. $2 = 4\alpha_1 + 2\alpha_2$.
+
+**Step 2. Error uncorrelated with $Y_{t-1}$:** gives $\gamma_2 = \alpha_1\gamma_1 + \alpha_2\gamma_0$, i.e. $1 = 2\alpha_1 + 4\alpha_2$.
+
+**Step 3. Solve.** Double the second equation: $2 = 4\alpha_1 + 8\alpha_2$. Subtract the first: $0 = 6\alpha_2$, so $\alpha_2 = 0$. Then $2 = 4\alpha_1$, so $\alpha_1 = 0.5$.
+
+**Step 4. MSE:** $\gamma_0 - \alpha_1\gamma_1 - \alpha_2\gamma_2 = 4 - 0.5(2) - 0 = 3$, and $R^2 = 1 - \frac{\text{MSE}}{\gamma_0} = 1 - \frac34 = 0.25$.
+
+**Answer:** $\boxed{\hat Y_{t+1} = 0.5Y_t,\; \text{MSE} = 3,\; R^2 = 0.25}$. These are the Yule–Walker equations again: the series behaves like an AR(1) with $\phi = 0.5$ (indeed $\rho_2 = 0.25 = \rho_1^2$).
 :::
 :::
 
 :::q Q2 · (Slide practice) $x = 1, 2, 0, -2, -1$ (mean 0). Find the Yule–Walker and least-squares estimates of $\phi$, and $\hat\sigma^2$ by Yule–Walker.
 :::ans
-$\sum x_t^2 = 10$; $\sum x_tx_{t-1} = 2 + 0 + 0 + 2 = 4$. Yule–Walker: $\hat\phi = 4/10 = 0.40$. Least squares: denominator $10 - x_5^2 = 9$, so $\hat\phi = 4/9 = 0.444$. $\hat\sigma^2_{YW} = (1 - 0.16)(10/5) = 1.68$.
+**Step 1. Sums.** Squares: $1 + 4 + 0 + 4 + 1 = 10$. Neighbour products: $(2)(1) + (0)(2) + (-2)(0) + (-1)(-2) = 2 + 0 + 0 + 2 = 4$.
+
+**Step 2. Yule–Walker:** $\hat\phi = 4/10 = 0.40$.
+
+**Step 3. Least squares:** the denominator leaves out the last square: $10 - x_5^2 = 10 - 1 = 9$, so $\hat\phi = 4/9 = 0.444$.
+
+**Step 4. $\hat\sigma^2$ by Yule–Walker:** $\hat\gamma_0 = 10/5 = 2$, so $\hat\sigma^2 = (1 - 0.4^2)(2) = 0.84 \times 2 = 1.68$.
+
+**Answer:** $\boxed{\hat\phi_{YW} = 0.40,\; \hat\phi_{LS} = 0.444,\; \hat\sigma^2_{YW} = 1.68}$.
 :::
 :::
 
 :::q Q3 · (Slide practice) MA(1) with $\hat\rho_1 = -0.35$. Find the invertible moment estimate of $\theta$.
 :::ans
-$-0.35\theta^2 - \theta - 0.35 = 0$, i.e. $0.35\theta^2 + \theta + 0.35 = 0$: $\theta = \frac{-1 \pm \sqrt{1 - 0.49}}{0.7}$, giving $-0.408$ or $-2.449$ (product 1). The invertible one is $\hat\theta = -0.408$.
+**Step 1. Equation:** $\dfrac{\theta}{1 + \theta^2} = -0.35$, so $\theta = -0.35 - 0.35\theta^2$, i.e. $0.35\theta^2 + \theta + 0.35 = 0$.
+
+**Step 2. Quadratic formula** ($a = 0.35$, $b = 1$, $c = 0.35$):
+$$\theta = \frac{-1 \pm \sqrt{1 - 4(0.35)(0.35)}}{2(0.35)} = \frac{-1 \pm \sqrt{1 - 0.49}}{0.7} = \frac{-1 \pm 0.714}{0.7}.$$
+So $\theta = -0.286/0.7 = -0.408$ or $\theta = -1.714/0.7 = -2.449$. Their product is 1, as expected.
+
+**Step 3. Choose the invertible root**, $|\theta| < 1$.
+
+**Answer:** $\boxed{\hat\theta = -0.408}$.
 :::
 :::

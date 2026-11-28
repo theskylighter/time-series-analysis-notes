@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 336" width="100%" style="max-width:560px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif" role="img" aria-labelledby="t_fit_improves_the_fee_grows_aic_and_bic d_fit_improves_the_fee_grows_aic_and_bic">
+<title id="t_fit_improves_the_fee_grows_aic_and_bic">Fit improves, the fee grows: AIC and BIC</title>
+<desc id="d_fit_improves_the_fee_grows_aic_and_bic">Data: 192 values from an AR(2). For AR(p) fits with p = 0 to 8, the fit term n ln sigma-hat squared keeps falling, but slowly after p = 2. Adding the fee per parameter gives AIC (2 per parameter) and BIC (ln n per parameter), both lowest at p = 2 and p = 2.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18181b"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="22.0" font-size="14" text-anchor="start" fill="#18181b" font-weight="700">AR(p) fits to data from an AR(2), n = 192</text>
+<line x1="52.0" y1="260.0" x2="428.0" y2="260.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="264.0" font-size="12" text-anchor="end" fill="#63636b">0</text>
+<line x1="52.0" y1="216.0" x2="428.0" y2="216.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="220.0" font-size="12" text-anchor="end" fill="#63636b">10</text>
+<line x1="52.0" y1="172.0" x2="428.0" y2="172.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="176.0" font-size="12" text-anchor="end" fill="#63636b">20</text>
+<line x1="52.0" y1="128.0" x2="428.0" y2="128.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="132.0" font-size="12" text-anchor="end" fill="#63636b">30</text>
+<line x1="52.0" y1="84.0" x2="428.0" y2="84.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="88.0" font-size="12" text-anchor="end" fill="#63636b">40</text>
+<line x1="52.0" y1="40.0" x2="428.0" y2="40.0" stroke="#e4e4e7" stroke-width="1" />
+<text x="47.0" y="44.0" font-size="12" text-anchor="end" fill="#63636b">50</text>
+<text x="71.3" y="275.0" font-size="12" text-anchor="middle" fill="#63636b">1</text>
+<text x="119.5" y="275.0" font-size="12" text-anchor="middle" fill="#63636b">2</text>
+<text x="167.7" y="275.0" font-size="12" text-anchor="middle" fill="#63636b">3</text>
+<text x="215.9" y="275.0" font-size="12" text-anchor="middle" fill="#63636b">4</text>
+<text x="264.1" y="275.0" font-size="12" text-anchor="middle" fill="#63636b">5</text>
+<text x="312.3" y="275.0" font-size="12" text-anchor="middle" fill="#63636b">6</text>
+<text x="360.5" y="275.0" font-size="12" text-anchor="middle" fill="#63636b">7</text>
+<text x="408.7" y="275.0" font-size="12" text-anchor="middle" fill="#63636b">8</text>
+<path d="M71.3,93.2 L119.5,210.9 L167.7,211.4 L215.9,211.8 L264.1,212.9 L312.3,213.9 L360.5,234.4 L408.7,236.9" fill="none" stroke="#63636b" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="71.3" cy="93.2" r="3" fill="#63636b" stroke="none" stroke-width="1.5"/>
+<circle cx="119.5" cy="210.9" r="3" fill="#63636b" stroke="none" stroke-width="1.5"/>
+<circle cx="167.7" cy="211.4" r="3" fill="#63636b" stroke="none" stroke-width="1.5"/>
+<circle cx="215.9" cy="211.8" r="3" fill="#63636b" stroke="none" stroke-width="1.5"/>
+<circle cx="264.1" cy="212.9" r="3" fill="#63636b" stroke="none" stroke-width="1.5"/>
+<circle cx="312.3" cy="213.9" r="3" fill="#63636b" stroke="none" stroke-width="1.5"/>
+<circle cx="360.5" cy="234.4" r="3" fill="#63636b" stroke="none" stroke-width="1.5"/>
+<circle cx="408.7" cy="236.9" r="3" fill="#63636b" stroke="none" stroke-width="1.5"/>
+<path d="M71.3,84.4 L119.5,193.3 L167.7,185.0 L215.9,176.6 L264.1,168.9 L312.3,161.1 L360.5,172.8 L408.7,166.5" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="71.3" cy="84.4" r="3" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<circle cx="119.5" cy="193.3" r="3" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<circle cx="167.7" cy="185.0" r="3" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<circle cx="215.9" cy="176.6" r="3" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<circle cx="264.1" cy="168.9" r="3" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<circle cx="312.3" cy="161.1" r="3" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<circle cx="360.5" cy="172.8" r="3" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<circle cx="408.7" cy="166.5" r="3" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<path d="M71.3,70.1 L119.5,164.6 L167.7,142.0 L215.9,119.2 L264.1,97.2 L312.3,75.1 L360.5,72.5 L408.7,51.8" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="71.3" cy="70.1" r="3" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<circle cx="119.5" cy="164.6" r="3" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<circle cx="167.7" cy="142.0" r="3" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<circle cx="215.9" cy="119.2" r="3" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<circle cx="264.1" cy="97.2" r="3" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<circle cx="312.3" cy="75.1" r="3" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<circle cx="360.5" cy="72.5" r="3" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<circle cx="408.7" cy="51.8" r="3" fill="#ea580c" stroke="none" stroke-width="1.5"/>
+<circle cx="119.5" cy="193.3" r="7" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+<circle cx="119.5" cy="164.6" r="7" fill="none" stroke="#ea580c" stroke-width="2.2"/>
+<text x="423.2" y="252.9" font-size="12" text-anchor="end" fill="#63636b" font-weight="600">fit</text>
+<text x="423.2" y="160.5" font-size="12" text-anchor="end" fill="#2563eb" font-weight="600">AIC</text>
+<text x="423.2" y="45.8" font-size="12" text-anchor="end" fill="#ea580c" font-weight="600">BIC</text>
+<text x="240.0" y="292.0" font-size="12" text-anchor="middle" fill="#63636b">p = number of AR parameters (p = 0 is off the scale, at 84.8)</text>
+<text x="16.0" y="314.0" font-size="12" text-anchor="start" fill="#63636b">Circles mark the minimum: AIC picks p = 2, BIC picks p = 2. Past p = 2 the fit</text>
+<text x="16.0" y="331.0" font-size="12" text-anchor="start" fill="#63636b">barely improves, so each extra parameter's fee outweighs its gain.</text>
+</svg>

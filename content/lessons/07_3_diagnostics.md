@@ -1,5 +1,7 @@
 **If a model has captured all the structure in a series, what is left over (the residuals) should be white noise: uncorrelated, mean zero, constant variance, and ideally normal. Diagnostic checking tests each of these, and each failure points to a specific fix.** The workhorse is the Ljung–Box test; Jarque–Bera checks normality; Breusch–Pagan and White check the variance.
 
+*You need:* [5.1 The Sample ACF](/05_1_sample_acf) (band, Box–Pierce, Ljung–Box) and [0.2 Variance](/00_2_variance) ($\text{Var}(X) = E(X^2) - [E(X)]^2$).
+
 ## The Problem: The Fit Looks Fine, but Is It?
 
 You have identified an ARMA model ([Choosing p and q](/07_1_information_criteria)) and estimated it ([Estimation](/07_2_estimation)). The coefficients look sensible. Can you forecast with it?
@@ -65,7 +67,7 @@ Compared with $Q_{BP}$, each term is multiplied by $\frac{n+2}{n-k} > 1$, so **$
 
 - $\sum\hat\rho_k^2 = 0.04 + 0.01 + 0.0225 + 0.0025 + 0.0144 = 0.0894$.
 - $Q_{BP} = 50(0.0894) = 4.47$.
-- $Q_{LB} = 50(52)\left[\frac{0.04}{49} + \frac{0.01}{48} + \frac{0.0225}{47} + \frac{0.0025}{46} + \frac{0.0144}{45}\right] = 4.88$.
+- $Q_{LB} = 50(52)\left[\frac{0.04}{49} + \frac{0.01}{48} + \frac{0.0225}{47} + \frac{0.0025}{46} + \frac{0.0144}{45}\right]$. The five fractions are $0.000816 + 0.000208 + 0.000479 + 0.000054 + 0.000320 = 0.001877$, and $2600 \times 0.001877 = 4.88$.
 - df $= 5 - 1 - 0 = 4$; $\chi^2_{0.05,4} = 9.49$. Both are below it: **do not reject**. The AR(1) is adequate.
 
 **When it catches a missing term.** The slides fitted AR(1) to data from an AR(2) ($n = 200$): the residual ACF had bars outside the band at lags 1 and 2, and Ljung–Box ($h = 10$) gave 22.8, $p = 0.0066$. Fitting AR(2) gave 5.7, $p = 0.68$. The residual ACF told you **where** the missing structure was.
@@ -76,7 +78,15 @@ Compared with $Q_{BP}$, each term is multiplied by $\frac{n+2}{n-k} > 1$, so **$
 
 $$\hat\beta_1 = \frac{m_3}{m_2^{3/2}} \ (\text{skewness, 0 for normal}), \qquad \hat\beta_2 = \frac{m_4}{m_2^2} \ (\text{kurtosis, 3 for normal}).$$
 
-By hand for $x = -2, -1, -1, 0, 4$ (slides): $\bar x = 0$; $m_2 = 22/5 = 4.4$; $m_3 = 54/5 = 10.8$; $m_4 = 274/5 = 54.8$. So $\hat\beta_1 = 10.8/4.4^{1.5} = 1.17$ (right skew, caused by the 4) and $\hat\beta_2 = 54.8/19.36 = 2.83$.
+By hand for $x = -2, -1, -1, 0, 4$ (slides): the values add to 0, so $\bar x = 0$ and the deviations are the values themselves.
+
+| $x$ | $-2$ | $-1$ | $-1$ | 0 | 4 | sum | $\div 5$ |
+|---|---|---|---|---|---|---|---|
+| $x^2$ | 4 | 1 | 1 | 0 | 16 | 22 | $m_2 = 4.4$ |
+| $x^3$ | $-8$ | $-1$ | $-1$ | 0 | 64 | 54 | $m_3 = 10.8$ |
+| $x^4$ | 16 | 1 | 1 | 0 | 256 | 274 | $m_4 = 54.8$ |
+
+So $\hat\beta_1 = \dfrac{10.8}{4.4^{1.5}} = \dfrac{10.8}{9.23} = 1.17$ (right skew, caused by the 4) and $\hat\beta_2 = \dfrac{54.8}{4.4^2} = \dfrac{54.8}{19.36} = 2.83$.
 
 **The Jarque–Bera test** combines both. Under normality, $\hat\beta_1$ is roughly $N(0, \frac6n)$ and $\hat\beta_2 - 3$ roughly $N(0, \frac{24}{n})$, independent. Squaring each standardised value and adding gives a $\chi^2_2$:
 
@@ -113,7 +123,9 @@ Standardise residuals by $\hat\sigma_e$, not $\hat\sigma_e^2$ (another slide sli
 
 $$\text{Var}(e_t) = E(e_t^2) - [E(e_t)]^2 = E(e_t^2).$$
 
-The variance **is** the mean of the squared errors. So if the variance changes in a predictable way, the squared residuals $\hat e_t^2$ will be autocorrelated. **Look at the ACF of $\hat e_t^2$**, not only of $\hat e_t$. Stock returns are the classic case: the slides' S&P 500 returns had lag-1 ACF of only $-0.10$, but their squares had ACF 0.2 to 0.4 at every lag. Big moves cluster together: **volatility clustering**.
+The variance **is** the mean of the squared errors. So if the variance changes in a predictable way, the squared residuals $\hat e_t^2$ will be autocorrelated. **Look at the ACF of $\hat e_t^2$**, not only of $\hat e_t$. Stock returns are the classic case: the slides' S&P 500 returns had lag-1 ACF of only $-0.10$, but their squares had ACF 0.2 to 0.4 at every lag. Big moves cluster together: **volatility clustering**. A simulated example:
+
+<<SVG:arch_residuals>>
 
 **Breusch–Pagan.** Regress $\hat e_t^2$ on $Y_{t-1}, \dots, Y_{t-m}$. Under $H_0$ (constant variance), $nR^2 \sim \chi^2_m$.
 
@@ -174,18 +186,43 @@ $$\sigma_t^2 = \alpha_0 + \alpha_1 e_{t-1}^2.$$
 
 :::q Q1 · (Slide practice) Residuals of an ARMA(1,1), $n = 100$: $\hat\rho_1, \hat\rho_2, \hat\rho_3 = 0.2, -0.1, 0.1$. Compute $Q_{BP}$ and $Q_{LB}$ with $h = 3$ and decide at 5%.
 :::ans
-$\sum\hat\rho_k^2 = 0.04 + 0.01 + 0.01 = 0.06$, so $Q_{BP} = 6.00$. $Q_{LB} = 100(102)\left[\frac{0.04}{99} + \frac{0.01}{98} + \frac{0.01}{97}\right] = 6.21$. df $= 3 - 1 - 1 = 1$; $\chi^2_{0.05,1} = 3.84$. Both exceed it ($p = 0.014$ and $0.013$): **reject**. The ARMA(1,1) leaves correlation, mainly at lag 1; try more terms.
+**Step 1. Squares:** $0.2^2 = 0.04$, $(-0.1)^2 = 0.01$, $0.1^2 = 0.01$; sum $0.06$.
+
+**Step 2. Box–Pierce:** $Q_{BP} = n\sum\hat\rho_k^2 = 100 \times 0.06 = 6.00$.
+
+**Step 3. Ljung–Box:** divide each square by $n - k$ first:
+$$\frac{0.04}{99} + \frac{0.01}{98} + \frac{0.01}{97} = 0.000404 + 0.000102 + 0.000103 = 0.000609,$$
+then $Q_{LB} = 100 \times 102 \times 0.000609 = 6.21$.
+
+**Step 4. Degrees of freedom:** $h - p - q = 3 - 1 - 1 = 1$; $\chi^2_{0.05,1} = 3.84$.
+
+**Step 5. Decide:** $6.00 > 3.84$ and $6.21 > 3.84$ ($p \approx 0.014$ and $0.013$).
+
+**Answer:** **reject** $H_0$. The ARMA(1,1) leaves correlation, mainly at lag 1 (0.2 is outside $\pm 0.196$); try more terms.
 :::
 :::
 
 :::q Q2 · (Slide practice) $n = 150$, skewness $-0.4$, kurtosis $3.6$. Jarque–Bera at 5%?
 :::ans
-$JB = \frac{150}{6}\left[0.16 + \frac{0.36}{4}\right] = 25(0.25) = 6.25 > 5.99$ ($p = 0.044$): reject normality, marginally.
+**Step 1. Pieces:** $\hat\beta_1^2 = (-0.4)^2 = 0.16$; $(\hat\beta_2 - 3)^2/4 = 0.6^2/4 = 0.36/4 = 0.09$.
+
+**Step 2. Statistic:**
+$$JB = \frac{150}{6}(0.16 + 0.09) = 25 \times 0.25 = 6.25.$$
+
+**Step 3. Compare** with $\chi^2_{0.05,2} = 5.99$: $6.25 > 5.99$ ($p = 0.044$).
+
+**Answer:** **reject normality**, marginally.
 :::
 :::
 
 :::q Q3 · The residual ACF is clean, but the ACF of $\hat e_t^2$ is strongly positive at all lags. Is the mean model wrong? What next?
 :::ans
-The mean model (and the point forecasts) can be fine: the residuals are uncorrelated. But their **variance** is predictable from the past (volatility clustering), so the constant-variance assumption fails and the prediction intervals are wrong. Fit an ARCH/GARCH model for the variance and use it for the intervals.
+**Step 1. What the clean residual ACF says.** The residuals are uncorrelated: the past cannot predict their **value**. So the mean model (and the point forecasts) can be fine.
+
+**Step 2. What the squared-residual ACF says.** $\text{Var}(e_t) = E(e_t^2)$, so correlated squares mean the **size** of the next residual is predictable from recent sizes: volatility clustering.
+
+**Step 3. Consequence.** The constant-variance assumption fails, so the prediction intervals are wrong: too wide in calm periods, too narrow in turbulent ones.
+
+**Answer:** keep the mean model, but model the variance with **ARCH/GARCH** and use it for the intervals.
 :::
 :::
