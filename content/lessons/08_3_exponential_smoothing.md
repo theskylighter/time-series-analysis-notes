@@ -14,7 +14,11 @@ The obvious idea is "average the recent values". But how many values, and should
 
 Average the last $k$ observations:
 
+:::formula sma | Simple moving average
 $$S_t = \frac{Y_t + Y_{t-1} + \dots + Y_{t-k+1}}{k}$$
+
+*Meaning:* the last $k$ values each get weight $\frac1k$; older values get none.
+:::
 
 Each of the last $k$ values gets weight $\frac1k$; older values get weight 0. When a new value arrives you add it and drop the oldest:
 

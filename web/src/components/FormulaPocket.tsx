@@ -166,8 +166,8 @@ export function FormulaPocket() {
                               type="button"
                               className="pocket-icon"
                               aria-expanded={hints.has(f.id)}
-                              aria-label="How to derive it"
-                              title="How to derive it"
+                              aria-label={f.hintLabel === "Meaning" ? "What it means" : "How to derive it"}
+                              title={f.hintLabel === "Meaning" ? "What it means" : "How to derive it"}
                               onClick={() => toggleHint(f.id)}
                             >
                               <Lightbulb size={15} aria-hidden="true" />
@@ -180,7 +180,7 @@ export function FormulaPocket() {
                         <div className="pocket-card-body" dangerouslySetInnerHTML={{ __html: f.html }} />
                         {hints.has(f.id) && (
                           <p className="pocket-derive">
-                            <strong>Derive it:</strong> <span dangerouslySetInnerHTML={{ __html: f.derive }} />
+                            <strong>{f.hintLabel || "Derive it"}:</strong> <span dangerouslySetInnerHTML={{ __html: f.derive }} />
                           </p>
                         )}
                       </article>

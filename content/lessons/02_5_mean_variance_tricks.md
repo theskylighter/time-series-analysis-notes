@@ -23,6 +23,12 @@ The constant 2 is **not** the mean; the feedback multiplies it up. In general:
 | MA($q$), $Y_t = c + e_t + \theta_1e_{t-1} + \cdots$ | $\mu = c$ (every shock has mean 0) |
 | ARMA($p,q$) | same as the AR($p$): MA terms add nothing to the mean |
 
+:::formula arp-mean | Mean of AR(p) and ARMA(p, q)
+$$\mu = \frac{c}{1 - \phi_1 - \cdots - \phi_p}$$
+
+*Derive it:* take $E$ of both sides. Every lagged $Y$ has mean $\mu$ and every shock has mean 0, so the MA terms add nothing and $\mu(1 - \phi_1 - \cdots - \phi_p) = c$.
+:::
+
 Slide example: AR(3) with $c = 1$, $\phi = (0.4, 0.3, -0.2)$ gives $\mu = 1/(1 - 0.4 - 0.3 + 0.2) = 1/0.5 = 2$.
 
 :::warn

@@ -30,7 +30,8 @@ export interface Formula {
   id: string;
   title: string;  // inline HTML
   html: string;   // the formula itself (the block body without its "Derive it" line)
-  derive: string; // inline HTML hint: how to derive it (may be empty)
+  derive: string; // inline HTML hint: how to derive it, or what a definition means (may be empty)
+  hintLabel: string; // "Derive it" or "Meaning"
   lesson: string; // slug of the lesson that teaches it
 }
 

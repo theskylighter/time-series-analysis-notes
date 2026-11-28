@@ -35,7 +35,13 @@ With $n = 1$ this says every $Y_t$ has the same distribution (first-order statio
 2. $\text{Var}(Y_t) = \sigma^2 < \infty$ for all $t$ (constant, **finite** variance).
 3. $\text{Cov}(Y_t, Y_{t+k}) = \gamma_k$ for all $t$ (depends only on the gap $k$).
 
-Then $\rho_k = \gamma_k/\gamma_0$. From now on in this course, "stationary" means weakly stationary.
+:::formula weak-stat | Weak stationarity
+$$E(Y_t) = \mu, \qquad \text{Var}(Y_t) = \sigma^2 < \infty, \qquad \text{Cov}(Y_t, Y_{t+k}) = \gamma_k, \qquad \rho_k = \frac{\gamma_k}{\gamma_0}$$
+
+*Meaning:* constant mean, constant finite variance, and a covariance that depends only on the gap $k$, never on $t$. Then the ACF is $\gamma_k/\gamma_0$.
+:::
+
+From now on in this course, "stationary" means weakly stationary.
 
 ## Discover It with Small Numbers: The Checklist
 

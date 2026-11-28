@@ -17,12 +17,29 @@ Think of 1000 students all writing the same 3-hour exam, with their running scor
 
 That gives four functions:
 
-| Function | Definition | Asks |
-|---|---|---|
-| Mean | $\mu_t = E(Y_t)$ | Where is the series on average at time $t$? |
-| Variance | $\sigma_t^2 = \text{Var}(Y_t) = E(Y_t - \mu_t)^2$ | How spread out is it at time $t$? |
-| Autocovariance | $\gamma_{t,s} = \text{Cov}(Y_t, Y_s) = E[(Y_t-\mu_t)(Y_s-\mu_s)]$ | Do the values at $t$ and $s$ move together? |
-| Autocorrelation | $\rho_{t,s} = \dfrac{\gamma_{t,s}}{\sqrt{\sigma_t^2\,\sigma_s^2}}$ | The same, scaled to lie in $[-1, 1]$ |
+:::formula mean-fn | Mean function
+$$\mu_t = E(Y_t)$$
+
+*Meaning:* where the series is on average at time $t$, averaged across universes.
+:::
+
+:::formula var-fn | Variance function
+$$\sigma_t^2 = \text{Var}(Y_t) = E(Y_t - \mu_t)^2$$
+
+*Meaning:* how spread out the series is at time $t$.
+:::
+
+:::formula acov-fn | Autocovariance function
+$$\gamma_{t,s} = \text{Cov}(Y_t, Y_s) = E[(Y_t-\mu_t)(Y_s-\mu_s)]$$
+
+*Meaning:* whether the values at times $t$ and $s$ move together. At $s = t$ it is the variance.
+:::
+
+:::formula acorr-fn | Autocorrelation function
+$$\rho_{t,s} = \frac{\gamma_{t,s}}{\sqrt{\sigma_t^2\,\sigma_s^2}}$$
+
+*Meaning:* the autocovariance scaled to lie in $[-1, 1]$, with $\rho_{t,t} = 1$.
+:::
 
 Two facts to keep: $\gamma_{t,t} = \sigma_t^2$ and $\rho_{t,t} = 1$. "Auto" just means the series is compared with itself at another time.
 

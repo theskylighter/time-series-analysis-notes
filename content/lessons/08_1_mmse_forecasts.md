@@ -87,6 +87,12 @@ $$\hat Y_n(l) = \mu + \phi^l\,(y_n - \mu) = 5 + 3(0.6)^l$$
 
 The forecast slides back to the mean geometrically.
 
+:::formula ar1-forecast | AR(1) forecast
+$$\hat Y_n(l) = \mu + \phi^l\,(y_n - \mu)$$
+
+*Derive it:* replace each future shock by its mean 0. Every step keeps a fraction $\phi$ of the gap from the mean, so after $l$ steps $\phi^l$ of it is left.
+:::
+
 ### MA(q): forecasts hit the mean after q steps
 
 $Y_t = 10 + a_t - 0.5a_{t-1} + 0.3a_{t-2}$ (so $\theta_1 = 0.5$, $\theta_2 = -0.3$ in the minus convention). The last residuals are $\hat a_n = 1.2$ and $\hat a_{n-1} = -0.8$.

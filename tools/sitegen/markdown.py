@@ -265,9 +265,13 @@ def _render_container(kind: str, title: str, inner: list[str], ctx: RenderContex
         fid, name = fid.strip(), name.strip()
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", fid) or not name:
             raise ValueError(f"formula block needs ':::formula some-id | Title', got {title!r}")
-        derive = " ".join(l.strip()[len("*Derive it:*"):].strip() for l in inner if l.strip().startswith("*Derive it:*"))
-        formula_html = render_blocks([l for l in inner if not l.strip().startswith("*Derive it:*")], ctx)
-        ctx.formulas.append({"id": fid, "title": inline(name), "html": formula_html, "derive": inline(derive)})
+        # The hint line: "*Derive it:* ..." for results, "*Meaning:* ..." for definitions.
+        hint_re = re.compile(r"^\*(Derive it|Meaning):\*\s*(.*)$")
+        hints = [m for m in (hint_re.match(l.strip()) for l in inner) if m]
+        formula_html = render_blocks([l for l in inner if not hint_re.match(l.strip())], ctx)
+        ctx.formulas.append({"id": fid, "title": inline(name), "html": formula_html,
+                             "hintLabel": hints[0].group(1) if hints else "",
+                             "derive": inline(" ".join(m.group(2) for m in hints))})
         return (f'<div class="box formula" id="f-{fid}" data-fid="{fid}"><div class="boxtitle">'
                 f'<span class="formula-name">{inline(name)}</span>'
                 f'<span class="formula-state" aria-live="polite"></span></div>{body}</div>')

@@ -4,7 +4,11 @@
 
 An MA(1) only remembers one old shock, so [shock bookkeeping](/02_2_shock_bookkeeping) handles it in two lines. Now take
 
+:::formula ar1-model | AR(1) model
 $$Y_t = c + \phi Y_{t-1} + e_t.$$
+
+*Meaning:* a fraction $\phi$ of yesterday's value carries over and a new shock is added. Stationary when $|\phi| < 1$; $\phi = 1$ (with $c = 0$) is the random walk.
+:::
 
 Today depends on yesterday, which depended on the day before, and so on forever. So $Y_t$ secretly contains **every** past shock. Questions you can't answer yet:
 

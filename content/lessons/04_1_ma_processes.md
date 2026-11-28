@@ -20,7 +20,11 @@ In this chapter (slides, Lectures 7–9) an MA is written with **plus** signs: $
 
 An MA($q$) is the simplest possible "filter" of white noise: a fixed weighted sum of the **last $q+1$ shocks**, and nothing else.
 
+:::formula ma-model | MA(q) model
 $$Y_t = c + e_t + \theta_1 e_{t-1} + \theta_2 e_{t-2} + \dots + \theta_q e_{t-q}$$
+
+*Meaning:* today is a fixed weighted sum of the last $q + 1$ shocks and nothing older (plus convention; some books write minus signs).
+:::
 
 Two consequences follow straight from that list, and you will prove both below:
 

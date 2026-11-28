@@ -16,7 +16,11 @@ and asks: what ARIMA order is it, is it stationary, is it invertible? You know f
 
 Define the **backshift operator** $B$ by
 
+:::formula backshift | Backshift operator
 $$BY_t = Y_{t-1}, \qquad B^2Y_t = B(BY_t) = Y_{t-2}, \qquad B^kY_t = Y_{t-k}.$$
+
+*Meaning:* $B$ shifts a series one step into the past, and $Bc = c$ for a constant. It follows ordinary algebra, so polynomials in $B$ can be multiplied and factored.
+:::
 
 A constant has no time index, so $Bc = c$. That's the whole definition. The useful fact is that $B$ obeys the ordinary rules of algebra, so you can treat it like the variable in a polynomial.
 
@@ -30,7 +34,12 @@ A constant has no time index, so $Bc = c$. That's the whole definition. The usef
 
 Every ARMA model now fits on one line:
 
-$$\phi(B)Y_t = \theta(B)e_t, \qquad \phi(B) = 1 - \phi_1B - \dots - \phi_pB^p, \qquad \theta(B) = 1 + \theta_1B + \dots + \theta_qB^q.$$
+:::formula arma-b | ARMA(p, q) in B notation
+$$\phi(B)Y_t = \theta(B)e_t$$
+$$\phi(B) = 1 - \phi_1B - \dots - \phi_pB^p, \qquad \theta(B) = 1 + \theta_1B + \dots + \theta_qB^q$$
+
+*Meaning:* move every AR term to the left (so they appear with minus signs) and write both sides as polynomials in $B$. Stationary if the roots of $\phi(z)$ lie outside the unit circle; invertible if those of $\theta(z)$ do.
+:::
 
 Note the signs: the AR coefficients move to the left-hand side, so they appear with a **minus**. The MA polynomial uses the **plus** convention of this chapter (in the forecasting chapter it is $1 - \theta_1B - \dots$).
 

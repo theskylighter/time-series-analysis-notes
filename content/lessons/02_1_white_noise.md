@@ -24,6 +24,12 @@ Think of $e_t$ as **the news that arrives at time $t$**. Each day's news is a fr
 | Every surprise has the same size | | $\text{Var}(e_t) = E(e_t^2) = \sigma^2$ |
 | Different days' surprises are unrelated | today's news says nothing about tomorrow's | $\text{Cov}(e_s, e_t) = E(e_se_t) = 0$ for $s \ne t$ |
 
+:::formula white-noise | White noise
+$$E(e_t) = 0, \qquad \text{Var}(e_t) = \sigma^2, \qquad \text{Cov}(e_s, e_t) = 0 \ \ (s \ne t)$$
+
+*Meaning:* news that is unbiased, the same size every day, and unrelated across days. Written $e_t \sim WN(0, \sigma^2)$.
+:::
+
 We write $e_t \sim WN(0, \sigma^2)$. Every process in this course (MA, AR, ARMA, random walk) is white noise passed through some filter: a weighted sum of current and past news.
 
 :::analogy

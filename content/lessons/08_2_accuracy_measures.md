@@ -54,6 +54,13 @@ Read off the measures ($n = 5$):
 | MAE | $\frac1n\sum \lvert e_t\rvert$ | $15/5 = 3.0$ | size, data units |
 | MAPE | $\frac{100}{n}\sum \frac{\lvert e_t\rvert}{\lvert a_t\rvert}$ | $2.69\%$ | size, percent |
 
+:::formula error-measures | Forecast error measures
+$$\text{ME} = \frac1n\sum e_t, \qquad \text{MSE} = \frac1n\sum e_t^2, \qquad \text{RMSE} = \sqrt{\text{MSE}}$$
+$$\text{MAE} = \frac1n\sum \lvert e_t\rvert, \qquad \text{MAPE} = \frac{100}{n}\sum \frac{\lvert e_t\rvert}{\lvert a_t\rvert}, \qquad \text{MPE} = \frac{100}{n}\sum \frac{e_t}{a_t}$$
+
+*Meaning:* with $e_t = a_t - f_t$ (actual minus forecast). ME and MPE measure bias, because signs cancel; MSE, RMSE, MAE and MAPE measure size.
+:::
+
 What the numbers say:
 
 - **ME is almost 0**, but the errors are clearly not 0. Positive and negative errors cancelled. ME can only tell you about bias, never about accuracy.
