@@ -1,5 +1,7 @@
 **Regress one random walk on another, independent one, and you will usually get a "highly significant" slope that means nothing: a spurious regression. But if two wandering series share the same random-walk trend, some combination of them is stationary, and then the relationship is real: they are cointegrated.** This lesson shows why the first happens and how to build and recognise the second.
 
+*You need:* [6.2 Unit Roots](/06_2_unit_roots) and [6.3 the ADF Test](/06_3_unit_root_tests).
+
 ## The Problem: Significant Nonsense
 
 The lecture simulates two **independent** random walks, $x_t = x_{t-1} + v_t$ and $y_t = y_{t-1} + u_t$ with $u, v \sim WN(0,1)$, each of length 10,000, and regresses $y$ on $x$. Result: $\hat\beta = -1.21$, $t = -114$, $R^2 = 0.57$.
@@ -146,18 +148,35 @@ A regression is **spurious** when non-stationary (e.g. independent I(1)) variabl
 
 :::q Q1 · Two uncorrelated I(1) series are regressed on each other: $t = 7.6$, $R^2 = 0.21$, $DW = 0.012$. Interpret. (UPES 2021)
 :::ans
-Spurious. $R^2 = 0.21$ is far above $DW = 0.012$, and $DW \approx 0$ means $\hat\rho_1 \approx 1$ in the residuals: they have a unit root. The $t$-statistic has no valid distribution, so "7.6" means nothing. Check cointegration (Engle–Granger on the residuals); if there is none, regress the differences.
+**Step 1. Rule of thumb:** $R^2 > DW$ signals a spurious regression. Here $0.21 > 0.012$.
+
+**Step 2. What $DW \approx 0$ means:** $DW \approx 2(1 - \hat\rho_1)$, so $\hat\rho_1 \approx 1 - 0.012/2 = 0.994$: the residuals behave like a random walk (unit root).
+
+**Step 3. Consequence:** with I(1) residuals the $t$-statistic has no valid $t$-distribution, so "7.6" carries no evidence.
+
+**Answer:** **spurious**. Test for cointegration (Engle–Granger on the residuals); if there is none, regress the **differences** instead.
 :::
 :::
 
 :::q Q2 · $a_t + b_t = c_t$, all I(1). Give a cointegrating vector for $(a_t, b_t, c_t)'$. (MSE 2026)
 :::ans
-$(1, 1, -1)'$: $a_t + b_t - c_t = 0$, a constant, which is trivially I(0). Any non-zero multiple such as $(-1, -1, 1)'$ also works.
+**Step 1. Find a combination that is stationary.** Rearranging the identity: $a_t + b_t - c_t = 0$ for every $t$.
+
+**Step 2. Check:** a constant (here 0) is trivially I(0).
+
+**Answer:** $\boxed{\beta = (1, 1, -1)'}$; any non-zero multiple, such as $(-1, -1, 1)'$, also works.
 :::
 :::
 
 :::q Q3 · $x_t = I_t + v_t$ and $y_t = 2I_t + u_t$ with $I_t$ a random walk and $u, v \sim WN(0,1)$ independent. Find a cointegrating vector and the variance of the stationary combination. Is $(1, -3)'$ cointegrating?
 :::ans
-$y_t - 2x_t = u_t - 2v_t$, white noise with variance $1 + 4 = 5$, so $\beta = (1, -2)'$. For $(1, -3)'$: $y - 3x = (y - 2x) - x$ contains $-x$, which is I(1). Not cointegrating. With $r = 1$ every cointegrating vector is a multiple of $(1, -2)'$.
+**Step 1. Cancel the random walk.** $y_t$ contains $2I_t$ and $x_t$ contains $I_t$, so subtract twice $x$:
+$$y_t - 2x_t = 2I_t + u_t - 2I_t - 2v_t = u_t - 2v_t.$$
+
+**Step 2. Variance** ($u$, $v$ independent): $\text{Var}(u_t - 2v_t) = 1 + 4(1) = 5$. White noise, so stationary: $\beta = (1, -2)'$.
+
+**Step 3. Try $(1, -3)'$:** $y_t - 3x_t = (y_t - 2x_t) - x_t = u_t - 2v_t - I_t - v_t$. It still contains $-I_t$, a random walk: I(1).
+
+**Answer:** $\boxed{\beta = (1, -2)'}$ with variance 5; $(1, -3)'$ is **not** cointegrating. With $r = 1$ every cointegrating vector is a multiple of $(1, -2)'$.
 :::
 :::

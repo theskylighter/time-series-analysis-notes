@@ -1,5 +1,7 @@
 **To test for cointegration you ask whether the "gap" between I(1) series is stationary. Residual-based tests (Engle–Granger, Phillips–Ouliaris, CRDW) and the ARDL bounds test all take "no cointegration" as the null; Johansen instead counts how many independent stationary combinations exist.** The catch in every test is the critical values: they are not the ordinary ones.
 
+*You need:* [6.3 ADF](/06_3_unit_root_tests) and [11.1 Cointegration](/11_1_spurious_cointegration).
+
 ## The Problem: The Obvious Test Is Biased
 
 Step 3 of building an [ECM](/11_2_ecm) is "check that the residuals $\hat u_t$ of the levels regression are stationary". The obvious move is to run an [ADF test](/06_3_unit_root_tests) on $\hat u_t$ and compare with the usual Dickey–Fuller critical value $-2.86$. What's wrong with that?
@@ -160,18 +162,34 @@ The **Engle–Granger test** regresses $Y_t$ on $X_t$ by OLS and applies an ADF 
 
 :::q Q1 · For $k = 3$, Johansen trace statistics are $45.2, 12.1, 2.9$ with 5% critical values $29.8, 15.5, 3.8$. Find $\hat r$ and the number of common trends.
 :::ans
-$45.2 > 29.8$: reject $r = 0$. $12.1 < 15.5$: do not reject $r \le 1$. Stop: $\hat r = 1$, and $k - r = 2$ common stochastic trends.
+**Step 1. Test $H_0: r = 0$:** $45.2 > 29.8$: reject. There is at least one cointegrating vector.
+
+**Step 2. Test $H_0: r \le 1$:** $12.1 < 15.5$: do not reject. Stop here (the sequence stops at the first non-rejection).
+
+**Step 3. Common trends:** $k - r = 3 - 1 = 2$.
+
+**Answer:** $\boxed{\hat r = 1}$, with **2** common stochastic trends.
 :::
 :::
 
 :::q Q2 · A cointegrating regression with $T = 100$ gives $DW = 0.55$. Is there evidence of cointegration by the CRDW test?
 :::ans
-Yes. The 5% CRDW critical value at $T = 100$ is about $0.39$ (and about $0.51$ at 1%). $0.55$ exceeds both, so reject "no cointegration". Note that $0.55$ would fail the "DW near 2" rule, which is the wrong rule here.
+**Step 1. Hypotheses.** CRDW tests $H_0$: no cointegration (residuals have a unit root, $DW \approx 0$). Reject when $DW$ is large enough.
+
+**Step 2. Critical values at $T = 100$:** about $0.39$ (5%) and $0.51$ (1%).
+
+**Step 3. Compare:** $0.55 > 0.51 > 0.39$.
+
+**Answer:** **reject** "no cointegration" at both levels: evidence of cointegration. ($0.55$ would fail the usual "DW near 2" rule, which is the wrong rule here.)
 :::
 :::
 
 :::q Q3 · ARDL bounds $F$-statistics of $6.2$ and $5.2$ are obtained with 5% bounds $[4.94, 5.73]$. Decide in each case.
 :::ans
-$6.2 > 5.73$: above the upper bound, so cointegration whatever the integration orders. $5.2$ lies between the bounds: inconclusive; you must pin down whether the regressors are I(0) or I(1) before deciding.
+**Step 1. Rule:** above the upper bound → cointegration; below the lower bound → none; in between → inconclusive.
+
+**Step 2. $F = 6.2$:** $6.2 > 5.73$: above the upper bound, so **cointegration**, whatever the integration orders.
+
+**Step 3. $F = 5.2$:** $4.94 < 5.2 < 5.73$: between the bounds, so **inconclusive**; pin down whether the regressors are I(0) or I(1) first.
 :::
 :::

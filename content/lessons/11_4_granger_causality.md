@@ -1,5 +1,7 @@
 **$X$ Granger-causes $Y$ if the past of $X$ helps forecast $Y$ beyond what $Y$'s own past already tells you. You test it by comparing a regression with lagged $X$ to one without, using an $F$ or Wald test.** It is a statement about prediction, not about real cause and effect.
 
+*You need:* [10.2 Cross-Covariance](/10_2_cross_covariance) (who leads whom), [10.4 VAR](/10_4_var) and the regression $F$-test.
+
 ## The Problem: Correlation Has No Arrow
 
 Money supply and GDP move together. Does money drive output, does output drive money, or does something else drive both? A correlation coefficient cannot say: $\text{Corr}(X, Y) = \text{Corr}(Y, X)$.
@@ -34,6 +36,10 @@ A weather forecaster's announcement "Granger-causes" rain: hearing it improves y
 
 So "money Granger-causes GDP" means "money helps predict GDP", nothing more.
 :::
+
+The picture behind the idea: when $x$ moves first, its past helps forecast $y$.
+
+<<SVG:lead_lag:compact>>
 
 ## The Test: Two Regressions
 
@@ -161,18 +167,42 @@ $X$ **Granger-causes** $Y$ if past values of $X$ improve the minimum-MSE predict
 
 :::q Q1 · $T = 120$ usable observations, $p = 3$, $RSS_R = 200$, $RSS_U = 190$. Does $X$ Granger-cause $Y$ at 5%? ($F_{3,113,0.95} = 2.68$)
 :::ans
-$F = \frac{(200 - 190)/3}{190/(120 - 7)} = \frac{3.333}{1.681} = 1.98 < 2.68$. Do not reject $H_0$: no evidence that $X$ Granger-causes $Y$ at 5%. (Wald: $W = 120 \times 10/190 = 6.32 < 7.81$, same answer.)
+**Step 1. Hypotheses.** $H_0$: the $p = 3$ coefficients on lagged $X$ are all zero ($X$ does not Granger-cause $Y$).
+
+**Step 2. Degrees of freedom.** The unrestricted model has $2p + 1 = 7$ coefficients (3 lags of $Y$, 3 of $X$, a constant), so the denominator df is $120 - 7 = 113$.
+
+**Step 3. $F$-statistic:**
+$$F = \frac{(RSS_R - RSS_U)/p}{RSS_U/(T - 2p - 1)} = \frac{(200 - 190)/3}{190/113} = \frac{3.333}{1.681} = 1.98.$$
+
+**Step 4. Compare:** $1.98 < 2.68$.
+
+**Answer:** **do not reject** $H_0$: no evidence that $X$ Granger-causes $Y$ at 5%. (Wald version: $W = T(RSS_R - RSS_U)/RSS_U = 120 \times 10/190 = 6.32 < \chi^2_{3,0.95} = 7.81$, same answer.)
 :::
 :::
 
 :::q Q2 · In a Hsiao procedure, $\text{FPE}(m^*) = 1.20$ and the best model adding lags of $X$ has FPE $1.25$. Conclusion?
 :::ans
-Adding $X$ raises the FPE ($1.25 > 1.20$): the improvement in fit does not pay for the extra coefficients, so $X$ does not improve out-of-sample prediction. $X$ does not Granger-cause $Y$.
+**Step 1. What FPE measures:** the expected one-step forecast error variance, including a penalty for estimated coefficients. Smaller is better.
+
+**Step 2. Compare:** with $X$: 1.25; without: 1.20. Adding $X$ **raises** it.
+
+**Step 3. Meaning:** the better in-sample fit does not pay for the extra coefficients, so $X$ does not improve out-of-sample prediction.
+
+**Answer:** $X$ does **not** Granger-cause $Y$.
 :::
 :::
 
 :::q Q3 · $X$ and $Y$ are I(1) and cointegrated. Why is a Granger test on a VAR in first differences inadequate, and what are the two channels of causality?
 :::ans
-A VAR in differences leaves out the error correction term $\hat u_{t-1}$, so it is misspecified and ignores the long-run relationship. Use a VECM: $\nabla Y_t = \mu + \alpha_y\hat u_{t-1} + \sum\phi_i\nabla Y_{t-i} + \sum\gamma_j\nabla X_{t-j} + \epsilon_t$. **Short-run** causality: $F$-test that all $\gamma_j = 0$. **Long-run** causality: $t$-test that $\alpha_y = 0$.
+**Step 1. What the differenced VAR leaves out.** With cointegration, the correct model contains the error-correction term $\hat u_{t-1}$ ([lesson 11.2](/11_2_ecm)). A VAR in differences omits it: it is misspecified and ignores the long-run relationship.
+
+**Step 2. Use a VECM instead:**
+$$\nabla Y_t = \mu + \alpha_y\hat u_{t-1} + \sum\phi_i\nabla Y_{t-i} + \sum\gamma_j\nabla X_{t-j} + \epsilon_t.$$
+
+**Step 3. Two channels:**
+- **Short-run** causality: $F$-test that all $\gamma_j = 0$ (lagged changes of $X$ help).
+- **Long-run** causality: $t$-test that $\alpha_y = 0$ ($Y$ adjusts to the gap with $X$).
+
+**Answer:** test both channels in a VECM; a differenced VAR misses the long-run channel.
 :::
 :::
