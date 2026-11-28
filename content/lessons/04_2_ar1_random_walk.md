@@ -35,7 +35,11 @@ A common but misleading reading is "$\phi = 0.9$ means today is 90% of yesterday
 
 If the series is stationary, $E(Y_t) = E(Y_{t-1}) = \mu$. Take expectations of the whole equation:
 
+:::formula ar1-mean | Mean of AR(1)
 $$\mu = c + \phi\mu + 0 \quad\Rightarrow\quad \mu = \frac{c}{1-\phi}.$$
+
+*Derive it:* take $E$ of both sides; stationarity makes $E(Y_t) = E(Y_{t-1}) = \mu$.
+:::
 
 With $Y_t = 3 + 0.7Y_{t-1} + e_t$: $\mu = 3/0.3 = 10$. The constant 3 is not the mean; the feedback multiplies it up.
 
@@ -53,7 +57,11 @@ The leftover term $\phi^n Y_{t-n}$ dies away **only if $|\phi| < 1$**. That is w
 
 **From the list of shocks** (variance = $\sigma^2$ × sum of squared coefficients):
 
+:::formula ar1-var | Variance of AR(1)
 $$\gamma_0 = \sigma^2(1 + \phi^2 + \phi^4 + \cdots) = \frac{\sigma^2}{1-\phi^2}.$$
+
+*Derive it:* take Var of both sides, $\gamma_0 = \phi^2\gamma_0 + \sigma^2$, and solve (or sum the squared weights of the unrolled form).
+:::
 
 **Using stationarity directly.** $Y_{t-1}$ only contains past shocks, so it is uncorrelated with today's shock $e_t$. Then
 
@@ -71,7 +79,11 @@ $$\gamma_k = \phi\,\gamma_{k-1} + E(e_t Y_{t-k}) = \phi\,\gamma_{k-1}.$$
 
 The last term is zero because $Y_{t-k}$ is built from shocks before time $t$. Repeating, $\gamma_k = \phi^k\gamma_0$, so
 
+:::formula ar1-acf | ACF of AR(1)
 $$\rho_k = \phi^k.$$
+
+*Derive it:* multiply by $Y_{t-k}$ and take $E$. Today's shock is independent of the past, so $\gamma_k = \phi\gamma_{k-1}$; repeat.
+:::
 
 | Lag $k$ | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -94,7 +106,11 @@ $$Y_t = e_1 + e_2 + \cdots + e_t.$$
 - **Variance:** $\text{Var}(Y_t) = t\sigma^2$, which **grows with time**. So the random walk is **not stationary, even though its mean is constant**.
 - **Covariance:** $Y_t$ and $Y_{t+k}$ share the shocks $e_1, \dots, e_t$, so $\text{Cov}(Y_t, Y_{t+k}) = t\sigma^2$ and
 
+:::formula rw-corr | Random walk: variance and correlation
 $$\text{Corr}(Y_t, Y_{t+k}) = \frac{t\sigma^2}{\sqrt{t\sigma^2\,(t+k)\sigma^2}} = \sqrt{\frac{t}{t+k}}.$$
+
+*Derive it:* $Y_t$ is a sum of $t$ shocks, so $\text{Var}(Y_t) = t\sigma^2$, and $Y_t$, $Y_{t+k}$ share exactly $t$ of them.
+:::
 
 For $t = 100$, $k = 10$: $\sqrt{100/110} = 0.95$. Values far apart are still almost perfectly correlated. **A sample ACF that dies extremely slowly is the fingerprint of a random walk.**
 

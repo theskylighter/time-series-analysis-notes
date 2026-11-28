@@ -37,7 +37,11 @@ Remember that with 20 lags at the 5% level, about one bar pokes out by chance. A
 
 All three classical criteria have the same shape:
 
+:::formula info-criteria | AIC and BIC
 $$\text{IC} = \underbrace{n\ln\hat\sigma^2}_{\text{badness of fit}} + \underbrace{(\text{penalty}) \times M}_{\text{complexity fee}},$$
+
+*Derive it:* $-2\ln L_{\max}$ is $n\ln\hat\sigma^2$ plus a constant. AIC charges 2 per parameter, BIC charges $\ln n$.
+:::
 
 where $M$ is the number of ARMA parameters and $\hat\sigma^2$ is the estimated residual variance. **Choose the model with the smallest value.**
 

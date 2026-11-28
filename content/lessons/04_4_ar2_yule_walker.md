@@ -42,17 +42,29 @@ That is the entire method. The rest of this lesson writes it in symbols and adds
 
 Multiply by $Y_{t-k}$, take expectations, and use $E(e_tY_{t-k}) = 0$:
 
+:::formula yw-recursion | Yule–Walker recursion
 $$\gamma_k = \phi_1\gamma_{k-1} + \phi_2\gamma_{k-2}, \qquad \rho_k = \phi_1\rho_{k-1} + \phi_2\rho_{k-2} \quad (k \ge 1).$$
+
+*Derive it:* multiply the model by $Y_{t-k}$ and take $E$. For $k \ge 1$ the shock term $E(e_tY_{t-k})$ is 0.
+:::
 
 ### 2. The starting values (k = 1 and k = 2)
 
 At $k = 1$, use $\rho_0 = 1$ and $\rho_{-1} = \rho_1$:
 
+:::formula ar2-rho1 | AR(2) lag-1 correlation
 $$\rho_1 = \phi_1 + \phi_2\rho_1 \quad\Rightarrow\quad \rho_1 = \frac{\phi_1}{1 - \phi_2}.$$
+
+*Derive it:* the recursion at $k = 1$, using $\rho_{-1} = \rho_1$.
+:::
 
 At $k = 2$:
 
+:::formula ar2-rho2 | AR(2) lag-2 correlation
 $$\rho_2 = \phi_1\rho_1 + \phi_2 = \frac{\phi_1^2}{1 - \phi_2} + \phi_2.$$
+
+*Derive it:* the recursion at $k = 2$, with $\rho_0 = 1$.
+:::
 
 These two lines are what the textbooks call the **Yule–Walker equations**. Nothing more.
 
@@ -68,7 +80,11 @@ $$\gamma_0 = \frac{\sigma^2}{1 - \phi_1\rho_1 - \phi_2\rho_2}.$$
 
 If you substitute $\rho_1$ and $\rho_2$, this is the same as the closed form some books quote:
 
+:::formula ar2-var | Variance of AR(2)
 $$\gamma_0 = \frac{(1 - \phi_2)\,\sigma^2}{(1 + \phi_2)\left[(1 - \phi_2)^2 - \phi_1^2\right]}.$$
+
+*Derive it:* the $k = 0$ equation picks up $+\sigma^2$ from $E(e_tY_t)$; substitute $\rho_1$ and $\rho_2$.
+:::
 
 For $(0.5, 0.3)$ with $\sigma^2 = 1$ both give $\gamma_0 = 2.244$. In an exam, use the first form: it is easier to derive and to compute.
 
@@ -137,7 +153,11 @@ All three are stationary (check the triangle: for (a) $\phi_1 + \phi_2 = -2.24 <
 
 The same two equations can be read the other way: if you know $\rho_1, \rho_2$ (from data), solve for $\phi_1, \phi_2$. In matrix form:
 
+:::formula yw-estimate | Yule–Walker estimates for AR(2)
 $$\begin{pmatrix}1 & \rho_1\\ \rho_1 & 1\end{pmatrix}\begin{pmatrix}\phi_1\\ \phi_2\end{pmatrix} = \begin{pmatrix}\rho_1\\ \rho_2\end{pmatrix}.$$
+
+*Derive it:* the $k = 1, 2$ equations as a linear system; plug in sample $r_1, r_2$ and solve for $\phi$.
+:::
 
 **Madras School of Economics 2026** gave $\hat\rho_1 = 0.6$, $\hat\rho_2 = 0.2$; take also $\hat\gamma_0 = 4$ (as in the mock paper). Solving gives $\hat\phi_2 = \frac{\rho_2 - \rho_1^2}{1 - \rho_1^2} = \frac{0.2 - 0.36}{0.64} = -0.25$ and $\hat\phi_1 = \frac{\rho_1(1 - \rho_2)}{1 - \rho_1^2} = \frac{0.6 \times 0.8}{0.64} = 0.75$. The $k = 0$ equation gives the noise variance: $\hat\sigma^2 = \hat\gamma_0(1 - \hat\phi_1\hat\rho_1 - \hat\phi_2\hat\rho_2) = 4(0.6) = 2.4$. This is Yule–Walker estimation, covered in [Estimation](/07_2_estimation).
 

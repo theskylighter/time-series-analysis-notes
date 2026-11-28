@@ -52,7 +52,11 @@ $$E[(Y-g)^2 \mid \text{data}] = \text{Var}(Y \mid \text{data}) + (m - g)^2$$
 
 The first term does not depend on your guess at all. The second is a square, so it is never negative, and it is zero only when $g = m$. Hence
 
+:::formula mmse | Best forecast is the conditional mean
 $$\hat Y_n(l) = E(Y_{n+l} \mid Y_n, Y_{n-1}, \dots)$$
+
+*Derive it:* the MSE of any guess $g$ splits into $\text{Var}(Y \mid \text{data}) + (m - g)^2$, which is smallest at $g = m$.
+:::
 
 Step 3 is where the marks are: say *why* the cross term is zero.
 
@@ -116,7 +120,11 @@ Split the list at time $n$:
 
 So the forecast is $\hat Y_n(l) = \mu + \psi_l a_n + \psi_{l+1}a_{n-1} + \cdots$, and the error is exactly the part that was thrown away:
 
+:::formula forecast-error | l-step forecast error
 $$e_n(l) = Y_{n+l} - \hat Y_n(l) = \sum_{i=0}^{l-1}\psi_i\, a_{n+l-i}, \qquad \psi_0 = 1$$
+
+*Derive it:* write $Y_{n+l}$ in shock form. The forecast keeps the shocks known at time $n$, so the error is made of the future shocks $a_{n+1}, \dots, a_{n+l}$.
+:::
 
 Now [shock bookkeeping](/02_2_shock_bookkeeping) gives the mean and variance at once:
 
@@ -133,7 +141,11 @@ Three consequences you should be able to state:
 
 For AR(1), $\psi_i = \phi^i$, so with $\phi = 0.6$ and $\sigma_a^2 = 1$ the variance adds $1, 0.36, 0.1296, \dots$. A 95% **prediction interval** (PI) for Gaussian shocks is
 
+:::formula forecast-interval | 95% forecast interval
 $$\hat Y_n(l) \pm 1.96\,\sigma_a\sqrt{\textstyle\sum_{i=0}^{l-1}\psi_i^2}$$
+
+*Derive it:* the error variance is $\sigma_a^2\sum_{i<l}\psi_i^2$; go 1.96 standard deviations either side.
+:::
 
 | $l$ | $\hat Y_n(l)$ | $\text{Var}[e_n(l)]$ | 95% PI |
 |---|---|---|---|
@@ -162,7 +174,11 @@ Watch the fan open: each step adds one more shock's worth of variance, and the b
 
 For $Y_t = Y_{t-1} + a_t$, the recipe gives $\hat Y_n(1) = y_n$, and then $\hat Y_n(l) = \hat Y_n(l-1) = y_n$ for every $l$. All $\psi_i = 1$, so
 
+:::formula rw-forecast-var | Random walk forecast-error variance
 $$\text{Var}[e_n(l)] = l\,\sigma_a^2$$
+
+*Derive it:* every $\psi_i = 1$, so the sum of $l$ squared weights is $l$.
+:::
 
 which grows **without bound**: there is no mean to settle at. So the **naive forecast** "tomorrow = today" is exactly the MMSE forecast for a random walk.
 

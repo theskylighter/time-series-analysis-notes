@@ -21,7 +21,11 @@ A river viewed from a bridge. On a normal day the water level, the size of the r
 
 **Strict (strong) stationarity.** For any set of times $t_1, \dots, t_n$ and any shift $k$, the joint distribution is unchanged by the shift:
 
+:::formula strict-stat | Strict stationarity
 $$F_{Y_{t_1}, \dots, Y_{t_n}}(y_1, \dots, y_n) = F_{Y_{t_1+k}, \dots, Y_{t_n+k}}(y_1, \dots, y_n).$$
+
+*Derive it:* shift every time point by the same $k$ and the joint distribution must not change. Weak stationarity only asks for a constant mean and variance and a covariance that depends on the lag alone.
+:::
 
 With $n = 1$ this says every $Y_t$ has the same distribution (first-order stationary); with $n = 2$, every pair at the same gap has the same joint distribution (second-order); and so on. It is a statement about **whole distributions**, so it is almost impossible to check from one path.
 

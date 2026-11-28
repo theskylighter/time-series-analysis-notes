@@ -5,6 +5,7 @@ import { useDarkMode, useMediaQuery, useStoredBoolean } from "../hooks";
 import { course, findLesson, HOME_SLUG } from "../course";
 import { site, storageKey } from "../site";
 import { loadSearch } from "../search";
+import { FormulaPocket } from "./FormulaPocket";
 import { ReadingProgress } from "./ReadingProgress";
 import { SearchDialog } from "./SearchDialog";
 import { Sidebar } from "./Sidebar";
@@ -177,6 +178,7 @@ export function Layout() {
         <TocPanel toc={toc} pageKey={slug} collapsed={rightCollapsed} onToggle={toggleRight} />
       </div>
       <SearchDialog open={searchOpen} onClose={closeSearch} />
+      <FormulaPocket />
     </>
   );
 }

@@ -37,7 +37,11 @@ Since the deviations add to zero, $Z_n = 0$ always. That is a free arithmetic ch
 4. **Rescale** by the standard deviation of the block (divisor $n$): $S_n = \sqrt{\frac1n\sum(y_t - \bar y)^2}$. Dividing makes the statistic free of units, so the Nile in centimetres and a share price in rupees are comparable.
 5. Hurst's law: $E\!\left(\frac{R_n}{S_n}\right) \approx C\,n^H$. Take logs:
 
+:::formula rs-hurst | Rescaled range and the Hurst exponent
 $$\log\frac{R_n}{S_n} = \log C + H\log n$$
+
+*Derive it:* $R/S$ grows like $Cn^H$; regress $\log(R/S)$ on $\log n$ and the slope is $H$.
+:::
 
 So $H$ is the **slope** of $\log(R/S)$ against $\log n$.
 
@@ -86,7 +90,11 @@ The OLS slope is $\hat H = \frac{S_{xy}}{S_{xx}} = \frac{7.462}{8.408} = 0.89$, 
 
 ## Reading H, and the Link to d
 
+:::formula hurst-d | Hurst exponent and d
 $$H = d + \frac12, \qquad \rho_k \sim Ck^{2d-1} = Ck^{2H-2}$$
+
+*Derive it:* both describe the same power decay: $k^{2d-1} = k^{2H-2}$.
+:::
 
 | $H$ | $d$ | ACF tail | Meaning |
 |---|---|---|---|

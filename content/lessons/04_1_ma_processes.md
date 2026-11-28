@@ -61,7 +61,11 @@ Unlike AR models (where the mean is $c/(1-\phi)$), the constant in an MA **is** 
 
 The shocks are uncorrelated, so their variances simply add:
 
+:::formula ma-var | Variance of MA(q)
 $$\gamma_0 = \text{Var}(Y_t) = \sigma^2(1 + \theta_1^2 + \theta_2^2 + \dots + \theta_q^2).$$
+
+*Derive it:* the shocks are uncorrelated, so the variance of the sum is the sum of the variances: $\sigma^2$ times each coefficient squared.
+:::
 
 Example (slide): MA(3) with $\theta = (0.5, 0.4, 0.3)$, $\sigma^2 = 1$ gives $\gamma_0 = 1 + 0.25 + 0.16 + 0.09 = 1.5$.
 
@@ -78,7 +82,11 @@ Line up the lists:
 - $Y_t$ and $Y_{t-1}$ share only $e_{t-1}$, with coefficients $\theta$ and $1$: $\gamma_1 = \theta\sigma^2$.
 - $Y_t$ and $Y_{t-2}$ share nothing: $\gamma_2 = 0$, and $\gamma_k = 0$ for every $k \ge 2$.
 
+:::formula ma1-acf | ACF of MA(1)
 $$\rho_1 = \frac{\gamma_1}{\gamma_0} = \frac{\theta}{1+\theta^2}, \qquad \rho_k = 0 \text{ for } k \ge 2.$$
+
+*Derive it:* slide and multiply. $Y_t$ and $Y_{t-1}$ share only $e_{t-1}$, which gives $\gamma_1 = \theta\sigma^2$; divide by $\gamma_0$. At lag 2 they share nothing.
+:::
 
 With $\theta = 0.5$, $\sigma^2 = 2$ (slide): $\gamma_0 = 2(1.25) = 2.5$, $\gamma_1 = 1$, $\rho_1 = 0.4$. With $\theta = -0.8$: $\rho_1 = -0.8/1.64 = -0.488$. A negative $\theta$ gives a negative lag-1 correlation, so the path zig-zags.
 
@@ -98,7 +106,11 @@ Slide example, $\theta = (0.8, 0.5)$, $\sigma^2 = 1$: $\gamma_0 = 1.89$, $\gamma
 
 With $\theta_0 = 1$, sliding the coefficient list $k$ places against itself lines up exactly the shared shocks:
 
+:::formula maq-acov | Autocovariance of MA(q)
 $$\gamma_k = \sigma^2\sum_{j=0}^{q-k}\theta_j\theta_{j+k} \quad (0 \le k \le q), \qquad \gamma_k = 0 \quad (k > q).$$
+
+*Derive it:* slide the coefficient list $(1, \theta_1, \dots, \theta_q)$ by $k$ places and multiply the overlapping pairs. Past lag $q$ nothing overlaps.
+:::
 
 MA(3) with $\theta = (0.5, 0.4, 0.3)$:
 
@@ -117,6 +129,12 @@ MA(3) with $\theta = (0.5, 0.4, 0.3)$:
 For any real $\theta$, $(1-|\theta|)^2 \ge 0$. Expand it:
 
 $$1 - 2|\theta| + \theta^2 \ge 0 \quad\Rightarrow\quad 1+\theta^2 \ge 2|\theta| \quad\Rightarrow\quad |\rho_1| = \frac{|\theta|}{1+\theta^2} \le \frac{1}{2}.$$
+
+:::formula ma1-bound | MA(1) ceiling on the lag-1 correlation
+$$|\rho_1| = \frac{|\theta|}{1+\theta^2} \le \frac{1}{2}$$
+
+*Derive it:* a square is never negative: $(1 - |\theta|)^2 \ge 0$, rearranged.
+:::
 
 Equality holds only at $\theta = \pm 1$. So if a sample shows $r_1 = 0.7$ with nothing beyond lag 1, it **cannot** be an MA(1); the data are telling you something else (an AR, or an MA of higher order).
 

@@ -36,11 +36,19 @@ A die rolled once a day. Yesterday's six does not make today's six more or less 
 
 If $Y_{t-1}$ is built from $e_{t-1}, e_{t-2}, \dots$, then every piece of it is uncorrelated with $e_t$, so
 
+:::formula future-news | Future-news rule
 $$\text{Cov}(Y_{t-1}, e_t) = 0.$$
+
+*Derive it:* $Y_{t-1}$ is built only from shocks up to time $t-1$, and white noise is uncorrelated across time.
+:::
 
 But today's value *contains* today's news, so it is correlated with it. In general, if $Y_t = \psi_0 e_t + \psi_1 e_{t-1} + \psi_2 e_{t-2} + \cdots$, then
 
+:::formula shock-overlap | How much of an old shock is in today
 $$E(e_{t-j}\,Y_t) = \psi_j\,\sigma^2.$$
+
+*Derive it:* write $Y_t = \sum \psi_i e_{t-i}$; only the $i = j$ term survives the expectation.
+:::
 
 In words: **the covariance of $Y_t$ with a shock equals $\sigma^2$ times that shock's coefficient in $Y_t$.** A future shock has coefficient 0, so it gives 0.
 

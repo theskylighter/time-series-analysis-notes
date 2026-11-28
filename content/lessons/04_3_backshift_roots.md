@@ -76,7 +76,11 @@ A root **exactly** on the unit circle at $z = 1$ is a **unit root**: one of the 
 
 To test for it, you don't need to solve anything. $z = 1$ is a root exactly when $\phi(1) = 0$:
 
-$$\phi(1) = 1 - \phi_1 - \phi_2 - \dots - \phi_p = 0 \quad\Longleftrightarrow\quad \text{unit root, so } (1 - B) \text{ is a factor.}$$
+:::formula unit-root | Unit-root check
+$$\phi(1) = 1 - \phi_1 - \dots - \phi_p = 0 \;\Longleftrightarrow\; \text{unit root}$$
+
+*Derive it:* treat $B$ as a number and plug in $B = 1$. If the AR polynomial vanishes, $(1 - B)$ is a factor.
+:::
 
 - $1 - 1.9B + 0.9B^2$: $1 - 1.9 + 0.9 = 0$, so it factors as $(1 - B)(1 - 0.9B)$. Roots $1$ and $1.11$. Differencing once leaves a stationary AR(1) in $\nabla Y_t$.
 - $Y_t = 1.5Y_{t-1} - 0.5Y_{t-2} + e_t$ (Madras School of Economics 2026): $1 - 1.5 + 0.5 = 0$, so $1 - 1.5B + 0.5B^2 = (1 - B)(1 - 0.5B)$: **ARIMA(1,1,0)**.
@@ -87,7 +91,11 @@ $$\phi(1) = 1 - \phi_1 - \phi_2 - \dots - \phi_p = 0 \quad\Longleftrightarrow\qu
 
 For an AR(2), "both roots outside the unit circle" is equivalent to three simple inequalities:
 
+:::formula ar2-triangle | AR(2) stationarity triangle
 $$\phi_1 + \phi_2 < 1, \qquad \phi_2 - \phi_1 < 1, \qquad |\phi_2| < 1.$$
+
+*Derive it:* both roots of $1 - \phi_1z - \phi_2z^2$ outside the unit circle, rewritten as conditions on $\phi_1, \phi_2$ (check the corners $\phi(1) > 0$, $\phi(-1) > 0$).
+:::
 
 They draw a triangle in the $(\phi_1, \phi_2)$ plane with corners $(-2, -1)$, $(2, -1)$ and $(0, 1)$. Where do they come from?
 
@@ -115,7 +123,11 @@ The same six models as points in the $(\phi_1, \phi_2)$ plane: the three station
 
 The roots of $1 - \phi_1z - \phi_2z^2$ are complex when the discriminant is negative:
 
+:::formula ar2-complex | AR(2) complex roots (cycles)
 $$\phi_1^2 + 4\phi_2 < 0.$$
+
+*Derive it:* the discriminant of $m^2 - \phi_1m - \phi_2 = 0$ is negative.
+:::
 
 That needs $\phi_2 < 0$, and it is the lower part of the triangle, below the curve $\phi_2 = -\phi_1^2/4$. Complex roots come as a conjugate pair with the same modulus. Since the product of the two roots is $-1/\phi_2$, that modulus is
 
@@ -123,7 +135,11 @@ $$|z| = \frac{1}{\sqrt{-\phi_2}}.$$
 
 A complex pair means the hidden "AR(1) coefficients" are complex numbers, and powers of a complex number **rotate** as they shrink. The result is a series (and an ACF) that swings up and down in a **damped wave**: a pseudo-cycle. The damping per step is $\sqrt{-\phi_2}$ and the average cycle length is
 
+:::formula ar2-period | AR(2) cycle period
 $$P = \frac{2\pi}{\omega}, \qquad \cos\omega = \frac{\phi_1}{2\sqrt{-\phi_2}}.$$
+
+*Derive it:* write the complex roots as $r e^{\pm i\omega}$; the real part gives $2r\cos\omega = \phi_1$ and the product gives $r^2 = -\phi_2$.
+:::
 
 The derivation of $\cos\omega$ is in [AR(2) and the Yule–Walker Equations](/04_4_ar2_yule_walker).
 

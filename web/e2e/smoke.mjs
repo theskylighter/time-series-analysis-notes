@@ -312,6 +312,32 @@ async function desktop(browser) {
   } else {
     check("topbar: no GitHub button without site.repoUrl", (await page.locator("a.github-link").count()) === 0);
   }
+  // --- formula pocket: formulas are collected by reading, kept across reloads, and listed ---
+  const formulas = data.formulas ?? [];
+  if (formulas.length) {
+    const f = formulas[0];
+    const badge = () => page.locator(".pocket-badge").innerText();
+    await page.goto(`${BASE}/${f.lesson}`, { waitUntil: "networkidle" });
+    await page.evaluate(() => { localStorage.clear(); window.scrollTo(0, 0); });
+    await page.reload({ waitUntil: "networkidle" });
+    check("pocket: button shows 0 collected on a fresh visit", (await badge()) === `0/${formulas.length}`, await badge());
+    await page.locator(`#f-${f.id}`).scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+    check("pocket: reading a formula box collects it", (await badge()).startsWith("1/") || (await badge()).startsWith("2/") || (await badge()).startsWith("3/"), await badge());
+    await page.reload({ waitUntil: "networkidle" });
+    const kept = await badge();
+    check("pocket: collection survives a reload", !kept.startsWith("0/"), kept);
+    await page.click(".pocket-fab");
+    await page.waitForTimeout(300);
+    const st = await page.evaluate((id) => ({
+      card: [...document.querySelectorAll(".pocket-card .pocket-chip")].some((a) => a.getAttribute("href")?.endsWith(`#f-${id}`)),
+      katex: document.querySelectorAll(".pocket-panel .katex").length,
+      err: document.querySelectorAll(".pocket-panel .math-error").length,
+    }), f.id);
+    check("pocket: panel lists the collected formula with rendered math", st.card && st.katex > 0 && st.err === 0, JSON.stringify(st));
+    await page.keyboard.press("Escape");
+    check("pocket: Escape closes the panel", (await page.locator(".pocket-panel").count()) === 0);
+  }
   check("console: no errors on desktop", errors.length === 0, errors.slice(0, 2).join(" | "));
 }
 

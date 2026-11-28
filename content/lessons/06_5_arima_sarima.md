@@ -12,7 +12,11 @@ Log airline passengers trend upward **and** repeat every 12 months. After $\nabl
 
 $Y_t$ is **ARIMA($p, d, q$)** if differencing it $d$ times gives a stationary ARMA($p, q$):
 
+:::formula arima | ARIMA(p, d, q)
 $$\phi(B)(1-B)^d Y_t = \theta(B)e_t.$$
+
+*Derive it:* an ARMA($p$, $q$) for the $d$-times differenced series $(1-B)^dY_t$.
+:::
 
 - ARIMA(0,1,0) is the random walk.
 - ARIMA(1,1,0) is a random walk whose steps follow an AR(1).
@@ -45,7 +49,11 @@ With $\Phi = 0.6$: $\rho_{12} = 0.6$, $\rho_{24} = 0.36$, $\rho_{36} = 0.216$, a
 
 The full multiplicative model is
 
+:::formula sarima | SARIMA(p, d, q)(P, D, Q)s
 $$\Phi_P(B^s)\,\phi_p(B)\,(1-B^s)^D(1-B)^d\,Y_t = \Theta_Q(B^s)\,\theta_q(B)\,e_t.$$
+
+*Derive it:* multiply the ordinary polynomials in $B$ by seasonal ones written in powers of $B^s$.
+:::
 
 | Symbol | Meaning |
 |---|---|
@@ -113,7 +121,11 @@ Every other gap shares nothing, so $\gamma_h = 0$ there. For the four surviving 
 
 Divide by $\gamma_0$, and the factors cancel neatly:
 
+:::formula airline-acf | Airline model ACF
 $$\rho_1 = \frac{\theta}{1+\theta^2}, \qquad \rho_{12} = \frac{\Theta}{1+\Theta^2}, \qquad \rho_{11} = \rho_{13} = \frac{\theta\Theta}{(1+\theta^2)(1+\Theta^2)} = \rho_1\rho_{12}.$$
+
+*Derive it:* shock bookkeeping on $W_t = e_t + \theta e_{t-1} + \Theta e_{t-12} + \theta\Theta e_{t-13}$: only gaps 1, 11, 12 and 13 share shocks.
+:::
 
 **Reading.** The model behaves like a monthly MA(1) times a yearly MA(1), and the correlations multiply. The lag-1 value is what an MA(1) with $\theta$ would give, and the lag-12 value what an MA(1) with $\Theta$ would give.
 

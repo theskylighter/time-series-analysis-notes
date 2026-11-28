@@ -24,7 +24,11 @@ Checking whether a cricketer's form carries over. List his scores match by match
 
 Given $y_1, \dots, y_n$ with mean $\bar y$:
 
+:::formula sample-acf | Sample ACF
 $$r_k = \frac{\sum_{t=1}^{n-k}(y_t - \bar y)(y_{t+k} - \bar y)}{\sum_{t=1}^{n}(y_t - \bar y)^2}$$
+
+*Derive it:* the sample version of $\gamma_k/\gamma_0$: products of deviations $k$ apart, divided by the sum of squared deviations.
+:::
 
 The two twists compared with an ordinary correlation:
 
@@ -61,7 +65,11 @@ A tidy layout for exams: write the deviations in one row, the deviations shifted
 
 If the series is really white noise, then for large $n$ each $r_k$ is approximately normal with mean 0 and variance $1/n$. So about 95% of the $r_k$ should fall within
 
+:::formula acf-band | Significance band for the sample ACF
 $$\pm\frac{1.96}{\sqrt n}.$$
+
+*Derive it:* for white noise each $r_k$ is roughly $N(0, 1/n)$, so a 95% band is $\pm 1.96$ standard errors.
+:::
 
 | $n$ | 10 | 16 | 100 | 200 | 400 |
 |---|---|---|---|---|---|
@@ -75,11 +83,19 @@ For the 10-point example the band is $\pm 0.62$, so **none** of $0.40, 0.30, 0.2
 
 Instead of eyeballing each bar, combine them into one statistic. If each $\sqrt n\, r_k$ is roughly standard normal and they are roughly independent, the sum of their squares is chi-squared:
 
+:::formula box-pierce | Box–Pierce statistic
 $$Q_{BP} = n\sum_{k=1}^{h} r_k^2 \;\sim\; \chi^2_h \quad\text{(Box–Pierce)}.$$
+
+*Derive it:* each $\sqrt n\,r_k$ is roughly an independent $N(0, 1)$, so the sum of $h$ squares is $\chi^2_h$.
+:::
 
 Ljung and Box improved the small-sample approximation by weighting each lag:
 
+:::formula ljung-box | Ljung–Box statistic
 $$Q_{LB} = n(n+2)\sum_{k=1}^{h}\frac{r_k^2}{n-k} \;\sim\; \chi^2_h.$$
+
+*Derive it:* Box–Pierce with each $r_k^2$ scaled by its exact small-sample variance $\frac{n-k}{n(n+2)}$.
+:::
 
 $H_0$: the series is white noise (no autocorrelation up to lag $h$). Reject if $Q$ exceeds the upper 5% point of $\chi^2_h$. Since $\frac{n+2}{n-k} > 1$, always $Q_{LB} > Q_{BP}$.
 

@@ -21,7 +21,11 @@ A trend is a level that keeps rising by the same amount. If you stop looking at 
 
 The difference operator is
 
+:::formula diff-op | First difference
 $$\nabla Y_t = Y_t - Y_{t-1} = (1 - B)Y_t,$$
+
+*Derive it:* a linear trend $a + bt$ becomes the constant $b$; differencing $d$ times removes a degree-$d$ polynomial trend.
+:::
 
 where $B$ is the backshift operator, $BY_t = Y_{t-1}$ (see [Backshift and Roots](/04_3_backshift_roots)). Differencing twice is $\nabla^2 Y_t = \nabla(\nabla Y_t) = Y_t - 2Y_{t-1} + Y_{t-2} = (1-B)^2 Y_t$.
 
@@ -90,7 +94,11 @@ $$\text{Cov}(W_t, W_{t+h}) = \text{Cov}(S_t - S_{t-1},\ S_{t+h} - S_{t+h-1}).$$
 
 Expanding gives four terms, each a covariance of $S$ at some gap. Their gaps are $h$, $h-1$, $h+1$ and $h$, so
 
+:::formula diff-acov | Autocovariance of a differenced series
 $$\gamma_W(h) = 2\gamma_S(h) - \gamma_S(h-1) - \gamma_S(h+1).$$
+
+*Derive it:* expand $\text{Cov}(S_t - S_{t-1},\ S_{t+h} - S_{t+h-1})$ into four covariances; each depends only on the gap between its two times.
+:::
 
 This depends only on $h$, never on $t$, because $S_t$ is stationary.
 
@@ -121,7 +129,11 @@ $$\nabla e_t = e_t - e_{t-1}.$$
 
 With [shock bookkeeping](/02_2_shock_bookkeeping), the list is $(1, -1)$: $\gamma_0 = 2\sigma^2$, $\gamma_1 = (1)(-1)\sigma^2 = -\sigma^2$, so
 
+:::formula overdiff | Over-differenced white noise
 $$\rho_1 = -\tfrac{1}{2}.$$
+
+*Derive it:* $\nabla e_t = e_t - e_{t-1}$ is an MA(1) with $\theta = -1$, so $\rho_1 = \frac{-1}{1 + 1}$.
+:::
 
 That $-0.5$ is the **fingerprint of over-differencing**. You have also created an MA(1) with $\theta = -1$, whose root sits exactly on the unit circle: the new series is **not invertible**, and its variance has doubled. In practice: if the lag-1 sample ACF of your differenced series is near or below $-0.5$, you differenced once too many.
 

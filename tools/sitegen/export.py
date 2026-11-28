@@ -21,10 +21,15 @@ INDEX_INTRO = "index"  # content/lessons/index.md is the home page
 def export(course: Course | None = None, out_file: Path = config.WEB_DATA_FILE,
            search_file: Path = config.WEB_SEARCH_FILE) -> dict:
     course = course or config.load_course()
-    lessons = []
+    lessons, formulas, seen = [], [], set()
     for lesson in course.lessons:
         text = lesson.source.read_text(encoding="utf-8")
         body, ctx = render_markdown(text)
+        for f in ctx.formulas:
+            if f["id"] in seen:
+                raise ValueError(f"duplicate formula id {f['id']!r} in {lesson.slug}")
+            seen.add(f["id"])
+            formulas.append({**f, "lesson": lesson.slug})
         lessons.append({
             "slug": lesson.slug,
             "number": lesson_number(lesson.slug),
@@ -50,6 +55,7 @@ def export(course: Course | None = None, out_file: Path = config.WEB_DATA_FILE,
             {"title": ch.title, "lessons": [l.slug for l in ch.lessons]} for ch in course.chapters
         ],
         "lessons": lessons,
+        "formulas": formulas,
     }
     out_file.parent.mkdir(parents=True, exist_ok=True)
     out_file.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

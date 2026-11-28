@@ -36,7 +36,11 @@ A drummer and a dancer. If the dancer always moves one beat after the drum, then
 
 Although $\Gamma(l)$ is not symmetric, flipping the sign of the lag and swapping the series gives the same number:
 
+:::formula ccov-symmetry | Cross-covariance symmetry
 $$\gamma_{ij}(l) = \gamma_{ji}(-l), \qquad\text{that is}\qquad \Gamma(-l) = \Gamma(l)'.$$
+
+*Derive it:* rename the time index: with $s = t + l$, $\text{Cov}(y_{it}, y_{j,t+l}) = \text{Cov}(y_{js}, y_{i,s-l})$.
+:::
 
 ### The proof is a renaming
 
@@ -87,7 +91,11 @@ which flips between $+1$ and $-1$ with $t$. The cross-covariance depends on $t$,
 
 A vector process $e_t$ is **vector white noise**, $e_t \sim WN(0, \Sigma)$, if it has mean $0$ and
 
+:::formula vwn | Vector white noise
 $$\Gamma(0) = \Sigma, \qquad \Gamma(l) = 0 \text{ for all } l \ne 0.$$
+
+*Derive it:* each component is white noise and uncorrelated across time, but the series may be correlated with each other at the same time.
+:::
 
 Two points to notice:
 

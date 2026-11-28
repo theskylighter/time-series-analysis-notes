@@ -16,7 +16,11 @@ Most students start expanding $\text{Cov}(Z_t + 0.7Z_{t-1} - 0.2Z_{t-2},\; Z_{t-
 
 Write each value of the series as a **shopping list of shocks**, each with a coefficient. Shocks from different times are uncorrelated (that is what white noise means), so when you compute a covariance, every pair of *different* shocks contributes zero. Only a shock that appears in **both** lists survives, and it contributes $\sigma^2$ times the product of its two coefficients.
 
+:::formula shared-shocks | Covariance of two shock lists
 $$\text{Cov}(\text{list A},\ \text{list B}) = \sigma^2 \sum_{\text{shared shocks}} (\text{coef in A})\times(\text{coef in B})$$
+
+*Derive it:* multiply the lists out. Every cross term with two different shocks has expectation 0; each shared shock gives $\sigma^2$ times its two coefficients.
+:::
 
 The variance is the special case where both lists are the same: $\text{Var} = \sigma^2 \times \sum (\text{coef})^2$.
 

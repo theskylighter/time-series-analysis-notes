@@ -101,7 +101,11 @@ Apply $1 - B^s$ to each:
 
 **The fingerprint at lag $s$.** In type 1 with white-noise errors, what is left is $W_t = e_t - e_{t-s}$. By [shock bookkeeping](/02_2_shock_bookkeeping): the list has coefficient $1$ at lag 0 and $-1$ at lag $s$. So $\gamma_0 = 2\sigma^2$; at gap $s$ the only shared shock is $e_{t-s}$, giving $\gamma_s = (1)(-1)\sigma^2$; every other gap shares nothing. Hence
 
+:::formula seasonal-overdiff | Seasonal difference of seasonal white noise
 $$\rho_s = -\tfrac{1}{2}, \qquad \rho_k = 0 \text{ otherwise}.$$
+
+*Derive it:* $W_t = e_t - e_{t-s}$ shares one shock at gap $s$, with coefficients $1$ and $-1$, and $\gamma_0 = 2\sigma^2$.
+:::
 
 That is the seasonal version of over-differencing. The slides' simulation ($s = 12$, $n = 144$) shows it: after $\nabla_{12}$, the ACF at lag 12 was $-0.49$ for type 1, $-0.30$ for type 2, and $0.04$ for type 3 (white noise, the perfect fix). This negative spike at lag $s$ is why SARIMA models so often include a **seasonal MA term** $\Theta B^s$ ([ARIMA, SARIMA and the Airline Model](/06_5_arima_sarima)). For Nottingham temperature, $\nabla_{12}$ cut the variance from 73.2 to 11.8 and turned the lag-12 ACF from $0.88$ to $-0.63$.
 
@@ -120,13 +124,21 @@ Watch each quarter being compared with the same quarter a year earlier.
 
 **(a)** Subtract last year's value:
 
+:::formula seas-diff-add | Seasonal difference: trend plus additive season
 $$\nabla_{12}X_t = [a + bt + S_t + \varepsilon_t] - [a + b(t-12) + S_{t-12} + \varepsilon_{t-12}] = 12b + \varepsilon_t - \varepsilon_{t-12}.$$
+
+*Derive it:* subtract the value 12 months back: $S_t = S_{t-12}$ cancels and the trend leaves $12b$.
+:::
 
 $a$ cancels, $bt - b(t-12) = 12b$, and $S_t - S_{t-12} = 0$. The mean is the constant $12b$, and $\varepsilon_t - \varepsilon_{t-12}$ is a fixed combination of a stationary series, so its covariances depend only on the gap. **Stationary.**
 
 **(b)** Use $S_{t-12} = S_t$:
 
+:::formula seas-diff-mult | Seasonal difference: multiplicative season
 $$\nabla_{12}X_t = (a + bt)S_t - (a + b(t-12))S_t + \varepsilon_t - \varepsilon_{t-12} = 12b\,S_t + \varepsilon_t - \varepsilon_{t-12}.$$
+
+*Derive it:* the same subtraction, but the season multiplies the trend, so $12b\,S_t$ is left. A second seasonal difference removes it.
+:::
 
 The mean is $12b\,S_t$, which **still changes with the month**. Not stationary: the trend has gone, but the seasonal pattern is left, scaled by $12b$. Apply $\nabla_{12}$ once more:
 

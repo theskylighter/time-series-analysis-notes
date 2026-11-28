@@ -27,11 +27,15 @@ A ship's navigator doing dead reckoning. From the last fix of position (level) a
 
 For data with a trend and no seasonality. Start with $s_0 = y_0$ and a starting slope such as $b_0 = y_1 - y_0$. Then for $t \ge 1$:
 
+:::formula holt | Holt's linear method
 $$s_t = \alpha y_t + (1-\alpha)(s_{t-1} + b_{t-1})$$
 
 $$b_t = \beta(s_t - s_{t-1}) + (1-\beta)\,b_{t-1}$$
 
 $$\hat y_{t+h} = s_t + h\,b_t$$
+
+*Derive it:* level: blend the new value with last level plus slope. Slope: blend the latest level change with the old slope. Forecast: extend the line.
+:::
 
 **Read them.**
 
@@ -77,6 +81,7 @@ Taking logs turns multiplicative into additive: $\log Y_t = \log T_t + \log S_t 
 
 ### Additive updates
 
+:::formula hw-additive | Holt–Winters additive
 $$s_t = \alpha(y_t - c_{t-L}) + (1-\alpha)(s_{t-1} + b_{t-1})$$
 
 $$b_t = \beta(s_t - s_{t-1}) + (1-\beta)b_{t-1}$$
@@ -84,6 +89,9 @@ $$b_t = \beta(s_t - s_{t-1}) + (1-\beta)b_{t-1}$$
 $$c_t = \gamma(y_t - s_{t-1} - b_{t-1}) + (1-\gamma)c_{t-L}$$
 
 $$\hat y_{t+h} = s_t + h\,b_t + c_{\text{same season, last cycle}}$$
+
+*Derive it:* Holt's two updates on the deseasonalised value $y_t - c_{t-L}$, plus a third smoothing update for each season's index.
+:::
 
 **Read them.** First **deseasonalise** the new observation: $y_t - c_{t-L}$ removes this season's usual effect (the factor from the same quarter a year ago). Then update level and slope exactly as in Holt. Finally update this season's factor: $y_t - s_{t-1} - b_{t-1}$ is how far the observation sits above the expected level, which is a fresh reading of the seasonal effect; blend it with last year's factor.
 
@@ -106,6 +114,7 @@ Quarterly ($L = 4$). Current state $s_{t-1} = 100$, $b_{t-1} = 2$; last year's f
 
 Replace "subtract the factor" by "divide by the factor", and "add it back" by "multiply":
 
+:::formula hw-mult | Holt–Winters multiplicative
 $$s_t = \alpha\frac{y_t}{c_{t-L}} + (1-\alpha)(s_{t-1} + b_{t-1})$$
 
 $$b_t = \beta(s_t - s_{t-1}) + (1-\beta)b_{t-1}$$
@@ -113,6 +122,9 @@ $$b_t = \beta(s_t - s_{t-1}) + (1-\beta)b_{t-1}$$
 $$c_t = \gamma\frac{y_t}{s_t} + (1-\gamma)c_{t-L}$$
 
 $$\hat y_{t+h} = (s_t + h\,b_t)\times c_{\text{same season, last cycle}}$$
+
+*Derive it:* the same three updates, with the season divided out instead of subtracted.
+:::
 
 A factor $c = 1.15$ means 15% above the trend. (This is the slide's form, with the new level $s_t$ in the seasonal update.)
 

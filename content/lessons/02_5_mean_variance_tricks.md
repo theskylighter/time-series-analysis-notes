@@ -55,7 +55,11 @@ $$\text{Var}\Big(\sum_{i=1}^n X_i\Big) = \sum_{i=1}^n\sum_{j=1}^n \text{Cov}(X_i
 
 Picture an $n \times n$ table. The diagonal holds the variances; every off-diagonal cell holds a covariance. The variance of the sum is the total of **all** cells. With two variables this is the familiar
 
+:::formula var-ab | Variance of aX + bY
 $$\text{Var}(aX + bY) = a^2\,\text{Var}(X) + b^2\,\text{Var}(Y) + 2ab\,\text{Cov}(X, Y).$$
+
+*Derive it:* the 2×2 covariance table: $a^2\,\text{Var}(X)$ and $b^2\,\text{Var}(Y)$ on the diagonal, $ab\,\text{Cov}(X, Y)$ twice off it.
+:::
 
 ### Discover it with small numbers
 
@@ -79,7 +83,11 @@ For a stationary series, cell $(i, j)$ is $\gamma_{|i-j|}$: constant along each 
 
 $$\text{Var}(\bar y) = \frac{1}{n^2}\Big[n\gamma_0 + 2\sum_{k=1}^{n-1}(n-k)\gamma_k\Big]$$
 
+:::formula var-mean | Variance of the sample mean
 $$\text{Var}(\bar y) = \frac{\gamma_0}{n}\Big[1 + 2\sum_{k=1}^{n-1}\Big(1 - \frac{k}{n}\Big)\rho_k\Big].$$
+
+*Derive it:* add up the $n \times n$ covariance table of $y_1, \dots, y_n$: $n$ cells hold $\gamma_0$ and $2(n-k)$ cells hold $\gamma_k$. Divide by $n^2$.
+:::
 
 For white noise every $\rho_k = 0$, the bracket is 1, and you recover $\sigma^2/n$. Positive autocorrelation makes the bracket bigger than 1.
 
@@ -87,7 +95,11 @@ For white noise every $\rho_k = 0$, the bracket is 1, and you recover $\sigma^2/
 
 The **effective sample size** is the number of independent observations that would give the same precision:
 
+:::formula n-eff | Effective sample size
 $$n_{\text{eff}} = \frac{\gamma_0}{\text{Var}(\bar y)}.$$
+
+*Derive it:* the number of independent observations that would give the same $\text{Var}(\bar y)$: solve $\gamma_0/n_{\text{eff}} = \text{Var}(\bar y)$.
+:::
 
 For the three MA(1) values above, $n_{\text{eff}} = 1.25/0.639 = 1.96$: three dependent observations are worth about two independent ones. For an AR(1), $n_{\text{eff}} \approx n\,\frac{1 - \phi}{1 + \phi}$ when $n$ is large. Slide example with $\phi = \frac23$:
 

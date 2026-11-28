@@ -38,7 +38,11 @@ With an **even** window there is no middle point. The average of quarters 1 to 4
 
 If you write out the 2×4 average in terms of the data, it is a 5-point weighted average:
 
+:::formula centred-ma4 | Centred 4-term moving average
 $$T_t = \frac{1}{8}y_{t-2} + \frac{1}{4}y_{t-1} + \frac{1}{4}y_t + \frac{1}{4}y_{t+1} + \frac{1}{8}y_{t+2}$$
+
+*Derive it:* average two neighbouring 4-term averages. The two end values appear in one of them, the middle three in both.
+:::
 
 The two end quarters are the **same** quarter of different years (for example Q1 of year 1 and Q1 of year 2), each with half weight, so every quarter still gets total weight $\frac14$ and the season still cancels. For monthly data the 2×12 average works the same way, with weights $\frac{1}{24}$ at the two ends and $\frac{1}{12}$ in between.
 

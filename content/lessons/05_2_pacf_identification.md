@@ -20,7 +20,11 @@ You need a measure that strips out the chain and keeps only the direct link.
 
 The **PACF at lag $k$**, written $\alpha_k$ (or $\phi_{kk}$), is
 
+:::formula pacf-def | PACF definition
 $$\alpha_k = \text{Corr}\left(Y_t,\ Y_{t-k} \;\middle|\; Y_{t-1}, \dots, Y_{t-k+1}\right),$$
+
+*Derive it:* the correlation of $Y_t$ and $Y_{t-k}$ left after removing what the lags in between explain; it equals the last coefficient $\phi_{kk}$ of an AR($k$) fit.
+:::
 
 the correlation between $Y_t$ and $Y_{t-k}$ once the linear effect of the values in between has been removed.
 
@@ -43,7 +47,11 @@ The **last** coefficient is the PACF: $\alpha_k = \phi_{kk}$. A coefficient in a
 
 Fit an AR(2) and solve its [Yule–Walker equations](/04_4_ar2_yule_walker) $\rho_1 = \phi_{21} + \phi_{22}\rho_1$, $\rho_2 = \phi_{21}\rho_1 + \phi_{22}$ for the last coefficient:
 
+:::formula pacf-lag2 | PACF at lag 2
 $$\alpha_2 = \phi_{22} = \frac{\rho_2 - \rho_1^2}{1 - \rho_1^2}, \qquad \phi_{21} = \rho_1(1 - \phi_{22}).$$
+
+*Derive it:* fit an AR(2): solve its two Yule–Walker equations for $\phi_{22}$.
+:::
 
 **Feel the formula.** If the only route from lag 2 to today were through the middle-man (an AR(1) with $\phi = \rho_1$), you would see exactly $\rho_2 = \rho_1^2$. The numerator $\rho_2 - \rho_1^2$ is the **excess** lag-2 correlation beyond what the chain explains. The denominator just rescales it.
 
@@ -51,7 +59,11 @@ $$\alpha_2 = \phi_{22} = \frac{\rho_2 - \rho_1^2}{1 - \rho_1^2}, \qquad \phi_{21
 
 Fit an AR(3) (or use the Durbin–Levinson recursion, which reuses the lag-2 fit):
 
+:::formula pacf-lag3 | PACF at lag 3
 $$\alpha_3 = \frac{\rho_3 - \phi_{21}\rho_2 - \phi_{22}\rho_1}{1 - \phi_{21}\rho_1 - \phi_{22}\rho_2}.$$
+
+*Derive it:* the Durbin–Levinson step: what $\rho_3$ adds beyond the lag-2 fit's prediction, scaled by what that fit leaves unexplained.
+:::
 
 The numerator is again "what is left of $\rho_3$ after the best AR(2) prediction". Replace each $\rho_k$ by the sample $r_k$ to get the **sample PACF**.
 
@@ -83,7 +95,11 @@ An invertible MA can be written as an AR($\infty$) (its [π-weights](/04_5_arma_
 
 For an MA(1) there is a closed form:
 
+:::formula ma1-pacf | PACF of MA(1)
 $$\alpha_k = -\frac{(-\theta)^k(1 - \theta^2)}{1 - \theta^{2(k+1)}}.$$
+
+*Derive it:* an invertible MA(1) is an AR($\infty$), so every lag adds something new and the PACF decays instead of cutting off. At $k = 1$ it gives $\theta/(1+\theta^2) = \rho_1$.
+:::
 
 | $\theta$ | $\rho_1$ | $\alpha_1$ | $\alpha_2$ | $\alpha_3$ | $\alpha_4$ | $\alpha_5$ |
 |---|---|---|---|---|---|---|

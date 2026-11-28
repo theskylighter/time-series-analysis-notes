@@ -42,7 +42,11 @@ So an SMA lags a trend by $\frac{k-1}{2}$ periods. With $k = 5$ at $t = 20$ it g
 
 The SMA has two awkward features: a value counts fully for $k$ periods and then suddenly counts for nothing, and you have to store the last $k$ values. **Exponential smoothing** (SES, or EMA, exponential moving average) fixes both:
 
+:::formula ses | Simple exponential smoothing
 $$S_t = \alpha Y_t + (1-\alpha)S_{t-1}, \qquad 0 < \alpha < 1, \qquad S_0 = Y_0$$
+
+*Derive it:* unroll it: the weights $\alpha(1-\alpha)^j$ fade geometrically and add up to 1.
+:::
 
 "New smooth = a bit ($\alpha$) of the new observation + the rest ($1-\alpha$) of the old smooth." You store only one number.
 
@@ -95,13 +99,21 @@ $$A - rA = r + r^2 + r^3 + \cdots = \frac{r}{1-r}$$
 
 so $A = \frac{r}{(1-r)^2}$, and the average age is $\alpha A = \frac{r}{1-r}$:
 
+:::formula ses-age | Average age of the data in SES
 $$\text{average age} = \frac{1-\alpha}{\alpha}$$
+
+*Derive it:* the weights $\alpha(1-\alpha)^j$ form a geometric distribution on ages $j = 0, 1, \dots$; its mean is $(1-\alpha)/\alpha$.
+:::
 
 For $\alpha = 0.3$ that is 2.33 periods; for $\alpha = 0.1$ it is 9. The same number is the lag of SES behind a straight-line trend, just as $\frac{k-1}{2}$ was for the SMA.
 
 **Matching an SMA.** Set the two average ages equal, $\frac{k-1}{2} = \frac{1-\alpha}{\alpha}$, and solve:
 
+:::formula ses-sma | SMA length that matches an SES
 $$k = \frac{2}{\alpha} - 1$$
+
+*Derive it:* set the SMA's average age $(k-1)/2$ equal to SES's $(1-\alpha)/\alpha$.
+:::
 
 $\alpha = 0.1$ behaves like a 19-period SMA; $\alpha = 0.25$ like $k = 7$.
 
@@ -141,7 +153,11 @@ Real examples from the slides:
 
 Why does a model-free rule work so well? Because it is the MMSE forecast for a model. Take the ARIMA(0,1,1) in the slides' minus convention:
 
+:::formula ses-arima | SES is optimal for ARIMA(0,1,1)
 $$Y_t = Y_{t-1} + a_t - (1-\alpha)a_{t-1}$$
+
+*Derive it:* this model's best one-step forecast is $Y_t - (1-\alpha)a_t$; substitute $a_t = Y_t - \hat Y_{t-1}(1)$ and the SES update appears.
+:::
 
 1. **Forecast with the recipe** from [the best forecast](/08_1_mmse_forecasts). Write the model at $t+1$: $Y_{t+1} = Y_t + a_{t+1} - (1-\alpha)a_t$. The future shock $a_{t+1}$ becomes 0; $Y_t$ and $a_t$ are known:
 

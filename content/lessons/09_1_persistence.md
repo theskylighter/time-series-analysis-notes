@@ -67,7 +67,11 @@ The clean mathematical line between the two is whether the autocorrelations are 
 
 **When does $\rho_k \sim C k^{2d-1}$ add up?** Use the p-series test you know from calculus: $\sum_k k^{-p}$ converges if and only if $p > 1$. Here $p = 1 - 2d$, so
 
+:::formula long-memory | Long memory: correlations that never add up
 $$\sum_k k^{2d-1} < \infty \iff 1 - 2d > 1 \iff d < 0$$
+
+*Derive it:* with $\rho_k \sim Ck^{2d-1}$, $\sum\rho_k$ is a $p$-series. It converges only when $1 - 2d > 1$, so for $d > 0$ the sum is infinite.
+:::
 
 So the sum **diverges** exactly when $d \ge 0$. Together with stationarity, which needs $d < 0.5$ (next lesson), **long memory means $0 < d < 0.5$**. You can watch the divergence for $d = 0.4$: the partial sums $\sum_{k=1}^{K}\rho_k$ are 5.0, 33, 210 and 1330 for $K = 10, 100, 1000, 10000$.
 

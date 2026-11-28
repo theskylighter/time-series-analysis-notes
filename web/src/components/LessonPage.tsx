@@ -1,8 +1,9 @@
 import { MouseEvent, useEffect, useRef } from "react";
-import katex from "katex";
 import "katex/dist/katex.min.css";
 import { Link, Navigate, useLocation, useNavigate, useOutletContext, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookMarked, Clock } from "lucide-react";
+import { collectFormula, usePocket } from "../formulas";
+import { renderMath } from "../math";
 import { findLesson, HOME_SLUG, lessonOrder, lessonPath } from "../course";
 import type { LayoutContext } from "./Layout";
 import { NotFound } from "./NotFound";
@@ -37,21 +38,41 @@ export function LessonPage() {
   }, [hash, slug, key]);
 
   // Render TeX spans (written as $...$ and $$...$$ in the lessons) with KaTeX.
+  useEffect(() => renderMath(bodyRef.current), [slug, pathname]);
+
+  // Formula pocket: a formula box is collected once the reader has it on screen (most of it,
+  // or half the screen's height for a tall box). Each box is labelled once it is collected.
+  const { ids: collected } = usePocket();
   useEffect(() => {
-    bodyRef.current?.querySelectorAll<HTMLElement>(".math[data-tex]").forEach((el) => {
-      if (el.dataset.done) return;
-      try {
-        katex.render(el.dataset.tex ?? "", el, {
-          displayMode: el.classList.contains("display"),
-          throwOnError: true,
-        });
-        el.dataset.done = "1";
-      } catch {
-        el.classList.add("math-error");
-        el.dataset.done = "err";
-      }
-    });
+    const boxes = bodyRef.current?.querySelectorAll<HTMLElement>(".box.formula[data-fid]") ?? [];
+    if (!boxes.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const seen = e.intersectionRatio >= 0.6 || e.intersectionRect.height >= window.innerHeight * 0.5;
+          if (e.isIntersecting && seen) {
+            collectFormula((e.target as HTMLElement).dataset.fid ?? "");
+            observer.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: [0, 0.25, 0.5, 0.6, 0.8, 1] },
+    );
+    boxes.forEach((b) => observer.observe(b));
+    return () => observer.disconnect();
   }, [slug, pathname]);
+  useEffect(() => {
+    bodyRef.current?.querySelectorAll<HTMLElement>(".box.formula[data-fid]").forEach((box) => {
+      const has = collected.has(box.dataset.fid ?? "");
+      if (has && box.dataset.collected !== "1" && box.dataset.collected !== undefined) {
+        box.classList.add("just-collected"); // collected while on screen: brief highlight
+        window.setTimeout(() => box.classList.remove("just-collected"), 1200);
+      }
+      box.dataset.collected = has ? "1" : "0";
+      const label = box.querySelector(".formula-state");
+      if (label) label.textContent = has ? "In your pocket" : "";
+    });
+  }, [collected, slug, pathname]);
 
   // Open or close every answer block when the topbar toggle changes, and on each new lesson.
   useEffect(() => {

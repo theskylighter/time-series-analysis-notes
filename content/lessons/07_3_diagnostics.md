@@ -41,7 +41,11 @@ $$Q_{BP} = n\sum_{k=1}^{h}\hat\rho_k^2 \approx \chi^2_h \quad \text{for raw whit
 
 4. **For residuals of a fitted ARMA($p,q$)** the degrees of freedom drop to $h - p - q$. Why? Estimating $p + q$ parameters forces the residuals to satisfy $p + q$ equations (least squares makes them as uncorrelated with the past as possible). That pushes some $\hat\rho_k$ closer to zero than pure chance would, so $Q$ is systematically smaller, and you subtract one degree of freedom per fitted parameter:
 
+:::formula resid-df | Portmanteau test on residuals
 $$Q_{BP} \sim \chi^2_{h-p-q}.$$
+
+*Derive it:* fitting $p + q$ ARMA parameters uses up that many degrees of freedom.
+:::
 
 $H_0$: the residuals are uncorrelated (model adequate). **Reject** if $Q > \chi^2_{\alpha,\,h-p-q}$: the model has missed some correlation.
 
@@ -77,6 +81,12 @@ By hand for $x = -2, -1, -1, 0, 4$ (slides): $\bar x = 0$; $m_2 = 22/5 = 4.4$; $
 **The Jarque–Bera test** combines both. Under normality, $\hat\beta_1$ is roughly $N(0, \frac6n)$ and $\hat\beta_2 - 3$ roughly $N(0, \frac{24}{n})$, independent. Squaring each standardised value and adding gives a $\chi^2_2$:
 
 $$\frac{\hat\beta_1^2}{6/n} + \frac{(\hat\beta_2-3)^2}{24/n} = \frac{n}{6}\left[\hat\beta_1^2 + \frac{(\hat\beta_2-3)^2}{4}\right] = JB \sim \chi^2_2.$$
+
+:::formula jarque-bera | Jarque–Bera statistic
+$$JB = \frac{n}{6}\left[\hat\beta_1^2 + \frac{(\hat\beta_2-3)^2}{4}\right] \sim \chi^2_2$$
+
+*Derive it:* under normality the skewness has variance $6/n$ and the kurtosis $24/n$; add the two squared z-scores to get $\chi^2_2$.
+:::
 
 Reject normality if $JB > 5.99$ (5%).
 
@@ -119,7 +129,11 @@ Examples (slides): White with $m = 5$, $n = 200$, $R^2 = 0.06$: $nR^2 = 12.0 > 1
 
 **ARCH(1):** $e_t = \sigma_t z_t$ with $z_t \sim N(0,1)$ independent of the past, and
 
+:::formula arch1 | ARCH(1) conditional variance
 $$\sigma_t^2 = \alpha_0 + \alpha_1 e_{t-1}^2.$$
+
+*Derive it:* today's variance rises after a big shock yesterday; this is volatility clustering.
+:::
 
 - **Can the past predict the value?** $E(e_t \mid \text{past}) = \sigma_t E(z_t) = 0$. No: $e_t$ is uncorrelated with its past, so a residual ACF looks clean.
 - **Can the past predict the size?** $E(e_t^2 \mid \text{past}) = \sigma_t^2 E(z_t^2) = \alpha_0 + \alpha_1 e_{t-1}^2$. Yes: a big shock yesterday means a big variance today.

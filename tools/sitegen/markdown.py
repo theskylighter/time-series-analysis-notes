@@ -7,7 +7,8 @@ Supported syntax
   > text                     quote / formal definition
   ```cpp / ```python / ...   code blocks (cpp and python are syntax highlighted; others render plain)
   :::type Title ... :::      boxes: def, analogy, mistakes, exam, key, note, tip, warn,
-                             example, summary, q, ans, raw
+                             example, summary, q, ans, raw,
+                             formula (":::formula id | Title": collectable)
   <<SVG:name>>               inline ``content/diagrams/name.svg``
   <<SVG:name:compact>>       compact inline diagram wrapper
   <<ANIM:name>>              animated explainer ``content/animations/name.html`` (iframe)
@@ -245,6 +246,7 @@ class RenderContext:
 
     used_ids: set[str] = field(default_factory=set)
     toc: list[tuple[int, str, str]] = field(default_factory=list)
+    formulas: list[dict] = field(default_factory=list)  # :::formula blocks, for the formula pocket
 
 
 def _render_container(kind: str, title: str, inner: list[str], ctx: RenderContext) -> str:
@@ -256,6 +258,19 @@ def _render_container(kind: str, title: str, inner: list[str], ctx: RenderContex
     if kind == "ans":
         label = inline(title) if title else "Show Answer"
         return f'<details class="ans"><summary>{label}</summary><div class="ansbody">{body}</div></details>'
+    if kind == "formula":
+        # ":::formula id | Title" - a collectable formula. The body (usually one $$...$$ and a
+        # "Derive:" line) is shown in the lesson and copied into the floating formula pocket.
+        fid, _, name = title.partition(" | ")
+        fid, name = fid.strip(), name.strip()
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", fid) or not name:
+            raise ValueError(f"formula block needs ':::formula some-id | Title', got {title!r}")
+        derive = " ".join(l.strip()[len("*Derive it:*"):].strip() for l in inner if l.strip().startswith("*Derive it:*"))
+        formula_html = render_blocks([l for l in inner if not l.strip().startswith("*Derive it:*")], ctx)
+        ctx.formulas.append({"id": fid, "title": inline(name), "html": formula_html, "derive": inline(derive)})
+        return (f'<div class="box formula" id="f-{fid}" data-fid="{fid}"><div class="boxtitle">'
+                f'<span class="formula-name">{inline(name)}</span>'
+                f'<span class="formula-state" aria-live="polite"></span></div>{body}</div>')
     if kind == "deep":
         # Collapsible walkthrough: closed by default, independent of the "Show answers" toggle,
         # linkable as #deep-<title>. "Title | meta" puts a short subtitle (authors, year) on the bar.

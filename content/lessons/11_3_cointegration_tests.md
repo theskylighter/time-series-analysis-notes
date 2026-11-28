@@ -57,7 +57,11 @@ $$\nabla Y_t = (\Phi - I)\,Y_{t-1} + e_t = \Pi\,Y_{t-1} + e_t.$$
 
 With more lags you get the **vector error correction model (VECM)**:
 
+:::formula vecm | VECM
 $$\nabla Y_t = \Pi Y_{t-1} + \sum_{i=1}^{p-1}\Gamma_i\nabla Y_{t-i} + \mu + e_t, \qquad \Pi = \alpha\beta'.$$
+
+*Derive it:* subtract $Y_{t-1}$ from both sides of the VAR. The rank of $\Pi = \alpha\beta'$ counts the cointegrating relations.
+:::
 
 **Why the rank of $\Pi$ is the number of cointegrating vectors.** If the series are I(1), the left side $\nabla Y_t$ and every $\nabla Y_{t-i}$ are I(0). An equation must balance, so $\Pi Y_{t-1}$ must be I(0) too. Each row of $\Pi Y_{t-1}$ is a combination of the levels, so each row of $\Pi$ must be a cointegrating vector (or zero). The number of independent rows is $\text{rank}(\Pi) = r$.
 
@@ -73,9 +77,13 @@ In $\Pi = \alpha\beta'$, the columns of $\beta$ are the cointegrating vectors an
 
 Johansen's method produces ordered eigenvalues $\hat\lambda_1 > \hat\lambda_2 > \cdots > \hat\lambda_k$ between 0 and 1. Each measures how strongly one combination of the levels predicts the changes (a squared canonical correlation). A $\hat\lambda_i$ **near 0** means that direction has no error correction: it is a non-cointegrating, random-walk direction. Since $-\ln(1 - \lambda) \approx \lambda$ for small $\lambda$, these terms add little.
 
+:::formula johansen | Johansen trace and max-eigenvalue statistics
 $$\lambda_{\text{trace}}(r) = -T\sum_{i=r+1}^{k}\ln(1 - \hat\lambda_i) \qquad H_0: \text{rank} \le r$$
 
 $$\lambda_{\max}(r) = -T\ln(1 - \hat\lambda_{r+1}) \qquad H_0: \text{rank} = r \text{ vs } r + 1$$
+
+*Derive it:* likelihood-ratio tests: a small eigenvalue $\hat\lambda_i$ means no extra cointegrating relation, and then $-\ln(1 - \hat\lambda_i)$ is near 0.
+:::
 
 **Sequential procedure:** test $r = 0$; if rejected, test $r \le 1$; and so on. $\hat r$ is the **first** $r$ not rejected. Critical values are non-standard and depend on the deterministic terms (constant, trend).
 

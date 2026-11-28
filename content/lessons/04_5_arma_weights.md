@@ -50,17 +50,29 @@ Substitute step 2 into step 1:
 
 $$\gamma_0 = \phi^2\gamma_0 + \phi\theta\sigma^2 + \sigma^2 + \phi\theta\sigma^2 + \theta^2\sigma^2 \quad\Rightarrow\quad \gamma_0(1 - \phi^2) = \sigma^2(1 + 2\phi\theta + \theta^2).$$
 
+:::formula arma11-var | Variance of ARMA(1,1)
 $$\gamma_0 = \sigma^2\,\frac{1 + 2\phi\theta + \theta^2}{1 - \phi^2}.$$
+
+*Derive it:* multiply by $Y_t$ and by $Y_{t-1}$, take $E$ (using $\psi_1 = \phi + \theta$), and solve the two equations.
+:::
 
 Put this back into step 2 and simplify:
 
+:::formula arma11-acf | Lag-1 autocovariance and ACF of ARMA(1,1)
 $$\gamma_1 = \sigma^2\,\frac{(\phi + \theta)(1 + \phi\theta)}{1 - \phi^2}, \qquad \rho_1 = \frac{(\phi + \theta)(1 + \phi\theta)}{1 + 2\phi\theta + \theta^2}.$$
+
+*Derive it:* put $\gamma_0$ back into $\gamma_1 = \phi\gamma_0 + \theta\sigma^2$.
+:::
 
 ### Step 4. Lags 2 and beyond
 
 Multiply by $Y_{t-k}$ with $k \ge 2$. Now **both** $e_t$ and $e_{t-1}$ are future news relative to $Y_{t-k}$, so both noise terms vanish:
 
+:::formula arma11-decay | ARMA(1,1) ACF beyond lag 1
 $$\gamma_k = \phi\gamma_{k-1}, \qquad \rho_k = \phi\rho_{k-1} = \phi^{k-1}\rho_1 \quad (k \ge 2).$$
+
+*Derive it:* from lag 2 on, both shocks in the model are in the future of $Y_{t-k}$, so only the AR part remains.
+:::
 
 So the MA part only affects the **first** lag; after that the AR recursion takes over. The ACF decays geometrically from lag 1 onwards, but starts from $\rho_1$ instead of $\phi$. No cut-off.
 
@@ -81,7 +93,11 @@ With $\phi = 0.5$ and $\theta = -0.5$ the model is $(1 - 0.5B)Y_t = (1 - 0.5B)e_
 
 In operator form, $\phi(B)Y_t = \theta(B)e_t$, so formally $Y_t = \frac{\theta(B)}{\phi(B)}e_t = \psi(B)e_t$ with $\psi(B) = 1 + \psi_1B + \psi_2B^2 + \cdots$. Do not try to divide polynomials. Instead **multiply out** and match powers of $B$:
 
+:::formula psi-identity | ψ-weights identity
 $$\phi(B)\,\psi(B) = \theta(B).$$
+
+*Derive it:* $Y_t = \psi(B)e_t$ and $\phi(B)Y_t = \theta(B)e_t$; match coefficients of each power of $B$.
+:::
 
 ### ARMA(1,1)
 
@@ -94,7 +110,11 @@ $$(1 - \phi B)(1 + \psi_1B + \psi_2B^2 + \cdots) = 1 + \theta B.$$
 | $B^2$ | $\psi_2 - \phi\psi_1$ | $0$ | $\psi_2 = \phi(\phi + \theta)$ |
 | $B^j$, $j \ge 2$ | $\psi_j - \phi\psi_{j-1}$ | $0$ | $\psi_j = \phi\psi_{j-1}$ |
 
+:::formula arma11-psi | ψ-weights of ARMA(1,1)
 $$\psi_j = \phi^{j-1}(\phi + \theta), \quad j \ge 1.$$
+
+*Derive it:* multiply out $(1 - \phi B)(1 + \psi_1B + \cdots) = 1 + \theta B$ and match powers of $B$.
+:::
 
 For the slides' $(0.7, 0.5)$: $1, 1.2, 0.84, 0.588, 0.412, \dots$. The $\psi_1 = \phi + \theta$ here is exactly the helper covariance coefficient above; it is the same fact seen two ways.
 
@@ -112,7 +132,11 @@ The ψ-weights are what you need for forecast-error variances later ([The Best F
 
 If the model is invertible, you can go the other way: $e_t = \frac{\phi(B)}{\theta(B)}Y_t = \pi(B)Y_t$ with $\pi(B) = 1 + \pi_1B + \pi_2B^2 + \cdots$. Match powers in
 
+:::formula pi-identity | π-weights identity
 $$\theta(B)\,\pi(B) = \phi(B).$$
+
+*Derive it:* the AR($\infty$) form $\pi(B)Y_t = e_t$; multiply both sides by $\theta(B)$ and compare with the model.
+:::
 
 For ARMA(1,1): $(1 + \theta B)(1 + \pi_1B + \cdots) = 1 - \phi B$ gives $\pi_1 = -(\phi + \theta)$ and $\pi_j = -\theta\pi_{j-1}$:
 

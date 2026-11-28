@@ -15,7 +15,11 @@ That question has a clean statistical test.
 
 **Definition (Granger, 1969).** $X$ Granger-causes $Y$ if
 
+:::formula granger-def | Granger causality
 $$\text{MSE}\big(\hat Y_t \mid Y_{t-1}, Y_{t-2}, \dots, X_{t-1}, X_{t-2}, \dots\big) < \text{MSE}\big(\hat Y_t \mid Y_{t-1}, Y_{t-2}, \dots\big).$$
+
+*Derive it:* $X$ Granger-causes $Y$ if adding $X$'s past makes the forecast of $Y$ strictly better.
+:::
 
 This is the same idea as the "related series" example in [the matrix toolkit](/10_1_matrix_toolkit), where knowing $X$ cut the forecast error of $Y$ from 1.64 to 1. In a [VAR](/10_4_var), "$X$ does not Granger-cause $Y$" means every coefficient on lagged $X$ in $Y$'s equation is zero (in a VAR(1), $\phi_{12} = 0$).
 
@@ -45,7 +49,11 @@ $H_0$: $\gamma_1 = \cdots = \gamma_p = 0$ ($X$ does not Granger-cause $Y$). $H_1
 
 Adding regressors can only lower the residual sum of squares, so $RSS_R \ge RSS_U$. The question is whether the drop is **bigger than chance**:
 
+:::formula granger-f | Granger causality F-test
 $$F = \frac{(RSS_R - RSS_U)/p}{RSS_U/(T - 2p - 1)} \sim F_{p,\ T-2p-1}$$
+
+*Derive it:* compare the regression without $X$'s lags (restricted) with the one that has them: $p$ restrictions and $T - 2p - 1$ residual degrees of freedom.
+:::
 
 $$W = T\,\frac{RSS_R - RSS_U}{RSS_U} \sim \chi^2_p \text{ (large samples)}$$
 
@@ -92,7 +100,11 @@ A test that never fits the joint model:
 2. Compute their cross-correlations $\hat\rho_{uv}(k)$ for lags $k = 1, \dots, K$ in the direction you are testing.
 3. Form
 
+:::formula haugh-pierce | Haugh–Pierce statistic
 $$Q = T\sum_{k=1}^K\hat\rho_{uv}^2(k) \sim \chi^2_K \text{ under } H_0 \text{ (no causality)}.$$
+
+*Derive it:* prewhiten both series to residuals $u$ and $v$. With no causality each cross-correlation is roughly $N(0, 1/T)$, so the sum of $K$ squares times $T$ is $\chi^2_K$.
+:::
 
 **Why prewhiten?** Two independent but strongly autocorrelated series have sample cross-correlations with variance far above $1/T$ ([cross-covariance lesson](/10_2_cross_covariance)), so spurious spikes appear. After prewhitening, each $\hat\rho_{uv}(k)$ is approximately $N(0, 1/T)$, so $T\hat\rho^2(k) \approx \chi^2_1$, independent across $k$, and their sum is $\chi^2_K$: the same logic as the Box–Pierce test.
 
@@ -106,7 +118,11 @@ Reject at 5%, but only just ($p \approx 0.049$): borderline evidence of causalit
 
 The plain $F$-test needs you to choose $p$ arbitrarily. Hsiao (1981) chooses the lags with Akaike's **final prediction error**, an estimate of out-of-sample one-step MSE that penalises the number of coefficients $k$:
 
+:::formula fpe | Final prediction error (Hsiao)
 $$\text{FPE} = \frac{T + k}{T - k}\cdot\frac{RSS}{T}.$$
+
+*Derive it:* the residual variance $RSS/T$, inflated by $(T + k)/(T - k)$ to pay for estimating $k$ parameters.
+:::
 
 1. Fit AR($m$) models for $Y$, $m = 0, \dots, M$; pick $m^*$ minimising FPE.
 2. Keep $m^*$ own lags, add $n = 1, \dots, N$ lags of $X$; pick $n^*$ minimising $\text{FPE}(m^*, n)$.

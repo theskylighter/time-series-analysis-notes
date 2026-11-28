@@ -73,7 +73,11 @@ $Y_t = e_1 + e_2 + \cdots + e_t$, which is the same as $Y_t = Y_{t-1} + e_t$ wit
 - **Variance:** the shocks are uncorrelated, so the variance of the sum is the sum of variances: $\sigma_t^2 = t\sigma^2$.
 - **Autocovariance**, for $t \le s$: split the later value as $Y_s = Y_t + (e_{t+1} + \cdots + e_s)$. The shocks after time $t$ are uncorrelated with $Y_t$, which is built from $e_1, \dots, e_t$ only. So
 
+:::formula rw-acov | Random walk autocovariance
 $$\gamma_{t,s} = \text{Cov}(Y_t, Y_t) + 0 = t\sigma^2 = \min(t,s)\,\sigma^2.$$
+
+*Derive it:* for $t \le s$ write $Y_s = Y_t + (e_{t+1} + \dots + e_s)$. The later shocks are independent of $Y_t$, so only $\text{Var}(Y_t) = t\sigma^2$ is left.
+:::
 
 - **Autocorrelation:**
 
@@ -99,7 +103,11 @@ $$Y_tY_{t+h} = \tfrac12\cos(\omega h) + \tfrac12\cos(2\omega t + \omega h + 2U).
 
 The second term again averages to 0 over $U$. So
 
+:::formula cosine-acov | Random-phase cosine wave: autocovariance
 $$\gamma(h) = \tfrac12\cos(\omega h).$$
+
+*Derive it:* use $\cos A\cos B = \frac12[\cos(A-B) + \cos(A+B)]$; the term containing the random phase $U$ averages to 0.
+:::
 
 - **Variance:** $h = 0$ gives $\sigma_t^2 = \frac12$ for every $t$.
 

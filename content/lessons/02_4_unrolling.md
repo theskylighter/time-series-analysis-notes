@@ -51,7 +51,11 @@ $$S - rS = 1 - r^n \quad\Rightarrow\quad S = \frac{1 - r^n}{1 - r}.$$
 
 If $|r| < 1$, then $r^n \to 0$ and the infinite sum is
 
+:::formula geom-series | Geometric series
 $$1 + r + r^2 + \cdots = \frac{1}{1 - r}.$$
+
+*Derive it:* write $S = 1 + r + \dots + r^{n-1}$; subtracting $rS$ cancels everything except $1 - r^n$. Let $n \to \infty$ with $|r| < 1$.
+:::
 
 Apply it with $r = \phi^2$:
 
@@ -63,7 +67,11 @@ $$Y_t = \phi^tY_0 + e_t + \phi e_{t-1} + \cdots + \phi^{t-1}e_1,$$
 
 so
 
+:::formula ar1-var-finite | AR(1) variance t steps after a fixed start
 $$\text{Var}(Y_t \mid Y_0) = \sigma^2\,\frac{1 - \phi^{2t}}{1 - \phi^2}.$$
+
+*Derive it:* unroll to $t$ shocks with weights $1, \phi, \dots, \phi^{t-1}$ and add the squared weights with the finite geometric sum.
+:::
 
 For $\phi = 0.6$, $\sigma^2 = 1$ this is $1, 1.36, 1.4896, 1.5363, 1.5531$ for $t = 1, \dots, 5$: the same running sums as the table, climbing to the stationary value 1.5625. (The forecasting chapter reuses exactly this formula for the $l$-step forecast-error variance.)
 
@@ -100,7 +108,11 @@ With a drift, $Y_t = \delta + Y_{t-1} + e_t$, unrolling gives $Y_t = Y_0 + \delt
 
 **Half-life of a shock.** In an AR(1), a shock's effect after $k$ periods is $\phi^k$ (its $\psi_k$ weight). The half-life is the $k$ with $\phi^k = 0.5$:
 
+:::formula ar1-half-life | Half-life of a shock in AR(1)
 $$k = \frac{\ln 0.5}{\ln\phi}.$$
+
+*Derive it:* a shock's effect after $k$ steps is $\phi^k$; set $\phi^k = 0.5$ and take logs.
+:::
 
 $\phi = 0.8$ gives 3.1 periods; $\phi = 0.9$ gives 6.6. After 10 periods with $\phi = 0.8$, $0.8^{10} = 0.107$ of the shock remains.
 

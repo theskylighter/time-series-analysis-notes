@@ -85,7 +85,11 @@ A model that cannot beat these is not worth its complexity.
 
 Compare your **relative** one-step errors with the naive forecast's relative errors:
 
+:::formula theil-u2 | Theil's U2
 $$U_2 = \sqrt{\frac{\sum_{t=1}^{n-1}\left(\frac{f_{t+1} - a_{t+1}}{a_t}\right)^2}{\sum_{t=1}^{n-1}\left(\frac{a_{t+1} - a_t}{a_t}\right)^2}}$$
+
+*Derive it:* your squared relative errors divided by the naive forecast's. $U_2 < 1$ means you beat \"same as last time\".
+:::
 
 Why is the denominator "the naive forecast's error"? Put $f_{t+1} = a_t$ into the numerator: $f_{t+1} - a_{t+1} = a_t - a_{t+1}$, which squared is the denominator term. So the **naive forecast scores exactly** $U_2 = 1$, and
 
@@ -109,7 +113,11 @@ The forecaster's errors are about a third of the naive forecast's. Only the size
 
 ### U₁: a 0-to-1 score
 
+:::formula theil-u1 | Theil's U1
 $$U_1 = \frac{\sqrt{\sum (a_t - f_t)^2}}{\sqrt{\sum a_t^2} + \sqrt{\sum f_t^2}}$$
+
+*Derive it:* RMSE scaled by the sizes of the actuals and the forecasts, so it lies between 0 (perfect) and 1.
+:::
 
 Here $\sqrt{51} = 7.141$, $\sqrt{\sum a_t^2} = 246.48$, $\sqrt{\sum f_t^2} = 246.90$, so $U_1 = \frac{7.141}{493.38} = 0.0145$. Closer to 0 is better.
 

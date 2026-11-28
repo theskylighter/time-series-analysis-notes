@@ -25,6 +25,15 @@ export interface Lesson {
   toc: TocEntry[];
 }
 
+/** A collectable formula (a :::formula block in a lesson), shown in the formula pocket. */
+export interface Formula {
+  id: string;
+  title: string;  // inline HTML
+  html: string;   // the formula itself (the block body without its "Derive it" line)
+  derive: string; // inline HTML hint: how to derive it (may be empty)
+  lesson: string; // slug of the lesson that teaches it
+}
+
 export interface Chapter {
   title: string;
   lessons: string[];
@@ -40,4 +49,5 @@ export interface CourseData {
   };
   chapters: Chapter[];
   lessons: Lesson[];
+  formulas?: Formula[];
 }

@@ -35,13 +35,21 @@ $$(1-B)^d = 1 - dB + \frac{d(d-1)}{2!}B^2 - \frac{d(d-1)(d-2)}{3!}B^3 + \cdots =
 
 **Don't memorise the general term; find the ratio.** Going from the $B^{j-1}$ term to the $B^j$ term you multiply by one more factor $(d - j + 1)$, divide by one more $j$ (for the factorial), and flip the sign. So
 
+:::formula frac-diff-weights | Fractional differencing weights
 $$\pi_0 = 1, \qquad \pi_j = \pi_{j-1}\cdot\frac{j-1-d}{j}$$
+
+*Derive it:* the binomial series of $(1-B)^d$: each coefficient is the previous one times $(j-1-d)/j$.
+:::
 
 **Check with $d = 1$:** $\pi_1 = 1\cdot\frac{0-1}{1} = -1$, $\pi_2 = -1\cdot\frac{1-1}{2} = 0$, and every later weight is 0. That gives $1 - B$, the ordinary difference.
 
 **The inverse.** The model $(1-B)^d y_t = e_t$ can be turned round to $y_t = (1-B)^{-d}e_t$, the MA(∞) form. Expanding $(1-B)^{-d}$ is the same series with $d$ replaced by $-d$:
 
+:::formula arfima-psi | ARFIMA ψ-weights
 $$\psi_0 = 1, \qquad \psi_j = \psi_{j-1}\cdot\frac{j-1+d}{j}$$
+
+*Derive it:* the same series for $(1-B)^{-d}$: replace $d$ by $-d$.
+:::
 
 **For $d = 0.4$:**
 
@@ -124,7 +132,11 @@ equivalently, $x_t = (1-B)^dY_t$ follows an ARMA($p$, $q$). There is a clean **d
 
 The slides give (you are not asked to derive these):
 
+:::formula arfima-acf | ACF and variance of ARFIMA(0, d, 0)
 $$\rho_k = \frac{\Gamma(1-d)\,\Gamma(k+d)}{\Gamma(d)\,\Gamma(k-d+1)}, \qquad \gamma_0 = \frac{\Gamma(1-2d)}{[\Gamma(1-d)]^2}\,\sigma_e^2$$
+
+*Derive it:* quoted result; $\Gamma(x+1) = x\Gamma(x)$ turns it into $\rho_1 = d/(1-d)$ and $\rho_k = \rho_{k-1}\frac{k-1+d}{k-d}$.
+:::
 
 What you **should** derive from them:
 
@@ -157,7 +169,11 @@ For $d = 0.4$: $\gamma_0 = \frac{\Gamma(0.2)}{\Gamma(0.6)^2} = \frac{4.5908}{1.4
 
 Invert $\rho_1 = \frac{d}{1-d}$: $\rho_1 - \rho_1 d = d$, so
 
+:::formula d-moment | Moment estimate of d
 $$\hat d = \frac{\hat\rho_1}{1 + \hat\rho_1}$$
+
+*Derive it:* solve $\rho_1 = d/(1-d)$ for $d$.
+:::
 
 **ARFIMA or AR(1)?** A series has $\hat\rho_1 = 0.50$, $\hat\rho_2 = 0.41$, $\hat\rho_3 = 0.36$.
 

@@ -16,7 +16,11 @@ A **frequency** $f$ is the number of cycles per time step; its period is $1/f$ s
 
 For each frequency, line the data up against a cosine wave and a sine wave of that frequency, multiply point by point and add. If the data rise and fall in step with the wave, the products are mostly positive and the sum is large. If the data ignore that rhythm, the products cancel and the sum is near 0. You need both cosine and sine so that a cycle whose peaks are shifted (a different **phase**) is still caught.
 
+:::formula periodogram | Periodogram
 $$I(f) = \frac{1}{T}\left[\left(\sum_t y_t\cos 2\pi ft\right)^2 + \left(\sum_t y_t\sin 2\pi ft\right)^2\right]$$
+
+*Derive it:* how strongly the data match a cosine and a sine of frequency $f$; squaring and adding combines the two.
+:::
 
 This is the **periodogram**. A big $I(f)$ means a strong cycle of period $1/f$.
 
@@ -86,7 +90,11 @@ Hence $|1 - e^{-i\lambda}| = 2\sin(\lambda/2)$ for $0 < \lambda \le \pi$.
 
 $$f(\lambda) \approx c\,\lambda^{-2d} \quad\text{as } \lambda \to 0$$
 
+:::formula gph | GPH log-periodogram regression
 $$\log f(\lambda) \approx \log c - 2d\log\lambda$$
+
+*Derive it:* near frequency 0 the spectrum behaves like $c\lambda^{-2d}$. Take logs and regress $\log I(\lambda_k)$ on $\log\lambda_k$; the slope is $-2d$.
+:::
 
 A straight line in log–log coordinates with slope $-2d$.
 

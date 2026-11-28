@@ -30,7 +30,11 @@ Standard regression theory ($t$, $F$, $R^2$) assumes all variables, and the erro
 1. **Two wanderers drift.** Over any finite stretch, two random walks make long excursions. They happen to drift in the same or opposite directions for a while, and a straight line fits those drifts "well".
 2. **The error is a random walk for every slope.** For any fixed $\beta$,
 
+:::formula spurious-resid | Why spurious regressions happen
 $$y_t - \beta x_t = \sum_{s=1}^t (u_s - \beta v_s),$$
+
+*Derive it:* $y_t - \beta x_t$ is a running sum of shocks, a random walk for every $\beta$, so the residuals never settle down.
+:::
 
 a running sum of independent shocks: a random walk. No choice of $\beta$ makes the residual stationary. OLS assumes stationary errors, so its standard errors are wrong, typically far too small.
 

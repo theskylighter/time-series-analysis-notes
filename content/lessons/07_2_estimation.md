@@ -24,7 +24,11 @@ Tuning a guitar string by ear. The string's pitch (the model's ACF) depends on t
 
 Theory ([AR(1) and the Random Walk](/04_2_ar1_random_walk)): $\rho_1 = \phi$ and $\gamma_0 = \frac{\sigma^2}{1-\phi^2}$. Matching:
 
+:::formula yw-ar1 | Yule–Walker estimate for AR(1)
 $$\hat\phi = \hat\rho_1 = \frac{\sum_{t=2}^{n} x_t x_{t-1}}{\sum_{t=1}^{n} x_t^2}, \qquad \hat\sigma^2 = (1 - \hat\phi^2)\,\hat\gamma_0.$$
+
+*Derive it:* the $k = 1$ equation says $\rho_1 = \phi$, so use $r_1$. Then $\gamma_0 = \sigma^2/(1 - \phi^2)$ gives $\hat\sigma^2$.
+:::
 
 **Example:** $\hat\phi = 14/30 = 0.467$; $\hat\gamma_0 = 30/8 = 3.75$; $\hat\sigma^2 = (1 - 0.467^2)(3.75) = 2.93$. The fitted model is $Y_t - 10 = 0.467(Y_{t-1} - 10) + e_t$, and the one-step forecast from $y_8 = 9$ is $10 + 0.467(9 - 10) = 9.53$.
 
@@ -42,7 +46,11 @@ $$\begin{pmatrix} 1 & \rho_1 \\ \rho_1 & 1 \end{pmatrix}\begin{pmatrix} \phi_1 \
 
 Solving (Cramer's rule, determinant $1 - \rho_1^2$):
 
+:::formula yw-ar2-solved | Yule–Walker solution for AR(2)
 $$\phi_1 = \frac{\rho_1(1-\rho_2)}{1-\rho_1^2}, \qquad \phi_2 = \frac{\rho_2 - \rho_1^2}{1-\rho_1^2}, \qquad \sigma^2 = \gamma_0(1 - \phi_1\rho_1 - \phi_2\rho_2).$$
+
+*Derive it:* solve the 2×2 system by Cramer's rule; $\sigma^2$ comes from the $k = 0$ equation.
+:::
 
 The last formula is the lag-0 equation (multiply by $Y_t$ instead). Notice $\hat\phi_2$ equals the lag-2 PACF $\phi_{22}$: the last AR coefficient is the direct link at lag 2.
 
@@ -52,7 +60,11 @@ The last formula is the lag-0 equation (multiply by $Y_t$ instead). Notice $\hat
 
 For $Y_t = e_t + \theta e_{t-1}$, theory says $\rho_1 = \frac{\theta}{1+\theta^2}$. Set it equal to $\hat\rho_1$ and multiply out:
 
+:::formula mm-ma1 | Moment estimate for MA(1)
 $$\hat\rho_1\theta^2 - \theta + \hat\rho_1 = 0 \quad\Rightarrow\quad \theta = \frac{1 \pm \sqrt{1 - 4\hat\rho_1^2}}{2\hat\rho_1}.$$
+
+*Derive it:* set $\theta/(1+\theta^2) = r_1$, a quadratic in $\theta$. Keep the invertible root $|\theta| < 1$; a real root needs $|r_1| \le 1/2$.
+:::
 
 Three things to see:
 
@@ -72,7 +84,11 @@ $$S(\phi) = \sum_{t=2}^{n}(Y_t - \phi Y_{t-1})^2.$$
 
 Differentiate and set to zero:
 
+:::formula ls-ar1 | Least-squares estimate for AR(1)
 $$\frac{dS}{d\phi} = -2\sum_{t=2}^{n} Y_{t-1}(Y_t - \phi Y_{t-1}) = 0 \quad\Rightarrow\quad \hat\phi = \frac{\sum_{t=2}^{n} Y_t Y_{t-1}}{\sum_{t=2}^{n} Y_{t-1}^2}.$$
+
+*Derive it:* minimise $\sum (Y_t - \phi Y_{t-1})^2$: differentiate with respect to $\phi$ and set the derivative to 0.
+:::
 
 This is just the regression slope of $Y_t$ on $Y_{t-1}$ through the origin. The only difference from Yule–Walker is the denominator: it runs over $Y_1, \dots, Y_{n-1}$, leaving out the last observation's square.
 
@@ -95,7 +111,11 @@ $$-\frac{n-1}{2\sigma^2} + \frac{S(\hat\phi)}{2\sigma^4} = 0 \quad\Rightarrow\qu
 
 3. **The maximised log-likelihood.** Substituting back, the second term becomes $\frac{n-1}{2}$:
 
+:::formula mle-ar1 | Maximised log-likelihood for AR(1)
 $$\ln L_{\max} = -\frac{n-1}{2}\left[\ln(2\pi\hat\sigma^2) + 1\right].$$
+
+*Derive it:* put $\hat\sigma^2 = S(\hat\phi)/(n-1)$ back into $\ln L$; the sum-of-squares term becomes $(n-1)/2$.
+:::
 
 With MA terms, $e_t$ depends on $\theta$ non-linearly (through $e_{t-1}$), so the maximisation is numerical. R's `arima` uses the exact likelihood by default.
 

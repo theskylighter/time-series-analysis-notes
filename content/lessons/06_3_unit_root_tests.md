@@ -57,7 +57,11 @@ For example, $Y_t = 1.5Y_{t-1} - 0.5Y_{t-2} + e_t$ has $\gamma = 1.5 - 0.5 - 1 =
 
 **Regression** (with $k$ lagged differences, $k$ usually chosen by AIC):
 
+:::formula adf | ADF regression
 $$\nabla Y_t = \alpha + \beta t + \gamma Y_{t-1} + \sum_{i=1}^{k}\delta_i \nabla Y_{t-i} + e_t.$$
+
+*Derive it:* subtract $Y_{t-1}$ from both sides of the AR($p$) and regroup. The coefficient on $Y_{t-1}$ is $\gamma = -\phi(1)$, so $\gamma = 0$ exactly when there is a unit root.
+:::
 
 Include $\alpha$ (a constant) if the series has a non-zero mean, and $\beta t$ if it trends.
 
@@ -116,7 +120,11 @@ $$Y_t - Y_{t-q} = e_t + e_{t-1} + \cdots + e_{t-q+1}.$$
 
 Independent pieces add their variances, so $\text{Var}(Y_t - Y_{t-q}) = q\sigma^2 = q\,\text{Var}(Y_t - Y_{t-1})$. Define
 
+:::formula variance-ratio | Variance ratio
 $$VR(q) = \frac{\text{Var}(Y_t - Y_{t-q})}{q\,\text{Var}(Y_t - Y_{t-1})}.$$
+
+*Derive it:* for a random walk $Y_t - Y_{t-q}$ is a sum of $q$ shocks, so its variance is $q$ times the one-step variance and $VR(q) = 1$.
+:::
 
 Then $VR(q) = 1$ for a random walk. The slide's hypotheses are $H_0$: random walk against $H_1$: not a random walk.
 
@@ -126,7 +134,11 @@ $$\text{Var}(\nabla Y_t + \nabla Y_{t-1}) = \gamma_0 + \gamma_0 + 2\gamma_1 = 2\
 
 Divide by $2\gamma_0$:
 
+:::formula vr2 | Variance ratio at q = 2
 $$VR(2) = 1 + \rho_1.$$
+
+*Derive it:* the variance of two consecutive differences is $2\gamma_0(1 + \rho_1)$; divide by $2\gamma_0$.
+:::
 
 In general, summing the whole $q \times q$ covariance table gives $VR(q) = 1 + 2\sum_{k=1}^{q-1}\left(1 - \frac{k}{q}\right)\rho_k$. So:
 

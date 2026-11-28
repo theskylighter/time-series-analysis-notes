@@ -55,13 +55,21 @@ There are two ways to combine the pieces.
 
 **Additive:**
 
+:::formula additive-model | Additive decomposition
 $$Y_t = T_t + S_t + C_t + I_t$$
+
+*Derive it:* use it when the seasonal swing stays the same size while the level changes.
+:::
 
 Each seasonal effect is a fixed number of **units** ("Q3 sells 30 units more than the trend"). The seasonal effects add up to $0$ over one period, because they are deviations around the level.
 
 **Multiplicative:**
 
+:::formula mult-model | Multiplicative decomposition
 $$Y_t = T_t \times S_t \times C_t \times I_t$$
+
+*Derive it:* use it when the seasonal swing grows with the level. Taking logs turns it into the additive form.
+:::
 
 Each seasonal effect is a **percentage** of the level ("Q3 sells 30% more than the trend", $S = 1.3$). The seasonal indices average $1$ over one period.
 

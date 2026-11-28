@@ -48,13 +48,21 @@ Think of $\Sigma$ as a seating chart for a class. Each student's own seat (the d
 1. **Symmetric:** $\sigma_{ij} = \sigma_{ji}$, because $\text{Cov}(X_i,X_j) = \text{Cov}(X_j,X_i)$. So $\Sigma = \Sigma'$.
 2. **Linear transformations:** for a constant matrix $A$ and vector $b$,
 
+:::formula cov-linear | Covariance of a linear transform
 $$\text{Cov}(AX + b) = A\Sigma A'.$$
+
+*Derive it:* $AX + b - E(AX + b) = A(X - \mu)$; put it in $E[(\cdot)(\cdot)']$ and pull $A$ and $A'$ outside.
+:::
 
 *Proof.* The mean of $AX+b$ is $A\mu + b$, so the deviation is $AX + b - (A\mu + b) = A(X-\mu)$. Then $E\big[A(X-\mu)(X-\mu)'A'\big] = A\,E\big[(X-\mu)(X-\mu)'\big]A' = A\Sigma A'$. The constant $b$ vanishes because shifting does not change spread, and $A$ comes out of the expectation because it is not random.
 
 3. **Variance of a combination:** take $A = a'$ (a single row). Then
 
+:::formula var-lincomb | Variance of a weighted sum a'X
 $$\text{Var}(a'X) = a'\Sigma a = \sum_i\sum_j a_ia_j\sigma_{ij}.$$
+
+*Derive it:* the one-row case $A = a'$; it is the covariance table weighted by $a_ia_j$.
+:::
 
 This is the matrix version of $\text{Var}(aX_1 + bX_2) = a^2\sigma_{11} + b^2\sigma_{22} + 2ab\sigma_{12}$.
 
@@ -87,7 +95,11 @@ $$Aq = \lambda q.$$
 
 Rewrite as $(A - \lambda I)q = 0$. A non-zero $q$ can solve this only if $A - \lambda I$ is singular, that is $|A - \lambda I| = 0$. For a $2\times 2$ matrix:
 
+:::formula eig-2x2 | Eigenvalues of a 2×2 matrix
 $$|A - \lambda I| = (a-\lambda)(d-\lambda) - bc = \lambda^2 - (\text{tr}A)\lambda + |A|.$$
+
+*Derive it:* $Aq = \lambda q$ has a nonzero $q$ only if $A - \lambda I$ is singular, so set its determinant to 0.
+:::
 
 So you only need the trace and the determinant. And because the quadratic factors as $(\lambda - \lambda_1)(\lambda-\lambda_2)$, matching coefficients gives two free checks: $\lambda_1 + \lambda_2 = \text{tr}A$ and $\lambda_1\lambda_2 = |A|$.
 
@@ -104,7 +116,11 @@ $\Phi = \begin{pmatrix} 0.5 & 0.2 \\ 0.3 & 0.4 \end{pmatrix}$ (you will meet it 
 
 Put the eigenvectors side by side as columns of $Q$ and the eigenvalues on the diagonal of $\Lambda$. Then $AQ = Q\Lambda$, so $A = Q\Lambda Q^{-1}$. Now square it:
 
+:::formula mat-power | Matrix powers via eigenvalues
 $$A^2 = Q\Lambda Q^{-1}\,Q\Lambda Q^{-1} = Q\Lambda^2Q^{-1}.$$
+
+*Derive it:* $Q^{-1}Q = I$ cancels in the middle, so $A^m = Q\Lambda^mQ^{-1}$.
+:::
 
 The middle $Q^{-1}Q$ cancels to $I$. Repeating, $A^m = Q\Lambda^mQ^{-1}$, and $\Lambda^m$ just raises each diagonal entry to the power $m$.
 
