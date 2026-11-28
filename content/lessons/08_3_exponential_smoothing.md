@@ -1,6 +1,6 @@
 **Smoothing averages away noise without fitting any model. A simple moving average gives the last $k$ values equal weight; exponential smoothing gives every past value a weight that fades by a factor $(1-\alpha)$ per period, and it turns out to be the optimal forecast for one particular ARIMA model.** This lesson unrolls the exponential smoother to see its weights, finds its "memory length", and proves the ARIMA link.
 
-*You need:* [2.4 Unrolling and the Geometric Series](/02_4_unrolling) and [8.1 The Best Forecast](/08_1_mmse_forecasts).
+*You need:* [3.3 Unrolling and the Geometric Series](/03_3_unrolling) and [8.1 The Best Forecast](/08_1_mmse_forecasts).
 
 ## The Problem: Noisy Data, No Time to Build a Model
 
@@ -70,7 +70,7 @@ and on to $S_7 = 15.542$ while $Y_7 = 17$. It lags too.
 
 ## Unroll It to See the Weights
 
-Substitute the rule into itself ([unrolling](/02_4_unrolling)):
+Substitute the rule into itself ([unrolling](/03_3_unrolling)):
 
 $$S_t = \alpha Y_t + (1-\alpha)\big[\alpha Y_{t-1} + (1-\alpha)S_{t-2}\big] = \alpha Y_t + \alpha(1-\alpha)Y_{t-1} + (1-\alpha)^2 S_{t-2}$$
 

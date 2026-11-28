@@ -1,6 +1,6 @@
 **ARIMA is "difference $d$ times, then fit an ARMA". SARIMA adds the same idea one year apart: seasonal AR and MA polynomials in $B^s$, multiplied onto the regular ones. The airline model, the most famous SARIMA, has an ACF you can derive in a few lines with shock bookkeeping.** This lesson builds the notation, the cross terms, the airline ACF and its one-step forecast.
 
-*You need:* [2.2 Shock Bookkeeping](/02_2_shock_bookkeeping), [6.2 Unit Roots](/06_2_unit_roots) and [6.4 Seasonal Differencing](/06_4_cycles_seasonality).
+*You need:* [3.1 Shock Bookkeeping](/03_1_shock_bookkeeping), [6.2 Unit Roots](/06_2_unit_roots) and [6.4 Seasonal Differencing](/06_4_cycles_seasonality).
 
 ## The Problem: Monthly Data with Trend and Seasonality
 
@@ -40,7 +40,7 @@ Seasonal structure is "the same thing, one year apart", so it is written in powe
 
 $$(1 - \Phi B^{12})Y_t = e_t, \quad\text{that is,}\quad Y_t = \Phi Y_{t-12} + e_t.$$
 
-**Its ACF.** It is an AR(1) that steps 12 at a time. [Multiply by $Y_{t-k}$ and take expectations](/02_3_multiply_and_expect): $\gamma_k = \Phi\gamma_{k-12}$ for $k \ge 1$, since $e_t$ is uncorrelated with the past.
+**Its ACF.** It is an AR(1) that steps 12 at a time. [Multiply by $Y_{t-k}$ and take expectations](/04_2_ar2_yule_walker): $\gamma_k = \Phi\gamma_{k-12}$ for $k \ge 1$, since $e_t$ is uncorrelated with the past.
 
 - At $k = 12, 24, 36$: $\gamma_{12} = \Phi\gamma_0$, $\gamma_{24} = \Phi^2\gamma_0$, so $\rho_{12j} = \Phi^j$.
 - At a lag like $k = 5$: $\gamma_5 = \Phi\gamma_{-7} = \Phi\gamma_7$, and $\gamma_7 = \Phi\gamma_{-5} = \Phi\gamma_5$. So $\gamma_5 = \Phi^2\gamma_5$, which forces $\gamma_5 = 0$ when $|\Phi| < 1$. The same holds for every lag that is not a multiple of 12.
@@ -105,7 +105,7 @@ An MA(13) with only two free parameters. Here is what a simulated airline series
 
 ### Its ACF by shock bookkeeping
 
-Use [shock bookkeeping](/02_2_shock_bookkeeping). $W_t$ is a list of four shocks at lags $\{0, 1, 12, 13\}$ with coefficients $(1, \theta, \Theta, \theta\Theta)$.
+Use [shock bookkeeping](/03_1_shock_bookkeeping). $W_t$ is a list of four shocks at lags $\{0, 1, 12, 13\}$ with coefficients $(1, \theta, \Theta, \theta\Theta)$.
 
 **Variance** (sum of squared coefficients):
 

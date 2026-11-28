@@ -1,6 +1,6 @@
 **Holt's method gives exponential smoothing a second memory, for the slope, so its forecasts can climb. Holt–Winters adds a third, for the seasonal pattern. Each equation has the same shape: new estimate = a share of what the latest data say + the rest from what you expected.** Once you can read that shape, the equations write themselves.
 
-*You need:* [8.3 Exponential Smoothing](/08_3_exponential_smoothing) and [3.1 Additive vs Multiplicative](/03_1_components).
+*You need:* [8.3 Exponential Smoothing](/08_3_exponential_smoothing) and [2.1 Additive vs Multiplicative](/02_1_components).
 
 ## The Problem: SES Can't Climb and Can't Repeat
 

@@ -14,7 +14,7 @@ Students copy these without knowing why one is zero and another is not. That cau
 - You lose the marks that are given for *saying why* a term is zero.
 - You get the ARMA proofs wrong, because there $E(e_{t-1}Y_t)$ is **not** $\sigma^2$ (the old practice set made exactly this error).
 
-This lesson is "Move 0" of the derivation toolkit: the fact every other move stands on.
+Every later derivation (AR(1) in lesson 3.6, AR(2) in 4.2, ARMA in 4.3, forecasting in 8.1) stands on this one fact.
 
 ## The Idea: News That Arrives at Time t
 
@@ -87,7 +87,7 @@ $$E(e_{t-1}Y_t) = E(e_{t-1}e_t) + 0.5\,E(e_{t-1}^2) = 0 + 0.5 \times 1 = 0.5.$$
 
 **1. AR(1), $Y_t = \phi Y_{t-1} + e_t$.**
 
-*Step 1. What is $Y_{t-1}$ built from?* Apply the model one step earlier: $Y_{t-1} = \phi Y_{t-2} + e_{t-1}$, and $Y_{t-2} = \phi Y_{t-3} + e_{t-2}$, and so on. Substituting back gives (see [Unrolling Recursions](/02_4_unrolling) for the details)
+*Step 1. What is $Y_{t-1}$ built from?* Apply the model one step earlier: $Y_{t-1} = \phi Y_{t-2} + e_{t-1}$, and $Y_{t-2} = \phi Y_{t-3} + e_{t-2}$, and so on. Substituting back gives (see [Unrolling Recursions](/03_3_unrolling) for the details)
 
 $$Y_t = e_t + \phi e_{t-1} + \phi^2 e_{t-2} + \cdots, \qquad Y_{t-1} = e_{t-1} + \phi e_{t-2} + \cdots$$
 
@@ -108,9 +108,9 @@ $$E(e_tY_t) = \phi\,E(e_tY_{t-1}) + E(e_t^2) = \phi \times 0 + \sigma^2 = \sigma
 
 $$\begin{aligned} \text{Var}(Y_t) &= \text{Var}(\phi Y_{t-1}) + \text{Var}(e_t) + 2\,\text{Cov}(\phi Y_{t-1}, e_t) && \text{variance of a sum} \\ &= \phi^2\,\text{Var}(Y_{t-1}) + \sigma^2 + 2\phi \times 0 && \text{Rule 1: } \text{Cov}(Y_{t-1}, e_t) = 0 \end{aligned}$$
 
-The cross term vanishes by the future-news rule. This one line is how the AR(1) variance is found in [Three Shortcuts](/02_5_mean_variance_tricks).
+The cross term vanishes by the future-news rule. This one line is how the AR(1) variance is found in [Three Shortcuts](/03_5_mean_variance_tricks).
 
-**3. ARMA(1,1), $Y_t = \phi Y_{t-1} + e_t + \theta e_{t-1}$.** You will need $E(e_{t-1}Y_t)$.
+**3. ARMA(1,1), $Y_t = \phi Y_{t-1} + e_t + \theta e_{t-1}$.** This is an AR(1) with an MA(1) term added: yesterday's value *and* yesterday's shock both feed today. [Lesson 4.3](/04_3_arma_weights) studies it in full; its proofs need $E(e_{t-1}Y_t)$, so we find that here.
 
 *Step 1. Substitute the model:*
 

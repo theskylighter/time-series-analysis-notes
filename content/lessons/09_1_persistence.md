@@ -1,12 +1,12 @@
 **An ARMA process forgets a shock exponentially fast: each extra lag multiplies its correlation by the same factor less than 1. A long-memory process forgets like a power of the lag, so correlations linger for hundreds of lags and, added up, are infinite.** Two processes can agree at lag 1 and still have completely different memories; you only see the difference in the tail of the ACF.
 
-*You need:* [4.2 AR(1)](/04_2_ar1_random_walk) and [2.5 Variance of the Sample Mean](/02_5_mean_variance_tricks).
+*You need:* [3.6 AR(1)](/03_6_ar1_random_walk) and [3.5 Variance of the Sample Mean](/03_5_mean_variance_tricks).
 
 ## The Problem: Same Start, Very Different Memory
 
 Here are two stationary processes. Both have lag-1 autocorrelation $\rho_1 = \frac23$.
 
-- An AR(1) with $\phi = \frac23$, so $\rho_k = \phi^k$ ([AR(1)](/04_2_ar1_random_walk)).
+- An AR(1) with $\phi = \frac23$, so $\rho_k = \phi^k$ ([AR(1)](/03_6_ar1_random_walk)).
 - **Fractionally integrated noise** with $d = 0.4$, written FI(0.4) or ARFIMA(0, 0.4, 0). You will build it in [the next lesson](/09_2_arfima); for now just look at its ACF.
 
 | lag $k$ | AR(1), $\phi = 2/3$ | FI, $d = 0.4$ |
@@ -49,7 +49,7 @@ Two ways a rumour can fade. In a small office, each day half the people who knew
 
 ### A shock's lifetime
 
-Follow a single unit shock. Its effect on the value $j$ periods later is the MA weight $\psi_j$ ([ψ-weights](/04_5_arma_weights)).
+Follow a single unit shock. Its effect on the value $j$ periods later is the MA weight $\psi_j$ ([ψ-weights](/04_3_arma_weights)).
 
 | $j$ | AR(1), $\phi = 0.5$: $\psi_j = 0.5^j$ | FI, $d = 0.4$ |
 |---|---|---|
@@ -85,7 +85,7 @@ So the sum **diverges** exactly when $d \ge 0$. Together with stationarity, whic
 
 ## Why It Matters: Averages Become Untrustworthy
 
-From the [variance of a sum](/02_5_mean_variance_tricks), for a stationary series with variance $\sigma^2$:
+From the [variance of a sum](/03_5_mean_variance_tricks), for a stationary series with variance $\sigma^2$:
 
 $$\text{Var}(\bar y_n) = \frac{\sigma^2}{n}\left[1 + 2\sum_{k=1}^{n-1}\left(1 - \frac kn\right)\rho_k\right]$$
 

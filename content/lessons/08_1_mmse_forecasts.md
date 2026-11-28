@@ -1,6 +1,6 @@
 **The best forecast of a future value is the average of all the futures that could still happen, given what you know today. Its error is made only of the shocks that have not arrived yet, so you can write down its variance and a prediction interval.** This lesson proves both facts and turns them into a three-line recipe for AR, MA and ARMA models.
 
-*You need:* [2.1 The Future-News Rule](/02_1_white_noise), [4.5 ψ-weights](/04_5_arma_weights) and [0.4 Sums of Shocks](/00_4_white_noise) (variance $= \sigma^2 \times$ sum of squared weights).
+*You need:* [3.4 The Future-News Rule](/03_4_future_news), [4.3 ψ-weights](/04_3_arma_weights) and [0.4 Sums of Shocks](/00_4_white_noise) (variance $= \sigma^2 \times$ sum of squared weights).
 
 ## The Problem: "Forecast the Next Three Values"
 
@@ -64,7 +64,7 @@ Step 3 is where the marks are: say *why* the cross term is zero.
 
 ## The Recipe: What Happens to Each Piece
 
-Write the model at time $n + l$. Then take conditional expectations piece by piece, using the [future-news rule](/02_1_white_noise):
+Write the model at time $n + l$. Then take conditional expectations piece by piece, using the [future-news rule](/03_4_future_news):
 
 | Piece in the equation | Replace it by | Why |
 |---|---|---|
@@ -77,7 +77,7 @@ That's all you do in a numerical. Three models show the three patterns you need 
 
 ### AR(1): forecasts decay to the mean
 
-$Y_t = 2 + 0.6Y_{t-1} + a_t$, $\sigma_a^2 = 1$, $y_n = 8$. The mean is $\mu = \frac{2}{1 - 0.6} = 5$ (see [the AR(1) lesson](/04_2_ar1_random_walk)).
+$Y_t = 2 + 0.6Y_{t-1} + a_t$, $\sigma_a^2 = 1$, $y_n = 8$. The mean is $\mu = \frac{2}{1 - 0.6} = 5$ (see [the AR(1) lesson](/03_6_ar1_random_walk)).
 
 - $\hat Y_n(1) = 2 + 0.6(8) + E(a_{n+1}) = 2 + 4.8 + 0 = 6.8$.
 - $\hat Y_n(2) = 2 + 0.6\,\hat Y_n(1) = 2 + 0.6(6.8) = 6.08$. Here $Y_{n+1}$ is unknown, so it is replaced by its forecast.
@@ -117,7 +117,7 @@ The MA part only matters for the first $q$ steps; after that the forecast behave
 
 ## How Wrong Will It Be? The Shock Form
 
-To measure the error, write the model as a list of shocks (its MA(∞) or **ψ-weight** form, from [unrolling](/02_4_unrolling) and [ψ-weights](/04_5_arma_weights)):
+To measure the error, write the model as a list of shocks (its MA(∞) or **ψ-weight** form, from [unrolling](/03_3_unrolling) and [ψ-weights](/04_3_arma_weights)):
 
 $$Y_{n+l} = \mu + a_{n+l} + \psi_1 a_{n+l-1} + \dots + \psi_{l-1}a_{n+1} + \psi_l a_n + \psi_{l+1}a_{n-1} + \cdots$$
 
@@ -134,7 +134,7 @@ $$e_n(l) = Y_{n+l} - \hat Y_n(l) = \sum_{i=0}^{l-1}\psi_i\, a_{n+l-i}, \qquad \p
 *Derive it:* write $Y_{n+l}$ in shock form. The forecast keeps the shocks known at time $n$, so the error is made of the future shocks $a_{n+1}, \dots, a_{n+l}$.
 :::
 
-Now [shock bookkeeping](/02_2_shock_bookkeeping) gives the mean and variance at once:
+Now [shock bookkeeping](/03_1_shock_bookkeeping) gives the mean and variance at once:
 
 - $E[e_n(l)] = 0$, because every shock has mean 0. The forecast is **unbiased**.
 - $\text{Var}[e_n(l)] = \sigma_a^2\sum_{i=0}^{l-1}\psi_i^2$: variance = $\sigma^2$ times the sum of squared coefficients, since different shocks are uncorrelated.
@@ -164,7 +164,7 @@ $$\hat Y_n(l) \pm 1.96\,\sigma_a\sqrt{\textstyle\sum_{i=0}^{l-1}\psi_i^2}$$
 | 5 | 5.233 | 1.553 | (2.79, 7.68) |
 | ∞ | 5.000 | 1.5625 | (2.55, 7.45) |
 
-The limit is $\frac{\sigma_a^2}{1 - \phi^2} = \frac{1}{0.64} = 1.5625 = \gamma_0$. In closed form, by the [geometric series](/02_4_unrolling):
+The limit is $\frac{\sigma_a^2}{1 - \phi^2} = \frac{1}{0.64} = 1.5625 = \gamma_0$. In closed form, by the [geometric series](/03_3_unrolling):
 
 $$\text{Var}[e_n(l)] = \sigma_a^2\,\frac{1 - \phi^{2l}}{1 - \phi^2} \;\to\; \frac{\sigma_a^2}{1-\phi^2} = \gamma_0$$
 

@@ -14,3 +14,9 @@
 - Python edit scripts must use raw strings (`r'''...'''`) for lesson text: `\t`, `\f`, `\r`, `\b` in `\text`, `\frac`, `\rho`, `\beta` otherwise become control characters. Check with `grep -cP "[\t\r\f\x07\x08\x0b]" content/lessons/*.md`.
 - A display block `$$...$$` must end its line; text after the closing `$$` on the same line is swallowed into the formula.
 - No math in `##` headings: the table of contents does not render KaTeX.
+
+## 2026-11-29 · Lesson order (user correction)
+- Mistake: "The Derivation Toolkit" was Chapter 2, copying the order of the user's revision notes, but its lessons taught the moves on AR(1), AR(2), ARMA and ψ-weights before Chapter 4 defined them.
+- Rule: a lesson may use a model or name only after the lesson that introduces it. A derivation move goes right before the first model that needs it (just-in-time), not in a separate "toolkit" chapter. Revision-note order is not learning order.
+- Unavoidable forward mentions get a one-line definition plus "full lesson in X.Y".
+- Check: list links that point to a later lesson and read each one (a script that walks `course.json` order); every one must be an explicit "later/see" pointer.

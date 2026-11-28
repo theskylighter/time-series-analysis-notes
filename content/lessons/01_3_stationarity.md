@@ -130,7 +130,7 @@ The normal is symmetric (skewness 0); the shifted exponential is skewed (skewnes
 
 The distribution of $Y_1$ is not the distribution of $Y_2$, so a shift by one step changes it: **not strictly stationary**. (The midsem recap uses $\pm1$ coin flips at odd times instead; the logic is identical.)
 
-**The Gaussian case: weak ⇔ strict.** If every joint distribution is multivariate normal, then it is completely fixed by its mean vector and covariance matrix. Under weak stationarity these are $\mu\mathbf{1}$ and $[\gamma_{|t_i - t_j|}]$, which do not change when all times shift by $k$. So the whole distribution does not change. Example (you will meet this model in [lesson 4.2](/04_2_ar1_random_walk)): an AR(1) with $\phi = 0.6$ and normal shocks has $\mu = 0$, $\gamma_0 = \sigma^2/(1 - 0.36) = 1.5625\sigma^2$, $\rho_k = 0.6^k$; weak stationarity already gives strict.
+**The Gaussian case: weak ⇔ strict.** If every joint distribution is multivariate normal, then it is completely fixed by its mean vector and covariance matrix. Under weak stationarity these are $\mu\mathbf{1}$ and $[\gamma_{|t_i - t_j|}]$, which do not change when all times shift by $k$. So the whole distribution does not change. Example (you will meet this model in [lesson 3.6](/03_6_ar1_random_walk)): an AR(1) with $\phi = 0.6$ and normal shocks has $\mu = 0$, $\gamma_0 = \sigma^2/(1 - 0.36) = 1.5625\sigma^2$, $\rho_k = 0.6^k$; weak stationarity already gives strict.
 
 | | Strict | Weak |
 |---|---|---|

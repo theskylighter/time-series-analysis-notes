@@ -1,10 +1,10 @@
 **An AR(1) remembers a fixed fraction $\phi$ of yesterday's deviation from its mean. If $|\phi| < 1$ that memory fades and the series is stationary; if $\phi = 1$ nothing is ever forgotten, and you get a random walk.** This lesson derives the mean, variance and ACF of AR(1), and shows exactly where the random walk breaks.
 
-*You need:* [2.1 The Future-News Rule](/02_1_white_noise), [2.3 Multiply and Take Expectations](/02_3_multiply_and_expect), [2.4 Unrolling](/02_4_unrolling) and [2.5 Three Shortcuts](/02_5_mean_variance_tricks). This lesson puts them together.
+*You need:* [3.3 Unrolling](/03_3_unrolling), [3.4 The Future-News Rule](/03_4_future_news) and [3.5 Three Shortcuts](/03_5_mean_variance_tricks). This lesson puts them together and adds one new move, *multiply and take expectations* (section 4).
 
 ## The Problem: Memory That Never Ends
 
-An MA(1) only remembers one old shock, so [shock bookkeeping](/02_2_shock_bookkeeping) handles it in two lines. Now take
+An MA(1) only remembers one old shock, so [shock bookkeeping](/03_1_shock_bookkeeping) handles it in two lines. Now take
 
 :::formula ar1-model | AR(1) model
 $$Y_t = c + \phi Y_{t-1} + e_t.$$
@@ -37,7 +37,7 @@ A common but misleading reading is "$\phi = 0.9$ means today is 90% of yesterday
 
 ## Discover It: An AR(1) Path by Hand
 
-Take $\phi = 0.5$, $c = 0$, $Y_0 = 0$ and the same shocks as the MA(1) example in [lesson 4.1](/04_1_ma_processes). Each day: half of yesterday's value, plus today's shock.
+Take $\phi = 0.5$, $c = 0$, $Y_0 = 0$ and the same shocks as the MA(1) example in [lesson 3.2](/03_2_ma_processes). Each day: half of yesterday's value, plus today's shock.
 
 | $t$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|

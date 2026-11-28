@@ -47,75 +47,70 @@
       ]
     },
     {
-      "title": "Chapter 2 · The Derivation Toolkit",
+      "title": "Chapter 2 · Decomposition",
       "lessons": [
         {
-          "slug": "02_1_white_noise",
-          "title": "The Future-News Rule",
-          "syllabus": "Connected"
-        },
-        {
-          "slug": "02_2_shock_bookkeeping",
-          "title": "Shock Bookkeeping: Covariance of Shock Lists",
-          "syllabus": "Connected"
-        },
-        {
-          "slug": "02_3_multiply_and_expect",
-          "title": "Multiply and Take Expectations",
-          "syllabus": "Connected"
-        },
-        {
-          "slug": "02_4_unrolling",
-          "title": "Unrolling Recursions and Geometric Series",
-          "syllabus": "Connected"
-        },
-        {
-          "slug": "02_5_mean_variance_tricks",
-          "title": "Three Shortcuts: Means, Stationary Variance, Sums",
-          "syllabus": "Connected"
-        }
-      ]
-    },
-    {
-      "title": "Chapter 3 · Decomposition",
-      "lessons": [
-        {
-          "slug": "03_1_components",
+          "slug": "02_1_components",
           "title": "Trend, Season, Cycle and Noise",
           "syllabus": "Midsem · L6"
         },
         {
-          "slug": "03_2_ratio_to_moving_average",
+          "slug": "02_2_ratio_to_moving_average",
           "title": "Moving-Average Trend and Seasonal Indices",
           "syllabus": "Midsem · L6"
         }
       ]
     },
     {
-      "title": "Chapter 4 · The Basic Processes",
+      "title": "Chapter 3 · MA, AR(1) and the Core Moves",
       "lessons": [
         {
-          "slug": "04_1_ma_processes",
+          "slug": "03_1_shock_bookkeeping",
+          "title": "Shock Bookkeeping: Covariance of Shock Lists",
+          "syllabus": "Connected"
+        },
+        {
+          "slug": "03_2_ma_processes",
           "title": "Moving-Average Processes MA(q)",
           "syllabus": "Midsem · L7–9"
         },
         {
-          "slug": "04_2_ar1_random_walk",
-          "title": "AR(1) and the Random Walk",
-          "syllabus": "Midsem · L7–9"
+          "slug": "03_3_unrolling",
+          "title": "Unrolling Recursions and Geometric Series",
+          "syllabus": "Connected"
         },
         {
-          "slug": "04_3_backshift_roots",
+          "slug": "03_4_future_news",
+          "title": "The Future-News Rule",
+          "syllabus": "Connected"
+        },
+        {
+          "slug": "03_5_mean_variance_tricks",
+          "title": "Three Shortcuts: Means, Stationary Variance, Sums",
+          "syllabus": "Connected"
+        },
+        {
+          "slug": "03_6_ar1_random_walk",
+          "title": "AR(1) and the Random Walk",
+          "syllabus": "Midsem · L7–9"
+        }
+      ]
+    },
+    {
+      "title": "Chapter 4 · Roots, AR(2) and ARMA",
+      "lessons": [
+        {
+          "slug": "04_1_backshift_roots",
           "title": "The Backshift Operator, Stationarity and Invertibility",
           "syllabus": "Midsem · L7"
         },
         {
-          "slug": "04_4_ar2_yule_walker",
-          "title": "AR(2) and the Yule–Walker Equations",
+          "slug": "04_2_ar2_yule_walker",
+          "title": "Multiply and Take Expectations: AR(2) and Yule–Walker",
           "syllabus": "Midsem · L8–9"
         },
         {
-          "slug": "04_5_arma_weights",
+          "slug": "04_3_arma_weights",
           "title": "ARMA(1,1), ψ-Weights and π-Weights",
           "syllabus": "Midsem · L7–9"
         }

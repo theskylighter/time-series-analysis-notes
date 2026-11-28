@@ -1,6 +1,6 @@
 **A season repeats with a fixed, calendar-tied period; a cycle rises and falls with no fixed period. An AR(2) with complex roots produces cycles, and its pseudo-period comes straight from the roots. Seasonality, whatever its type, is removed by one seasonal difference $Y_t - Y_{t-s}$.** This lesson also settles the midsem question on additive versus multiplicative seasonality.
 
-*You need:* [3.1 Components](/03_1_components), [4.4 AR(2)](/04_4_ar2_yule_walker) (complex roots) and [6.1 Differencing](/06_1_differencing_trends).
+*You need:* [2.1 Components](/02_1_components), [4.2 AR(2)](/04_2_ar2_yule_walker) (complex roots) and [6.1 Differencing](/06_1_differencing_trends).
 
 ## The Problem: Two Kinds of Repetition
 
@@ -33,7 +33,7 @@ A season is a train timetable: the 8:15 leaves at 8:15 every day. A cycle is a c
 
 ## Where Cycles Come From: AR(2) with Complex Roots
 
-Take $Y_t = \phi_1 Y_{t-1} + \phi_2 Y_{t-2} + e_t$. From [AR(2) and Yule–Walker](/04_4_ar2_yule_walker), its ACF obeys the recursion
+Take $Y_t = \phi_1 Y_{t-1} + \phi_2 Y_{t-2} + e_t$. From [AR(2) and Yule–Walker](/04_2_ar2_yule_walker), its ACF obeys the recursion
 
 $$\rho_k = \phi_1\rho_{k-1} + \phi_2\rho_{k-2}, \qquad k \ge 2.$$
 
@@ -71,7 +71,7 @@ For the example: $\phi_1^2 + 4\phi_2 = 1.44 - 2.8 = -1.36 < 0$, so cyclical. $\s
 
 ## Seasonality: Measuring It and Choosing Its Form
 
-**Seasonal indices** (recap of [Components of a Time Series](/03_1_components)). Quarterly sales over three years:
+**Seasonal indices** (recap of [Components of a Time Series](/02_1_components)). Quarterly sales over three years:
 
 | | Q1 | Q2 | Q3 | Q4 | year mean |
 |---|---|---|---|---|---|
@@ -81,7 +81,7 @@ For the example: $\phi_1^2 + 4\phi_2 = 1.44 - 2.8 = -1.36 < 0$, so cyclical. $\s
 | quarter mean | 12 | 16 | 10 | 14 | grand 13 |
 | index | $-1$ | $+3$ | $-3$ | $+1$ | sum 0 |
 
-Additive indices sum to zero because they are deviations **around** the level; if they did not, part of the level would be wrongly labelled seasonal. Multiplicative indices average to 1 instead ([Ratio to Moving Average](/03_2_ratio_to_moving_average)).
+Additive indices sum to zero because they are deviations **around** the level; if they did not, part of the level would be wrongly labelled seasonal. Multiplicative indices average to 1 instead ([Ratio to Moving Average](/02_2_ratio_to_moving_average)).
 
 **Additive or multiplicative?** If the seasonal swing stays the same size as the level rises, use additive $Y = T + S + e$. If the swing grows with the level, use multiplicative $Y = T \times S \times e$, and **take logs** to make it additive. AirPassengers is the textbook multiplicative case: July minus January was $148 - 112 = 36$ in 1949 but $622 - 417 = 205$ in 1960.
 
@@ -105,7 +105,7 @@ Apply $1 - B^s$ to each:
 | 2. stationary evolving | $\mu^{(s)} - \mu^{(s)} + v_t - v_{t-s} = v_t - v_{t-s}$ | stationary |
 | 3. seasonal random walk | $v_t$ | stationary, and exactly the right cure |
 
-**The fingerprint at lag $s$.** In type 1 with white-noise errors, what is left is $W_t = e_t - e_{t-s}$. By [shock bookkeeping](/02_2_shock_bookkeeping): the list has coefficient $1$ at lag 0 and $-1$ at lag $s$. So $\gamma_0 = 2\sigma^2$; at gap $s$ the only shared shock is $e_{t-s}$, giving $\gamma_s = (1)(-1)\sigma^2$; every other gap shares nothing. Hence
+**The fingerprint at lag $s$.** In type 1 with white-noise errors, what is left is $W_t = e_t - e_{t-s}$. By [shock bookkeeping](/03_1_shock_bookkeeping): the list has coefficient $1$ at lag 0 and $-1$ at lag $s$. So $\gamma_0 = 2\sigma^2$; at gap $s$ the only shared shock is $e_{t-s}$, giving $\gamma_s = (1)(-1)\sigma^2$; every other gap shares nothing. Hence
 
 :::formula seasonal-overdiff | Seasonal difference of seasonal white noise
 $$\rho_s = -\tfrac{1}{2}, \qquad \rho_k = 0 \text{ otherwise}.$$

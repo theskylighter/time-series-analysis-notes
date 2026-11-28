@@ -45,18 +45,18 @@ Not built: Granger timeline (11_4), stationarity vertical slices (01_3), AR(2)-t
 
 Priority: **must** = build before the exam; **nice** = only if time allows. The order is by value.
 
-### 1. MA slide and multiply. `02_2_shock_bookkeeping`, ANIM, must, BUILT
+### 1. MA slide and multiply. `03_1_shock_bookkeeping`, ANIM, must, BUILT
 - **Shows:** X_t = Z_t + 0.7Z_{t-1} − 0.2Z_{t-2} as a row of shock boxes (−0.2, 0.7, 1 under Z_{t-2}, Z_{t-1}, Z_t). A copy for X_{t+k} slides one column per lag; the shared columns are highlighted, multiplied and summed, and the ACF bars build up in a side panel.
 - **Why:** it is the core derivation move of the course (MA ACF, airline model, VMA), and the cut-off becomes something you can see: the lists stop overlapping.
 - **Numbers:** γ(0)/σ² = 0.04 + 0.49 + 1 = 1.53; γ(1)/σ² = −0.14 + 0.7 = 0.56, ρ(1) = 0.366; γ(2)/σ² = −0.2, ρ(2) = −0.131; γ(3) = 0. These match the lesson's 0.37 and −0.13.
 - **Steps:** 6 (lists → lag 0 → lag 1 → lag 2 → lag 3, no overlap → cut-off summary).
 
-### 2. AR(1) levels off, random walk fans out. `04_2_ar1_random_walk` (and `06_2_unit_roots`), SVG, must, BUILT
+### 2. AR(1) levels off, random walk fans out. `03_6_ar1_random_walk` (and `06_2_unit_roots`), SVG, must, BUILT
 - **Shows:** two stacked panels on the **same vertical scale**, each with 40 paths built from the same shocks (numpy `default_rng(2024)`, t = 0..100, Y_0 = 0). The top panel is AR(1) with φ = 0.7 and the bottom is the random walk. Dashed ±2 sd theory bands: AR uses the exact √((1−φ^{2t})/(1−φ²)), which settles at ±2/√0.51 = **±2.80**; RW uses ±2√t, reaching **±20 at t = 100**.
 - **Why:** "constant mean but not stationary" is abstract until you see the band keep opening. The professor's slides use the same idea ("random walks fan out", "stationary AR(1) levels off").
 - **Check values:** sample sd at t = 100 is 1.58 for AR (theory 1.40) and 10.52 for RW (theory 10). The share of paths outside the band at t = 100 is 0.050 for AR and 0.025 for RW. Ranges: AR −4.75..4.85, RW −23.47..24.72.
 
-### 3. AR(2) stationarity triangle. `04_4_ar2_yule_walker`, SVG, must
+### 3. AR(2) stationarity triangle. `04_2_ar2_yule_walker`, SVG, must
 - **Shows:** the (φ1, φ2) plane with the triangle corners (−2, −1), (2, −1), (0, 1) and the edges φ1 + φ2 < 1, φ2 − φ1 < 1, |φ2| < 1. The parabola φ2 = −φ1²/4 is shaded underneath as the "complex roots: pseudo-cycles" region. The six slide examples are plotted as points, each labelled with its verdict:
 
 | (φ1, φ2) | roots of 1 − φ1z − φ2z² | moduli | type | verdict |
@@ -72,7 +72,7 @@ Priority: **must** = build before the exam; **nice** = only if time allows. The 
 - **Note:** a slide says the roots of (1.2, −0.5) have "modulus 2". The modulus is √2 = 1.414 (its square is 2); the slide's own table gives 1.41. Use 1.414.
 - **Nice add-on (ANIM, later):** a point moving through the triangle with the matching simulated path next to it. This is the slides' "AR(2) paths as the parameters move through the triangle".
 
-### 4. Roots and the unit circle. `04_3_backshift_roots`, SVG, must
+### 4. Roots and the unit circle. `04_1_backshift_roots`, SVG, must
 - **Shows:** the complex z-plane with the unit circle and these roots: AR(1) φ = 0.7 at z = 1.429; AR(2) (0.5, 0.3) at −2.84 and 1.174; AR(2) (1.2, −0.5) at 1.2 ± 0.748i (|z| = 1.414); ARIMA(1,1,1) AR part (1 − 0.2B)(1 − B) at z = 5 and **z = 1 exactly, on the circle (unit root)**; MA 1 − 0.5B at z = 2 (invertible). Points outside the circle are green ticks, on or inside are red crosses.
 - **Why:** "roots outside the unit circle" is the phrase students recite without meaning. Pair the picture with one sentence: |z| > 1 ⇔ |1/z| < 1 ⇔ the weights φ^j shrink.
 - **Framing note:** FPP3 and R's `gg_arma()` plot **inverse** roots, which must lie *inside* the circle. Add a small caption warning that both conventions say the same thing, so a student who looks at other sources is not confused.
@@ -113,7 +113,7 @@ Priority: **must** = build before the exam; **nice** = only if time allows. The 
 - **Then:** a closing step with the notation trap: ∇₄ = 1 − B⁴ (one lag-4 difference) is not ∇⁴ = (1 − B)⁴.
 - **Why:** students mix up ∇_s and ∇^s and do not see why 1 − B^s kills a fixed seasonal pattern. The arcs show that "same quarter last year" is being subtracted.
 
-### 9. Ratio-to-moving-average, centring. `03_2_ratio_to_moving_average`, ANIM, must
+### 9. Ratio-to-moving-average, centring. `02_2_ratio_to_moving_average`, ANIM, must
 - **Shows:** the same 12 quarters. A 4-wide window slides along; each 4-term MA (42.5, 43.5, 44.75, 46.25, 47.5, 48.5, 50, 51.5, 52.5) is drawn **between** two quarters, then neighbouring pairs average down onto a quarter: T_3 = 43, then 44.125, 45.5, 46.875, 48, 49.25, 50.75, T_10 = 52. Next come the ratios Y/T: 1.395, 0.793, 0.747, 1.067, 1.375, 0.812, 0.749, 1.077. The quarterly averages are 0.748, 1.072, 1.385, 0.8025 (sum 4.0075), normalised to **0.747, 1.070, 1.382, 0.801**.
 - **Why:** this is a direct midsem numerical, and the 2×4 centring step is the usual point of confusion. A window that visibly "sits between quarters" explains why centring is needed.
 
@@ -153,14 +153,14 @@ Priority: **must** = build before the exam; **nice** = only if time allows. The 
 ### 20. Stationarity as a vertical slice. `01_3_stationarity`, SVG, nice
 - Reuse the paths from item 2. Draw vertical slices at t = 25, 50 and 100 with small histograms: the AR slices look the same, and the RW slices widen. This is the slides' "first-order stationarity in pictures". It can be a variant generated by the same script, `build_rw_fan.py`.
 
-### 21. ψ-weights of ARMA(1,1). `04_5_arma_weights`, SVG, nice
+### 21. ψ-weights of ARMA(1,1). `04_3_arma_weights`, SVG, nice
 - The slides' model Y_t = 0.7Y_{t−1} + a_t − 0.4a_{t−1} has ψ = 1, 0.3, 0.21, 0.147, 0.103, 0.072, 0.050. Draw the bars next to the pure AR(1) 0.7 weights (1, 0.7, 0.49, ...): the MA part cuts only the first step, and the AR part sets the decay after that.
 
 ---
 
 ## Lessons that need no visual
 
-`01_1_why_time_series`, `01_2_four_functions`, `02_1_white_noise`, `02_3_multiply_and_expect`, `02_4_unrolling` (item 21's bars could double here), `02_5_mean_variance_tricks`, `05_2` (uses item 5's PACF row), `06_1_differencing_trends` (a table of numbers works better than a picture), `06_3_unit_root_tests` (the ADF null distribution would need a 1000-sample simulation for a modest gain; skip unless there is time), `07_2_estimation`, `08_2_accuracy_measures`, `08_4_holt_winters` (Holt's level and slope updates are clearer as a table), `10_1` to `10_3` (matrix algebra; a picture adds little), `11_3_cointegration_tests`, and all practice, mock and formula pages.
+`01_1_why_time_series`, `01_2_four_functions`, `03_4_future_news`, `04_2_ar2_yule_walker`, `03_3_unrolling` (item 21's bars could double here), `03_5_mean_variance_tricks`, `05_2` (uses item 5's PACF row), `06_1_differencing_trends` (a table of numbers works better than a picture), `06_3_unit_root_tests` (the ADF null distribution would need a 1000-sample simulation for a modest gain; skip unless there is time), `07_2_estimation`, `08_2_accuracy_measures`, `08_4_holt_winters` (Holt's level and slope updates are clearer as a table), `10_1` to `10_3` (matrix algebra; a picture adds little), `11_3_cointegration_tests`, and all practice, mock and formula pages.
 
 ## Excalidraw: not recommended
 

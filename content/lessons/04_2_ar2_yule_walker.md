@@ -1,6 +1,6 @@
-**For an AR(2), multiply the model by a past value $Y_{t-k}$ and take expectations: the shock drops out and you get the Yule–Walker recursion $\rho_k = \phi_1\rho_{k-1} + \phi_2\rho_{k-2}$. Two starting values, $\rho_1 = \frac{\phi_1}{1-\phi_2}$ and $\rho_0 = 1$, then generate the whole ACF, and the $k = 0$ equation gives the variance.** Depending on the roots, that ACF decays smoothly, flips sign every lag, or swings in a damped wave.
+**For an AR(2), multiply the model by a past value $Y_{t-k}$ and take expectations: the shock drops out and you get the Yule–Walker recursion $\rho_k = \phi_1\rho_{k-1} + \phi_2\rho_{k-2}$. Two starting values, $\rho_1 = \frac{\phi_1}{1-\phi_2}$ and $\rho_0 = 1$, then generate the whole ACF, and the $k = 0$ equation gives the variance.** Depending on the roots, that ACF decays smoothly, flips sign every lag, or swings in a damped wave. This is the move you already used for the AR(1) ACF in lesson 3.6; here it becomes a general tool for any AR or ARMA model.
 
-*You need:* [2.3 Multiply and Take Expectations](/02_3_multiply_and_expect) and [4.3 Roots and the AR(2) Triangle](/04_3_backshift_roots).
+*You need:* [3.4 The Future-News Rule](/03_4_future_news), [3.6 AR(1)](/03_6_ar1_random_walk) (section 4, the same move on AR(1)) and [4.1 Roots and the AR(2) Triangle](/04_1_backshift_roots).
 
 ## The Problem: Two Lags of Memory
 
@@ -12,15 +12,15 @@ Today depends on yesterday **and** the day before. Midsem Problem Sheet Q10 asks
 - (b) $X_t - 0.4X_{t-1} - 0.45X_{t-2} = Z_t$
 - (c) $X_t - 1.2X_{t-1} + 0.85X_{t-2} = Z_t$
 
-[Shock bookkeeping](/02_2_shock_bookkeeping) is painful here, because $Y_t$ contains infinitely many shocks with messy weights. [Unrolling](/02_4_unrolling) an AR(2) by hand is worse. You need a method that works directly on the equation.
+[Shock bookkeeping](/03_1_shock_bookkeeping) is painful here, because $Y_t$ contains infinitely many shocks with messy weights. [Unrolling](/03_3_unrolling) an AR(2) by hand is worse. You need a method that works directly on the equation.
 
 ## The Idea: Ask How Today Relates to k Steps Back
 
-Take the model and ask "how does $Y_t$ move with $Y_{t-k}$?". Multiply both sides by $Y_{t-k}$ and average ([multiply and take expectations](/02_3_multiply_and_expect)):
+Take the model and ask "how does $Y_t$ move with $Y_{t-k}$?". Multiply both sides by $Y_{t-k}$ and average, exactly as you did for the AR(1) ACF in [lesson 3.6](/03_6_ar1_random_walk):
 
 $$E(Y_tY_{t-k}) = \phi_1E(Y_{t-1}Y_{t-k}) + \phi_2E(Y_{t-2}Y_{t-k}) + E(e_tY_{t-k}).$$
 
-Each term is an autocovariance at some lag, except the last one, which is **zero for $k \ge 1$**: $Y_{t-k}$ is built only from shocks up to time $t-k$, and today's shock $e_t$ is "future news" relative to all of them ([the future-news rule](/02_1_white_noise)). So covariances obey the same recursion as the series itself, minus the noise.
+Each term is an autocovariance at some lag, except the last one, which is **zero for $k \ge 1$**: $Y_{t-k}$ is built only from shocks up to time $t-k$, and today's shock $e_t$ is "future news" relative to all of them ([the future-news rule](/03_4_future_news)). So covariances obey the same recursion as the series itself, minus the noise.
 
 :::analogy
 Rumours in an office where everyone repeats a fraction of what they heard yesterday and the day before. How much does today's rumour level resemble the level three days ago? It resembles yesterday's (which resembled the level three days ago) and the day before's (likewise). The resemblance itself passes down the same chain, with the same weights $\phi_1$ and $\phi_2$, just without fresh gossip, because fresh gossip is unrelated to anything said three days ago.
@@ -124,13 +124,17 @@ Divide both sides by $m^{k-2}$ (so $m^k \to m^2$, $m^{k-1} \to m$, $m^{k-2} \to 
 
 $$m^2 - \phi_1m - \phi_2 = 0.$$
 
-The two solutions $m_1, m_2$ are the **reciprocals** of the roots of $1 - \phi_1z - \phi_2z^2$ (the "hidden AR(1) coefficients" of [the backshift lesson](/04_3_backshift_roots)), so stationarity means $|m_1|, |m_2| < 1$ and the ACF is a mix of decaying powers. What it looks like depends on the $m$'s:
+The two solutions $m_1, m_2$ are the **reciprocals** of the roots of $1 - \phi_1z - \phi_2z^2$ (the "hidden AR(1) coefficients" of [the backshift lesson](/04_1_backshift_roots)), so stationarity means $|m_1|, |m_2| < 1$ and the ACF is a mix of decaying powers. What it looks like depends on the $m$'s:
 
 | Roots | Condition | ACF shape |
 |---|---|---|
 | real, dominant one positive | $\phi_1^2 + 4\phi_2 \ge 0$, $\phi_1 > 0$ | smooth decay, all positive |
 | real, dominant one negative | $\phi_1^2 + 4\phi_2 \ge 0$, $\phi_1 < 0$ | sign flips every lag while decaying |
 | complex pair | $\phi_1^2 + 4\phi_2 < 0$ | **damped wave**: goes negative, comes back, shrinking |
+
+Here are an AR(1) ($\phi = 0.6$) and the slide AR(2) ($\phi_1 = 1.2$, $\phi_2 = -0.5$) side by side: a simulated path, and the ACF the recursion produces. The AR(2) has complex roots, so its ACF dips below zero at lag 4 and comes back.
+
+<<SVG:ar_paths_acf>>
 
 ### Where the cycle formula comes from
 
@@ -235,6 +239,32 @@ From the first, $\phi_1 = 0.6 - 0.6\phi_2$. Substitute into the second: $0.2 = 0
 
 Notice $\hat\phi_2$ is exactly the formula for the lag-2 PACF $\alpha_2$. That is no coincidence: for an AR(2), $\alpha_2 = \phi_2$ and $\alpha_k = 0$ beyond, which is why the [PACF](/05_2_pacf_identification) identifies the AR order.
 
+## The Move for Any AR or ARMA Model
+
+Nothing above was special to two lags. For any stationary, mean-zero model
+
+$$Y_t = \phi_1Y_{t-1} + \cdots + \phi_pY_{t-p} + e_t + \theta_1e_{t-1} + \cdots + \theta_qe_{t-q},$$
+
+multiply by $Y_{t-h}$ and take expectations term by term:
+
+$$\gamma_h = \phi_1\gamma_{h-1} + \cdots + \phi_p\gamma_{h-p} + E(e_tY_{t-h}) + \theta_1E(e_{t-1}Y_{t-h}) + \cdots + \theta_qE(e_{t-q}Y_{t-h}).$$
+
+**Which shock terms survive?** $E(e_{t-j}Y_{t-h})$ is zero whenever the shock $e_{t-j}$ arrives *after* time $t - h$, that is, whenever $j < h$ (the future-news rule). So:
+
+- **For $h > q$:** every shock term is future news for $Y_{t-h}$ and drops. What is left is the pure AR recursion $\gamma_h = \phi_1\gamma_{h-1} + \cdots + \phi_p\gamma_{h-p}$.
+- **For $h \le q$:** some shock terms stay. Each one is $\sigma^2$ times that shock's weight in $Y_{t-h}$ (Rule 2 of [the future-news rule](/03_4_future_news)).
+
+**Preview: ARMA(1,1).** For $Y_t = \phi Y_{t-1} + e_t + \theta e_{t-1}$ ($q = 1$):
+
+- $h \ge 2$: both shocks are future news for $Y_{t-h}$, so $\gamma_h = \phi\gamma_{h-1}$. Pure AR(1) behaviour.
+- $h = 1$: $E(e_tY_{t-1}) = 0$, but $E(e_{t-1}Y_{t-1}) = \sigma^2$ (today's value contains today's shock with weight 1), so $\gamma_1 = \phi\gamma_0 + \theta\sigma^2$.
+
+**The MA part changes only the first $q$ lags; after that the AR recursion takes over.** [Lesson 4.3](/04_3_arma_weights) finishes this calculation (the $h = 0$ equation, $\gamma_0$ and $\rho_1$).
+
+:::warn
+The move needs a **mean-zero** series. If the model has a constant $c$, first find $\mu$ (section 4 above) and work with $Y_t - \mu$; the constant does not change any $\gamma_h$.
+:::
+
 ## The Proof Is What You Just Did
 
 "Derive the Yule–Walker equations and the variance of a stationary AR(2)."
@@ -260,6 +290,7 @@ The two bold reasons are what separate full marks from half marks.
 - Sign slips when the model is written with everything on the left: $X_t + 1.6X_{t-1} + 0.64X_{t-2} = Z_t$ has $\phi_1 = -1.6$, $\phi_2 = -0.64$.
 - Sketching a smooth decay for complex roots. The ACF goes negative and oscillates.
 - Using $\gamma_k$ and $\rho_k$ interchangeably. Q10 asks for $\gamma(h)$: multiply each $\rho_h$ by $\gamma_0$.
+- Applying the move to a model with a constant without first subtracting the mean.
 :::
 
 :::exam
@@ -267,10 +298,15 @@ The two bold reasons are what separate full marks from half marks.
 - "Plot $\gamma(h)$ for $h \le 5$" for given AR(2)'s (midsem Q10), with a comment on the shape.
 - "Find the period of the pseudo-cycle of $Y_t = 1.2Y_{t-1} - 0.7Y_{t-2} + e_t$" (slides: $P = 8.15$).
 - Estimation direction: "$\hat\rho_1 = 0.6$, $\hat\rho_2 = 0.2$: write Yule–Walker in matrix form and solve" (Madras School of Economics 2026).
+- "Show that $\gamma(1) = 0$ for $X_t = \alpha X_{t-2} + Z_t - \beta Z_{t-2}$" (midsem Problem Sheet Q9, Quick Check Q4 below): the same move on a model that jumps two steps at a time.
 :::
 
 :::def
 For a stationary AR(2) $Y_t = \phi_1Y_{t-1} + \phi_2Y_{t-2} + e_t$, the **Yule–Walker equations** are $\rho_k = \phi_1\rho_{k-1} + \phi_2\rho_{k-2}$ for $k \ge 1$, obtained by multiplying by $Y_{t-k}$ and taking expectations (using $E(e_tY_{t-k}) = 0$). They give $\rho_1 = \frac{\phi_1}{1-\phi_2}$, $\rho_2 = \phi_1\rho_1 + \phi_2$, and, from the $k = 0$ equation, $\gamma_0 = \frac{\sigma^2}{1 - \phi_1\rho_1 - \phi_2\rho_2}$.
+:::
+
+:::def
+**Multiply and take expectations**: for a stationary zero-mean process $Y_t = \sum_{i=1}^p\phi_iY_{t-i} + e_t + \sum_{j=1}^q\theta_je_{t-j}$, multiplying by $Y_{t-h}$ and taking expectations gives $\gamma_h = \sum_{i=1}^p\phi_i\gamma_{h-i} + \sum_{j=0}^{q}\theta_jE(e_{t-j}Y_{t-h})$ (with $\theta_0 = 1$). Since $E(e_{t-j}Y_{t-h}) = 0$ whenever $j < h$, for $h > q$ this reduces to $\gamma_h = \sum_i\phi_i\gamma_{h-i}$, the Yule–Walker recursion.
 :::
 
 ## Quick Check
@@ -316,5 +352,27 @@ $$\gamma_0 = \frac{1}{1 - 0.6(0.75) - 0.2(0.65)} = \frac{1}{1 - 0.45 - 0.13} = \
 **Step 3. Write the $k = 3$ equation:** $\rho_3 = \phi_1\rho_2 + \phi_2\rho_1$. Both $\rho_2$ and $\rho_1$ are already known from earlier steps.
 
 **Answer:** only at $k = 1$ does the recursion reach back to a negative lag, which folds back onto $\rho_1$ itself. From $k = 2$ on, it is straight substitution.
+:::
+:::
+
+:::q Q4 · Midsem Q9. For $X_t = \alpha X_{t-2} + Z_t - \beta Z_{t-2}$, show that $\gamma(1) = 0$.
+:::ans
+**Step 1. Multiply by $X_{t-1}$ and take expectations:**
+$$E(X_tX_{t-1}) = \alpha E(X_{t-2}X_{t-1}) + E(Z_tX_{t-1}) - \beta E(Z_{t-2}X_{t-1}).$$
+
+**Step 2. Name each term.** $E(X_tX_{t-1}) = \gamma(1)$ and $E(X_{t-2}X_{t-1}) = \gamma(-1) = \gamma(1)$ (gap 1, symmetry).
+
+**Step 3. $E(Z_tX_{t-1}) = 0$:** $Z_t$ is future news for $X_{t-1}$.
+
+**Step 4. $E(Z_{t-2}X_{t-1}) = 0$:** apply the model at $t - 1$:
+$$X_{t-1} = \alpha X_{t-3} + Z_{t-1} - \beta Z_{t-3}, \quad X_{t-3} = \alpha X_{t-5} + Z_{t-3} - \beta Z_{t-5}, \dots$$
+Every step jumps by 2, so $X_{t-1}$ is built only from $Z_{t-1}, Z_{t-3}, Z_{t-5}, \dots$ (odd distances). It never contains $Z_{t-2}$, so $Z_{t-2}$ has weight 0 in it.
+
+**Step 5. Substitute:**
+$$\gamma(1) = \alpha\gamma(1) + 0 - 0 \;\Rightarrow\; \gamma(1)(1 - \alpha) = 0.$$
+
+**Step 6.** Stationarity needs $|\alpha| < 1$, so $1 - \alpha \ne 0$ and $\gamma(1) = 0$.
+
+**Answer:** $\boxed{\gamma(1) = 0}$. Everything moves in steps of 2, so odd lags never meet. (The same argument gives $\gamma(3) = \gamma(5) = \cdots = 0$.)
 :::
 :::

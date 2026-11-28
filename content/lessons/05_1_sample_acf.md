@@ -72,7 +72,7 @@ The denominator stays 60 for every lag: it is always the sum of **all** $n$ squa
 
 - $r_0 = 1$ and $|r_k| \le 1$ (same for $\rho_k$).
 - Symmetry: $\rho_k = \rho_{-k}$, so only $k \ge 0$ is plotted.
-- Non-uniqueness: different processes can share the same ACF (the MA(1) with $\theta = 0.5$ and $\theta = 2$; see [MA processes](/04_1_ma_processes)). The ACF is a summary, not a complete description, unless the process is Gaussian.
+- Non-uniqueness: different processes can share the same ACF (the MA(1) with $\theta = 0.5$ and $\theta = 2$; see [MA processes](/03_2_ma_processes)). The ACF is a summary, not a complete description, unless the process is Gaussian.
 
 ## Is It Significant? The ±1.96/√n Band
 

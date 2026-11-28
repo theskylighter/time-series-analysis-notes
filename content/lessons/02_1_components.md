@@ -51,7 +51,7 @@ Your weight over ten years. The **trend** is the slow drift as you age. The **se
 
 ### What the irregular part should look like
 
-After removing trend, season and cycle, what remains should ideally be **white noise**: mean zero, constant variance, no autocorrelation. If it is not (for example its lag-1 autocorrelation is clearly positive), there is structure left, and that structure is exactly what MA, AR and ARMA models in [Chapter 4](/04_1_ma_processes) are built to capture. This is why decomposition comes first in the course: it hands the noise over to the models.
+After removing trend, season and cycle, what remains should ideally be **white noise**: mean zero, constant variance, no autocorrelation. If it is not (for example its lag-1 autocorrelation is clearly positive), there is structure left, and that structure is exactly what MA, AR and ARMA models in [Chapters 3 and 4](/03_2_ma_processes) are built to capture. This is why decomposition comes first in the course: it hands the noise over to the models.
 
 ## Additive or Multiplicative?
 
@@ -159,7 +159,7 @@ So always plot the remainder. A remainder that fans out, or that is still autoco
 :::mistakes
 - Calling the business cycle "seasonal" because it repeats. Repetition is not enough; the period must be fixed and known.
 - Deciding additive vs multiplicative from the trend. It is decided by the **seasonal swings**: do they grow with the level?
-- Additive effects that do not sum to zero (or multiplicative indices that do not average one). Part of the level has been wrongly labelled "seasonal"; normalise them (see [Lesson 3.2](/03_2_ratio_to_moving_average)).
+- Additive effects that do not sum to zero (or multiplicative indices that do not average one). Part of the level has been wrongly labelled "seasonal"; normalise them (see [Lesson 2.2](/02_2_ratio_to_moving_average)).
 - Deseasonalising a multiplicative series by subtracting $S_t$. Divide.
 - Taking logs of a series that has zeros or negative values.
 :::

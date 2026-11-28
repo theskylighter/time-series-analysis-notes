@@ -13,3 +13,11 @@
 - Every new number was recomputed in Python before it went into a lesson.
 - Tests: e2e smoke 64/64 and KaTeX render check on every page, local and live.
 - Not done: the Chapter 8.2 and 9.x lesson bodies were only spot-checked for skipped steps (their Quick Checks were rewritten in full).
+
+## 2026-11-29 · Reorder chapters 2–4
+- [x] Decomposition → Chapter 2 (needs no models)
+- [x] Chapter 3 "MA, AR(1) and the Core Moves": 3.1 Shock Bookkeeping, 3.2 MA, 3.3 Unrolling, 3.4 Future-News Rule, 3.5 Shortcuts, 3.6 AR(1)
+- [x] Chapter 4 "Roots, AR(2) and ARMA": 4.1 Backshift, 4.2 Multiply and Take Expectations + AR(2) (old 2.3 merged in, duplicate removed; Midsem Q9 kept as Q4), 4.3 ARMA
+- [x] Remap every link and "lesson X.Y" mention; old URLs redirect (vercel.json)
+- [x] Forward mentions get a definition and a pointer; "Move 5/6/7" renamed "Shortcut 1/2/3"
+- [x] Review: lint 0, 0 broken links, smoke 64/64, math check all pages OK

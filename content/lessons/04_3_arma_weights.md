@@ -1,6 +1,6 @@
 **An ARMA(1,1) has both memory (an AR term) and an echo (an MA term). Its variance and ACF come from multiplying by past values, exactly as for an AR, except that one extra covariance, $E(e_{t-1}Y_t) = (\phi + \theta)\sigma^2$, must be worked out first. Any ARMA can also be rewritten as an MA($\infty$) (ψ-weights) or an AR($\infty$) (π-weights), and you find those weights by multiplying out polynomials in $B$ and matching powers.** The midsem's hardest question (Q7) is exactly this, done correctly here.
 
-*You need:* [2.1 The Future-News Rule](/02_1_white_noise) (especially pattern 3), [2.3 Multiply and Take Expectations](/02_3_multiply_and_expect) and [4.3 The Backshift Operator](/04_3_backshift_roots).
+*You need:* [3.4 The Future-News Rule](/03_4_future_news) (especially pattern 3), [4.2 Multiply and Take Expectations](/04_2_ar2_yule_walker) and [4.1 The Backshift Operator](/04_1_backshift_roots).
 
 ## The Problem: The Proof Everyone Gets Wrong
 
@@ -19,7 +19,7 @@ The same mistake breaks the ψ-weights, the forecast variance and midsem Q9. Thi
 
 ## The Idea: How Much of Each Old Shock Is Still Inside Today?
 
-Every stationary ARMA can be written as a list of shocks, $Y_t = \psi_0e_t + \psi_1e_{t-1} + \psi_2e_{t-2} + \cdots$, with $\psi_0 = 1$. The number $\psi_j$ is "how much of the shock from $j$ steps ago is still inside today's value". By [shock bookkeeping](/02_2_shock_bookkeeping):
+Every stationary ARMA can be written as a list of shocks, $Y_t = \psi_0e_t + \psi_1e_{t-1} + \psi_2e_{t-2} + \cdots$, with $\psi_0 = 1$. The number $\psi_j$ is "how much of the shock from $j$ steps ago is still inside today's value". By [shock bookkeeping](/03_1_shock_bookkeeping):
 
 $$E(e_{t-j}Y_t) = \psi_j\sigma^2.$$
 
@@ -176,7 +176,7 @@ $$(1 - 0.2B)(1 - B)X_t = (1 - 0.5B)Z_t$$
 
 **(a) ARIMA order.** Remove the $(1 - B)$ factor: $d = 1$. The remaining AR factor $(1 - 0.2B)$ gives $p = 1$. The MA factor $(1 - 0.5B)$ gives $q = 1$. **ARIMA(1,1,1).** (Not ARIMA(2,1,0) as older notes claimed: the MA side is clearly not empty.)
 
-**(b) Stationary? Invertible?** AR roots: $z = 5$ (from $1 - 0.2z$) and $z = 1$ (from $1 - z$). The unit root means **not stationary**. MA root: $z = 2 > 1$, so **invertible**. See [The Backshift Operator](/04_3_backshift_roots).
+**(b) Stationary? Invertible?** AR roots: $z = 5$ (from $1 - 0.2z$) and $z = 1$ (from $1 - z$). The unit root means **not stationary**. MA root: $z = 2 > 1$, so **invertible**. See [The Backshift Operator](/04_1_backshift_roots).
 
 **(c) First ψ-weights.** Multiply out the AR side: $\phi(B) = (1 - 0.2B)(1 - B) = 1 - 1.2B + 0.2B^2$. Match powers in $(1 - 1.2B + 0.2B^2)\psi(B) = 1 - 0.5B$:
 

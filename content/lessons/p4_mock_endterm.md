@@ -14,7 +14,7 @@
 
 **Step 3. MA part:** $1 - B + 0.25B^2 = (1 - 0.5B)^2$ (check: $1 - 0.5B - 0.5B + 0.25B^2$ ✓), degree 2, so $q = 2$; a double root at $z = 2$, outside the unit circle: **invertible**.
 
-**Answer:** **ARIMA(1,1,2)**, not stationary, invertible. See [The Backshift Operator, Stationarity and Invertibility](/04_3_backshift_roots).
+**Answer:** **ARIMA(1,1,2)**, not stationary, invertible. See [The Backshift Operator, Stationarity and Invertibility](/04_1_backshift_roots).
 :::
 :::
 
@@ -98,7 +98,7 @@ A spurious regression. $R^2>DW$ with DW near zero means the residuals behave lik
 
 :::q B1 · (a) Show that the ACF of $X_t=Z_t+0.7Z_{t-1}-0.2Z_{t-2}$ is $1,\ 0.37,\ -0.13,\ 0$. (b) For $Y_t=(1-\theta B)(1-\Theta B^{12})e_t$, derive $\gamma_0$ and every non-zero $\gamma_k$. (STAT 520)
 :::ans
-**(a)** Coefficient list $(1,0.7,-0.2)$. $\gamma_0=1.53\sigma^2$; $\gamma_1=(0.7-0.14)\sigma^2=0.56\sigma^2$; $\gamma_2=-0.2\sigma^2$; $\gamma_3=0$. Dividing: $0.366$, $-0.131$, $0$. Justify: shocks at different times are uncorrelated, so only shared shocks contribute ([Shock Bookkeeping](/02_2_shock_bookkeeping)).
+**(a)** Coefficient list $(1,0.7,-0.2)$. $\gamma_0=1.53\sigma^2$; $\gamma_1=(0.7-0.14)\sigma^2=0.56\sigma^2$; $\gamma_2=-0.2\sigma^2$; $\gamma_3=0$. Dividing: $0.366$, $-0.131$, $0$. Justify: shocks at different times are uncorrelated, so only shared shocks contribute ([Shock Bookkeeping](/03_1_shock_bookkeeping)).
 
 **(b)** Expand: $Y_t=e_t-\theta e_{t-1}-\Theta e_{t-12}+\theta\Theta e_{t-13}$, list $(1,-\theta,-\Theta,\theta\Theta)$ at lags $0,1,12,13$.
 - $\gamma_0=\sigma^2(1+\theta^2)(1+\Theta^2)$
@@ -117,7 +117,7 @@ See [ARIMA, SARIMA and the Airline Model](/06_5_arima_sarima).
 $$\nabla Y_t=(\phi_1+\phi_2-1)Y_{t-1}-\phi_2\nabla Y_{t-1}+e_t.$$
 So $\gamma=\phi_1+\phi_2-1=-\phi(1)$, which is zero exactly when $B=1$ is a root of $\phi(B)$.
 
-**(b)** Unroll: $Y_t=e_1+\dots+e_t$. $Y_t$ and $Y_{t+k}$ share $e_1,\dots,e_t$, so $\text{Cov}=t\sigma^2$; variances $t\sigma^2$ and $(t+k)\sigma^2$. The correlation stays close to 1 for many lags, so the sample ACF of a random walk decays very slowly, which is how you spot non-stationarity. See [AR(1) and the Random Walk](/04_2_ar1_random_walk).
+**(b)** Unroll: $Y_t=e_1+\dots+e_t$. $Y_t$ and $Y_{t+k}$ share $e_1,\dots,e_t$, so $\text{Cov}=t\sigma^2$; variances $t\sigma^2$ and $(t+k)\sigma^2$. The correlation stays close to 1 for many lags, so the sample ACF of a random walk decays very slowly, which is how you spot non-stationarity. See [AR(1) and the Random Walk](/03_6_ar1_random_walk).
 :::
 :::
 

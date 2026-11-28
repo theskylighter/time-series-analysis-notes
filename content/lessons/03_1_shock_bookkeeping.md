@@ -2,6 +2,8 @@
 
 *You need:* [0.3 Covariance](/00_3_covariance) (covariance of sums: multiply out every term with every term) and [0.4 White Noise](/00_4_white_noise) (Rule C, shared shocks).
 
+*Names used here:* a value built from today's shock plus $q$ older shocks, like $Y_t = e_t + 0.5e_{t-1}$, is called a **moving-average process of order $q$**, MA($q$). So $e_t + 0.5e_{t-1}$ is an MA(1) and $e_t + 0.7e_{t-1} - 0.2e_{t-2}$ is an MA(2). This lesson only needs the name; [the next lesson](/03_2_ma_processes) studies MA models properly.
+
 ## The Problem: "Show that the ACF is…"
 
 A typical midsem question:
@@ -115,7 +117,7 @@ Step 3 is where the marks are. Say *why* the cross terms vanish.
 - Writing $\rho(1) = \theta$ for an MA(1). It is $\theta/(1+\theta^2)$: you must divide by the variance, which includes the $1^2$ from today's shock.
 - Forgetting the leading coefficient $\theta_0 = 1$ when sliding the list.
 - Dropping a sign: with $-0.2$ in the list, the lag-2 term is negative.
-- Using this move on AR models directly. An AR has infinitely many shocks; use [Multiply and Take Expectations](/02_3_multiply_and_expect) or unroll it first.
+- Using this move directly on a model where today depends on yesterday's *value* (an AR model, from [lesson 3.3](/03_3_unrolling)). Such a model hides infinitely many shocks; [unroll](/03_3_unrolling) it first, or use the multiply-and-take-expectations move of [lesson 3.6](/03_6_ar1_random_walk).
 :::
 
 :::exam

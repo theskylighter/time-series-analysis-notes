@@ -1,6 +1,6 @@
 **A moving-average process MA($q$) builds today's value from today's shock plus fixed fractions of the last $q$ shocks. It forgets everything older than $q$ steps, so it is always stationary and its ACF stops dead after lag $q$.** This lesson derives its mean, variance and ACF, and explains why the slides always choose the invertible MA ($|\theta| < 1$) when two models fit equally well.
 
-*You need:* [0.4 Sums of Shocks](/00_4_white_noise) (Rules A, B, C) and [2.2 Shock Bookkeeping](/02_2_shock_bookkeeping).
+*You need:* [0.4 Sums of Shocks](/00_4_white_noise) (Rules A, B, C) and [3.1 Shock Bookkeeping](/03_1_shock_bookkeeping).
 
 ## The Problem: An Echo of Recent News
 
@@ -37,7 +37,7 @@ Two consequences follow straight from that list, and you will prove both below:
 Throw a stone in a pond every second. The water level at your feet is the sum of the ripples still reaching you. If ripples die out after exactly two seconds, the level now and the level three seconds from now share no stone at all, so they are unrelated. That is an MA(2). The ripple sizes are the $\theta$'s.
 :::
 
-Do not confuse this with the **smoothing** moving average of [Lesson 3.2](/03_2_ratio_to_moving_average). That one averages *data* to estimate a trend. Here the weights multiply *random shocks*. Same name, different object.
+Do not confuse this with the **smoothing** moving average of [Lesson 2.2](/02_2_ratio_to_moving_average). That one averages *data* to estimate a trend. Here the weights multiply *random shocks*. Same name, different object.
 
 ## Discover It: An MA(1) Path by Hand
 
@@ -57,7 +57,7 @@ Here is what longer paths look like, with the ACF each model produces. A positiv
 
 ## How It Works: Mean, Variance, ACF
 
-All three results use [shock bookkeeping](/02_2_shock_bookkeeping): write the list of shocks, and only shocks appearing in both values contribute to a covariance.
+All three results use [shock bookkeeping](/03_1_shock_bookkeeping): write the list of shocks, and only shocks appearing in both values contribute to a covariance.
 
 ### 1. Mean (take expectations)
 
@@ -176,7 +176,7 @@ $$\frac{1/\theta}{1 + 1/\theta^2} = \frac{\theta}{\theta^2 + 1}.$$
 
 Step by step: $\dfrac{1/\theta}{1 + 1/\theta^2} \times \dfrac{\theta^2}{\theta^2} = \dfrac{\theta^2/\theta}{\theta^2 + \theta^2/\theta^2} = \dfrac{\theta}{\theta^2 + 1}$. So $\theta$ and $1/\theta$ always give the same $\rho_1$. From the ACF alone (which is all a data analyst sees) you cannot tell them apart. You also see it when you estimate $\theta$ from a sample by solving $\frac{\theta}{1+\theta^2} = r_1$: with $r_1 = 0.45$ the quadratic $0.45\theta^2 - \theta + 0.45 = 0$ gives $\theta = 0.627$ or $1.596$, and the two roots multiply to 1.
 
-**Which one do we keep?** The one that lets us **recover the shocks from the data**. Rearrange $Y_t = e_t + \theta e_{t-1}$ as $e_t = Y_t - \theta e_{t-1}$. The same holds one step earlier, $e_{t-1} = Y_{t-1} - \theta e_{t-2}$, and so on. Substitute repeatedly ([unrolling](/02_4_unrolling)):
+**Which one do we keep?** The one that lets us **recover the shocks from the data**. Rearrange $Y_t = e_t + \theta e_{t-1}$ as $e_t = Y_t - \theta e_{t-1}$. The same holds one step earlier, $e_{t-1} = Y_{t-1} - \theta e_{t-2}$, and so on. Substitute repeatedly (the next lesson, [Unrolling](/03_3_unrolling), turns this into a general technique):
 
 $$\begin{aligned} e_t &= Y_t - \theta e_{t-1} \\ &= Y_t - \theta(Y_{t-1} - \theta e_{t-2}) = Y_t - \theta Y_{t-1} + \theta^2 e_{t-2} \\ &= Y_t - \theta Y_{t-1} + \theta^2(Y_{t-2} - \theta e_{t-3}) = Y_t - \theta Y_{t-1} + \theta^2 Y_{t-2} - \theta^3 e_{t-3} \\ &= Y_t - \theta Y_{t-1} + \theta^2 Y_{t-2} - \theta^3 Y_{t-3} + \cdots \end{aligned}$$
 
@@ -187,7 +187,7 @@ The leftover term $\theta^n e_{t-n}$ disappears only if $|\theta| < 1$.
 
 <<SVG:inversion_weights>>
 
-A model whose shocks can be recovered this way is called **invertible**: it can be written as an AR($\infty$) in the observed values. For an MA(1) the condition is $|\theta| < 1$. The general test (roots of $\theta(z)$ outside the unit circle) is in [The Backshift Operator](/04_3_backshift_roots).
+A model whose shocks can be recovered this way is called **invertible**: it can be written as an AR($\infty$) in the observed values. For an MA(1) the condition is $|\theta| < 1$. The general test (roots of $\theta(z)$ outside the unit circle) is in [The Backshift Operator](/04_1_backshift_roots).
 
 :::note Why insist on invertibility?
 Three practical reasons: it makes the model **unique** (one $\theta$ per ACF), it makes the residuals $\hat e_t$ computable from data (needed for estimation and forecasting), and it makes "today's shock" mean what we think it means: the new information in $Y_t$ that the past could not predict.
@@ -222,7 +222,7 @@ The sentence in bold in step 3 is the part that earns the marks.
 
 :::exam
 - "Find the mean, variance and ACF of the MA(2) $Y_t = e_t + 0.4e_{t-1} + 0.2e_{t-2}$" (slide exercise; answer $\gamma_0 = 1.2$, $\rho_1 = 0.4$, $\rho_2 = 0.167$).
-- "Show that the ACF of $X_t = Z_t + 0.7Z_{t-1} - 0.2Z_{t-2}$ is $1, 0.37, -0.13, 0$" (midsem Problem Sheet Q4) and the equal-weight MA (Q5): see [Shock Bookkeeping](/02_2_shock_bookkeeping) and [Practice 1](/p1_midsem_problem_sheet).
+- "Show that the ACF of $X_t = Z_t + 0.7Z_{t-1} - 0.2Z_{t-2}$ is $1, 0.37, -0.13, 0$" (midsem Problem Sheet Q4) and the equal-weight MA (Q5): see [Shock Bookkeeping](/03_1_shock_bookkeeping) and [Practice 1](/p1_midsem_problem_sheet).
 - "Show that $|\rho_1| \le \frac12$ for any MA(1)" and "Can an MA(1) have $\rho_1 = 0.7$?"
 - "For an MA(1) with $\theta = 0.5$, which other $\theta$ gives the same ACF? Which would you choose and why?" (STAT 520 final).
 :::

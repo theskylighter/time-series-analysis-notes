@@ -1,6 +1,6 @@
 **The partial autocorrelation $\alpha_k$ is the correlation between $Y_t$ and $Y_{t-k}$ after removing everything the values in between already explain: the "direct link" at lag $k$. An AR($p$) has direct links only up to lag $p$, so its PACF cuts off after $p$; an MA has a decaying PACF. Read the AR order from the PACF and the MA order from the ACF.** This lesson builds the formulas for $\alpha_1$, $\alpha_2$, $\alpha_3$ from that one idea and proves the AR(1) cut-off.
 
-*You need:* [4.4 AR(2) and Yule–Walker](/04_4_ar2_yule_walker) and [5.1 The Sample ACF](/05_1_sample_acf).
+*You need:* [4.2 AR(2) and Yule–Walker](/04_2_ar2_yule_walker) and [5.1 The Sample ACF](/05_1_sample_acf).
 
 ## The Problem: The ACF Can't Tell AR(1) From AR(2)
 
@@ -47,7 +47,7 @@ The **last** coefficient is the PACF: $\alpha_k = \phi_{kk}$. A coefficient in a
 
 ### Lag 2: the excess over the middle-man
 
-Fit an AR(2), $Y_t = \phi_{21}Y_{t-1} + \phi_{22}Y_{t-2} + \text{error}$, and write its two [Yule–Walker equations](/04_4_ar2_yule_walker):
+Fit an AR(2), $Y_t = \phi_{21}Y_{t-1} + \phi_{22}Y_{t-2} + \text{error}$, and write its two [Yule–Walker equations](/04_2_ar2_yule_walker):
 
 $$\rho_1 = \phi_{21} + \phi_{22}\rho_1 \quad (k = 1), \qquad \rho_2 = \phi_{21}\rho_1 + \phi_{22} \quad (k = 2).$$
 
@@ -89,7 +89,7 @@ The ACF decays smoothly ($0.8, 0.5, 0.3$), but the PACF is $0.8, -0.389, 0.182$.
 
 ## The AR(1) Cut-Off: Proof
 
-For an AR(1), $\rho_k = \phi^k$ ([AR(1)](/04_2_ar1_random_walk)).
+For an AR(1), $\rho_k = \phi^k$ ([AR(1)](/03_6_ar1_random_walk)).
 
 - **Lag 1:** $\alpha_1 = \rho_1 = \phi$.
 - **Lag 2:** $\alpha_2 = \frac{\phi^2 - \phi^2}{1 - \phi^2} = 0$. The whole of $\rho_2$ is explained by the chain through $Y_{t-1}$: there is no excess.
@@ -101,7 +101,7 @@ Check with the AR(2) $\phi = (0.5, 0.3)$: $\rho = 0.714, 0.657, 0.543$ gives $\a
 
 ## Why the MA PACF Never Cuts Off
 
-An invertible MA can be written as an AR($\infty$) (its [π-weights](/04_5_arma_weights)): $e_t = Y_t - \theta Y_{t-1} + \theta^2Y_{t-2} - \cdots$. So $Y_t$ has a direct link to **every** past lag, with shrinking weights. The PACF therefore decays but never reaches zero: the mirror image of the AR's decaying ACF.
+An invertible MA can be written as an AR($\infty$) (its [π-weights](/04_3_arma_weights)): $e_t = Y_t - \theta Y_{t-1} + \theta^2Y_{t-2} - \cdots$. So $Y_t$ has a direct link to **every** past lag, with shrinking weights. The PACF therefore decays but never reaches zero: the mirror image of the AR's decaying ACF.
 
 For an MA(1) there is a closed form:
 
@@ -144,7 +144,7 @@ The mirror image, drawn for an AR(1) with $\phi = 0.7$ and an MA(1) with $\theta
 | B | 0.45, 0.03, −0.02, 0.04, 0.01 | 0.45, −0.20, 0.10, −0.08, 0.05 | ACF cuts at 1, PACF decays and alternates: **MA(1)**, $\hat\theta = 0.627$ |
 | C | 0.60, 0.15, −0.10, −0.20, −0.15 | 0.60, −0.35, 0.10, 0.03, −0.05 | ACF damped wave, PACF cuts at 2: **AR(2)**, $\hat\phi_2 \approx -0.35$, $\hat\phi_1 \approx 0.60(1.35) = 0.81$ |
 
-For B, $\hat\theta$ is the invertible root of $\frac{\theta}{1+\theta^2} = 0.45$ (see [MA processes](/04_1_ma_processes)). For C, $\hat\phi_1 = r_1(1 - \hat\phi_2)$ is the $\phi_{21}$ formula above.
+For B, $\hat\theta$ is the invertible root of $\frac{\theta}{1+\theta^2} = 0.45$ (see [MA processes](/03_2_ma_processes)). For C, $\hat\phi_1 = r_1(1 - \hat\phi_2)$ is the $\phi_{21}$ formula above.
 
 ## The Proof Is What You Just Did
 

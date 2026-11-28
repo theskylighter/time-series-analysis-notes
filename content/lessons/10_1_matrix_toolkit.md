@@ -8,7 +8,7 @@ Take two independent white-noise series $X_t, e_t \sim WN(0,1)$ and build
 
 $$Y_t = 0.8X_{t-1} + e_t.$$
 
-Study $Y$ on its own. $Y_t$ and $Y_{t-1}$ contain completely different shocks ($X_{t-1}, e_t$ versus $X_{t-2}, e_{t-1}$), so by [shock bookkeeping](/02_2_shock_bookkeeping) their covariance is zero. $Y$ is white noise. Its own past is useless, the best forecast is its mean $0$, and the forecast error has variance
+Study $Y$ on its own. $Y_t$ and $Y_{t-1}$ contain completely different shocks ($X_{t-1}, e_t$ versus $X_{t-2}, e_{t-1}$), so by [shock bookkeeping](/03_1_shock_bookkeeping) their covariance is zero. $Y$ is white noise. Its own past is useless, the best forecast is its mean $0$, and the forecast error has variance
 
 $$\text{Var}(Y_{t+1}) = 0.8^2(1) + 1 = 1.64.$$
 
@@ -132,7 +132,7 @@ $$\Phi^m = \begin{pmatrix} 0.6(0.7)^m + 0.4(0.2)^m & 0.4(0.7)^m - 0.4(0.2)^m \\ 
 
 At $m = 2$ this gives $\begin{pmatrix} 0.31 & 0.18 \\ 0.27 & 0.22 \end{pmatrix}$, the same as multiplying $\Phi\Phi$ directly.
 
-**Why a time-series student cares.** A VAR(1) $Y_t = \Phi Y_{t-1} + e_t$ iterates to $Y_{t+m} = \Phi^mY_t + \dots$, so a shock today is multiplied by $\Phi^m$ after $m$ periods. That dies out exactly when every $|\lambda_i| < 1$. The largest $|\lambda|$ sets the speed: here $(0.2)^m$ vanishes quickly and the decay follows $(0.7)^m$. This is the matrix version of "$|\phi| < 1$" from [AR(1)](/04_2_ar1_random_walk).
+**Why a time-series student cares.** A VAR(1) $Y_t = \Phi Y_{t-1} + e_t$ iterates to $Y_{t+m} = \Phi^mY_t + \dots$, so a shock today is multiplied by $\Phi^m$ after $m$ periods. That dies out exactly when every $|\lambda_i| < 1$. The largest $|\lambda|$ sets the speed: here $(0.2)^m$ vanishes quickly and the decay follows $(0.7)^m$. This is the matrix version of "$|\phi| < 1$" from [AR(1)](/03_6_ar1_random_walk).
 
 ## Symmetric Matrices and Principal Components
 

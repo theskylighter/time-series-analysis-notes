@@ -225,7 +225,7 @@ All other lags share no shocks, so their $\gamma_k = 0$.
 
 $$\rho_1 = \frac{-\theta}{1+\theta^2}, \quad \rho_{12} = \frac{-\Theta}{1+\Theta^2}, \quad \rho_{11} = \rho_{13} = \frac{\theta\Theta}{(1+\theta^2)(1+\Theta^2)} = \rho_1\rho_{12}$$
 
-See [the airline model](/06_5_arima_sarima) and [shock bookkeeping](/02_2_shock_bookkeeping).
+See [the airline model](/06_5_arima_sarima) and [shock bookkeeping](/03_1_shock_bookkeeping).
 :::
 :::
 

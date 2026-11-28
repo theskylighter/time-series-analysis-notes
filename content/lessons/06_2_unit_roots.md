@@ -1,10 +1,10 @@
 **A unit root is a random walk hiding inside a bigger model: a factor $(1-B)$ in the AR polynomial. You find it by plugging $B = 1$ into the polynomial, you count how many there are to get $d$, and you remove each one with a difference.** This lesson also explains why a unit root is a problem, and why a deterministic trend needs a different cure.
 
-*You need:* [4.3 The Backshift Operator and Roots](/04_3_backshift_roots) and [6.1 Differencing](/06_1_differencing_trends).
+*You need:* [4.1 The Backshift Operator and Roots](/04_1_backshift_roots) and [6.1 Differencing](/06_1_differencing_trends).
 
 ## The Problem: Non-Stationarity You Can't See in the Equation
 
-The random walk $Y_t = Y_{t-1} + e_t$ is obviously non-stationary: you met it in [AR(1) and the Random Walk](/04_2_ar1_random_walk). But the slides give this model:
+The random walk $Y_t = Y_{t-1} + e_t$ is obviously non-stationary: you met it in [AR(1) and the Random Walk](/03_6_ar1_random_walk). But the slides give this model:
 
 $$Y_t - 1.9Y_{t-1} + 0.9Y_{t-2} = e_t - 0.5e_{t-1}.$$
 
@@ -16,7 +16,7 @@ A random walk in operator form is
 
 $$(1 - B)Y_t = e_t.$$
 
-If a bigger AR polynomial contains $(1-B)$ as a **factor**, the model has a random walk built into it. The factor $(1-B)$ has its root at $z = 1$, which is why it is called a **unit root**. Stationarity needs every AR root strictly outside the unit circle ([Backshift and Roots](/04_3_backshift_roots)); a root exactly on it breaks stationarity.
+If a bigger AR polynomial contains $(1-B)$ as a **factor**, the model has a random walk built into it. The factor $(1-B)$ has its root at $z = 1$, which is why it is called a **unit root**. Stationarity needs every AR root strictly outside the unit circle ([Backshift and Roots](/04_1_backshift_roots)); a root exactly on it breaks stationarity.
 
 **The two-second test.** By the factor theorem, $(1 - B)$ divides the polynomial $\phi(B)$ exactly when $\phi(1) = 0$. So: **plug in $B = 1$. If you get zero, there is a unit root.**
 
@@ -57,7 +57,7 @@ In the last row, $1 - 1.5 + 0.56 = 0.06 \ne 0$, so there is no unit root, and bo
 
 ## Why Is a Unit Root Bad?
 
-This is a standard "explain" question. Unroll the random walk part ([Unrolling](/02_4_unrolling)): $Y_t = Y_0 + e_1 + e_2 + \cdots + e_t$. Every point follows from that sum.
+This is a standard "explain" question. Unroll the random walk part ([Unrolling](/03_3_unrolling)): $Y_t = Y_0 + e_1 + e_2 + \cdots + e_t$. Every point follows from that sum.
 
 1. **Shocks are permanent.** Every shock enters with weight 1 forever. Compare an AR(1) with $\phi = 0.5$: after 20 steps a shock has weight $0.5^{20} \approx 10^{-6}$. In a random walk, it still has weight 1.
 2. **Variance grows with time.** $\text{Var}(Y_t) = t\sigma^2$, so the series never settles around a mean. The slides' 2000 simulated walks had variances 9.6, 50.0, 100.4, 201.1 at $t = 10, 50, 100, 200$: almost exactly $t$.
@@ -65,7 +65,7 @@ This is a standard "explain" question. Unroll the random walk part ([Unrolling](
 4. **Spurious regression.** Regress one random walk on another, independent one, and you routinely get "significant" slopes and high $R^2$ for a relationship that does not exist ([Spurious Regression and Cointegration](/11_1_spurious_cointegration)).
 5. **The sample ACF decays extremely slowly**, because $\text{Corr}(Y_t, Y_{t+k}) = \sqrt{t/(t+k)}$ stays near 1. For $t = 100$, $k = 10$ it is $0.95$.
 
-Points 2 and 3 in one picture (the same figure as in [AR(1) and the Random Walk](/04_2_ar1_random_walk)): the stationary band levels off, while the random walk's keeps widening.
+Points 2 and 3 in one picture (the same figure as in [AR(1) and the Random Walk](/03_6_ar1_random_walk)): the stationary band levels off, while the random walk's keeps widening.
 
 <<SVG:ar1_vs_random_walk_fan:compact>>
 

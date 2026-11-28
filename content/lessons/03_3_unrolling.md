@@ -1,12 +1,12 @@
 **A recursion like "today = a fraction of yesterday + something new" can be unrolled: substitute it into itself again and again until it becomes a sum in which older inputs carry higher powers of the fraction.** Add the geometric series and you have the AR(1) as an MA(∞), the stationarity condition $|\phi| < 1$, the random walk as a sum of shocks, and (later) exponential smoothing weights and half-lives.
 
-*You need:* [0.4 Sums of Shocks](/00_4_white_noise) (variance $= \sigma^2 \times$ sum of squared weights) and [2.2 Shock Bookkeeping](/02_2_shock_bookkeeping).
+*You need:* [0.4 Sums of Shocks](/00_4_white_noise) (variance $= \sigma^2 \times$ sum of squared weights) and [3.1 Shock Bookkeeping](/03_1_shock_bookkeeping).
 
 ## The Problem: The Model Refers to Itself
 
-The AR(1) $Y_t = \phi Y_{t-1} + e_t$ defines today in terms of yesterday. That is a fine description, but it blocks two things you want to do:
+Meet the **AR(1)**, the autoregressive process of order 1: $Y_t = \phi Y_{t-1} + e_t$, "today = a fraction $\phi$ of yesterday + a new shock". [Lesson 3.6](/03_6_ar1_random_walk) studies it in full; here it is the example recursion. It defines today in terms of yesterday. That is a fine description, but it blocks two things you want to do:
 
-- [Shock bookkeeping](/02_2_shock_bookkeeping) needs $Y_t$ written as a list of shocks, and here the shocks are hidden inside $Y_{t-1}$.
+- [Shock bookkeeping](/03_1_shock_bookkeeping) needs $Y_t$ written as a list of shocks, and here the shocks are hidden inside $Y_{t-1}$.
 - You can't see *why* $|\phi| < 1$ is the stationarity condition, or what goes wrong at $\phi = 1$, from the one-line recursion.
 
 The same shape appears again and again in the course: exponential smoothing $S_t = \alpha y_t + (1 - \alpha)S_{t-1}$, error correction, forecast errors. One move handles all of them.
@@ -103,7 +103,7 @@ The unrolled sum makes sense **only if $|\phi| < 1$**. That is the stationarity 
 
 $$Y_t = \frac{1}{1 - \phi B}\,e_t = (1 + \phi B + \phi^2B^2 + \cdots)\,e_t,$$
 
-which is the geometric series in $B$. The root of $1 - \phi z = 0$ is $z = 1/\phi$, so $|\phi| < 1$ is the same as "the root lies outside the unit circle". The full roots test is in [The Backshift Operator](/04_3_backshift_roots).
+which is the geometric series in $B$. The root of $1 - \phi z = 0$ is $z = 1/\phi$, so $|\phi| < 1$ is the same as "the root lies outside the unit circle". The full roots test is in [The Backshift Operator](/04_1_backshift_roots).
 
 ## The Random Walk, Unrolled
 
@@ -116,7 +116,7 @@ Every weight is 1; nothing shrinks. Then by bookkeeping:
 - $\text{Var}(Y_t) = t\sigma^2$, which grows: **not stationary**.
 - $Y_{t+k}$ contains $e_1, \dots, e_t$ too, so $\text{Cov}(Y_t, Y_{t+k}) = t\sigma^2$ and $\text{Corr}(Y_t, Y_{t+k}) = \sqrt{t/(t+k)}$.
 
-With a drift, $Y_t = \delta + Y_{t-1} + e_t$, unrolling gives $Y_t = Y_0 + \delta t + (e_1 + \cdots + e_t)$: a straight-line trend plus a random walk. Details are in [AR(1) and the Random Walk](/04_2_ar1_random_walk).
+With a drift, $Y_t = \delta + Y_{t-1} + e_t$, unrolling gives $Y_t = Y_0 + \delta t + (e_1 + \cdots + e_t)$: a straight-line trend plus a random walk. Details are in [AR(1) and the Random Walk](/03_6_ar1_random_walk).
 
 ## The Same Move, Later in the Course
 

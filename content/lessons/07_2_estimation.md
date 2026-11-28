@@ -1,6 +1,6 @@
 **Once $p$ and $q$ are chosen, three methods estimate the parameters: Yule–Walker (make the model's autocorrelations match the sample's), least squares (make the one-step errors as small as possible), and maximum likelihood (make the data as probable as possible). For an AR model the last two give the same $\hat\phi$, and all three agree in large samples.** Each method is one idea plus one derivation.
 
-*You need:* [4.2 AR(1)](/04_2_ar1_random_walk), [4.4 Yule–Walker](/04_4_ar2_yule_walker) and one bit of calculus: to find the lowest point of a curve, set its derivative to zero.
+*You need:* [3.6 AR(1)](/03_6_ar1_random_walk), [4.2 Yule–Walker](/04_2_ar2_yule_walker) and one bit of calculus: to find the lowest point of a curve, set its derivative to zero.
 
 ## The Problem: Known Orders, Unknown Numbers
 
@@ -29,7 +29,7 @@ Tuning a guitar string by ear. The string's pitch (the model's ACF) depends on t
 
 ### AR(1)
 
-Theory ([AR(1) and the Random Walk](/04_2_ar1_random_walk)): $\rho_1 = \phi$ and $\gamma_0 = \frac{\sigma^2}{1-\phi^2}$. Matching:
+Theory ([AR(1) and the Random Walk](/03_6_ar1_random_walk)): $\rho_1 = \phi$ and $\gamma_0 = \frac{\sigma^2}{1-\phi^2}$. Matching:
 
 :::formula yw-ar1 | Yule–Walker estimate for AR(1)
 $$\hat\phi = \hat\rho_1 = \frac{\sum_{t=2}^{n} x_t x_{t-1}}{\sum_{t=1}^{n} x_t^2}, \qquad \hat\sigma^2 = (1 - \hat\phi^2)\,\hat\gamma_0.$$
@@ -43,7 +43,7 @@ A bonus: because $|\hat\rho_1| < 1$ always, the Yule–Walker AR fit is **always
 
 ### AR(2): the matrix form
 
-Multiply $Y_t = \phi_1 Y_{t-1} + \phi_2 Y_{t-2} + e_t$ by $Y_{t-1}$ and by $Y_{t-2}$, take expectations, and divide by $\gamma_0$ ([Multiply and Take Expectations](/02_3_multiply_and_expect)):
+Multiply $Y_t = \phi_1 Y_{t-1} + \phi_2 Y_{t-2} + e_t$ by $Y_{t-1}$ and by $Y_{t-2}$, take expectations, and divide by $\gamma_0$ ([Multiply and Take Expectations](/04_2_ar2_yule_walker)):
 
 $$\rho_1 = \phi_1 + \phi_2\rho_1, \qquad \rho_2 = \phi_1\rho_1 + \phi_2.$$
 

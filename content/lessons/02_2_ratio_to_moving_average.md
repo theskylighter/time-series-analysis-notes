@@ -1,6 +1,6 @@
 **To find the seasonal pattern, first estimate the trend with a moving average whose window is exactly one season long (so the season averages out), then compare each value with that trend. The ratios (or differences), averaged by season and rescaled, are the seasonal indices.** This is the classical "ratio-to-moving-average" method, and the professor's quarterly sales example is worked here step by step.
 
-*You need:* [3.1 Trend, Season, Cycle and Noise](/03_1_components) (additive versus multiplicative).
+*You need:* [2.1 Trend, Season, Cycle and Noise](/02_1_components) (additive versus multiplicative).
 
 ## The Problem: Season and Trend Hide Each Other
 
@@ -150,7 +150,7 @@ Use the differences $Y_t - T_t$ instead of ratios (row 5 of the Step 3 table). A
 Additive effects must **sum to 0**, so you subtract their average ($-0.25/4 = -0.0625$) from each, rather than rescaling. Deseasonalise by **subtracting**: $Y_t - S$. Forecast by adding: $\hat Y_{13} = 55.86 - 12.06 = 43.8$.
 
 :::note Which version is right here?
-The swings grow a little with the level (Q3 minus Q1 is 30, 32, 34 across the three years), so the multiplicative version is the more natural fit. In an exam, do whichever is asked; if not specified, say which you chose and why ([Lesson 3.1](/03_1_components)).
+The swings grow a little with the level (Q3 minus Q1 is 30, 32, 34 across the three years), so the multiplicative version is the more natural fit. In an exam, do whichever is asked; if not specified, say which you chose and why ([Lesson 2.1](/02_1_components)).
 :::
 
 ## The Procedure in One List (for "explain the method" questions)

@@ -91,7 +91,7 @@ The lecture got $1.65$ (replication: $1.666$). This regression is **not** spurio
 
 ### In differences: slope 0.254, R² only 0.051
 
-Difference both: $\nabla x_t = 0.6w_t + \nabla v_t$ and $\nabla y_t = w_t + \nabla u_t$, where $\text{Var}(\nabla v_t) = \text{Var}(v_t - v_{t-1}) = 2$. By [shock bookkeeping](/02_2_shock_bookkeeping), the only shared shock is $w_t$:
+Difference both: $\nabla x_t = 0.6w_t + \nabla v_t$ and $\nabla y_t = w_t + \nabla u_t$, where $\text{Var}(\nabla v_t) = \text{Var}(v_t - v_{t-1}) = 2$. By [shock bookkeeping](/03_1_shock_bookkeeping), the only shared shock is $w_t$:
 
 $$\text{Var}(\nabla x) = 0.36 + 2 = 2.36, \quad \text{Cov}(\nabla x, \nabla y) = 0.6, \quad \text{Var}(\nabla y) = 1 + 2 = 3.$$
 

@@ -2,5 +2,72 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "python3 tools/sitegen.py export && cd web && npm ci && npm run build",
   "outputDirectory": "web/dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/03_1_components",
+      "destination": "/02_1_components",
+      "permanent": true
+    },
+    {
+      "source": "/03_2_ratio_to_moving_average",
+      "destination": "/02_2_ratio_to_moving_average",
+      "permanent": true
+    },
+    {
+      "source": "/02_2_shock_bookkeeping",
+      "destination": "/03_1_shock_bookkeeping",
+      "permanent": true
+    },
+    {
+      "source": "/04_1_ma_processes",
+      "destination": "/03_2_ma_processes",
+      "permanent": true
+    },
+    {
+      "source": "/02_4_unrolling",
+      "destination": "/03_3_unrolling",
+      "permanent": true
+    },
+    {
+      "source": "/02_1_white_noise",
+      "destination": "/03_4_future_news",
+      "permanent": true
+    },
+    {
+      "source": "/02_5_mean_variance_tricks",
+      "destination": "/03_5_mean_variance_tricks",
+      "permanent": true
+    },
+    {
+      "source": "/04_2_ar1_random_walk",
+      "destination": "/03_6_ar1_random_walk",
+      "permanent": true
+    },
+    {
+      "source": "/04_3_backshift_roots",
+      "destination": "/04_1_backshift_roots",
+      "permanent": true
+    },
+    {
+      "source": "/04_4_ar2_yule_walker",
+      "destination": "/04_2_ar2_yule_walker",
+      "permanent": true
+    },
+    {
+      "source": "/02_3_multiply_and_expect",
+      "destination": "/04_2_ar2_yule_walker",
+      "permanent": true
+    },
+    {
+      "source": "/04_5_arma_weights",
+      "destination": "/04_3_arma_weights",
+      "permanent": true
+    }
+  ]
 }

@@ -16,7 +16,7 @@ If the years were independent, standard theory said how that range should grow w
 
 Track the running total of (inflow − average inflow). It wanders up and down; its **range** (highest minus lowest) is the storage needed.
 
-- **Independent years:** the running total is a [random walk](/04_2_ar1_random_walk). A random walk's spread after $n$ steps is proportional to $\sqrt n = n^{0.5}$, because its variance is $n\sigma^2$.
+- **Independent years:** the running total is a [random walk](/03_6_ar1_random_walk). A random walk's spread after $n$ steps is proportional to $\sqrt n = n^{0.5}$, because its variance is $n\sigma^2$.
 - **Persistent years** (wet follow wet, dry follow dry): surpluses pile up in long runs before turning round, so the running total makes bigger excursions. The range grows **faster**, like $n^H$ with $H > 0.5$.
 - **Anti-persistent years** (wet tends to follow dry): surpluses and deficits keep cancelling, so the range grows **slower**, $H < 0.5$.
 

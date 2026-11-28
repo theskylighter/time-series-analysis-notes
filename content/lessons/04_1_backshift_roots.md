@@ -1,6 +1,6 @@
 **The backshift operator $B$ turns every ARMA equation into polynomials, and you can add, multiply and factor them as if $B$ were an ordinary number. A model is stationary when all roots of its AR polynomial lie outside the unit circle, and invertible when all roots of its MA polynomial do; the reason is simply that each factor $(1 - aB)$ behaves like an AR(1) with coefficient $a$.** A root exactly at 1 is a unit root, and you can spot it by plugging in $B = 1$.
 
-*You need:* [2.4 Unrolling and the Geometric Series](/02_4_unrolling), [4.1 MA Processes](/04_1_ma_processes) (invertibility) and [4.2 AR(1)](/04_2_ar1_random_walk). You will also solve quadratics: for $az^2 + bz + c = 0$, $z = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$.
+*You need:* [3.3 Unrolling and the Geometric Series](/03_3_unrolling), [3.2 MA Processes](/03_2_ma_processes) (invertibility) and [3.6 AR(1)](/03_6_ar1_random_walk). You will also solve quadratics: for $az^2 + bz + c = 0$, $z = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$.
 
 ## The Problem: Is This Model Stationary?
 
@@ -8,7 +8,7 @@ Midsem Problem Sheet Q7 gives you
 
 $$(1 - 0.2B)(1 - B)X_t = (1 - 0.5B)Z_t$$
 
-and asks: what ARIMA order is it, is it stationary, is it invertible? You know from [AR(1) and the Random Walk](/04_2_ar1_random_walk) that an AR(1) is stationary when $|\phi| < 1$. But what is "$\phi$" here? There are two AR factors, and for a general AR(2) or AR(3) there is no single coefficient to check. What you need:
+and asks: what ARIMA order is it, is it stationary, is it invertible? You know from [AR(1) and the Random Walk](/03_6_ar1_random_walk) that an AR(1) is stationary when $|\phi| < 1$. But what is "$\phi$" here? There are two AR factors, and for a general AR(2) or AR(3) there is no single coefficient to check. What you need:
 
 - a compact notation that turns a model into a polynomial,
 - one test that works for any order,
@@ -59,7 +59,7 @@ Write the AR(1) as $(1 - \phi B)Y_t = e_t$. To get $Y_t$ alone, "divide" by $(1 
 
 $$Y_t = \frac{1}{1 - \phi B}e_t = (1 + \phi B + \phi^2B^2 + \cdots)e_t = e_t + \phi e_{t-1} + \phi^2e_{t-2} + \cdots$$
 
-That is exactly the MA($\infty$) you got by [unrolling](/02_4_unrolling), and it converges only if $|\phi| < 1$.
+That is exactly the MA($\infty$) you got by [unrolling](/03_3_unrolling), and it converges only if $|\phi| < 1$.
 
 Now look at the polynomial $1 - \phi z$. Its root is $z = 1/\phi$. So
 
@@ -95,7 +95,7 @@ Here are the roots of this example (B) and four other models, plotted against th
 
 ## The Unit Root Shortcut: Plug In B = 1
 
-A root **exactly** on the unit circle at $z = 1$ is a **unit root**: one of the hidden AR(1) pieces has coefficient 1, which is a [random walk](/04_2_ar1_random_walk). Shocks never fade, and the series is not stationary.
+A root **exactly** on the unit circle at $z = 1$ is a **unit root**: one of the hidden AR(1) pieces has coefficient 1, which is a [random walk](/03_6_ar1_random_walk). Shocks never fade, and the series is not stationary.
 
 To test for it, you don't need to solve anything. $z = 1$ is a root exactly when $\phi(1) = 0$:
 
@@ -166,7 +166,7 @@ $$P = \frac{2\pi}{\omega}, \qquad \cos\omega = \frac{\phi_1}{2\sqrt{-\phi_2}}.$$
 *Derive it:* write the complex roots as $r e^{\pm i\omega}$; the real part gives $2r\cos\omega = \phi_1$ and the product gives $r^2 = -\phi_2$.
 :::
 
-The derivation of $\cos\omega$ is in [AR(2) and the Yule–Walker Equations](/04_4_ar2_yule_walker).
+The derivation of $\cos\omega$ is in [AR(2) and the Yule–Walker Equations](/04_2_ar2_yule_walker).
 
 | $(\phi_1, \phi_2)$ | $\phi_1^2 + 4\phi_2$ | modulus $1/\sqrt{-\phi_2}$ | $\cos\omega$ | $\omega$ (rad) | period $P$ |
 |---|---|---|---|---|---|
@@ -182,7 +182,7 @@ This is how an ARMA model produces a **cyclical** component (sunspots, lynx, bus
 
 ## Invertibility: The Same Test on the MA Polynomial
 
-In [MA processes](/04_1_ma_processes) you saw that $e_t = Y_t - \theta Y_{t-1} + \theta^2Y_{t-2} - \cdots$ converges only when $|\theta| < 1$. In operator language: $e_t = \frac{1}{1 + \theta B}Y_t$, which is a geometric series in $-\theta B$. The root of $1 + \theta z$ is $z = -1/\theta$, outside the unit circle exactly when $|\theta| < 1$. So:
+In [MA processes](/03_2_ma_processes) you saw that $e_t = Y_t - \theta Y_{t-1} + \theta^2Y_{t-2} - \cdots$ converges only when $|\theta| < 1$. In operator language: $e_t = \frac{1}{1 + \theta B}Y_t$, which is a geometric series in $-\theta B$. The root of $1 + \theta z$ is $z = -1/\theta$, outside the unit circle exactly when $|\theta| < 1$. So:
 
 | Property | Test on | Condition | Meaning |
 |---|---|---|---|

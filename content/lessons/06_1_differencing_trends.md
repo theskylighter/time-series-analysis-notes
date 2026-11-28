@@ -1,10 +1,10 @@
 **Subtracting yesterday from today turns a straight-line trend into a constant, and a polynomial trend of degree $k$ into a constant after $k$ such subtractions.** That one fact is why ARIMA models difference the data before fitting ARMA, and the proof is nothing more than "subtract and watch things cancel".
 
-*You need:* [1.3 Stationarity](/01_3_stationarity), [0.3 Covariance](/00_3_covariance) (multiply out every term with every term) and the backshift operator from [4.3](/04_3_backshift_roots).
+*You need:* [1.3 Stationarity](/01_3_stationarity), [0.3 Covariance](/00_3_covariance) (multiply out every term with every term) and the backshift operator from [4.1](/04_1_backshift_roots).
 
 ## The Problem: ARMA Needs a Series That Stays Put
 
-Everything in Chapters 2 to 5 assumed a **stationary** series: a fixed mean, a fixed variance, and covariances that depend only on the gap (see [Stationarity](/01_3_stationarity)). Real data rarely cooperate. Sales grow, prices drift, GDP climbs.
+Everything in Chapters 3 to 5 assumed a **stationary** series: a fixed mean, a fixed variance, and covariances that depend only on the gap (see [Stationarity](/01_3_stationarity)). Real data rarely cooperate. Sales grow, prices drift, GDP climbs.
 
 Take $Y_t = 2 + 0.5t + S_t$, where $S_t$ is some stationary noise. Then
 
@@ -29,7 +29,7 @@ $$\nabla Y_t = Y_t - Y_{t-1} = (1 - B)Y_t,$$
 *Derive it:* a linear trend $a + bt$ becomes the constant $b$; differencing $d$ times removes a degree-$d$ polynomial trend.
 :::
 
-where $B$ is the backshift operator, $BY_t = Y_{t-1}$ (see [Backshift and Roots](/04_3_backshift_roots)). Differencing twice is $\nabla^2 Y_t = \nabla(\nabla Y_t) = Y_t - 2Y_{t-1} + Y_{t-2} = (1-B)^2 Y_t$.
+where $B$ is the backshift operator, $BY_t = Y_{t-1}$ (see [Backshift and Roots](/04_1_backshift_roots)). Differencing twice is $\nabla^2 Y_t = \nabla(\nabla Y_t) = Y_t - 2Y_{t-1} + Y_{t-2} = (1-B)^2 Y_t$.
 
 :::analogy
 A car's odometer reading keeps climbing, so its average over a month depends on which month you pick. The **distance driven each day** (today's reading minus yesterday's) hovers around the same number every day. Differencing is reading the trip meter instead of the odometer.
@@ -135,7 +135,7 @@ If one difference makes the series stationary, a second one does not break stati
 
 $$\nabla e_t = e_t - e_{t-1}.$$
 
-With [shock bookkeeping](/02_2_shock_bookkeeping), the list is $(1, -1)$: $\gamma_0 = 2\sigma^2$, $\gamma_1 = (1)(-1)\sigma^2 = -\sigma^2$, so
+With [shock bookkeeping](/03_1_shock_bookkeeping), the list is $(1, -1)$: $\gamma_0 = 2\sigma^2$, $\gamma_1 = (1)(-1)\sigma^2 = -\sigma^2$, so
 
 :::formula overdiff | Over-differenced white noise
 $$\rho_1 = -\tfrac{1}{2}.$$

@@ -1,6 +1,6 @@
 **The cross-covariance $\gamma_{ij}(l)$ measures how series $i$ today moves with series $j$ some $l$ steps later. Unlike an ordinary autocovariance it is not symmetric in $l$, and that asymmetry is exactly what tells you which series leads.** This lesson defines it, proves the one symmetry it does have, and builds vector white noise from it.
 
-*You need:* [10.1 The Matrix Toolkit](/10_1_matrix_toolkit) and [2.2 Shock Bookkeeping](/02_2_shock_bookkeeping).
+*You need:* [10.1 The Matrix Toolkit](/10_1_matrix_toolkit) and [3.1 Shock Bookkeeping](/03_1_shock_bookkeeping).
 
 ## The Problem: The Covariance Matrix Is Blind to Time
 
@@ -72,7 +72,7 @@ With the convention $\gamma_{ij}(l) = \text{Cov}(y_{it}, y_{j,t+l})$:
 Let $X_t, e_t \sim WN(0,1)$ be independent and $Y_t = X_{t-2} + e_t$. Find $\text{Corr}(Y_{t+k}, X_t)$ for every $k$.
 
 1. **Variances.** $\text{Var}(X_t) = 1$, $\text{Var}(Y_t) = 1 + 1 = 2$.
-2. **Shock lists** ([shock bookkeeping](/02_2_shock_bookkeeping)). $Y_{t+k} = X_{t+k-2} + e_{t+k}$. It shares a shock with $X_t$ only when $t + k - 2 = t$, i.e. $k = 2$, with coefficients $1$ and $1$. The $e$ terms are independent of $X$, so they contribute nothing.
+2. **Shock lists** ([shock bookkeeping](/03_1_shock_bookkeeping)). $Y_{t+k} = X_{t+k-2} + e_{t+k}$. It shares a shock with $X_t$ only when $t + k - 2 = t$, i.e. $k = 2$, with coefficients $1$ and $1$. The $e$ terms are independent of $X$, so they contribute nothing.
 3. **Answer.** $\text{Cov}(Y_{t+2}, X_t) = 1$ and zero at every other $k$, so
 
 $$\text{Corr}(Y_{t+2}, X_t) = \frac{1}{\sqrt{2\times 1}} = 0.707.$$

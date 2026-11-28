@@ -1,4 +1,4 @@
-**The professor's Problem Sheet 01 (all ten questions), fully and correctly solved, mixed with extra short answers, MCQs and procedure questions on Chapters 3 to 5. Several of these questions were answered wrongly in older notes (Q7, Q9, Q10); every number here has been recomputed.** Try each question on paper before opening the answer. Every answer names the lesson to revisit.
+**The professor's Problem Sheet 01 (all ten questions), fully and correctly solved, mixed with extra short answers, MCQs and procedure questions on Chapters 2 to 5. Several of these questions were answered wrongly in older notes (Q7, Q9, Q10); every number here has been recomputed.** Try each question on paper before opening the answer. Every answer names the lesson to revisit.
 
 Throughout, $\{Z_t\}$ (or $e_t$) is a purely random process: $E(Z_t) = 0$, $\text{Var}(Z_t) = \sigma^2$, and $\text{Cov}(Z_t, Z_{t+k}) = 0$ for $k \ne 0$. MA terms use the sign written in each question; the chapter's general formulas use the plus convention $e_t + \theta e_{t-1}$.
 
@@ -10,19 +10,19 @@ $X_t = (1 - 1.3B + 0.4B^2)Z_t$, an MA(2).
 - **Stationary: yes, automatically.** It is a finite sum of white-noise terms, so its mean (0), variance and autocovariances do not depend on $t$, whatever the coefficients.
 - **Invertible:** factor the MA polynomial: $1 - 1.3z + 0.4z^2 = (1 - 0.5z)(1 - 0.8z)$. Roots $z = 2$ and $z = 1.25$, both outside the unit circle, so **invertible**.
 
-The roots of the MA polynomial test invertibility, not stationarity. See [The Backshift Operator](/04_3_backshift_roots).
+The roots of the MA polynomial test invertibility, not stationarity. See [The Backshift Operator](/04_1_backshift_roots).
 :::
 :::
 
 :::q A2 · Sheet Q8. For (a) $X_t = 0.3X_{t-1} + Z_t$, (b) $X_t = Z_t - 1.3Z_{t-1} + 0.4Z_{t-2}$, (c) $X_t = 0.5X_{t-1} + Z_t - 1.3Z_{t-1} + 0.4Z_{t-2}$: write each in $B$ notation and decide stationarity and invertibility. Give the MA form of (a).
 :::ans
-**(a)** $(1 - 0.3B)X_t = Z_t$. AR root $z = 1/0.3 = 3.33 > 1$: **stationary**. A pure AR is always **invertible**. MA form ([unrolling](/02_4_unrolling)): $X_t = \sum_{j\ge0}0.3^jZ_{t-j} = Z_t + 0.3Z_{t-1} + 0.09Z_{t-2} + 0.027Z_{t-3} + \cdots$.
+**(a)** $(1 - 0.3B)X_t = Z_t$. AR root $z = 1/0.3 = 3.33 > 1$: **stationary**. A pure AR is always **invertible**. MA form ([unrolling](/03_3_unrolling)): $X_t = \sum_{j\ge0}0.3^jZ_{t-j} = Z_t + 0.3Z_{t-1} + 0.09Z_{t-2} + 0.027Z_{t-3} + \cdots$.
 
 **(b)** Same as A1: stationary (MA), invertible (roots 2 and 1.25).
 
 **(c)** $(1 - 0.5B)X_t = (1 - 1.3B + 0.4B^2)Z_t$, an ARMA(1,2). AR root $z = 2 > 1$: **stationary**. MA roots $2$ and $1.25$: **invertible**.
 
-See [The Backshift Operator](/04_3_backshift_roots).
+See [The Backshift Operator](/04_1_backshift_roots).
 :::
 :::
 
@@ -37,7 +37,7 @@ Test each with two questions: is it a one-off or a repeating pattern, and if it 
 | (c) 11-year sunspot swings | yes | no: 8 to 13 years in practice | **Cyclical** |
 | (d) population growth | long-run movement | — | **Trend** |
 
-See [Trend, Season, Cycle and Noise](/03_1_components).
+See [Trend, Season, Cycle and Noise](/02_1_components).
 :::
 :::
 
@@ -54,7 +54,7 @@ $$\text{Var}(Y_t) = \sigma^2 + (-0.5)^2\sigma^2 = 1.25\sigma^2.$$
 
 **Step 5.** $\rho_1 = -0.5\sigma^2/1.25\sigma^2 = -0.4$.
 
-**Answer:** mean 3, variance $1.25\sigma^2$, $\rho_1 = -0.4$. Nothing depends on $t$, so it is **weakly stationary**. See [MA processes](/04_1_ma_processes).
+**Answer:** mean 3, variance $1.25\sigma^2$, $\rho_1 = -0.4$. Nothing depends on $t$, so it is **weakly stationary**. See [MA processes](/03_2_ma_processes).
 :::
 :::
 
@@ -66,7 +66,7 @@ $$\text{Var}(Y_t) = \sigma^2 + (-0.5)^2\sigma^2 = 1.25\sigma^2.$$
 - $\theta = 0.5$: weights $1, -0.5, 0.25, -0.125, \dots$ shrink. The sum converges.
 - $\theta = 2$: weights $1, -2, 4, -8, \dots$ explode. The sum is meaningless.
 
-**Answer:** only $\theta = 0.5$ is **invertible**. Choosing it makes the model unique (one $\theta$ per ACF) and the residuals computable from data. See [MA processes](/04_1_ma_processes).
+**Answer:** only $\theta = 0.5$ is **invertible**. Choosing it makes the model unique (one $\theta$ per ACF) and the residuals computable from data. See [MA processes](/03_2_ma_processes).
 :::
 :::
 
@@ -95,7 +95,7 @@ Check the three triangle conditions $\phi_1 + \phi_2 < 1$, $\phi_2 - \phi_1 < 1$
 | (c) $(0.5, 0.3)$ | 0.8 ✓ | $-0.2$ ✓ | 0.3 ✓ | **stationary** |
 | (d) $(-0.9, 0.3)$ | $-0.6$ ✓ | 1.2 ✗ | 0.3 ✓ | not stationary |
 
-**Answer:** **(c).** See [The Backshift Operator](/04_3_backshift_roots).
+**Answer:** **(c).** See [The Backshift Operator](/04_1_backshift_roots).
 :::
 :::
 
@@ -118,7 +118,7 @@ $$\frac12\Big[\frac{y_{t-2} + y_{t-1} + y_t + y_{t+1}}{4} + \frac{y_{t-1} + y_t 
 
 **Step 2.** The end values $y_{t-2}$ and $y_{t+2}$ appear once each: weight $\frac12 \times \frac14 = \frac18$. The middle three appear twice: $\frac12 \times \frac24 = \frac14$.
 
-**Answer:** **(c) $\frac18$.** The two ends are the same quarter one year apart, so together they get $\frac14$ like every other quarter. See [Moving-Average Trend and Seasonal Indices](/03_2_ratio_to_moving_average).
+**Answer:** **(c) $\frac18$.** The two ends are the same quarter one year apart, so together they get $\frac14$ like every other quarter. See [Moving-Average Trend and Seasonal Indices](/02_2_ratio_to_moving_average).
 :::
 :::
 
@@ -132,7 +132,7 @@ $$E(e_{t-1}Y_t) = \phi E(e_{t-1}Y_{t-1}) + E(e_{t-1}e_t) + \theta E(e_{t-1}^2).$
 
 **Step 3.** $E(e_{t-1}Y_t) = \phi\sigma^2 + 0 + \theta\sigma^2 = (\phi + \theta)\sigma^2$.
 
-**Answer:** **(c).** $e_{t-1}$ reaches $Y_t$ directly (weight $\theta$) and through $\phi Y_{t-1}$ (weight $\phi$). See [ARMA(1,1), ψ-Weights and π-Weights](/04_5_arma_weights).
+**Answer:** **(c).** $e_{t-1}$ reaches $Y_t$ directly (weight $\theta$) and through $\phi Y_{t-1}$ (weight $\phi$). See [ARMA(1,1), ψ-Weights and π-Weights](/04_3_arma_weights).
 :::
 :::
 
@@ -154,7 +154,7 @@ The trend has gone, but the mean $12bS_t$ still changes from month to month: **n
 
 $$\nabla_{12}^2X_t = 12b(S_t - S_{t-12}) + \varepsilon_t - 2\varepsilon_{t-12} + \varepsilon_{t-24} = \varepsilon_t - 2\varepsilon_{t-12} + \varepsilon_{t-24},$$
 
-which is stationary. So use $(1 - B^{12})^2$. (In practice one would take logs first, which turns the multiplicative season into an additive one; see [Trend, Season, Cycle and Noise](/03_1_components) and [Cycles and Seasonality](/06_4_cycles_seasonality).)
+which is stationary. So use $(1 - B^{12})^2$. (In practice one would take logs first, which turns the multiplicative season into an additive one; see [Trend, Season, Cycle and Noise](/02_1_components) and [Cycles and Seasonality](/06_4_cycles_seasonality).)
 :::
 :::
 
@@ -167,7 +167,7 @@ Coefficient list $(1, 0.7, -0.2)$. Only shocks shared by both values contribute,
 - $\gamma(2)$: slide by two, $(1)(-0.2)$, so $\gamma(2) = -0.2\sigma^2$.
 - $\gamma(h) = 0$ for $|h| \ge 3$: no shared shocks.
 
-Dividing: $\rho(1) = 0.56/1.53 = 0.366 \approx 0.37$, $\rho(2) = -0.2/1.53 = -0.131 \approx -0.13$. Symmetry $\rho(-h) = \rho(h)$ gives the negative lags. See [Shock Bookkeeping](/02_2_shock_bookkeeping).
+Dividing: $\rho(1) = 0.56/1.53 = 0.366 \approx 0.37$, $\rho(2) = -0.2/1.53 = -0.131 \approx -0.13$. Symmetry $\rho(-h) = \rho(h)$ gives the negative lags. See [Shock Bookkeeping](/03_1_shock_bookkeeping).
 :::
 :::
 
@@ -181,7 +181,7 @@ Dividing: $\rho(1) = 0.56/1.53 = 0.366 \approx 0.37$, $\rho(2) = -0.2/1.53 = -0.
 
 $$\gamma(h) = (m + 1 - h)c^2\sigma^2, \qquad \gamma(0) = (m + 1)c^2\sigma^2, \qquad \rho(h) = \frac{m + 1 - h}{m + 1}.$$
 
-For $h > m$, $\gamma(h) = 0$. Since $\text{Cov}(X_t, X_{t-h}) = \text{Cov}(X_{t-h}, X_t)$, $\rho(-h) = \rho(h)$. The ACF falls in a straight line from 1 to $\frac{1}{m+1}$ at lag $m$, then is zero. See [Shock Bookkeeping](/02_2_shock_bookkeeping).
+For $h > m$, $\gamma(h) = 0$. Since $\text{Cov}(X_t, X_{t-h}) = \text{Cov}(X_{t-h}, X_t)$, $\rho(-h) = \rho(h)$. The ACF falls in a straight line from 1 to $\frac{1}{m+1}$ at lag $m$, then is zero. See [Shock Bookkeeping](/03_1_shock_bookkeeping).
 :::
 :::
 
@@ -208,7 +208,7 @@ $$\gamma(0) = \sigma^2\,\frac{1 - 2\alpha\beta + \beta^2}{1 - \alpha^2}, \qquad 
 
 $$\rho(1) = 0, \qquad \rho(2) = \frac{(\alpha - \beta)(1 - \alpha\beta)}{1 - 2\alpha\beta + \beta^2}.$$
 
-Check: these are the ARMA(1,1) formulas with $\phi = \alpha$, $\theta = -\beta$. Numerically, $\alpha = 0.5$, $\beta = 0.3$, $\sigma^2 = 1$ gives $\gamma(0) = 1.053$, $\gamma(2) = 0.227$, $\rho(2) = 0.215$, and the same values come out of summing the MA($\infty$) weights. See [ARMA(1,1), ψ-Weights and π-Weights](/04_5_arma_weights).
+Check: these are the ARMA(1,1) formulas with $\phi = \alpha$, $\theta = -\beta$. Numerically, $\alpha = 0.5$, $\beta = 0.3$, $\sigma^2 = 1$ gives $\gamma(0) = 1.053$, $\gamma(2) = 0.227$, $\rho(2) = 0.215$, and the same values come out of summing the MA($\infty$) weights. See [ARMA(1,1), ψ-Weights and π-Weights](/04_3_arma_weights).
 :::
 :::
 
@@ -222,7 +222,7 @@ Check: these are the ARMA(1,1) formulas with $\phi = \alpha$, $\theta = -\beta$.
 
 **Step 4. The sample.** Setting $\frac{\theta}{1+\theta^2} = 0.6$ gives $0.6\theta^2 - \theta + 0.6 = 0$. Its discriminant is $b^2 - 4ac = 1 - 4(0.6)(0.6) = 1 - 1.44 = -0.44 < 0$: no real $\theta$.
 
-**Answer:** $|\rho_1| \le \frac12$ always, so a sample $r_1 = 0.6$ with nothing beyond lag 1 **cannot** come from an MA(1). See [MA processes](/04_1_ma_processes).
+**Answer:** $|\rho_1| \le \frac12$ always, so a sample $r_1 = 0.6$ with nothing beyond lag 1 **cannot** come from an MA(1). See [MA processes](/03_2_ma_processes).
 :::
 :::
 
@@ -290,13 +290,13 @@ They continue $0.6256, 0.62512, \dots \to 0.625$.
 
 In the textbook convention $X_t = \sum\pi_jX_{t-j} + Z_t$ the signs flip: $0.7, 0.15, 0.075, \dots$
 
-**(e)** Yes. The ψ-weights **do not die out**: they settle at $\frac{0.5}{0.8} = 0.625$, because the unit root makes every shock permanent. The π-weights **decay** (halving each step from $\pi_3$), because the MA part is invertible. Decaying ψ's here would signal an algebra mistake. See [ARMA(1,1), ψ-Weights and π-Weights](/04_5_arma_weights).
+**(e)** Yes. The ψ-weights **do not die out**: they settle at $\frac{0.5}{0.8} = 0.625$, because the unit root makes every shock permanent. The π-weights **decay** (halving each step from $\pi_3$), because the MA part is invertible. Decaying ψ's here would signal an algebra mistake. See [ARMA(1,1), ψ-Weights and π-Weights](/04_3_arma_weights).
 :::
 :::
 
 :::q D4 · Sheet Q10. With $\sigma^2 = 1$, compute $\gamma(h)$ for $h = 0, \dots, 5$ and describe the plot for (a) $X_t + 1.6X_{t-1} + 0.64X_{t-2} = Z_t$, (b) $X_t - 0.4X_{t-1} - 0.45X_{t-2} = Z_t$, (c) $X_t - 1.2X_{t-1} + 0.85X_{t-2} = Z_t$.
 :::ans
-Recipe ([AR(2) and Yule–Walker](/04_4_ar2_yule_walker)): $\rho_1 = \frac{\phi_1}{1 - \phi_2}$, $\rho_k = \phi_1\rho_{k-1} + \phi_2\rho_{k-2}$, $\gamma_0 = \frac{1}{1 - \phi_1\rho_1 - \phi_2\rho_2}$, $\gamma_k = \rho_k\gamma_0$. Watch the signs: (a) has $\phi_1 = -1.6$, $\phi_2 = -0.64$.
+Recipe ([AR(2) and Yule–Walker](/04_2_ar2_yule_walker)): $\rho_1 = \frac{\phi_1}{1 - \phi_2}$, $\rho_k = \phi_1\rho_{k-1} + \phi_2\rho_{k-2}$, $\gamma_0 = \frac{1}{1 - \phi_1\rho_1 - \phi_2\rho_2}$, $\gamma_k = \rho_k\gamma_0$. Watch the signs: (a) has $\phi_1 = -1.6$, $\phi_2 = -0.64$.
 
 | | $\phi_1, \phi_2$ | roots | $\gamma(0)$ | $\gamma(1)$ | $\gamma(2)$ | $\gamma(3)$ | $\gamma(4)$ | $\gamma(5)$ |
 |---|---|---|---|---|---|---|---|---|
@@ -320,7 +320,7 @@ All three satisfy the triangle conditions, so all are stationary.
 
 **Step 3. Multiply each:** $0.90 \times 0.9756 = 0.878$; $1.10 \times 0.9756 = 1.073$; $1.25 \times 0.9756 = 1.220$; $0.85 \times 0.9756 = 0.829$. Sum: 4.000. ✓
 
-**Answer:** $\boxed{0.878,\; 1.073,\; 1.220,\; 0.829}$. Q3's index 1.220 means Q3 is about **22% above** the trend level. See [Moving-Average Trend and Seasonal Indices](/03_2_ratio_to_moving_average).
+**Answer:** $\boxed{0.878,\; 1.073,\; 1.220,\; 0.829}$. Q3's index 1.220 means Q3 is about **22% above** the trend level. See [Moving-Average Trend and Seasonal Indices](/02_2_ratio_to_moving_average).
 :::
 :::
 
@@ -332,7 +332,7 @@ All three satisfy the triangle conditions, so all are stationary.
 
 **Step 3. Deseasonalise** (additive, so subtract the effect): Q3 value $140 - 11 = 129$.
 
-**Answer:** effects $\boxed{-9,\; 4,\; 11,\; -6}$; deseasonalised Q3 value $\boxed{129}$. See [Moving-Average Trend and Seasonal Indices](/03_2_ratio_to_moving_average).
+**Answer:** effects $\boxed{-9,\; 4,\; 11,\; -6}$; deseasonalised Q3 value $\boxed{129}$. See [Moving-Average Trend and Seasonal Indices](/02_2_ratio_to_moving_average).
 :::
 :::
 
@@ -350,7 +350,7 @@ $$\rho_1 = \frac{(\phi + \theta)(1 + \phi\theta)}{1 + 2\phi\theta + \theta^2} = 
 
 **Step 4. ψ-weights:** $\psi_0 = 1$, $\psi_1 = \phi + \theta = 0.4$, $\psi_2 = \phi\psi_1 = 0.8 \times 0.4 = 0.32$.
 
-**Answer:** $\boxed{\gamma_0 = 1.444,\; \rho_1 = 0.523,\; \rho_2 = 0.418;\; \psi = 1, 0.4, 0.32}$. See [ARMA(1,1), ψ-Weights and π-Weights](/04_5_arma_weights).
+**Answer:** $\boxed{\gamma_0 = 1.444,\; \rho_1 = 0.523,\; \rho_2 = 0.418;\; \psi = 1, 0.4, 0.32}$. See [ARMA(1,1), ψ-Weights and π-Weights](/04_3_arma_weights).
 :::
 :::
 
@@ -378,7 +378,7 @@ Outline:
 5. Normalise: indices average 1 (multiplicative) or effects sum to 0 (additive).
 6. Deseasonalise by dividing (or subtracting); forecast as trend times (or plus) the index.
 
-Illustrate with two or three numbers from the slides' example (first centred value 43, Q3 index 1.382). See [Moving-Average Trend and Seasonal Indices](/03_2_ratio_to_moving_average).
+Illustrate with two or three numbers from the slides' example (first centred value 43, Q3 index 1.382). See [Moving-Average Trend and Seasonal Indices](/02_2_ratio_to_moving_average).
 :::
 :::
 

@@ -2,7 +2,7 @@
 
 **Notes that teach you to derive things yourself, not just recognise them.** They cover the whole course: the midsem syllabus (stationarity, MA/AR/ARMA, ACF/PACF) and the endterm modules (non-stationarity and SARIMA, Box–Jenkins, forecasting, long memory, multivariate models, cointegration and causality).
 
-The exams in this course ask **"show that…" derivations**, not just definitions. Almost every one of those proofs is built from a handful of small, reusable moves. So Chapter 0 teaches the probability basics from zero (expectation, variance, covariance, white noise), and Chapter 2 teaches those moves. After that, each new model is "the same moves again".
+The exams in this course ask **"show that…" derivations**, not just definitions. Almost every one of those proofs is built from a handful of small, reusable moves. So Chapter 0 teaches the probability basics from zero (expectation, variance, covariance, white noise), and Chapters 3 and 4 teach those moves one at a time, each right before the first model that needs it. After that, each new model is "the same moves again".
 
 Every lesson follows the same rhythm:
 
@@ -19,11 +19,11 @@ Every lesson follows the same rhythm:
 ## How to study
 
 :::tip
-Start with **Chapter 0** unless you can already compute $E$, $\text{Var}$ and $\text{Cov}$ of something like $e_t + 0.8e_{t-1}$ step by step. Every later derivation is built from those rules. Then do Chapter 2 properly, including every Quick Check: it pays back in every later chapter. After that, go in order.
+Start with **Chapter 0** unless you can already compute $E$, $\text{Var}$ and $\text{Cov}$ of something like $e_t + 0.8e_{t-1}$ step by step. Every later derivation is built from those rules. Then do Chapters 3 and 4 properly, including every Quick Check: they pay back in every later chapter. After that, go in order.
 :::
 
 :::note
-**How the course is ordered.** The chapters follow teaching order, not lecture order. The derivation toolkit (Chapter 2) is not a lecture of its own; it collects the tricks the lectures use without naming. The practice sets mix topics, the way the exam does. Practice 1 is the midsem problem sheet, fully solved.
+**How the course is ordered.** The chapters follow teaching order, not lecture order. Decomposition (Chapter 2) needs no models, so it comes first. Chapters 3 and 4 alternate: a derivation move (shock bookkeeping, unrolling, the future-news rule, multiply and take expectations), then the model that uses it. The moves are not lectures of their own; they are the tricks the lectures use without naming. The practice sets mix topics, the way the exam does. Practice 1 is the midsem problem sheet, fully solved.
 :::
 
 :::warn

@@ -1,10 +1,10 @@
 **ARFIMA lets the number of differences $d$ be a fraction. $(1-B)^{d}$ is expanded with the ordinary binomial series, which gives weights that fade like a power of the lag, and that power-law fading is exactly the long memory of the [previous lesson](/09_1_persistence).** Every formula in this lesson comes from one trick: take the ratio of two consecutive terms.
 
-*You need:* [9.1 Persistence](/09_1_persistence), [4.3 The Backshift Operator](/04_3_backshift_roots) and [4.5 ψ- and π-weights](/04_5_arma_weights).
+*You need:* [9.1 Persistence](/09_1_persistence), [4.1 The Backshift Operator](/04_1_backshift_roots) and [4.3 ψ- and π-weights](/04_3_arma_weights).
 
 ## The Problem: Integer Differencing Is Too Blunt
 
-You know two settings for the difference operator ([backshift operator](/04_3_backshift_roots), $BY_t = Y_{t-1}$):
+You know two settings for the difference operator ([backshift operator](/04_1_backshift_roots), $BY_t = Y_{t-1}$):
 
 - $(1-B)^0Y_t = Y_t$: do nothing. The result is short-memory ARMA, whose ACF dies exponentially.
 - $(1-B)^1Y_t = Y_t - Y_{t-1}$: subtract all of yesterday. That is ARIMA, for a unit root, where shocks last forever.
@@ -112,7 +112,7 @@ $$(1-B)^d y_t = e_t, \qquad e_t \sim WN(0, \sigma_e^2), \qquad -0.5 < d < 0.5$$
 
 with MA(∞) form $y_t = \sum_{j\ge0}\psi_je_{t-j}$.
 
-**Stationary if and only if $d < 0.5$.** The variance is $\sigma_e^2\sum\psi_j^2$ ([variance of a shock list](/02_2_shock_bookkeeping)), which must be finite. Since $\psi_j \sim j^{d-1}$, $\psi_j^2 \sim j^{2d-2} = j^{-(2-2d)}$. By the p-series test this is summable iff $2 - 2d > 1$, that is $d < 0.5$.
+**Stationary if and only if $d < 0.5$.** The variance is $\sigma_e^2\sum\psi_j^2$ ([variance of a shock list](/03_1_shock_bookkeeping)), which must be finite. Since $\psi_j \sim j^{d-1}$, $\psi_j^2 \sim j^{2d-2} = j^{-(2-2d)}$. By the p-series test this is summable iff $2 - 2d > 1$, that is $d < 0.5$.
 
 **Invertible if and only if $d > -0.5$.** The same argument on the AR weights: $\pi_j^2 \sim j^{-2d-2}$ is summable iff $2d + 2 > 1$, that is $d > -0.5$.
 

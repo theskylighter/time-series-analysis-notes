@@ -1,6 +1,6 @@
 **Three short moves finish most numericals: take expectations of the whole equation to get the mean; use "stationary means shifting time changes nothing" to close the variance equation; and find the variance of any sum by adding up its whole covariance table.** The last one explains why the sample mean of a dependent series is far less precise than $\sigma^2/n$ suggests.
 
-*You need:* [0.2 Variance](/00_2_variance) (variance of a sum), [0.3 Covariance](/00_3_covariance) and [2.1 The Future-News Rule](/02_1_white_noise).
+*You need:* [0.2 Variance](/00_2_variance) (variance of a sum), [0.3 Covariance](/00_3_covariance) and [3.4 The Future-News Rule](/03_4_future_news).
 
 ## The Problem: Three Questions That Look Hard
 
@@ -10,7 +10,7 @@
 
 Each has a one-line answer once you see the trick. None needs the infinite list of shocks.
 
-## Move 5: Take Expectations of the Whole Equation
+## Shortcut 1: Take Expectations of the Whole Equation
 
 If the process is stationary, its mean is the same at every time: $E(Y_t) = E(Y_{t-1}) = \mu$. So take $E$ of both sides and solve for $\mu$.
 
@@ -23,7 +23,7 @@ The constant 2 is **not** the mean; the feedback multiplies it up. In general:
 | AR(1), $Y_t = c + \phi Y_{t-1} + e_t$ | $\mu = \dfrac{c}{1 - \phi}$ |
 | AR($p$) | $\mu = \dfrac{c}{1 - \phi_1 - \cdots - \phi_p}$ |
 | MA($q$), $Y_t = c + e_t + \theta_1e_{t-1} + \cdots$ | $\mu = c$ (every shock has mean 0) |
-| ARMA($p,q$) | same as the AR($p$): MA terms add nothing to the mean |
+| ARMA($p,q$) (AR and MA parts together, [lesson 4.3](/04_3_arma_weights)) | same as the AR($p$): MA terms add nothing to the mean |
 
 :::formula arp-mean | Mean of AR(p) and ARMA(p, q)
 $$\mu = \frac{c}{1 - \phi_1 - \cdots - \phi_p}$$
@@ -37,9 +37,9 @@ Slide example: AR(3) with $c = 1$, $\phi = (0.4, 0.3, -0.2)$. The denominator is
 The move assumes stationarity. For a random walk with drift, $Y_t = \delta + Y_{t-1} + e_t$, it would give $\mu = \delta + \mu$, which has no solution when $\delta \ne 0$. That is the algebra telling you there is no constant mean: unrolled, $E(Y_t) = Y_0 + \delta t$.
 :::
 
-## Move 6: Stationarity Closes the Equation
+## Shortcut 2: Stationarity Closes the Equation
 
-Take the variance of both sides of $Y_t = c + \phi Y_{t-1} + e_t$. The constant adds nothing, and $Y_{t-1}$ is uncorrelated with $e_t$ ([future-news rule](/02_1_white_noise)), so there is no cross term:
+Take the variance of both sides of $Y_t = c + \phi Y_{t-1} + e_t$. The constant adds nothing, and $Y_{t-1}$ is uncorrelated with $e_t$ ([future-news rule](/03_4_future_news)), so there is no cross term:
 
 $$\begin{aligned} \text{Var}(Y_t) &= \text{Var}(\phi Y_{t-1} + e_t) && \text{the constant } c \text{ drops out} \\ &= \phi^2\,\text{Var}(Y_{t-1}) + \text{Var}(e_t) + 2\phi\,\text{Cov}(Y_{t-1}, e_t) && \text{variance of a sum} \\ &= \phi^2\,\text{Var}(Y_{t-1}) + \sigma^2 + 0 && \text{future-news rule} \end{aligned}$$
 
@@ -47,9 +47,9 @@ On its own this relates two unknowns. Stationarity says they are the same number
 
 $$\gamma_0 = \phi^2\gamma_0 + \sigma^2 \;\Rightarrow\; \gamma_0 - \phi^2\gamma_0 = \sigma^2 \;\Rightarrow\; \gamma_0(1 - \phi^2) = \sigma^2 \;\Rightarrow\; \gamma_0 = \frac{\sigma^2}{1 - \phi^2}.$$
 
-Slide example: $\phi = 0.6$, $\sigma^2 = 4$ gives $\gamma_0 = 4/0.64 = 6.25$ (sd 2.5). It agrees with the unrolled geometric sum in [Unrolling Recursions](/02_4_unrolling), with far less work.
+Slide example: $\phi = 0.6$, $\sigma^2 = 4$ gives $\gamma_0 = 4/0.64 = 6.25$ (sd 2.5). It agrees with the unrolled geometric sum in [Unrolling Recursions](/03_3_unrolling), with far less work.
 
-**It works for ARMA(1,1) too.** Write $Y_t = \phi Y_{t-1} + e_t + \theta e_{t-1}$: three pieces. The variance of a sum of three pieces is the total of their $3 \times 3$ covariance table (Move 7 below): three variances plus each cross term twice.
+**It works for ARMA(1,1) too** (an AR(1) plus an MA(1) term; full lesson in [4.3](/04_3_arma_weights)). Write $Y_t = \phi Y_{t-1} + e_t + \theta e_{t-1}$: three pieces. The variance of a sum of three pieces is the total of their $3 \times 3$ covariance table (Shortcut 3 below): three variances plus each cross term twice.
 
 | Piece | Variance | Cross term with the others (×2) |
 |---|---|---|
@@ -61,11 +61,11 @@ The last cross term does **not** vanish: $Y_{t-1}$ contains $e_{t-1}$ with weigh
 
 $$\begin{aligned} \gamma_0 &= \phi^2\gamma_0 + \sigma^2 + \theta^2\sigma^2 + 2\phi\theta\sigma^2 \\ \gamma_0(1 - \phi^2) &= \sigma^2(1 + 2\phi\theta + \theta^2) \\ \gamma_0 &= \sigma^2\,\frac{1 + 2\phi\theta + \theta^2}{1 - \phi^2} \end{aligned}$$
 
-That is the same answer [Multiply and Take Expectations](/02_3_multiply_and_expect) reached in three equations. With $\phi = 0.7$, $\theta = 0.5$, $\sigma^2 = 1$: $1.95/0.51 = 3.82$.
+[Lesson 4.3](/04_3_arma_weights) reaches the same answer the long way, with three equations. With $\phi = 0.7$, $\theta = 0.5$, $\sigma^2 = 1$: $1.95/0.51 = 3.82$.
 
 **When it fails.** For a random walk ($\phi = 1$) the closed equation reads $\gamma_0 = \gamma_0 + \sigma^2$: no solution, because there is no stationary variance. The matrix version, $\Gamma(0) = \Phi\Gamma(0)\Phi' + \Sigma$ for a VAR(1), is this same line with matrices.
 
-## Move 7: Variance of a Sum = Add Up the Covariance Table
+## Shortcut 3: Variance of a Sum = Add Up the Covariance Table
 
 $$\text{Var}\Big(\sum_{i=1}^n X_i\Big) = \sum_{i=1}^n\sum_{j=1}^n \text{Cov}(X_i, X_j).$$
 
@@ -146,29 +146,29 @@ A thousand observations carry the information of about 200 independent ones. A s
 1. **Mean**: "Assuming stationarity, $E(Y_t) = E(Y_{t-1}) = \mu$. Taking expectations, $\mu = c + \phi\mu$, so $\mu = c/(1-\phi)$."
 2. **Variance**: "Since $Y_{t-1}$ depends only on past shocks, $\text{Cov}(Y_{t-1}, e_t) = 0$, so $\text{Var}(Y_t) = \phi^2\text{Var}(Y_{t-1}) + \sigma^2$. By stationarity both variances equal $\gamma_0$." Then solve.
 3. **Sum**: write the covariance table (or the double sum), say "the entry $(i,j)$ is $\gamma_{|i-j|}$ by stationarity", count the cells on each diagonal, and simplify.
-4. Always name the assumption you used: stationarity for Moves 5 and 6, uncorrelated shocks for the vanishing cross terms.
+4. Always name the assumption you used: stationarity for Shortcuts 1 and 2, uncorrelated shocks for the vanishing cross terms.
 
 :::key
-- Move 5: under stationarity take $E$ of the whole equation; $\mu = c/(1 - \sum\phi_i)$, MA terms do not affect the mean.
-- Move 6: write $\text{Var}(Y_t)$ in terms of $\text{Var}(Y_{t-1})$, then set them equal: $\gamma_0 = \sigma^2/(1-\phi^2)$.
+- Shortcut 1: under stationarity take $E$ of the whole equation; $\mu = c/(1 - \sum\phi_i)$, MA terms do not affect the mean.
+- Shortcut 2: write $\text{Var}(Y_t)$ in terms of $\text{Var}(Y_{t-1})$, then set them equal: $\gamma_0 = \sigma^2/(1-\phi^2)$.
 - Both moves fail for a random walk, which is the algebra saying "not stationary".
-- Move 7: $\text{Var}(\sum X_i)$ = sum of the whole covariance table.
+- Shortcut 3: $\text{Var}(\sum X_i)$ = sum of the whole covariance table.
 - $\text{Var}(\bar y) = \frac{\gamma_0}{n}[1 + 2\sum_{k=1}^{n-1}(1 - \frac kn)\rho_k]$; $n_{\text{eff}} = \gamma_0/\text{Var}(\bar y)$.
 :::
 
 :::mistakes
 - Taking the intercept $c$ as the mean of an AR model. The mean is $c/(1 - \phi)$.
-- Using Move 5 or 6 on a non-stationary model and reporting the "answer".
+- Using Shortcut 1 or 6 on a non-stationary model and reporting the "answer".
 - Dropping the cross term when the two parts share a shock (ARMA(1,1): $2\phi\theta\sigma^2$).
 - Writing $\text{Var}(aU + bV)$ with cross term $2\,\text{Cov}(U,V)$ instead of $2ab\,\text{Cov}(U,V)$. The old midsem notes dropped a coefficient here.
 - Counting each off-diagonal covariance once. The table is symmetric: the lag-$k$ diagonal appears **twice**, hence the factor 2.
 :::
 
 :::exam
-- "Find the mean and variance of $Y_t = c + \phi Y_{t-1} + e_t$." (Moves 5 and 6; several marks each.)
+- "Find the mean and variance of $Y_t = c + \phi Y_{t-1} + e_t$." (Shortcuts 1 and 2; several marks each.)
 - "Derive $\text{Var}(\bar y)$ for a stationary series. Why is it larger than $\sigma^2/n$ under positive autocorrelation?" (Ladder L19.)
 - "Why are averages unreliable for long-memory series?" Use the same formula with slowly decaying $\rho_k$.
-- "Find the mean vector and $\Gamma(0)$ of a VAR(1)" later uses the matrix versions of Moves 5 and 6.
+- "Find the mean vector and $\Gamma(0)$ of a VAR(1)" later uses the matrix versions of Shortcuts 1 and 2.
 :::
 
 :::def

@@ -152,7 +152,7 @@ $$VR(q) = \frac{\text{Var}(Y_t - Y_{t-q})}{q\,\text{Var}(Y_t - Y_{t-1})}.$$
 
 Then $VR(q) = 1$ for a random walk. The slide's hypotheses are $H_0$: random walk against $H_1$: not a random walk.
 
-**What if the changes are correlated?** Let the one-step changes $\nabla Y_t$ be stationary with variance $\gamma_0$ and autocorrelations $\rho_k$. Using the variance of a sum ([Means, Variances and Sums](/02_5_mean_variance_tricks)), for $q = 2$:
+**What if the changes are correlated?** Let the one-step changes $\nabla Y_t$ be stationary with variance $\gamma_0$ and autocorrelations $\rho_k$. Using the variance of a sum ([Means, Variances and Sums](/03_5_mean_variance_tricks)), for $q = 2$:
 
 $$\text{Var}(\nabla Y_t + \nabla Y_{t-1}) = \gamma_0 + \gamma_0 + 2\gamma_1 = 2\gamma_0(1 + \rho_1).$$
 

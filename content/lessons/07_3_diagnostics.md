@@ -14,7 +14,7 @@ You can't see the true errors $e_t$, but you can see their estimates, the residu
 
 ## The Idea: The Leftovers Should Be Boring
 
-White noise is the most boring series there is: nothing in its past helps predict it ([White Noise](/02_1_white_noise)). If the residuals still have **any** pattern, the model left that pattern unexplained.
+White noise is the most boring series there is: nothing in its past helps predict it ([White Noise](/03_4_future_news)). If the residuals still have **any** pattern, the model left that pattern unexplained.
 
 :::analogy
 Squeezing juice from an orange. If you have squeezed properly, the pulp left in the press is dry. If you can still squeeze juice out of the leftovers, you weren't done. Diagnostic checking is squeezing the residuals: any correlation, skew or changing spread you can still extract means the model missed something.
