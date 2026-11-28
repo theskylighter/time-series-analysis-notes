@@ -1,5 +1,7 @@
 **Smoothing averages away noise without fitting any model. A simple moving average gives the last $k$ values equal weight; exponential smoothing gives every past value a weight that fades by a factor $(1-\alpha)$ per period, and it turns out to be the optimal forecast for one particular ARIMA model.** This lesson unrolls the exponential smoother to see its weights, finds its "memory length", and proves the ARIMA link.
 
+*You need:* [2.4 Unrolling and the Geometric Series](/02_4_unrolling) and [8.1 The Best Forecast](/08_1_mmse_forecasts).
+
 ## The Problem: Noisy Data, No Time to Build a Model
 
 A shop has thousands of products and wants next week's demand for each one. Identifying, estimating and checking an ARIMA model per product (the [Box–Jenkins loop](/07_3_diagnostics)) is far too slow. What it needs is a rule that:
@@ -125,6 +127,10 @@ $\alpha = 0.1$ behaves like a 19-period SMA; $\alpha = 0.25$ like $k = 7$.
 **Small $\alpha$ = smoother.** The lecture slide says "$\alpha = 0.99$ shows a much smoother curve than $\alpha = 0.01$". With $S_t = \alpha Y_t + (1-\alpha)S_{t-1}$ it is the other way round: $\alpha = 0.99$ almost copies the data, and $\alpha = 0.01$ barely moves. The corrected slide says so; write the correct version in the exam.
 :::
 
+Both cases on the same data:
+
+<<SVG:ses_smoothing>>
+
 ## Exponential Smoothing as a Forecast
 
 Use today's smooth as the forecast for tomorrow: $\hat Y_{t+1} = S_t$. Then the smoothing rule becomes
@@ -208,18 +214,46 @@ That is exactly the SES rule. So SES gives the optimal forecast whenever the dat
 
 :::q Q1 · With $\alpha = 0.4$ and $S_0 = Y_0 = 20$, smooth $Y_1, \dots, Y_5 = 22, 21, 25, 24, 27$. What is the forecast of $Y_6$?
 :::ans
-$S_1 = 0.4(22) + 0.6(20) = 20.8$; $S_2 = 0.4(21) + 0.6(20.8) = 20.88$; $S_3 = 0.4(25) + 0.6(20.88) = 22.528$; $S_4 = 0.4(24) + 0.6(22.528) = 23.117$; $S_5 = 0.4(27) + 0.6(23.117) = 24.670$. The forecast $\hat Y_6 = S_5 = 24.67$.
+**Rule:** $S_t = 0.4Y_t + 0.6S_{t-1}$.
+
+| $t$ | $Y_t$ | $0.4Y_t$ | $0.6S_{t-1}$ | $S_t$ |
+|---|---|---|---|---|
+| 1 | 22 | 8.8 | $0.6(20) = 12$ | 20.8 |
+| 2 | 21 | 8.4 | $0.6(20.8) = 12.48$ | 20.88 |
+| 3 | 25 | 10.0 | $0.6(20.88) = 12.528$ | 22.528 |
+| 4 | 24 | 9.6 | $0.6(22.528) = 13.517$ | 23.117 |
+| 5 | 27 | 10.8 | $0.6(23.117) = 13.870$ | 24.670 |
+
+**Forecast:** SES forecasts every future value by the last smoothed value, so $\hat Y_6 = S_5$.
+
+**Answer:** $\boxed{\hat Y_6 = 24.67}$.
 :::
 :::
 
 :::q Q2 · EMA with $\alpha = 0.2$: what weights go on $y_t$, $y_{t-1}$, $y_{t-5}$? How many recent values carry at least half of the total weight?
 :::ans
-$0.2$, $0.2(0.8) = 0.16$, $0.2(0.8)^5 = 0.0655$. The last $m$ values carry $\alpha\sum_{j<m}(1-\alpha)^j = 1 - 0.8^m$. For $m = 3$ that is 0.488; for $m = 4$ it is 0.590. So the last **4** values carry at least half.
+**Step 1. Weight formula:** $y_{t-j}$ gets $\alpha(1 - \alpha)^j = 0.2(0.8)^j$.
+- $y_t$ ($j = 0$): $0.2$
+- $y_{t-1}$ ($j = 1$): $0.2 \times 0.8 = 0.16$
+- $y_{t-5}$ ($j = 5$): $0.2 \times 0.8^5 = 0.2 \times 0.32768 = 0.0655$
+
+**Step 2. Weight carried by the last $m$ values** (finite geometric sum):
+$$0.2(1 + 0.8 + \cdots + 0.8^{m-1}) = 0.2 \times \frac{1 - 0.8^m}{1 - 0.8} = 1 - 0.8^m.$$
+
+**Step 3. Find the first $m$ with $1 - 0.8^m \ge 0.5$:** $m = 3$: $1 - 0.512 = 0.488$ (not yet); $m = 4$: $1 - 0.4096 = 0.590$ ✓.
+
+**Answer:** weights $\boxed{0.2,\; 0.16,\; 0.0655}$; the last **4** values carry at least half.
 :::
 :::
 
 :::q Q3 · Why does SES on strongly trending data choose $\alpha$ close to 1?
 :::ans
-SES cannot extrapolate a trend; its forecast is the current smooth, which lags a trend by about $\frac{1-\alpha}{\alpha}$ periods times the slope. The only way to shrink that lag, and the one-step errors, is $\alpha \to 1$, so the smoother copies the last value. The fix is Holt's method, which adds a slope term.
+**Step 1. What SES can do.** Its forecast is the current smoothed level, a flat line. It has no slope term, so it cannot extrapolate a trend.
+
+**Step 2. The lag.** On a trend with slope $b$, the smoother runs behind the data by about $\frac{1-\alpha}{\alpha}$ periods, so its one-step errors are about $b \times \frac{1-\alpha}{\alpha}$.
+
+**Step 3. What the optimiser does.** Fitting $\alpha$ minimises those errors, and $\frac{1-\alpha}{\alpha}$ shrinks as $\alpha \to 1$: the smoother then simply copies the last value.
+
+**Answer:** $\alpha \to 1$ is the only way SES can reduce its lag on a trend. The proper fix is **Holt's method**, which adds a slope term ([lesson 8.4](/08_4_holt_winters)).
 :::
 :::

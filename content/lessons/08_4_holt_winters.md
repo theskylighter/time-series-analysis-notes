@@ -1,11 +1,15 @@
 **Holt's method gives exponential smoothing a second memory, for the slope, so its forecasts can climb. Holt–Winters adds a third, for the seasonal pattern. Each equation has the same shape: new estimate = a share of what the latest data say + the rest from what you expected.** Once you can read that shape, the equations write themselves.
 
+*You need:* [8.3 Exponential Smoothing](/08_3_exponential_smoothing) and [3.1 Additive vs Multiplicative](/03_1_components).
+
 ## The Problem: SES Can't Climb and Can't Repeat
 
 [Simple exponential smoothing](/08_3_exponential_smoothing) forecasts a flat line: $\hat Y_{t+h} = S_t$ for every $h$. That fails on two very common kinds of data:
 
 - **Trending data** (sales growing every month): SES lags behind by about $\frac{1-\alpha}{\alpha}$ periods times the slope, and the optimiser pushes $\alpha$ toward 1 trying to keep up.
 - **Seasonal data** (airline passengers peaking every July): SES smears the peaks and troughs into an average, then forecasts the average.
+
+<<SVG:holt_vs_ses>>
 
 What's wrong with SES here is that it tracks only **one** thing, the level. The fix is to track the slope and the season as well, each with its own smoothing.
 
@@ -199,20 +203,51 @@ Ignoring the season (SES, Holt) is worse than the naive benchmark ($U_2 > 1$, se
 
 :::q Q1 · Holt: $\alpha = 0.4$, $\beta = 0.5$, $s_{t-1} = 50$, $b_{t-1} = 3$, new $y_t = 55$. Find $s_t$, $b_t$ and the forecasts for $h = 1, 2$.
 :::ans
-Expected $50 + 3 = 53$. $s_t = 0.4(55) + 0.6(53) = 53.8$. $b_t = 0.5(53.8 - 50) + 0.5(3) = 3.4$. Forecasts $53.8 + 3.4 = 57.2$ and $53.8 + 6.8 = 60.6$.
+**Step 1. What was expected:** $s_{t-1} + b_{t-1} = 50 + 3 = 53$.
+
+**Step 2. Level:** $s_t = \alpha y_t + (1 - \alpha)(s_{t-1} + b_{t-1}) = 0.4(55) + 0.6(53) = 22 + 31.8 = 53.8$.
+
+**Step 3. Slope:** the level moved by $s_t - s_{t-1} = 53.8 - 50 = 3.8$, so
+$$b_t = \beta(3.8) + (1 - \beta)b_{t-1} = 0.5(3.8) + 0.5(3) = 1.9 + 1.5 = 3.4.$$
+
+**Step 4. Forecasts** $\hat y_{t+h} = s_t + hb_t$: $h = 1$: $53.8 + 3.4 = 57.2$; $h = 2$: $53.8 + 2(3.4) = 60.6$.
+
+**Answer:** $\boxed{s_t = 53.8,\; b_t = 3.4,\; \hat y_{t+1} = 57.2,\; \hat y_{t+2} = 60.6}$.
 :::
 :::
 
 :::q Q2 · Additive HW, lecture form: $s_{t-1} = 200$, $b_{t-1} = 5$, $c_{t-L} = -20$, $y_t = 190$, $\alpha = 0.5$, $\beta = 0.1$, $\gamma = 0.2$. Update $s_t$, $b_t$, $c_t$. Then redo the level, slope and factor for the multiplicative form with $c_{t-L} = 0.9$.
 :::ans
-Additive: $s_t = 0.5(190 + 20) + 0.5(205) = 207.5$; $b_t = 0.1(7.5) + 0.9(5) = 5.25$; $c_t = 0.2(190 - 205) + 0.8(-20) = -19$.
+**Additive.**
 
-Multiplicative: $s_t = 0.5\left(\frac{190}{0.9}\right) + 0.5(205) = 105.56 + 102.5 = 208.06$; $b_t = 0.1(8.06) + 0.9(5) = 5.31$; $c_t = 0.2\left(\frac{190}{208.06}\right) + 0.8(0.9) = 0.1826 + 0.72 = 0.903$.
+*Step 1. Deseasonalise the new value:* $y_t - c_{t-L} = 190 - (-20) = 210$. Expected level: $s_{t-1} + b_{t-1} = 205$.
+
+*Step 2. Level:* $s_t = 0.5(210) + 0.5(205) = 105 + 102.5 = 207.5$.
+
+*Step 3. Slope:* $b_t = 0.1(207.5 - 200) + 0.9(5) = 0.75 + 4.5 = 5.25$.
+
+*Step 4. Season:* fresh reading $y_t - s_{t-1} - b_{t-1} = 190 - 205 = -15$, so $c_t = 0.2(-15) + 0.8(-20) = -3 - 16 = -19$.
+
+**Multiplicative** (divide instead of subtract):
+
+*Step 5. Level:* $s_t = 0.5\left(\dfrac{190}{0.9}\right) + 0.5(205) = 0.5(211.11) + 102.5 = 105.56 + 102.5 = 208.06$.
+
+*Step 6. Slope:* $b_t = 0.1(208.06 - 200) + 0.9(5) = 0.806 + 4.5 = 5.31$.
+
+*Step 7. Factor:* $c_t = 0.2\left(\dfrac{190}{208.06}\right) + 0.8(0.9) = 0.2(0.913) + 0.72 = 0.1826 + 0.72 = 0.903$.
+
+**Answer:** additive $\boxed{207.5,\; 5.25,\; -19}$; multiplicative $\boxed{208.06,\; 5.31,\; 0.903}$.
 :::
 :::
 
 :::q Q3 · Monthly sales show December peaks of about +30% whatever the level. Additive or multiplicative? What would $c_{\text{Dec}}$ be?
 :::ans
-Multiplicative, because the effect is a constant **percentage**, so its size in units grows with the level. $c_{\text{Dec}} \approx 1.30$; on the log scale with additive HW, $\log 1.3 = 0.26$.
+**Step 1. Size of the effect.** "+30% whatever the level" is a fixed **percentage**, so in units it grows as the level grows: 30 at a level of 100, 300 at a level of 1000.
+
+**Step 2. Which form.** A fixed percentage is a multiplicative effect.
+
+**Step 3. The factor:** multiplying by $1.30$ adds 30%, so $c_{\text{Dec}} \approx 1.30$. (If you log the data and use additive HW instead: $\ln 1.3 = 0.26$.)
+
+**Answer:** **multiplicative**, with $\boxed{c_{\text{Dec}} \approx 1.30}$.
 :::
 :::

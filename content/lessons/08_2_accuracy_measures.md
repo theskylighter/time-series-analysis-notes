@@ -1,5 +1,7 @@
 **A forecast is scored by its errors $e_t = a_t - f_t$ (actual minus forecast). Averaging the signed errors measures bias; averaging their size measures accuracy; and Theil's $U_2$ asks the question that matters most: did you beat the lazy "same as last time" forecast?** This lesson builds each measure from one small data set, so you know what each one is for.
 
+*You need:* [8.1 The Best Forecast](/08_1_mmse_forecasts).
+
 ## The Problem: Which Forecaster Is Better?
 
 Two analysts forecast the same five months:
@@ -187,20 +189,51 @@ For actual values $a_t$ and forecasts $f_t$ with errors $e_t = a_t - f_t$: $\tex
 
 :::q Q1 · Actual (50, 52, 48, 55), forecast (51, 50, 49, 53). Compute ME, MSE, MAE, MAPE and $U_2$.
 :::ans
-Errors $(-1, 2, -1, 2)$. ME $= 2/4 = 0.5$ (slight under-forecasting). MSE $= (1+4+1+4)/4 = 2.5$. MAE $= 6/4 = 1.5$. Percentage errors $-2.000, 3.846, -2.083, 3.636$, so MPE $= 0.85\%$ and MAPE $= 2.89\%$.
+**Step 1. Errors** $e = a - f$:
 
-$U_2$: numerator $(2/50)^2 + (1/52)^2 + (2/48)^2 = 0.00371$; denominator $(2/50)^2 + (4/52)^2 + (7/48)^2 = 0.02878$. $U_2 = \sqrt{0.1287} = 0.36 < 1$: better than naive.
+| $t$ | actual | forecast | $e$ | $e^2$ | $\lvert e\rvert$ | $100e/a$ |
+|---|---|---|---|---|---|---|
+| 1 | 50 | 51 | $-1$ | 1 | 1 | $-2.000$ |
+| 2 | 52 | 50 | 2 | 4 | 2 | 3.846 |
+| 3 | 48 | 49 | $-1$ | 1 | 1 | $-2.083$ |
+| 4 | 55 | 53 | 2 | 4 | 2 | 3.636 |
+| **sum** | | | **2** | **10** | **6** | **3.399** |
+
+**Step 2. Averages (divide by 4):**
+- ME $= 2/4 = 0.5$ (positive: slight under-forecasting)
+- MSE $= 10/4 = 2.5$
+- MAE $= 6/4 = 1.5$
+- MPE $= 3.399/4 = 0.85\%$; MAPE uses the absolute percentages: $(2 + 3.846 + 2.083 + 3.636)/4 = 11.565/4 = 2.89\%$
+
+**Step 3. $U_2$** compares relative one-step errors with those of the naive forecast:
+- numerator: $\left(\frac{50 - 52}{50}\right)^2 + \left(\frac{49 - 48}{52}\right)^2 + \left(\frac{53 - 55}{48}\right)^2 = 0.0016 + 0.00037 + 0.00174 = 0.00371$
+- denominator: $\left(\frac{52 - 50}{50}\right)^2 + \left(\frac{48 - 52}{52}\right)^2 + \left(\frac{55 - 48}{48}\right)^2 = 0.0016 + 0.00592 + 0.02127 = 0.02878$
+- $U_2 = \sqrt{0.00371/0.02878} = \sqrt{0.1289} = 0.36$
+
+**Answer:** ME 0.5, MSE 2.5, MAE 1.5, MAPE 2.89%, $U_2 = 0.36 < 1$: **better than the naive forecast**.
 :::
 :::
 
 :::q Q2 · Model A: RMSE 10, MAE 6. Model B: RMSE 8, MAE 7. Interpret.
 :::ans
-A is usually closer (smaller MAE) but makes a few large errors, which squaring inflates (big RMSE − MAE gap). B's errors are more uniform. If large misses are costly, choose B; if every unit of error costs the same, choose A.
+**Step 1. Compare MAE (typical miss):** A 6, B 7. A is usually closer.
+
+**Step 2. Compare RMSE (squares, so big misses dominate):** A 10, B 8. B has fewer large errors.
+
+**Step 3. The gap RMSE − MAE** measures how uneven the errors are: A $10 - 6 = 4$ (a few big misses inflating RMSE), B $8 - 7 = 1$ (uniform errors).
+
+**Answer:** A is usually closer but occasionally way off; B is steadier. If large misses are costly (stock-outs, safety), choose **B**; if every unit of error costs the same, choose **A**.
 :::
 :::
 
 :::q Q3 · An MA(1) $Y_t = 20 + a_t - 0.5a_{t-1}$ has $\sigma_a = 2$. Give the 95% PI half-widths for $l = 1$ and for all $l \ge 2$.
 :::ans
-$l = 1$: $1.96 \times 2 = 3.92$. For $l \ge 2$ the error contains two shocks with $\psi_1 = -0.5$, so the half-width is $1.96 \times 2\sqrt{1 + 0.25} = 4.38$, and it stays there because an MA(1) forgets after one step (the forecast is just $\mu = 20$).
+**Step 1. ψ-weights** (minus convention): $\psi_0 = 1$, $\psi_1 = -0.5$, $\psi_j = 0$ for $j \ge 2$.
+
+**Step 2. $l = 1$:** the error is $a_{n+1}$ alone, standard deviation $\sigma_a = 2$; half-width $1.96 \times 2 = 3.92$.
+
+**Step 3. $l \ge 2$:** the error is $a_{n+l} - 0.5a_{n+l-1}$, variance $\sigma_a^2(1 + 0.25) = 4 \times 1.25 = 5$; half-width $1.96\sqrt5 = 1.96 \times 2.236 = 4.38$. Later $\psi$'s are 0, so it stays there.
+
+**Answer:** $\boxed{3.92 \text{ for } l = 1,\; 4.38 \text{ for all } l \ge 2}$. An MA(1) forgets after one step, so for $l \ge 2$ the forecast is just $\mu = 20$.
 :::
 :::

@@ -1,5 +1,7 @@
 **The best forecast of a future value is the average of all the futures that could still happen, given what you know today. Its error is made only of the shocks that have not arrived yet, so you can write down its variance and a prediction interval.** This lesson proves both facts and turns them into a three-line recipe for AR, MA and ARMA models.
 
+*You need:* [2.1 The Future-News Rule](/02_1_white_noise), [4.5 ψ-weights](/04_5_arma_weights) and [0.4 Sums of Shocks](/00_4_white_noise) (variance $= \sigma^2 \times$ sum of squared weights).
+
 ## The Problem: "Forecast the Next Three Values"
 
 You have fitted $Y_t = 2 + 0.6Y_{t-1} + a_t$ and the last observation is $y_n = 8$. The exam asks for $\hat Y_n(1)$, $\hat Y_n(2)$, $\hat Y_n(3)$ and a 95% interval for $Y_{n+2}$.
@@ -224,18 +226,48 @@ The **minimum mean squared error forecast** of $Y_{n+l}$ made at origin $n$ is $
 
 :::q Q1 · $Y_t = 3 + 0.5Y_{t-1} + a_t$, $\sigma_a^2 = 4$, $y_n = 10$. Find $\hat Y_n(1), \hat Y_n(2), \hat Y_n(3)$ and a 95% PI for $Y_{n+2}$.
 :::ans
-$\mu = \frac{3}{0.5} = 6$. Forecasts: $3 + 0.5(10) = 8$, $3 + 0.5(8) = 7$, $3 + 0.5(7) = 6.5$ (the gap to 6 halves each step). $\psi_1 = 0.5$, so $\text{Var}[e_n(2)] = 4(1 + 0.25) = 5$, and the PI is $7 \pm 1.96\sqrt5 = (2.62,\ 11.38)$.
+**Step 1. Mean:** $\mu = \dfrac{3}{1 - 0.5} = 6$.
+
+**Step 2. Forecasts** (future shocks → 0, future $Y$ → its forecast):
+- $\hat Y_n(1) = 3 + 0.5(10) + 0 = 8$
+- $\hat Y_n(2) = 3 + 0.5\,\hat Y_n(1) = 3 + 0.5(8) = 7$
+- $\hat Y_n(3) = 3 + 0.5(7) = 6.5$
+
+Check with $\mu + \phi^l(y_n - \mu) = 6 + 4(0.5)^l$: $8, 7, 6.5$. ✓ The gap to 6 halves each step.
+
+**Step 3. Error variance at $l = 2$.** $\psi_0 = 1$, $\psi_1 = \phi = 0.5$:
+$$\text{Var}[e_n(2)] = \sigma_a^2(\psi_0^2 + \psi_1^2) = 4(1 + 0.25) = 5.$$
+
+**Step 4. Interval:** $7 \pm 1.96\sqrt5 = 7 \pm 1.96(2.236) = 7 \pm 4.38$.
+
+**Answer:** $\boxed{8,\; 7,\; 6.5}$; 95% PI for $Y_{n+2}$: $\boxed{(2.62,\; 11.38)}$.
 :::
 :::
 
 :::q Q2 · Find $\psi_1, \psi_2, \psi_3$ for $Y_t = 0.5Y_{t-1} + 0.3Y_{t-2} + a_t$ and $\text{Var}[e_n(3)]$ with $\sigma_a^2 = 1$.
 :::ans
-$\psi_1 = 0.5$; $\psi_2 = 0.5(0.5) + 0.3(1) = 0.55$; $\psi_3 = 0.5(0.55) + 0.3(0.5) = 0.425$. The 3-step error uses $\psi_0, \psi_1, \psi_2$: $1 + 0.25 + 0.3025 = 1.5525$. ($\psi_3$ is not needed until $l = 4$.)
+**Step 1. Recursion for AR(2):** $\psi_0 = 1$, $\psi_1 = \phi_1$, $\psi_j = \phi_1\psi_{j-1} + \phi_2\psi_{j-2}$.
+
+**Step 2. Compute:**
+- $\psi_1 = 0.5$
+- $\psi_2 = 0.5(0.5) + 0.3(1) = 0.25 + 0.3 = 0.55$
+- $\psi_3 = 0.5(0.55) + 0.3(0.5) = 0.275 + 0.15 = 0.425$
+
+**Step 3. Three-step error** uses $\psi_0, \psi_1, \psi_2$ (the shocks $a_{n+3}, a_{n+2}, a_{n+1}$):
+$$\text{Var}[e_n(3)] = 1 + 0.5^2 + 0.55^2 = 1 + 0.25 + 0.3025 = 1.5525.$$
+
+**Answer:** $\boxed{\psi = 0.5,\; 0.55,\; 0.425;\; \text{Var}[e_n(3)] = 1.5525}$. ($\psi_3$ is not needed until $l = 4$.)
 :::
 :::
 
 :::q Q3 · STAT 520. An AR(1) fit reports forecast standard errors 0.704, 0.927, 1.063, …, 1.371 for increasing lead times. What number are they approaching, and why?
 :::ans
-The standard deviation of the series itself, $\sqrt{\gamma_0}$. As $l \to \infty$ the error variance $\sigma_a^2\sum_{i<l}\psi_i^2$ fills up to $\sigma_a^2\sum_{i\ge0}\psi_i^2 = \gamma_0$: far ahead the forecast is just the mean, and its uncertainty is the full spread of the series.
+**Step 1. The error variance at lead $l$:** $\sigma_a^2\sum_{i=0}^{l-1}\psi_i^2$. Each extra step adds one more positive term, so the standard errors rise.
+
+**Step 2. The limit.** As $l \to \infty$ the sum becomes the whole list: $\sigma_a^2\sum_{i\ge0}\psi_i^2 = \gamma_0$, the variance of the series.
+
+**Step 3. Meaning.** Far ahead, the forecast is just the mean $\mu$, and its uncertainty is the full spread of the series.
+
+**Answer:** they approach $\sqrt{\gamma_0}$, the **standard deviation of the series itself** (about 1.37 here).
 :::
 :::
