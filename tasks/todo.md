@@ -5,4 +5,4 @@
 - [x] Rewrite Chapter 1 (1.1, 1.2, 1.3) to the step-by-step standard, with diagrams
 - [x] Build check (`python3 tools/sitegen.py lint`): flag too-short answers / derivations
 - [ ] Verify (export, mathcheck, e2e), commit, deploy; user reviews Ch 0–1
-- [ ] Chapters 2–11 in order, each with path diagrams of every process (Ch 2–4 done)
+- [ ] Chapters 2–11 in order, each with path diagrams of every process (Ch 2–5 + Practice 1 done)

@@ -1,5 +1,7 @@
 **The partial autocorrelation $\alpha_k$ is the correlation between $Y_t$ and $Y_{t-k}$ after removing everything the values in between already explain: the "direct link" at lag $k$. An AR($p$) has direct links only up to lag $p$, so its PACF cuts off after $p$; an MA has a decaying PACF. Read the AR order from the PACF and the MA order from the ACF.** This lesson builds the formulas for $\alpha_1$, $\alpha_2$, $\alpha_3$ from that one idea and proves the AR(1) cut-off.
 
+*You need:* [4.4 AR(2) and Yule–Walker](/04_4_ar2_yule_walker) and [5.1 The Sample ACF](/05_1_sample_acf).
+
 ## The Problem: The ACF Can't Tell AR(1) From AR(2)
 
 Here are two theoretical ACFs:
@@ -45,7 +47,15 @@ The **last** coefficient is the PACF: $\alpha_k = \phi_{kk}$. A coefficient in a
 
 ### Lag 2: the excess over the middle-man
 
-Fit an AR(2) and solve its [Yule–Walker equations](/04_4_ar2_yule_walker) $\rho_1 = \phi_{21} + \phi_{22}\rho_1$, $\rho_2 = \phi_{21}\rho_1 + \phi_{22}$ for the last coefficient:
+Fit an AR(2), $Y_t = \phi_{21}Y_{t-1} + \phi_{22}Y_{t-2} + \text{error}$, and write its two [Yule–Walker equations](/04_4_ar2_yule_walker):
+
+$$\rho_1 = \phi_{21} + \phi_{22}\rho_1 \quad (k = 1), \qquad \rho_2 = \phi_{21}\rho_1 + \phi_{22} \quad (k = 2).$$
+
+*Step 1.* From the first: $\phi_{21} = \rho_1 - \phi_{22}\rho_1 = \rho_1(1 - \phi_{22})$.
+
+*Step 2.* Substitute into the second: $\rho_2 = \rho_1(1 - \phi_{22})\rho_1 + \phi_{22} = \rho_1^2 - \phi_{22}\rho_1^2 + \phi_{22} = \rho_1^2 + \phi_{22}(1 - \rho_1^2)$.
+
+*Step 3.* Solve for $\phi_{22}$: $\phi_{22}(1 - \rho_1^2) = \rho_2 - \rho_1^2$, so
 
 :::formula pacf-lag2 | PACF at lag 2
 $$\alpha_2 = \phi_{22} = \frac{\rho_2 - \rho_1^2}{1 - \rho_1^2}, \qquad \phi_{21} = \rho_1(1 - \phi_{22}).$$
@@ -65,17 +75,17 @@ $$\alpha_3 = \frac{\rho_3 - \phi_{21}\rho_2 - \phi_{22}\rho_1}{1 - \phi_{21}\rho
 *Derive it:* the Durbin–Levinson step: what $\rho_3$ adds beyond the lag-2 fit's prediction, scaled by what that fit leaves unexplained.
 :::
 
-The numerator is again "what is left of $\rho_3$ after the best AR(2) prediction". Replace each $\rho_k$ by the sample $r_k$ to get the **sample PACF**.
+The numerator is again "what is left of $\rho_3$ after the best AR(2) prediction" ($\phi_{21}\rho_2 + \phi_{22}\rho_1$ is what the lag-2 fit predicts for $\rho_3$). The denominator is the share of the variance that the lag-2 fit leaves unexplained. You can quote this formula; it is the AR(3) Yule–Walker system solved for its last coefficient. Replace each $\rho_k$ by the sample $r_k$ to get the **sample PACF**.
 
 ### Worked: the slides' example, ρ = 0.8, 0.5, 0.3
 
 1. $\alpha_1 = \rho_1 = 0.8$.
-2. $\alpha_2 = \frac{0.5 - 0.64}{1 - 0.64} = \frac{-0.14}{0.36} = -0.389$. Then $\phi_{21} = 0.8(1 + 0.389) = 1.111$.
-3. Numerator: $0.3 - 1.111(0.5) - (-0.389)(0.8) = 0.3 - 0.556 + 0.311 = 0.0556$. Denominator: $1 - 1.111(0.8) + 0.389(0.5) = 0.3056$. So $\alpha_3 = 0.182$.
+2. $\alpha_2 = \dfrac{\rho_2 - \rho_1^2}{1 - \rho_1^2} = \dfrac{0.5 - 0.64}{1 - 0.64} = \dfrac{-0.14}{0.36} = -0.389$. Then $\phi_{21} = \rho_1(1 - \phi_{22}) = 0.8(1 - (-0.389)) = 0.8 \times 1.389 = 1.111$.
+3. Numerator: $\rho_3 - \phi_{21}\rho_2 - \phi_{22}\rho_1 = 0.3 - 1.111(0.5) - (-0.389)(0.8) = 0.3 - 0.556 + 0.311 = 0.0556$. Denominator: $1 - \phi_{21}\rho_1 - \phi_{22}\rho_2 = 1 - 1.111(0.8) - (-0.389)(0.5) = 1 - 0.889 + 0.194 = 0.3056$. So $\alpha_3 = 0.0556/0.3056 = 0.182$.
 
 The ACF decays smoothly ($0.8, 0.5, 0.3$), but the PACF is $0.8, -0.389, 0.182$. A lag-2 correlation of $0.5$ is actually **less** than the $0.64$ the middle-man alone would produce, so the direct lag-2 link is negative.
 
-**Sample version (the 10-point series of [Lesson 5.1](/05_1_sample_acf)):** $r = 0.4, 0.3, 0.2167$ gives $\hat\alpha_1 = 0.40$, $\hat\alpha_2 = \frac{0.3 - 0.16}{0.84} = 0.167$, $\hat\alpha_3 = 0.061$. All inside the band $\pm 0.62$.
+**Sample version (the 10-point series of [Lesson 5.1](/05_1_sample_acf)):** $r = 0.4, 0.3, 0.2167$ gives $\hat\alpha_1 = 0.40$ and $\hat\alpha_2 = \frac{0.3 - 0.16}{1 - 0.16} = \frac{0.14}{0.84} = 0.167$. Then $\hat\phi_{21} = 0.4(1 - 0.167) = 0.333$, and $\hat\alpha_3 = \frac{0.2167 - 0.333(0.3) - 0.167(0.4)}{1 - 0.333(0.4) - 0.167(0.3)} = \frac{0.2167 - 0.1 - 0.0667}{1 - 0.1333 - 0.05} = \frac{0.05}{0.8167} = 0.061$. All inside the band $\pm 0.62$.
 
 ## The AR(1) Cut-Off: Proof
 
@@ -87,7 +97,7 @@ For an AR(1), $\rho_k = \phi^k$ ([AR(1)](/04_2_ar1_random_walk)).
 
 In regression language: the best predictor of $Y_t$ from all its past is $\phi Y_{t-1}$ alone, so the coefficient on any older lag is zero. The same argument for an AR($p$): the best predictor uses only $Y_{t-1}, \dots, Y_{t-p}$, so **$\alpha_p = \phi_p$ and $\alpha_k = 0$ for $k > p$**.
 
-Check with the AR(2) $\phi = (0.5, 0.3)$: $\rho = 0.714, 0.657, 0.543$ gives $\alpha_1 = 0.714$, $\alpha_2 = 0.300 = \phi_2$, $\alpha_3 = 0$. The cut-off appears exactly where the theory says.
+Check with the AR(2) $\phi = (0.5, 0.3)$: $\rho = 0.714, 0.657, 0.543$ gives $\alpha_1 = 0.714$ and $\alpha_2 = \frac{0.657 - 0.510}{1 - 0.510} = \frac{0.147}{0.490} = 0.300 = \phi_2$. Then $\phi_{21} = 0.714(0.7) = 0.5 = \phi_1$, and the $\alpha_3$ numerator is $0.543 - 0.5(0.657) - 0.3(0.714) = 0.543 - 0.329 - 0.214 = 0$. The cut-off appears exactly where the theory says.
 
 ## Why the MA PACF Never Cuts Off
 
@@ -106,6 +116,8 @@ $$\alpha_k = -\frac{(-\theta)^k(1 - \theta^2)}{1 - \theta^{2(k+1)}}.$$
 | 0.5 | 0.4 | 0.4 | −0.190 | 0.094 | −0.047 | 0.023 |
 | 0.6 | 0.441 | 0.441 | −0.242 | 0.141 | −0.083 | 0.050 |
 | −0.4 | −0.345 | −0.345 | −0.135 | −0.054 | −0.022 | −0.009 |
+
+Check the $\theta = 0.5$ row against the general lag-2 formula: an MA(1) has $\rho_1 = 0.4$ and $\rho_2 = 0$, so $\alpha_2 = \frac{0 - 0.16}{1 - 0.16} = \frac{-0.16}{0.84} = -0.190$. ✓
 
 With $\theta > 0$ the PACF **alternates** in sign while shrinking; with $\theta < 0$ it stays negative and shrinks. Either way it **tails off**. (The ACF of all three is a single spike at lag 1.)
 
@@ -174,18 +186,43 @@ The **partial autocorrelation function** at lag $k$, $\alpha_k = \phi_{kk}$, is 
 
 :::q Q1 · $\rho_1 = 0.6$ and $\rho_2 = 0.2$. Find $\alpha_2$. Is a pure AR(1) plausible?
 :::ans
-$\alpha_2 = \frac{0.2 - 0.36}{1 - 0.36} = \frac{-0.16}{0.64} = -0.25$. An AR(1) would need $\alpha_2 = 0$ (equivalently $\rho_2 = \rho_1^2 = 0.36$), so a pure AR(1) is **not** supported: there is a negative direct lag-2 link, suggesting an AR(2).
+**Step 1. Formula:** $\alpha_2 = \dfrac{\rho_2 - \rho_1^2}{1 - \rho_1^2}$.
+
+**Step 2. Substitute:** $\rho_1^2 = 0.36$, so
+$$\alpha_2 = \frac{0.2 - 0.36}{1 - 0.36} = \frac{-0.16}{0.64} = -0.25.$$
+
+**Step 3. Compare with AR(1).** An AR(1) has $\rho_2 = \rho_1^2 = 0.36$ and therefore $\alpha_2 = 0$. Here $\rho_2 = 0.2$ is below $0.36$, so the direct lag-2 link is negative, not zero.
+
+**Answer:** $\boxed{\alpha_2 = -0.25}$. A pure AR(1) is **not** supported; an AR(2) is suggested.
 :::
 :::
 
 :::q Q2 · $\rho_1 = 0.5$, $\rho_2 = 0.4$, $\rho_3 = 0.3$. Find $\alpha_1, \alpha_2, \alpha_3$.
 :::ans
-$\alpha_1 = 0.5$. $\alpha_2 = \frac{0.4 - 0.25}{0.75} = 0.2$, so $\phi_{21} = 0.5(1 - 0.2) = 0.4$. $\alpha_3 = \frac{0.3 - 0.4(0.4) - 0.2(0.5)}{1 - 0.4(0.5) - 0.2(0.4)} = \frac{0.04}{0.72} = 0.056$.
+**Step 1.** $\alpha_1 = \rho_1 = 0.5$.
+
+**Step 2.** $\alpha_2 = \dfrac{0.4 - 0.25}{1 - 0.25} = \dfrac{0.15}{0.75} = 0.2$.
+
+**Step 3. Helper:** $\phi_{21} = \rho_1(1 - \alpha_2) = 0.5(1 - 0.2) = 0.4$, and $\phi_{22} = 0.2$.
+
+**Step 4. Lag 3:**
+$$\alpha_3 = \frac{\rho_3 - \phi_{21}\rho_2 - \phi_{22}\rho_1}{1 - \phi_{21}\rho_1 - \phi_{22}\rho_2} = \frac{0.3 - 0.4(0.4) - 0.2(0.5)}{1 - 0.4(0.5) - 0.2(0.4)} = \frac{0.3 - 0.16 - 0.1}{1 - 0.2 - 0.08} = \frac{0.04}{0.72} = 0.056.$$
+
+**Answer:** $\boxed{\alpha_1 = 0.5,\; \alpha_2 = 0.2,\; \alpha_3 = 0.056}$.
 :::
 :::
 
 :::q Q3 · MA(1) with $\theta = -0.4$. Find $\rho_1$ and $\alpha_2$, and describe the PACF.
 :::ans
-$\rho_1 = \frac{-0.4}{1.16} = -0.345$. $\alpha_2 = \frac{0 - 0.119}{1 - 0.119} = -0.135$ (using $\rho_2 = 0$ and $\rho_1^2 = 0.119$). The PACF continues $-0.054, -0.022, \dots$: all negative, shrinking towards zero but never cutting off, while the ACF is a single negative spike at lag 1.
+**Step 1. $\rho_1$:** $\dfrac{\theta}{1 + \theta^2} = \dfrac{-0.4}{1 + 0.16} = \dfrac{-0.4}{1.16} = -0.345$.
+
+**Step 2. $\rho_2$:** an MA(1) shares no shock at lag 2, so $\rho_2 = 0$.
+
+**Step 3. $\alpha_2$:** $\rho_1^2 = 0.119$, so
+$$\alpha_2 = \frac{0 - 0.119}{1 - 0.119} = \frac{-0.119}{0.881} = -0.135.$$
+
+**Step 4. Describe.** The closed form continues $-0.054, -0.022, \dots$: all negative (because $\theta < 0$), shrinking towards zero but never cutting off.
+
+**Answer:** $\boxed{\rho_1 = -0.345,\; \alpha_2 = -0.135}$. The PACF **tails off** (all negative), while the ACF is a single negative spike at lag 1: the MA(1) signature.
 :::
 :::

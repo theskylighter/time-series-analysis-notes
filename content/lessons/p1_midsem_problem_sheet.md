@@ -28,19 +28,45 @@ See [The Backshift Operator](/04_3_backshift_roots).
 
 :::q A3 · Classify each as trend, seasonal, cyclical or irregular: (a) a 7-day pattern in daily web traffic, (b) a bank strike last March, (c) 11-year sunspot swings, (d) population growth.
 :::ans
-(a) **Seasonal** (fixed period 7). (b) **Irregular** (a one-off event). (c) **Cyclical**: the length is roughly 11 years but not fixed (8 to 13 in practice), and not tied to the calendar. (d) **Trend**. See [Trend, Season, Cycle and Noise](/03_1_components).
+Test each with two questions: is it a one-off or a repeating pattern, and if it repeats, is the period fixed by the calendar?
+
+| | Repeats? | Fixed calendar period? | Component |
+|---|---|---|---|
+| (a) 7-day web traffic pattern | yes | yes (7 days) | **Seasonal** |
+| (b) bank strike last March | no, one-off | — | **Irregular** |
+| (c) 11-year sunspot swings | yes | no: 8 to 13 years in practice | **Cyclical** |
+| (d) population growth | long-run movement | — | **Trend** |
+
+See [Trend, Season, Cycle and Noise](/03_1_components).
 :::
 :::
 
 :::q A4 · Is $Y_t = 3 + e_t - 0.5e_{t-1}$ weakly stationary? Give its mean, variance and $\rho_1$.
 :::ans
-Mean $3$. Variance $(1 + 0.25)\sigma^2 = 1.25\sigma^2$. The shared shock between $Y_t$ and $Y_{t-1}$ is $e_{t-1}$, with coefficients $-0.5$ and $1$, so $\gamma_1 = -0.5\sigma^2$ and $\rho_1 = -0.4$; $\gamma_k = 0$ for $k \ge 2$. Nothing depends on $t$, so it is **weakly stationary**. See [MA processes](/04_1_ma_processes).
+**Step 1. Mean:** $E(Y_t) = 3 + E(e_t) - 0.5E(e_{t-1}) = 3 + 0 - 0 = 3$.
+
+**Step 2. Variance** (the constant drops out; cross term is 0 because $e_t$, $e_{t-1}$ are at different times):
+$$\text{Var}(Y_t) = \sigma^2 + (-0.5)^2\sigma^2 = 1.25\sigma^2.$$
+
+**Step 3. Lag 1.** $Y_{t-1} = 3 + e_{t-1} - 0.5e_{t-2}$. The shared shock is $e_{t-1}$: weight $-0.5$ in $Y_t$ and $1$ in $Y_{t-1}$, so $\gamma_1 = (-0.5)(1)\sigma^2 = -0.5\sigma^2$.
+
+**Step 4. Lag $k \ge 2$:** no shared shock, $\gamma_k = 0$.
+
+**Step 5.** $\rho_1 = -0.5\sigma^2/1.25\sigma^2 = -0.4$.
+
+**Answer:** mean 3, variance $1.25\sigma^2$, $\rho_1 = -0.4$. Nothing depends on $t$, so it is **weakly stationary**. See [MA processes](/04_1_ma_processes).
 :::
 :::
 
 :::q A5 · Why do we prefer the MA(1) with $\theta = 0.5$ over the one with $\theta = 2$?
 :::ans
-They have the same ACF ($\rho_1 = 0.4$), so data cannot tell them apart. Only $\theta = 0.5$ is **invertible**: the shocks can be recovered as $e_t = Y_t - 0.5Y_{t-1} + 0.25Y_{t-2} - \cdots$ (shrinking weights), while for $\theta = 2$ the weights $1, -2, 4, \dots$ explode. Choosing the invertible one makes the model unique and the residuals computable. See [MA processes](/04_1_ma_processes).
+**Step 1. Same ACF.** $\theta = 0.5$: $\rho_1 = \frac{0.5}{1.25} = 0.4$. $\theta = 2$: $\rho_1 = \frac{2}{5} = 0.4$. Data cannot tell them apart.
+
+**Step 2. Recover the shocks.** Rearranging $Y_t = e_t + \theta e_{t-1}$ and substituting repeatedly gives $e_t = Y_t - \theta Y_{t-1} + \theta^2Y_{t-2} - \cdots$.
+- $\theta = 0.5$: weights $1, -0.5, 0.25, -0.125, \dots$ shrink. The sum converges.
+- $\theta = 2$: weights $1, -2, 4, -8, \dots$ explode. The sum is meaningless.
+
+**Answer:** only $\theta = 0.5$ is **invertible**. Choosing it makes the model unique (one $\theta$ per ACF) and the residuals computable from data. See [MA processes](/04_1_ma_processes).
 :::
 :::
 
@@ -49,35 +75,64 @@ They have the same ACF ($\rho_1 = 0.4$), so data cannot tell them apart. Only $\
 :::q B1 · A sample ACF has significant spikes at lags 1 and 2 only; the PACF decays with alternating signs. The best first guess is
 (a) AR(2) (b) MA(2) (c) ARMA(1,1) (d) white noise
 :::ans
-**(b) MA(2).** ACF cut-off after lag $q$ identifies MA($q$); a decaying PACF confirms it is not an AR. See [The PACF and Model Identification](/05_2_pacf_identification).
+**Step 1. ACF:** significant only at lags 1 and 2, then nothing: it **cuts off after lag 2**. An ACF cut-off after lag $q$ is the MA($q$) signature.
+
+**Step 2. PACF:** decays with alternating signs: it **tails off**. An AR would show a PACF cut-off instead; ARMA would show both tailing off.
+
+**Answer:** **(b) MA(2).** See [The PACF and Model Identification](/05_2_pacf_identification).
 :::
 :::
 
 :::q B2 · Which AR(2) $(\phi_1, \phi_2)$ is stationary?
 (a) $(0.8, 0.4)$ (b) $(0.3, -1.1)$ (c) $(0.5, 0.3)$ (d) $(-0.9, 0.3)$
 :::ans
-**(c).** Triangle: $0.5 + 0.3 = 0.8 < 1$, $0.3 - 0.5 = -0.2 < 1$, $|0.3| < 1$. (a) fails $\phi_1 + \phi_2 < 1$; (b) fails $|\phi_2| < 1$; (d) fails $\phi_2 - \phi_1 < 1$. See [The Backshift Operator](/04_3_backshift_roots).
+Check the three triangle conditions $\phi_1 + \phi_2 < 1$, $\phi_2 - \phi_1 < 1$, $|\phi_2| < 1$ for each:
+
+| | $\phi_1 + \phi_2$ | $\phi_2 - \phi_1$ | $\lvert\phi_2\rvert$ | verdict |
+|---|---|---|---|---|
+| (a) $(0.8, 0.4)$ | 1.2 ✗ | $-0.4$ ✓ | 0.4 ✓ | not stationary |
+| (b) $(0.3, -1.1)$ | $-0.8$ ✓ | $-1.4$ ✓ | 1.1 ✗ | not stationary |
+| (c) $(0.5, 0.3)$ | 0.8 ✓ | $-0.2$ ✓ | 0.3 ✓ | **stationary** |
+| (d) $(-0.9, 0.3)$ | $-0.6$ ✓ | 1.2 ✗ | 0.3 ✓ | not stationary |
+
+**Answer:** **(c).** See [The Backshift Operator](/04_3_backshift_roots).
 :::
 :::
 
 :::q B3 · For $n = 100$ observations of white noise, the approximate 95% band for the sample ACF is
 (a) $\pm 0.098$ (b) $\pm 0.196$ (c) $\pm 0.0196$ (d) $\pm 1.96$
 :::ans
-**(b)** $1.96/\sqrt{100} = 0.196$. See [The Sample ACF](/05_1_sample_acf).
+**Step 1.** For white noise each $r_k$ is roughly $N(0, 1/n)$, so its standard error is $1/\sqrt n$.
+
+**Step 2.** $\sqrt{100} = 10$, so the band is $\pm 1.96 \times \frac{1}{10} = \pm 0.196$.
+
+**Answer:** **(b) $\pm 0.196$.** ((a) is the band for $n = 400$.) See [The Sample ACF](/05_1_sample_acf).
 :::
 :::
 
 :::q B4 · In a centred 2×4 moving average for quarterly data, the weight on each of the two end observations is
 (a) $\frac14$ (b) $\frac15$ (c) $\frac18$ (d) $\frac12$
 :::ans
-**(c) 1/8.** The weights are $\frac18, \frac14, \frac14, \frac14, \frac18$; the two ends are the same quarter one year apart, so together they get $\frac14$ like every other quarter. See [Moving-Average Trend and Seasonal Indices](/03_2_ratio_to_moving_average).
+**Step 1.** The 2×4 MA averages two neighbouring 4-quarter averages:
+$$\frac12\Big[\frac{y_{t-2} + y_{t-1} + y_t + y_{t+1}}{4} + \frac{y_{t-1} + y_t + y_{t+1} + y_{t+2}}{4}\Big].$$
+
+**Step 2.** The end values $y_{t-2}$ and $y_{t+2}$ appear once each: weight $\frac12 \times \frac14 = \frac18$. The middle three appear twice: $\frac12 \times \frac24 = \frac14$.
+
+**Answer:** **(c) $\frac18$.** The two ends are the same quarter one year apart, so together they get $\frac14$ like every other quarter. See [Moving-Average Trend and Seasonal Indices](/03_2_ratio_to_moving_average).
 :::
 :::
 
 :::q B5 · For the ARMA(1,1) $Y_t = \phi Y_{t-1} + e_t + \theta e_{t-1}$, $E(e_{t-1}Y_t)$ equals
 (a) $\sigma^2$ (b) $\theta\sigma^2$ (c) $(\phi + \theta)\sigma^2$ (d) $0$
 :::ans
-**(c).** $e_{t-1}$ enters $Y_t$ directly (weight $\theta$) and through $\phi Y_{t-1}$ (weight $\phi$). See [ARMA(1,1), ψ-Weights and π-Weights](/04_5_arma_weights).
+**Step 1. Substitute the model and split:**
+$$E(e_{t-1}Y_t) = \phi E(e_{t-1}Y_{t-1}) + E(e_{t-1}e_t) + \theta E(e_{t-1}^2).$$
+
+**Step 2. Evaluate:** $E(e_{t-1}Y_{t-1}) = \sigma^2$ ($Y_{t-1}$ contains $e_{t-1}$ with weight 1); $E(e_{t-1}e_t) = 0$; $E(e_{t-1}^2) = \sigma^2$.
+
+**Step 3.** $E(e_{t-1}Y_t) = \phi\sigma^2 + 0 + \theta\sigma^2 = (\phi + \theta)\sigma^2$.
+
+**Answer:** **(c).** $e_{t-1}$ reaches $Y_t$ directly (weight $\theta$) and through $\phi Y_{t-1}$ (weight $\phi$). See [ARMA(1,1), ψ-Weights and π-Weights](/04_5_arma_weights).
 :::
 :::
 
@@ -118,7 +173,11 @@ Dividing: $\rho(1) = 0.56/1.53 = 0.366 \approx 0.37$, $\rho(2) = -0.2/1.53 = -0.
 
 :::q C3 · Sheet Q5. For $X_t = \frac{1}{m+1}\sum_{j=0}^{m}Z_{t-j}$, show $\rho(h) = \frac{m+1-h}{m+1}$ for $0 \le h \le m$, $0$ for $h > m$, and $\rho(-h) = \rho(h)$.
 :::ans
-Every coefficient is $c = \frac{1}{m+1}$. $X_t$ and $X_{t+h}$ share the shocks $Z_{t+h-m}, \dots, Z_t$: that is $m + 1 - h$ shocks when $0 \le h \le m$, and none when $h > m$. Each shared shock contributes $c \cdot c \cdot \sigma^2$. So
+**Step 1. Weights.** Every coefficient is $c = \frac{1}{m+1}$: $X_t = cZ_t + cZ_{t-1} + \cdots + cZ_{t-m}$.
+
+**Step 2. Shared shocks.** $X_{t+h}$ contains $Z_{t+h}, \dots, Z_{t+h-m}$. Both lists contain $Z_{t+h-m}, \dots, Z_t$: that is $t - (t + h - m) + 1 = m + 1 - h$ shocks when $0 \le h \le m$, and none when $h > m$. (Check with $m = 2$, $h = 1$: $X_t$ has $Z_t, Z_{t-1}, Z_{t-2}$; $X_{t+1}$ has $Z_{t+1}, Z_t, Z_{t-1}$; shared: 2 $= m + 1 - h$.)
+
+**Step 3. Covariance.** Each shared shock contributes $c \cdot c \cdot \sigma^2$; every other pair is at different times, so 0 (white noise). So
 
 $$\gamma(h) = (m + 1 - h)c^2\sigma^2, \qquad \gamma(0) = (m + 1)c^2\sigma^2, \qquad \rho(h) = \frac{m + 1 - h}{m + 1}.$$
 
@@ -155,13 +214,34 @@ Check: these are the ARMA(1,1) formulas with $\phi = \alpha$, $\theta = -\beta$.
 
 :::q C5 · Show that $|\rho_1| \le \frac12$ for every MA(1), and say what this implies for a sample with $r_1 = 0.6$ and nothing beyond lag 1.
 :::ans
-$\rho_1 = \frac{\theta}{1+\theta^2}$. From $(1 - |\theta|)^2 \ge 0$: $1 + \theta^2 \ge 2|\theta|$, so $|\rho_1| \le \frac12$, with equality only at $\theta = \pm1$. A sample $r_1 = 0.6$ cannot come from an MA(1): the moment equation $0.6\theta^2 - \theta + 0.6 = 0$ has no real root ($1 - 4(0.36) < 0$). See [MA processes](/04_1_ma_processes).
+**Step 1. The formula.** For $Y_t = e_t + \theta e_{t-1}$: $\gamma_0 = (1 + \theta^2)\sigma^2$, $\gamma_1 = \theta\sigma^2$, so $\rho_1 = \dfrac{\theta}{1+\theta^2}$.
+
+**Step 2. A square is never negative:** $(1 - |\theta|)^2 \ge 0$. Expand: $1 - 2|\theta| + \theta^2 \ge 0$, so $1 + \theta^2 \ge 2|\theta|$.
+
+**Step 3. Divide** by $2(1 + \theta^2) > 0$: $\dfrac{|\theta|}{1 + \theta^2} \le \dfrac12$, that is $|\rho_1| \le \frac12$. Equality needs $1 - |\theta| = 0$, so $\theta = \pm 1$.
+
+**Step 4. The sample.** Setting $\frac{\theta}{1+\theta^2} = 0.6$ gives $0.6\theta^2 - \theta + 0.6 = 0$. Its discriminant is $b^2 - 4ac = 1 - 4(0.6)(0.6) = 1 - 1.44 = -0.44 < 0$: no real $\theta$.
+
+**Answer:** $|\rho_1| \le \frac12$ always, so a sample $r_1 = 0.6$ with nothing beyond lag 1 **cannot** come from an MA(1). See [MA processes](/04_1_ma_processes).
 :::
 :::
 
 :::q C6 · Show that the PACF of a stationary AR(1) cuts off after lag 1.
 :::ans
-$\rho_k = \phi^k$. $\alpha_1 = \rho_1 = \phi$. $\alpha_2 = \frac{\rho_2 - \rho_1^2}{1 - \rho_1^2} = \frac{\phi^2 - \phi^2}{1 - \phi^2} = 0$. With $\phi_{22} = 0$ and $\phi_{21} = \phi$, $\alpha_3 = \frac{\phi^3 - \phi\cdot\phi^2 - 0}{1 - \phi^2} = 0$, and so on. Reason: $Y_t$ depends on older values only through $Y_{t-1}$, so once $Y_{t-1}$ is accounted for they add nothing. See [The PACF and Model Identification](/05_2_pacf_identification).
+**Step 1. The AR(1) ACF.** Multiplying by $Y_{t-k}$ and taking expectations gives $\rho_k = \phi^k$.
+
+**Step 2. Lag 1:** $\alpha_1 = \rho_1 = \phi$ (nothing lies in between).
+
+**Step 3. Lag 2:**
+$$\alpha_2 = \frac{\rho_2 - \rho_1^2}{1 - \rho_1^2} = \frac{\phi^2 - \phi^2}{1 - \phi^2} = 0.$$
+
+**Step 4. Lag 3.** With $\phi_{22} = 0$, $\phi_{21} = \rho_1(1 - \phi_{22}) = \phi$:
+$$\alpha_3 = \frac{\rho_3 - \phi_{21}\rho_2 - \phi_{22}\rho_1}{1 - \phi_{21}\rho_1 - \phi_{22}\rho_2} = \frac{\phi^3 - \phi \cdot \phi^2 - 0}{1 - \phi^2} = 0.$$
+The same happens at every later lag.
+
+**Step 5. Reason.** $Y_t$ depends on older values only through $Y_{t-1}$; once $Y_{t-1}$ is accounted for, they add nothing.
+
+**Answer:** $\alpha_1 = \phi$ and $\alpha_k = 0$ for $k \ge 2$: the PACF **cuts off after lag 1**. See [The PACF and Model Identification](/05_2_pacf_identification).
 :::
 :::
 
@@ -234,25 +314,55 @@ All three satisfy the triangle conditions, so all are stationary.
 
 :::q D5 · Raw quarterly seasonal ratios average 0.90, 1.10, 1.25, 0.85. Normalise them, and interpret Q3.
 :::ans
-They sum to $4.10$. Multiply by $\frac{4}{4.10}$: $0.878,\ 1.073,\ 1.220,\ 0.829$ (sum 4). Q3 is about 22% above the trend level. See [Moving-Average Trend and Seasonal Indices](/03_2_ratio_to_moving_average).
+**Step 1. Sum:** $0.90 + 1.10 + 1.25 + 0.85 = 4.10$; four quarterly indices must sum to 4.
+
+**Step 2. Factor:** $\frac{4}{4.10} = 0.9756$.
+
+**Step 3. Multiply each:** $0.90 \times 0.9756 = 0.878$; $1.10 \times 0.9756 = 1.073$; $1.25 \times 0.9756 = 1.220$; $0.85 \times 0.9756 = 0.829$. Sum: 4.000. ✓
+
+**Answer:** $\boxed{0.878,\; 1.073,\; 1.220,\; 0.829}$. Q3's index 1.220 means Q3 is about **22% above** the trend level. See [Moving-Average Trend and Seasonal Indices](/03_2_ratio_to_moving_average).
 :::
 :::
 
 :::q D6 · Additive raw quarterly effects are −8, 5, 12, −5. Adjust them, and deseasonalise a Q3 value of 140.
 :::ans
-They sum to $4$, not $0$; subtract the mean $1$ from each: $-9,\ 4,\ 11,\ -6$ (sum 0). Additive, so deseasonalise by subtracting: $140 - 11 = 129$. See [Moving-Average Trend and Seasonal Indices](/03_2_ratio_to_moving_average).
+**Step 1. Sum:** $-8 + 5 + 12 - 5 = 4$. Additive effects must sum to 0.
+
+**Step 2. Mean of the effects:** $4/4 = 1$. Subtract it from each: $-8 - 1 = -9$, $5 - 1 = 4$, $12 - 1 = 11$, $-5 - 1 = -6$. Sum: 0. ✓
+
+**Step 3. Deseasonalise** (additive, so subtract the effect): Q3 value $140 - 11 = 129$.
+
+**Answer:** effects $\boxed{-9,\; 4,\; 11,\; -6}$; deseasonalised Q3 value $\boxed{129}$. See [Moving-Average Trend and Seasonal Indices](/03_2_ratio_to_moving_average).
 :::
 :::
 
 :::q D7 · ARMA(1,1) $Y_t = 0.8Y_{t-1} + e_t - 0.4e_{t-1}$, $\sigma^2 = 1$. Find $\gamma_0, \rho_1, \rho_2$ and the first three ψ-weights.
 :::ans
-In the plus convention $\theta = -0.4$. $\gamma_0 = \frac{1 + 2(0.8)(-0.4) + 0.16}{1 - 0.64} = \frac{0.52}{0.36} = 1.444$. $\rho_1 = \frac{(0.4)(1 - 0.32)}{0.52} = \frac{0.272}{0.52} = 0.523$; $\rho_2 = 0.8\rho_1 = 0.418$. $\psi_0 = 1$, $\psi_1 = \phi + \theta = 0.4$, $\psi_2 = 0.8(0.4) = 0.32$. See [ARMA(1,1), ψ-Weights and π-Weights](/04_5_arma_weights).
+**Step 0. Convention.** In the plus convention $Y_t = \phi Y_{t-1} + e_t + \theta e_{t-1}$, here $\phi = 0.8$ and $\theta = -0.4$. Pieces: $\phi\theta = -0.32$, $\theta^2 = 0.16$, $\phi^2 = 0.64$, $\phi + \theta = 0.4$.
+
+**Step 1. $\gamma_0$:**
+$$\gamma_0 = \frac{1 + 2\phi\theta + \theta^2}{1 - \phi^2} = \frac{1 - 0.64 + 0.16}{1 - 0.64} = \frac{0.52}{0.36} = 1.444.$$
+
+**Step 2. $\rho_1$:**
+$$\rho_1 = \frac{(\phi + \theta)(1 + \phi\theta)}{1 + 2\phi\theta + \theta^2} = \frac{(0.4)(1 - 0.32)}{0.52} = \frac{0.4 \times 0.68}{0.52} = \frac{0.272}{0.52} = 0.523.$$
+
+**Step 3. $\rho_2 = \phi\rho_1$** (the MA term is future news from lag 2): $0.8 \times 0.523 = 0.418$.
+
+**Step 4. ψ-weights:** $\psi_0 = 1$, $\psi_1 = \phi + \theta = 0.4$, $\psi_2 = \phi\psi_1 = 0.8 \times 0.4 = 0.32$.
+
+**Answer:** $\boxed{\gamma_0 = 1.444,\; \rho_1 = 0.523,\; \rho_2 = 0.418;\; \psi = 1, 0.4, 0.32}$. See [ARMA(1,1), ψ-Weights and π-Weights](/04_5_arma_weights).
 :::
 :::
 
 :::q D8 · Given $\rho_1 = 0.7$ and $\rho_2 = 0.4$, compute $\alpha_1$ and $\alpha_2$. AR(1) or AR(2)?
 :::ans
-$\alpha_1 = 0.7$. $\alpha_2 = \frac{0.4 - 0.49}{1 - 0.49} = \frac{-0.09}{0.51} = -0.176$. An AR(1) would give $\rho_2 = 0.49$ and $\alpha_2 = 0$; the observed $\rho_2$ falls short of the middle-man value, so there is a negative direct lag-2 link, pointing to an AR(2) (in practice, check whether $-0.176$ is outside $\pm 1.96/\sqrt n$). See [The PACF and Model Identification](/05_2_pacf_identification).
+**Step 1.** $\alpha_1 = \rho_1 = 0.7$.
+
+**Step 2.** $\alpha_2 = \dfrac{\rho_2 - \rho_1^2}{1 - \rho_1^2} = \dfrac{0.4 - 0.49}{1 - 0.49} = \dfrac{-0.09}{0.51} = -0.176$.
+
+**Step 3. Compare with AR(1).** An AR(1) would give $\rho_2 = \rho_1^2 = 0.49$ and $\alpha_2 = 0$. The observed $\rho_2 = 0.4$ falls short of that middle-man value, so there is a negative direct lag-2 link.
+
+**Answer:** $\boxed{\alpha_1 = 0.7,\; \alpha_2 = -0.176}$, pointing to an **AR(2)**. With data, check whether $-0.176$ lies outside $\pm 1.96/\sqrt n$ before deciding. See [The PACF and Model Identification](/05_2_pacf_identification).
 :::
 :::
 

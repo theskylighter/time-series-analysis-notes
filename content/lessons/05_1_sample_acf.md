@@ -1,5 +1,7 @@
 **The sample autocorrelation $r_k$ measures how much the series, shifted by $k$ steps, still moves with itself: multiply deviations from the mean that are $k$ apart, add them up, and divide by the total sum of squares. Plotted against $k$ with bands at $\pm 1.96/\sqrt n$, it becomes the correlogram, the main picture for spotting trends, seasonality, and which ARMA model to try.** For pure noise about 95% of the bars fall inside the bands, so a lone bar outside is not, by itself, evidence of anything.
 
+*You need:* [0.3 Correlation](/00_3_covariance) and the worked $r_1$ example in [1.1](/01_1_why_time_series).
+
 ## The Problem: From Theory to Data
 
 So far every ACF in this course was **theoretical**: you knew the model ($\theta = 0.5$, $\phi = 0.7$, ...) and derived $\rho_k$. In real life you have the opposite situation: a column of numbers and no model. You need to:
@@ -49,11 +51,22 @@ $$d = -4,\ -2,\ -3,\ 0,\ -1,\ 1,\ 3,\ 0,\ 2,\ 4.$$
 
 $$= 8 + 6 + 0 + 0 - 1 + 3 + 0 + 0 + 8 = 24, \qquad r_1 = \frac{24}{60} = 0.40.$$
 
-**Lag 2** (8 products): $12 + 0 + 3 + 0 - 3 + 0 + 6 + 0 = 18$, so $r_2 = 0.30$.
+A tidy layout for the other lags: write the deviations in one row, the deviations shifted by $k$ underneath, multiply column by column, add.
 
-**Lag 3** (7 products): $0 + 2 - 3 + 0 + 0 + 2 + 12 = 13$, so $r_3 = 0.217$. **Lag 4:** $r_4 = -5/60 = -0.083$.
+| $d_t$ | $-4$ | $-2$ | $-3$ | 0 | $-1$ | 1 | 3 | 0 | 2 | 4 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| $d_{t+2}$ | $-3$ | 0 | $-1$ | 1 | 3 | 0 | 2 | 4 | | |
+| product | 12 | 0 | 3 | 0 | $-3$ | 0 | 6 | 0 | | |
+| $d_{t+3}$ | 0 | $-1$ | 1 | 3 | 0 | 2 | 4 | | | |
+| product | 0 | 2 | $-3$ | 0 | 0 | 2 | 12 | | | |
+| $d_{t+4}$ | $-1$ | 1 | 3 | 0 | 2 | 4 | | | | |
+| product | 4 | $-2$ | $-9$ | 0 | $-2$ | 4 | | | | |
 
-A tidy layout for exams: write the deviations in one row, the deviations shifted by $k$ underneath, multiply column by column, add.
+- **Lag 2** (8 products): $12 + 0 + 3 + 0 - 3 + 0 + 6 + 0 = 18$, so $r_2 = 18/60 = 0.30$.
+- **Lag 3** (7 products): $0 + 2 - 3 + 0 + 0 + 2 + 12 = 13$, so $r_3 = 13/60 = 0.217$.
+- **Lag 4** (6 products): $4 - 2 - 9 + 0 - 2 + 4 = -5$, so $r_4 = -5/60 = -0.083$.
+
+The denominator stays 60 for every lag: it is always the sum of **all** $n$ squared deviations.
 
 ### Properties to quote
 
@@ -75,7 +88,13 @@ $$\pm\frac{1.96}{\sqrt n}.$$
 |---|---|---|---|---|---|
 | band | ±0.620 | ±0.490 | ±0.196 | ±0.139 | ±0.098 |
 
-For the 10-point example the band is $\pm 0.62$, so **none** of $0.40, 0.30, 0.217, -0.083$ is significant. Even though the series visibly drifts upward, ten points are too few to prove it from the ACF.
+Each band is $1.96 \div \sqrt n$; for example $n = 100$: $1.96/10 = 0.196$.
+
+What this looks like on 100 values of pure noise versus an AR(1):
+
+<<SVG:sample_vs_theory>>
+
+For the 10-point example the band is $\pm 1.96/\sqrt{10} = \pm 1.96/3.162 = \pm 0.62$, so **none** of $0.40, 0.30, 0.217, -0.083$ is significant. Even though the series visibly drifts upward, ten points are too few to prove it from the ACF.
 
 **Multiple testing.** The band is a 5% test **per lag**. Look at 20 lags of pure noise and you expect $20 \times 0.05 = 1$ bar outside by chance; the probability that at least one pokes out is $1 - 0.95^{20} = 0.64$. So a single spike at a random lag (say lag 7 of 10) is usually nothing. Judge patterns, not single bars.
 
@@ -113,7 +132,14 @@ The diagnostics slides write the Ljung–Box factor as $n^2$; it is $n(n+2)$. Th
 $r_1, \dots, r_{10} = 0.02, 0.05, -0.09, 0.08, -0.02, 0.00, 0.12, 0.06, 0.02, -0.08$, $n = 400$.
 
 1. **Bands:** $\pm 1.96/\sqrt{400} = \pm 0.098$. Only $r_7 = 0.12$ is outside. With 10 lags you expect $0.5$ false alarms, so one is unremarkable, and lag 7 has no special meaning.
-2. **Joint test:** $\sum r_k^2 = 0.0426$, so $Q_{BP} = 400 \times 0.0426 = 17.04$ and $Q_{LB} = 17.39$. Both are below $\chi^2_{10,\,0.05} = 18.31$ (p-values about 0.07).
+2. **Joint test.** Square each $r_k$:
+
+| $k$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| $r_k$ | 0.02 | 0.05 | $-0.09$ | 0.08 | $-0.02$ | 0 | 0.12 | 0.06 | 0.02 | $-0.08$ |
+| $r_k^2$ | 0.0004 | 0.0025 | 0.0081 | 0.0064 | 0.0004 | 0 | 0.0144 | 0.0036 | 0.0004 | 0.0064 |
+
+$\sum r_k^2 = 0.0426$, so $Q_{BP} = 400 \times 0.0426 = 17.04$. For Ljung–Box each square is divided by $400 - k$ before adding, then multiplied by $400 \times 402$: $Q_{LB} = 17.39$. Both are below $\chi^2_{10,\,0.05} = 18.31$ (p-values about 0.07).
 3. **Conclusion:** no significant evidence of non-randomness at 5%, though it is borderline; worth a second look with more data.
 
 ## Reading a Correlogram
@@ -174,18 +200,68 @@ The **sample autocorrelation at lag $k$** is $r_k = c_k/c_0$ with $c_k = \frac1n
 
 :::q Q1 · Midsem Q1. For 1.6, 0.8, 1.2, 0.5, 0.9, 1.1, 1.1, 0.6, 1.5, 0.8, 0.9, 1.2, 0.5, 1.3, 0.8, 1.2, guess the sign of $r_1$ from the data, then compute it.
 :::ans
-The values zig-zag (high, low, high, low...), so a high value tends to be followed by a low one: expect **negative** $r_1$, and the scatter of $(x_t, x_{t+1})$ slopes downward. $\bar x = 1.0$; $\sum(x_t - \bar x)^2 = 1.64$; the 15 lag-1 products sum to $-0.90$. So $r_1 = -0.90/1.64 = -0.549$. The band for $n = 16$ is $\pm 0.49$, so it is significant.
+**Step 0. Guess.** The values zig-zag (high, low, high, low...), so a high value tends to be followed by a low one: expect **negative** $r_1$.
+
+**Step 1. Mean:** the 16 values add to 16.0, so $\bar x = 1.0$.
+
+**Step 2. Table** (deviation, square, product with the next deviation):
+
+| $t$ | $x_t$ | $d_t$ | $d_t^2$ | $d_td_{t+1}$ |
+|---|---|---|---|---|
+| 1 | 1.6 | 0.6 | 0.36 | $(0.6)(-0.2) = -0.12$ |
+| 2 | 0.8 | $-0.2$ | 0.04 | $(-0.2)(0.2) = -0.04$ |
+| 3 | 1.2 | 0.2 | 0.04 | $(0.2)(-0.5) = -0.10$ |
+| 4 | 0.5 | $-0.5$ | 0.25 | $(-0.5)(-0.1) = 0.05$ |
+| 5 | 0.9 | $-0.1$ | 0.01 | $(-0.1)(0.1) = -0.01$ |
+| 6 | 1.1 | 0.1 | 0.01 | $(0.1)(0.1) = 0.01$ |
+| 7 | 1.1 | 0.1 | 0.01 | $(0.1)(-0.4) = -0.04$ |
+| 8 | 0.6 | $-0.4$ | 0.16 | $(-0.4)(0.5) = -0.20$ |
+| 9 | 1.5 | 0.5 | 0.25 | $(0.5)(-0.2) = -0.10$ |
+| 10 | 0.8 | $-0.2$ | 0.04 | $(-0.2)(-0.1) = 0.02$ |
+| 11 | 0.9 | $-0.1$ | 0.01 | $(-0.1)(0.2) = -0.02$ |
+| 12 | 1.2 | 0.2 | 0.04 | $(0.2)(-0.5) = -0.10$ |
+| 13 | 0.5 | $-0.5$ | 0.25 | $(-0.5)(0.3) = -0.15$ |
+| 14 | 1.3 | 0.3 | 0.09 | $(0.3)(-0.2) = -0.06$ |
+| 15 | 0.8 | $-0.2$ | 0.04 | $(-0.2)(0.2) = -0.04$ |
+| 16 | 1.2 | 0.2 | 0.04 | — |
+| **sum** | **16.0** | | **1.64** | **$-0.90$** |
+
+**Step 3. Divide:** $r_1 = \dfrac{-0.90}{1.64} = -0.549$.
+
+**Step 4. Significant?** The band for $n = 16$ is $\pm 1.96/\sqrt{16} = \pm 1.96/4 = \pm 0.49$. $|-0.549| > 0.49$.
+
+**Answer:** $\boxed{r_1 = -0.549}$, negative as guessed, and significant at 5%. The scatter of $(x_t, x_{t+1})$ slopes downward.
 :::
 :::
 
 :::q Q2 · Slide exercise. For $y = 4, 6, 5, 8, 7, 9$, compute $r_1$ and $r_2$.
 :::ans
-$\bar y = 6.5$, deviations $-2.5, -0.5, -1.5, 1.5, 0.5, 2.5$, $\sum d^2 = 17.5$. Lag 1: $\sum d_td_{t+1} = 1.75$, $r_1 = 0.10$. Lag 2: $\sum d_td_{t+2} = 6.0$, $r_2 = 0.343$. (The series alternates up-down while rising, so the lag-2 link is stronger than lag 1.)
+**Step 1. Mean:** $\bar y = \dfrac{4 + 6 + 5 + 8 + 7 + 9}{6} = \dfrac{39}{6} = 6.5$.
+
+**Step 2. Deviations:** $-2.5,\ -0.5,\ -1.5,\ 1.5,\ 0.5,\ 2.5$.
+
+**Step 3. Denominator:** $6.25 + 0.25 + 2.25 + 2.25 + 0.25 + 6.25 = 17.5$.
+
+**Step 4. Lag 1** (5 products):
+$$(-2.5)(-0.5) + (-0.5)(-1.5) + (-1.5)(1.5) + (1.5)(0.5) + (0.5)(2.5) = 1.25 + 0.75 - 2.25 + 0.75 + 1.25 = 1.75.$$
+$r_1 = 1.75/17.5 = 0.10$.
+
+**Step 5. Lag 2** (4 products):
+$$(-2.5)(-1.5) + (-0.5)(1.5) + (-1.5)(0.5) + (1.5)(2.5) = 3.75 - 0.75 - 0.75 + 3.75 = 6.0.$$
+$r_2 = 6.0/17.5 = 0.343$.
+
+**Answer:** $\boxed{r_1 = 0.10,\; r_2 = 0.343}$. The series alternates up and down while rising, so values two apart are more alike than neighbours.
 :::
 :::
 
 :::q Q3 · The perfectly straight series 2, 4, 6, 8, 10 has $r_1 = 0.4$, not 1. Why?
 :::ans
-Deviations $-4, -2, 0, 2, 4$: $\sum d^2 = 40$, lag-1 products $8 + 0 + 0 + 8 = 16$, so $r_1 = 0.4$. The numerator has only $n - 1 = 4$ products while the denominator has all 5 squares, and the extreme value at each end loses its partner. With $n$ this small the divisor-$n$ convention pulls $r_k$ well below 1. For a long trending series $r_1$ gets close to 1 and the ACF decays very slowly, which is the real fingerprint of a trend.
+**Step 1. Compute it.** $\bar y = 6$; deviations $-4, -2, 0, 2, 4$; $\sum d^2 = 16 + 4 + 0 + 4 + 16 = 40$. Lag-1 products: $(-4)(-2) + (-2)(0) + (0)(2) + (2)(4) = 8 + 0 + 0 + 8 = 16$. So $r_1 = 16/40 = 0.4$.
+
+**Step 2. Where the shortfall comes from.** The numerator has only $n - 1 = 4$ products, the denominator all 5 squares. The two extreme values ($-4$ and $4$, the largest squares) each appear in only one product, so the numerator cannot catch up with the denominator.
+
+**Step 3. With more data.** For a long trending series the end effects are a tiny fraction of the total, $r_1$ gets close to 1, and the ACF decays very slowly.
+
+**Answer:** with $n$ this small, the divisor-$n$ convention and the missing end partners pull $r_k$ well below 1. The real fingerprint of a trend is a **slowly decaying** ACF in a long series.
 :::
 :::
