@@ -9,3 +9,8 @@
 - Quick Check answers are exam-style full solutions (Given → Write → Expand → Substitute → Simplify → boxed answer). Shortcuts only as a note after the long method.
 - Every process gets a sample-path diagram (tools/visuals/procplot.py).
 - Benchmark: the user's midsem primer (`TSA/2. TSA_PRIMER_NOOB_GUIDE_v2 1.md`) — match its step granularity.
+
+## 2026-11-28 · Authoring pitfalls found during the rewrite
+- Python edit scripts must use raw strings (`r'''...'''`) for lesson text: `\t`, `\f`, `\r`, `\b` in `\text`, `\frac`, `\rho`, `\beta` otherwise become control characters. Check with `grep -cP "[\t\r\f\x07\x08\x0b]" content/lessons/*.md`.
+- A display block `$$...$$` must end its line; text after the closing `$$` on the same line is swallowed into the formula.
+- No math in `##` headings: the table of contents does not render KaTeX.

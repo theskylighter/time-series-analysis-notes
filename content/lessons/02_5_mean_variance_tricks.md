@@ -1,5 +1,7 @@
 **Three short moves finish most numericals: take expectations of the whole equation to get the mean; use "stationary means shifting time changes nothing" to close the variance equation; and find the variance of any sum by adding up its whole covariance table.** The last one explains why the sample mean of a dependent series is far less precise than $\sigma^2/n$ suggests.
 
+*You need:* [0.2 Variance](/00_2_variance) (variance of a sum), [0.3 Covariance](/00_3_covariance) and [2.1 The Future-News Rule](/02_1_white_noise).
+
 ## The Problem: Three Questions That Look Hard
 
 - "Find the mean of $Y_t = 2 + 0.6Y_{t-1} + e_t$." It is not 2, and it contains every past shock.
@@ -12,7 +14,7 @@ Each has a one-line answer once you see the trick. None needs the infinite list 
 
 If the process is stationary, its mean is the same at every time: $E(Y_t) = E(Y_{t-1}) = \mu$. So take $E$ of both sides and solve for $\mu$.
 
-$$Y_t = 2 + 0.6Y_{t-1} + e_t \quad\Rightarrow\quad \mu = 2 + 0.6\mu + 0 \quad\Rightarrow\quad \mu = \frac{2}{0.4} = 5.$$
+$$\begin{aligned} E(Y_t) &= E(2) + 0.6\,E(Y_{t-1}) + E(e_t) && \text{expectation of each term} \\ \mu &= 2 + 0.6\mu + 0 && E(Y_t) = E(Y_{t-1}) = \mu \text{ (stationary)}; E(e_t) = 0 \\ \mu - 0.6\mu &= 2 && \text{collect the } \mu \text{ terms} \\ 0.4\mu &= 2 \;\Rightarrow\; \mu = \frac{2}{0.4} = 5 \end{aligned}$$
 
 The constant 2 is **not** the mean; the feedback multiplies it up. In general:
 
@@ -29,7 +31,7 @@ $$\mu = \frac{c}{1 - \phi_1 - \cdots - \phi_p}$$
 *Derive it:* take $E$ of both sides. Every lagged $Y$ has mean $\mu$ and every shock has mean 0, so the MA terms add nothing and $\mu(1 - \phi_1 - \cdots - \phi_p) = c$.
 :::
 
-Slide example: AR(3) with $c = 1$, $\phi = (0.4, 0.3, -0.2)$ gives $\mu = 1/(1 - 0.4 - 0.3 + 0.2) = 1/0.5 = 2$.
+Slide example: AR(3) with $c = 1$, $\phi = (0.4, 0.3, -0.2)$. The denominator is $1 - 0.4 - 0.3 - (-0.2) = 1 - 0.4 - 0.3 + 0.2 = 0.5$, so $\mu = 1/0.5 = 2$.
 
 :::warn
 The move assumes stationarity. For a random walk with drift, $Y_t = \delta + Y_{t-1} + e_t$, it would give $\mu = \delta + \mu$, which has no solution when $\delta \ne 0$. That is the algebra telling you there is no constant mean: unrolled, $E(Y_t) = Y_0 + \delta t$.
@@ -39,17 +41,25 @@ The move assumes stationarity. For a random walk with drift, $Y_t = \delta + Y_{
 
 Take the variance of both sides of $Y_t = c + \phi Y_{t-1} + e_t$. The constant adds nothing, and $Y_{t-1}$ is uncorrelated with $e_t$ ([future-news rule](/02_1_white_noise)), so there is no cross term:
 
-$$\text{Var}(Y_t) = \phi^2\,\text{Var}(Y_{t-1}) + \sigma^2.$$
+$$\begin{aligned} \text{Var}(Y_t) &= \text{Var}(\phi Y_{t-1} + e_t) && \text{the constant } c \text{ drops out} \\ &= \phi^2\,\text{Var}(Y_{t-1}) + \text{Var}(e_t) + 2\phi\,\text{Cov}(Y_{t-1}, e_t) && \text{variance of a sum} \\ &= \phi^2\,\text{Var}(Y_{t-1}) + \sigma^2 + 0 && \text{future-news rule} \end{aligned}$$
 
 On its own this relates two unknowns. Stationarity says they are the same number, $\text{Var}(Y_t) = \text{Var}(Y_{t-1}) = \gamma_0$. Substitute and the equation closes:
 
-$$\gamma_0 = \phi^2\gamma_0 + \sigma^2 \quad\Rightarrow\quad \gamma_0 = \frac{\sigma^2}{1 - \phi^2}.$$
+$$\gamma_0 = \phi^2\gamma_0 + \sigma^2 \;\Rightarrow\; \gamma_0 - \phi^2\gamma_0 = \sigma^2 \;\Rightarrow\; \gamma_0(1 - \phi^2) = \sigma^2 \;\Rightarrow\; \gamma_0 = \frac{\sigma^2}{1 - \phi^2}.$$
 
 Slide example: $\phi = 0.6$, $\sigma^2 = 4$ gives $\gamma_0 = 4/0.64 = 6.25$ (sd 2.5). It agrees with the unrolled geometric sum in [Unrolling Recursions](/02_4_unrolling), with far less work.
 
-**It works for ARMA(1,1) too.** Write $Y_t = \phi Y_{t-1} + (e_t + \theta e_{t-1})$. Now $Y_{t-1}$ *does* share a shock with the bracket: it contains $e_{t-1}$ with coefficient 1, so $\text{Cov}(Y_{t-1}, \theta e_{t-1}) = \theta\sigma^2$. Keep that cross term:
+**It works for ARMA(1,1) too.** Write $Y_t = \phi Y_{t-1} + e_t + \theta e_{t-1}$: three pieces. The variance of a sum of three pieces is the total of their $3 \times 3$ covariance table (Move 7 below): three variances plus each cross term twice.
 
-$$\gamma_0 = \phi^2\gamma_0 + (1 + \theta^2)\sigma^2 + 2\phi\theta\sigma^2 \quad\Rightarrow\quad \gamma_0 = \sigma^2\,\frac{1 + 2\phi\theta + \theta^2}{1 - \phi^2}.$$
+| Piece | Variance | Cross term with the others (×2) |
+|---|---|---|
+| $\phi Y_{t-1}$ | $\phi^2\gamma_0$ | with $e_t$: $2\phi\,\text{Cov}(Y_{t-1}, e_t) = 0$ (future news) |
+| $e_t$ | $\sigma^2$ | with $\theta e_{t-1}$: $2\theta\,\text{Cov}(e_t, e_{t-1}) = 0$ (different times) |
+| $\theta e_{t-1}$ | $\theta^2\sigma^2$ | with $\phi Y_{t-1}$: $2\phi\theta\,\text{Cov}(Y_{t-1}, e_{t-1}) = 2\phi\theta\sigma^2$ |
+
+The last cross term does **not** vanish: $Y_{t-1}$ contains $e_{t-1}$ with weight 1, so $\text{Cov}(Y_{t-1}, e_{t-1}) = \sigma^2$. Add up the table and use stationarity:
+
+$$\begin{aligned} \gamma_0 &= \phi^2\gamma_0 + \sigma^2 + \theta^2\sigma^2 + 2\phi\theta\sigma^2 \\ \gamma_0(1 - \phi^2) &= \sigma^2(1 + 2\phi\theta + \theta^2) \\ \gamma_0 &= \sigma^2\,\frac{1 + 2\phi\theta + \theta^2}{1 - \phi^2} \end{aligned}$$
 
 That is the same answer [Multiply and Take Expectations](/02_3_multiply_and_expect) reached in three equations. With $\phi = 0.7$, $\theta = 0.5$, $\sigma^2 = 1$: $1.95/0.51 = 3.82$.
 
@@ -77,17 +87,24 @@ Take the MA(1) $Y_t = e_t + 0.5e_{t-1}$ with $\sigma^2 = 1$, so $\gamma_0 = 1.25
 | $Y_2$ | 0.5 | 1.25 | 0.5 |
 | $Y_3$ | 0 | 0.5 | 1.25 |
 
-Total: $3(1.25) + 4(0.5) = 5.75$. So
+Total: three diagonal cells of 1.25 plus four cells of 0.5 (the two zeros are $Y_1$ with $Y_3$, two apart): $3(1.25) + 4(0.5) = 3.75 + 2 = 5.75$. That is $\text{Var}(Y_1 + Y_2 + Y_3)$. The mean is the sum divided by 3, and a constant factor comes out of a variance squared:
 
-$$\text{Var}(\bar y) = \frac{5.75}{3^2} = 0.639.$$
+$$\text{Var}(\bar y) = \text{Var}\Big(\tfrac13(Y_1 + Y_2 + Y_3)\Big) = \frac{1}{3^2} \times 5.75 = 0.639.$$
 
 If you had (wrongly) used the i.i.d. formula $\gamma_0/n = 1.25/3 = 0.417$, you would have understated the variance by about a third. The positive neighbours' covariances make the average wobble more.
 
 ### The general formula
 
-For a stationary series, cell $(i, j)$ is $\gamma_{|i-j|}$: constant along each diagonal. The diagonal at distance $k$ has $n - k$ cells, and appears twice (above and below). So
+For a stationary series, cell $(i, j)$ is $\gamma_{|i-j|}$: constant along each diagonal. Count the cells, using the $3 \times 3$ table as the check:
 
-$$\text{Var}(\bar y) = \frac{1}{n^2}\Big[n\gamma_0 + 2\sum_{k=1}^{n-1}(n-k)\gamma_k\Big]$$
+- the main diagonal ($k = 0$) has $n$ cells, each $\gamma_0$ (for $n = 3$: three cells of 1.25);
+- the diagonal $k$ steps off has $n - k$ cells, and there is one above and one below, so $2(n - k)$ cells of $\gamma_k$ (for $n = 3$, $k = 1$: four cells of 0.5).
+
+So
+
+$$\text{Var}(\bar y) = \frac{1}{n^2}\Big[n\gamma_0 + 2\sum_{k=1}^{n-1}(n-k)\gamma_k\Big].$$
+
+Take $\frac{n}{n^2} = \frac1n$ and $\gamma_0$ outside the bracket, using $\gamma_k = \rho_k\gamma_0$ and $\frac{n-k}{n} = 1 - \frac kn$:
 
 :::formula var-mean | Variance of the sample mean
 $$\text{Var}(\bar y) = \frac{\gamma_0}{n}\Big[1 + 2\sum_{k=1}^{n-1}\Big(1 - \frac{k}{n}\Big)\rho_k\Big].$$
@@ -115,12 +132,14 @@ For the three MA(1) values above, $n_{\text{eff}} = 1.25/0.639 = 1.96$: three de
 | 100 | 20.5 | 20 |
 | 1000 | 200.5 | 200 |
 
-A thousand observations carry the information of about 200 independent ones. Under long memory it is far worse (about 4 for 1000 observations when $d = 0.4$); see [Short Memory vs Long Memory](/09_1_persistence).
+A thousand observations carry the information of about 200 independent ones. A simulation shows the effect directly:
+
+<<SVG:mean_wobble>> Under long memory it is far worse (about 4 for 1000 observations when $d = 0.4$); see [Short Memory vs Long Memory](/09_1_persistence).
 
 ### Two more uses
 
 - **Random walk variance.** $Y_t = e_1 + \cdots + e_t$: the table is diagonal (shocks uncorrelated), so the total is $t\sigma^2$.
-- **Variance of a difference.** $\text{Var}(Y_t - Y_{t-1}) = \gamma_0 + \gamma_0 - 2\gamma_1 = 2\gamma_0(1 - \rho_1)$. For a stationary AR(1) with $\phi = 0.6$, $\sigma^2 = 1$: $2(1.5625)(0.4) = 1.25$. For a random walk, $\text{Var}(Y_t - Y_{t-k}) = k\sigma^2$ grows linearly in $k$: that is the idea behind the variance-ratio test in [Unit Root Tests](/06_3_unit_root_tests).
+- **Variance of a difference.** By the variance of a difference, $\text{Var}(Y_t - Y_{t-1}) = \text{Var}(Y_t) + \text{Var}(Y_{t-1}) - 2\,\text{Cov}(Y_t, Y_{t-1}) = \gamma_0 + \gamma_0 - 2\gamma_1 = 2\gamma_0(1 - \rho_1)$. For a stationary AR(1) with $\phi = 0.6$, $\sigma^2 = 1$: $\gamma_0 = 1.5625$ and $\rho_1 = 0.6$, so $2(1.5625)(1 - 0.6) = 1.25$. For a random walk, $\text{Var}(Y_t - Y_{t-k}) = k\sigma^2$ grows linearly in $k$: that is the idea behind the variance-ratio test in [Unit Root Tests](/06_3_unit_root_tests).
 
 ## How to Write It in the Exam
 
@@ -160,18 +179,47 @@ For a weakly stationary process with mean $\mu$, autocovariance $\gamma_k$ and a
 
 :::q Q1 · $Y_t = 4 + 0.5Y_{t-1} - 0.2Y_{t-2} + e_t$ is stationary. Find its mean.
 :::ans
-Take $E$: $\mu = 4 + 0.5\mu - 0.2\mu$, so $\mu(1 - 0.5 + 0.2) = 4$ and $\mu = 4/0.7 = 5.714$.
+**Step 1. Take expectations of every term:**
+$$E(Y_t) = 4 + 0.5E(Y_{t-1}) - 0.2E(Y_{t-2}) + E(e_t).$$
+
+**Step 2. Stationarity:** $E(Y_t) = E(Y_{t-1}) = E(Y_{t-2}) = \mu$, and $E(e_t) = 0$:
+$$\mu = 4 + 0.5\mu - 0.2\mu.$$
+
+**Step 3. Collect the $\mu$ terms:**
+$$\mu - 0.5\mu + 0.2\mu = 4 \;\Rightarrow\; 0.7\mu = 4.$$
+
+**Step 4.** $\mu = 4/0.7 = 5.714$.
+
+**Answer:** $\boxed{\mu = 5.714}$. (Check with the formula: $c/(1 - \phi_1 - \phi_2) = 4/(1 - 0.5 + 0.2) = 4/0.7$.)
 :::
 :::
 
 :::q Q2 · AR(1) with $\phi = -0.8$, $\sigma^2 = 1$. Find $\gamma_0$. Is it bigger or smaller than for $\phi = 0.5$?
 :::ans
-$\gamma_0 = 1/(1 - 0.64) = 2.78$. For $\phi = 0.5$, $\gamma_0 = 1/0.75 = 1.33$. Bigger: the variance depends on $\phi^2$, so the sign doesn't matter, only how close $|\phi|$ is to 1.
+**Step 1. Variance equation:** $\text{Var}(Y_t) = (-0.8)^2\,\text{Var}(Y_{t-1}) + \sigma^2$, with no cross term because $\text{Cov}(Y_{t-1}, e_t) = 0$ (future news).
+
+**Step 2. Stationarity:** both variances are $\gamma_0$:
+$$\gamma_0 = 0.64\gamma_0 + 1 \;\Rightarrow\; 0.36\gamma_0 = 1 \;\Rightarrow\; \gamma_0 = 2.78.$$
+
+**Step 3. Compare with $\phi = 0.5$:** $\gamma_0 = 0.25\gamma_0 + 1 \Rightarrow 0.75\gamma_0 = 1 \Rightarrow \gamma_0 = 1.33$.
+
+**Answer:** $\boxed{\gamma_0 = 2.78}$, **bigger**. The variance depends on $\phi^2$, so the sign does not matter, only how close $|\phi|$ is to 1.
 :::
 :::
 
 :::q Q3 · An MA(1) with $\theta = 0.5$ has $\rho_1 = 0.4$. For $n = 10$, find $\text{Var}(\bar y)$ in terms of $\gamma_0 = 1.25\sigma^2$, and $n_{\text{eff}}$.
 :::ans
-Only $\rho_1$ is non-zero, so the bracket is $1 + 2(1 - \frac{1}{10})(0.4) = 1.72$. $\text{Var}(\bar y) = \frac{1.25\sigma^2}{10} \times 1.72 = 0.215\sigma^2$. $n_{\text{eff}} = 10/1.72 = 5.81$: ten observations are worth fewer than six independent ones.
+**Step 1. Which $\rho_k$ are non-zero?** An MA(1) has $\rho_1 = 0.4$ and $\rho_k = 0$ for $k \ge 2$, so the sum in the formula has one term ($k = 1$).
+
+**Step 2. The bracket:**
+$$1 + 2\Big(1 - \frac{1}{10}\Big)(0.4) = 1 + 2(0.9)(0.4) = 1 + 0.72 = 1.72.$$
+
+**Step 3. Variance of the mean:**
+$$\text{Var}(\bar y) = \frac{\gamma_0}{n} \times 1.72 = \frac{1.25\sigma^2}{10} \times 1.72 = 0.125\sigma^2 \times 1.72 = 0.215\sigma^2.$$
+
+**Step 4. Effective sample size:**
+$$n_{\text{eff}} = \frac{\gamma_0}{\text{Var}(\bar y)} = \frac{1.25\sigma^2}{0.215\sigma^2} = 5.81.$$
+
+**Answer:** $\boxed{\text{Var}(\bar y) = 0.215\sigma^2,\; n_{\text{eff}} = 5.81}$. Ten observations are worth fewer than six independent ones.
 :::
 :::

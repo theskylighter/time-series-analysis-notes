@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" width="100%" style="max-width:560px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif" role="img" aria-labelledby="t_which_shocks_are_inside_each_value d_which_shocks_are_inside_each_value">
+<title id="t_which_shocks_are_inside_each_value">Which shocks are inside each value</title>
+<desc id="d_which_shocks_are_inside_each_value">For the AR(1) Y_t = 0.6 Y_(t-1) + e_t, a grid of shock weights. Y_(t-1) contains e_(t-1) with weight 1, e_(t-2) with 0.6, e_(t-3) with 0.36 and so on, but not e_t. Y_t contains e_t with weight 1, e_(t-1) with 0.6, and so on. The column for e_t is highlighted: weight 0 in Y_(t-1), so E(e_t Y_(t-1)) = 0; weight 1 in Y_t, so E(e_t Y_t) = sigma squared.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18181b"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="22.0" font-size="15" text-anchor="start" fill="#18181b" font-weight="700">AR(1) Y<tspan font-size="11" dy="4">t</tspan><tspan dy="-4">​</tspan> = 0.6Y<tspan font-size="11" dy="4">t−1</tspan><tspan dy="-4">​</tspan> + e<tspan font-size="11" dy="4">t</tspan><tspan dy="-4">​</tspan>: weight of each shock</text>
+<text x="95.0" y="62.0" font-size="13" text-anchor="middle" fill="#18181b" font-weight="600">e<tspan font-size="10" dy="4">t−4</tspan><tspan dy="-4">​</tspan></text>
+<text x="145.0" y="62.0" font-size="13" text-anchor="middle" fill="#18181b" font-weight="600">e<tspan font-size="10" dy="4">t−3</tspan><tspan dy="-4">​</tspan></text>
+<text x="195.0" y="62.0" font-size="13" text-anchor="middle" fill="#18181b" font-weight="600">e<tspan font-size="10" dy="4">t−2</tspan><tspan dy="-4">​</tspan></text>
+<text x="245.0" y="62.0" font-size="13" text-anchor="middle" fill="#18181b" font-weight="600">e<tspan font-size="10" dy="4">t−1</tspan><tspan dy="-4">​</tspan></text>
+<text x="295.0" y="62.0" font-size="13" text-anchor="middle" fill="#18181b" font-weight="600">e<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan></text>
+<text x="345.0" y="62.0" font-size="13" text-anchor="middle" fill="#18181b" font-weight="600">e<tspan font-size="10" dy="4">t+1</tspan><tspan dy="-4">​</tspan></text>
+<rect x="271.0" y="44.0" width="48.0" height="118.0" rx="6" fill="none" stroke="#ea580c" stroke-width="2.2" />
+<text x="60.0" y="97.0" font-size="14" text-anchor="end" fill="#18181b" font-weight="700">Y<tspan font-size="10" dy="4">t−1</tspan><tspan dy="-4">​</tspan></text>
+<rect x="74.0" y="75.0" width="42" height="34" rx="5" fill="#2563eb" fill-opacity="0.34"/>
+<text x="95.0" y="97.0" font-size="13" text-anchor="middle" fill="#18181b" font-weight="600">0.216</text>
+<rect x="124.0" y="75.0" width="42" height="34" rx="5" fill="#2563eb" fill-opacity="0.44"/>
+<text x="145.0" y="97.0" font-size="13" text-anchor="middle" fill="#18181b" font-weight="600">0.36</text>
+<rect x="174.0" y="75.0" width="42" height="34" rx="5" fill="#2563eb" fill-opacity="0.61"/>
+<text x="195.0" y="97.0" font-size="13" text-anchor="middle" fill="#fff" font-weight="600">0.6</text>
+<rect x="224.0" y="75.0" width="42" height="34" rx="5" fill="#2563eb" fill-opacity="0.90"/>
+<text x="245.0" y="97.0" font-size="13" text-anchor="middle" fill="#fff" font-weight="600">1</text>
+<rect x="274.0" y="75.0" width="42.0" height="34.0" rx="5" fill="#fafafa" stroke="#e4e4e7" stroke-width="1.2" />
+<text x="295.0" y="97.0" font-size="13" text-anchor="middle" fill="#63636b">0</text>
+<rect x="324.0" y="75.0" width="42.0" height="34.0" rx="5" fill="#fafafa" stroke="#e4e4e7" stroke-width="1.2" />
+<text x="345.0" y="97.0" font-size="13" text-anchor="middle" fill="#63636b">0</text>
+<text x="60.0" y="141.0" font-size="14" text-anchor="end" fill="#18181b" font-weight="700">Y<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan></text>
+<rect x="74.0" y="119.0" width="42" height="34" rx="5" fill="#2563eb" fill-opacity="0.27"/>
+<text x="95.0" y="141.0" font-size="13" text-anchor="middle" fill="#18181b" font-weight="600">0.13</text>
+<rect x="124.0" y="119.0" width="42" height="34" rx="5" fill="#2563eb" fill-opacity="0.34"/>
+<text x="145.0" y="141.0" font-size="13" text-anchor="middle" fill="#18181b" font-weight="600">0.216</text>
+<rect x="174.0" y="119.0" width="42" height="34" rx="5" fill="#2563eb" fill-opacity="0.44"/>
+<text x="195.0" y="141.0" font-size="13" text-anchor="middle" fill="#18181b" font-weight="600">0.36</text>
+<rect x="224.0" y="119.0" width="42" height="34" rx="5" fill="#2563eb" fill-opacity="0.61"/>
+<text x="245.0" y="141.0" font-size="13" text-anchor="middle" fill="#fff" font-weight="600">0.6</text>
+<rect x="274.0" y="119.0" width="42" height="34" rx="5" fill="#2563eb" fill-opacity="0.90"/>
+<text x="295.0" y="141.0" font-size="13" text-anchor="middle" fill="#fff" font-weight="600">1</text>
+<rect x="324.0" y="119.0" width="42.0" height="34.0" rx="5" fill="#fafafa" stroke="#e4e4e7" stroke-width="1.2" />
+<text x="345.0" y="141.0" font-size="13" text-anchor="middle" fill="#63636b">0</text>
+<text x="16.0" y="196.0" font-size="12" text-anchor="start" fill="#63636b">Orange column: today's shock e<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan>. It is not in Y<tspan font-size="10" dy="4">t−1</tspan><tspan dy="-4">​</tspan> (weight 0),</text>
+<text x="16.0" y="213.0" font-size="12" text-anchor="start" fill="#63636b">so E(e<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan>Y<tspan font-size="10" dy="4">t−1</tspan><tspan dy="-4">​</tspan>) = 0. It is in Y<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan> with weight 1, so E(e<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan>Y<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan>) = σ².</text>
+<text x="16.0" y="230.0" font-size="12" text-anchor="start" fill="#63636b">In general E(e<tspan font-size="10" dy="4">t−j</tspan><tspan dy="-4">​</tspan>Y<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan>) = σ² × (weight of e<tspan font-size="10" dy="4">t−j</tspan><tspan dy="-4">​</tspan> in Y<tspan font-size="10" dy="4">t</tspan><tspan dy="-4">​</tspan>).</text>
+</svg>

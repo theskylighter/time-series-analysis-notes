@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="100%" style="max-width:560px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif" role="img" aria-labelledby="t_how_much_the_sample_mean_wobbles d_how_much_the_sample_mean_wobbles">
+<title id="t_how_much_the_sample_mean_wobbles">How much the sample mean wobbles</title>
+<desc id="d_how_much_the_sample_mean_wobbles">Histograms of 3000 sample means, each from n = 100 values with variance 1. Independent values give sample means with standard deviation about 0.1. AR(1) values with phi = 2/3 give standard deviation about 0.22: the 100 dependent values are worth only about 20 independent ones.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18181b"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="30.0" font-size="13" text-anchor="start" fill="#2563eb" font-weight="700">independent values: sd(ȳ) ≈ 0.1</text>
+<rect x="146.5" y="119.8" width="8.4" height="0.2" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="155.9" y="119.7" width="8.4" height="0.3" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="165.3" y="119.5" width="8.4" height="0.5" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="174.7" y="118.3" width="8.4" height="1.7" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="184.1" y="112.3" width="8.4" height="7.7" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="193.5" y="104.6" width="8.4" height="15.4" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="202.9" y="92.7" width="8.4" height="27.3" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="212.3" y="73.0" width="8.4" height="47.0" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="221.7" y="55.9" width="8.4" height="64.1" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="231.1" y="47.4" width="8.4" height="72.6" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="240.5" y="43.8" width="8.4" height="76.2" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="249.9" y="63.0" width="8.4" height="57.0" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="259.3" y="75.2" width="8.4" height="44.8" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="268.7" y="89.4" width="8.4" height="30.6" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="278.1" y="102.9" width="8.4" height="17.1" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="287.5" y="113.9" width="8.4" height="6.1" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="296.9" y="118.4" width="8.4" height="1.6" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="306.3" y="119.2" width="8.4" height="0.8" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<rect x="315.7" y="119.7" width="8.4" height="0.3" rx="0" fill="#2563eb" stroke="none" stroke-width="1.2" />
+<line x1="240.0" y1="40.0" x2="240.0" y2="120.0" stroke="#18181b" stroke-width="1" stroke-dasharray="4 4" />
+<text x="16.0" y="148.0" font-size="13" text-anchor="start" fill="#ea580c" font-weight="700">AR(1), φ = 2/3: sd(ȳ) ≈ 0.22</text>
+<rect x="52.5" y="237.8" width="8.4" height="0.2" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="61.9" y="237.8" width="8.4" height="0.2" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="71.3" y="237.8" width="8.4" height="0.2" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="80.7" y="237.8" width="8.4" height="0.2" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="90.1" y="237.2" width="8.4" height="0.8" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="99.5" y="236.6" width="8.4" height="1.4" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="108.9" y="236.1" width="8.4" height="1.9" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="118.3" y="236.1" width="8.4" height="1.9" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="127.7" y="234.7" width="8.4" height="3.3" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="137.1" y="231.4" width="8.4" height="6.6" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="146.5" y="229.5" width="8.4" height="8.5" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="155.9" y="227.8" width="8.4" height="10.2" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="165.3" y="221.3" width="8.4" height="16.7" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="174.7" y="221.8" width="8.4" height="16.2" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="184.1" y="215.8" width="8.4" height="22.2" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="193.5" y="215.2" width="8.4" height="22.8" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="202.9" y="206.6" width="8.4" height="31.4" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="212.3" y="209.1" width="8.4" height="28.9" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="221.7" y="206.3" width="8.4" height="31.7" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="231.1" y="205.6" width="8.4" height="32.4" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="240.5" y="203.4" width="8.4" height="34.6" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="249.9" y="206.1" width="8.4" height="31.9" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="259.3" y="209.6" width="8.4" height="28.4" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="268.7" y="212.7" width="8.4" height="25.3" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="278.1" y="210.7" width="8.4" height="27.3" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="287.5" y="216.5" width="8.4" height="21.5" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="296.9" y="221.3" width="8.4" height="16.7" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="306.3" y="225.3" width="8.4" height="12.7" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="315.7" y="227.0" width="8.4" height="11.0" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="325.1" y="231.4" width="8.4" height="6.6" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="334.5" y="232.8" width="8.4" height="5.2" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="343.9" y="233.0" width="8.4" height="5.0" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="353.3" y="234.9" width="8.4" height="3.1" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="362.7" y="235.6" width="8.4" height="2.4" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="372.1" y="237.1" width="8.4" height="0.9" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="381.5" y="237.2" width="8.4" height="0.8" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="390.9" y="237.7" width="8.4" height="0.3" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<rect x="400.3" y="237.8" width="8.4" height="0.2" rx="0" fill="#ea580c" stroke="none" stroke-width="1.2" />
+<text x="99.0" y="253.0" font-size="12" text-anchor="middle" fill="#63636b">−0.6</text>
+<text x="169.5" y="253.0" font-size="12" text-anchor="middle" fill="#63636b">−0.3</text>
+<text x="240.0" y="253.0" font-size="12" text-anchor="middle" fill="#63636b">0</text>
+<text x="310.5" y="253.0" font-size="12" text-anchor="middle" fill="#63636b">0.3</text>
+<text x="381.0" y="253.0" font-size="12" text-anchor="middle" fill="#63636b">0.6</text>
+<line x1="240.0" y1="158.0" x2="240.0" y2="238.0" stroke="#18181b" stroke-width="1" stroke-dasharray="4 4" />
+<text x="16.0" y="280.0" font-size="12" text-anchor="start" fill="#63636b">Each bar counts sample means. Same n = 100, same variance 1, but the</text>
+<text x="16.0" y="297.0" font-size="12" text-anchor="start" fill="#63636b">dependent series' mean is 2.2 times as variable: n_eff ≈ 20.</text>
+</svg>
