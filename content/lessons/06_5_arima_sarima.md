@@ -1,5 +1,7 @@
 **ARIMA is "difference $d$ times, then fit an ARMA". SARIMA adds the same idea one year apart: seasonal AR and MA polynomials in $B^s$, multiplied onto the regular ones. The airline model, the most famous SARIMA, has an ACF you can derive in a few lines with shock bookkeeping.** This lesson builds the notation, the cross terms, the airline ACF and its one-step forecast.
 
+*You need:* [2.2 Shock Bookkeeping](/02_2_shock_bookkeeping), [6.2 Unit Roots](/06_2_unit_roots) and [6.4 Seasonal Differencing](/06_4_cycles_seasonality).
+
 ## The Problem: Monthly Data with Trend and Seasonality
 
 Log airline passengers trend upward **and** repeat every 12 months. After $\nabla$ and $\nabla_{12}$ ([Cycles, Seasonality and Seasonal Differencing](/06_4_cycles_seasonality)) the series is stationary, but its ACF has spikes at lags 1, 11, 12 and 13. An ordinary ARMA that reaches lag 13 would need 13 MA coefficients, most of them pointless. You want:
@@ -89,11 +91,17 @@ Box and Jenkins' model for log airline passengers is SARIMA(0,1,1)(0,1,1)$_{12}$
 
 $$(1-B)(1-B^{12})\log Y_t = (1 + \theta B)(1 + \Theta B^{12})e_t.$$
 
-Call the left side $W_t$ (the doubly differenced log series). Expanding the right side:
+Call the left side $W_t$ (the doubly differenced log series). Multiply out the right side, every term with every term:
+
+$$(1 + \theta B)(1 + \Theta B^{12}) = 1 + \Theta B^{12} + \theta B + \theta\Theta B^{13},$$
+
+and apply it to $e_t$ ($B^ke_t = e_{t-k}$):
 
 $$W_t = e_t + \theta e_{t-1} + \Theta e_{t-12} + \theta\Theta e_{t-13}.$$
 
-An MA(13) with only two free parameters.
+An MA(13) with only two free parameters. Here is what a simulated airline series looks like, before and after the two differences:
+
+<<SVG:airline_sim>>
 
 ### Its ACF by shock bookkeeping
 
@@ -183,18 +191,49 @@ A **SARIMA$(p,d,q)(P,D,Q)_s$** model is $\Phi_P(B^s)\phi_p(B)(1-B^s)^D(1-B)^dY_t
 
 :::q Q1 · (STAT 520 final) $W_t = (1 - \theta B)(1 - \Theta B^{12})e_t$. Find $\rho_1$, $\rho_{11}$, $\rho_{12}$, $\rho_{13}$.
 :::ans
-Now the list is $(1, -\theta, -\Theta, \theta\Theta)$ at lags $0, 1, 12, 13$. The same table with these coefficients gives $\gamma_0 = \sigma^2(1+\theta^2)(1+\Theta^2)$, $\gamma_1 = -\theta(1+\Theta^2)\sigma^2$, $\gamma_{12} = -\Theta(1+\theta^2)\sigma^2$, $\gamma_{11} = \gamma_{13} = \theta\Theta\sigma^2$. So $\rho_1 = -\frac{\theta}{1+\theta^2}$, $\rho_{12} = -\frac{\Theta}{1+\Theta^2}$, $\rho_{11} = \rho_{13} = \frac{\theta\Theta}{(1+\theta^2)(1+\Theta^2)}$, and 0 elsewhere.
+**Step 1. Multiply out:** $(1 - \theta B)(1 - \Theta B^{12}) = 1 - \theta B - \Theta B^{12} + \theta\Theta B^{13}$. So the shock list has coefficients $(1, -\theta, -\Theta, \theta\Theta)$ at lags $0, 1, 12, 13$.
+
+**Step 2. Variance:** $\gamma_0 = \sigma^2(1 + \theta^2 + \Theta^2 + \theta^2\Theta^2) = \sigma^2(1+\theta^2)(1+\Theta^2)$.
+
+**Step 3. Shared pairs** (same gaps as before, new coefficients):
+
+| Lag | pairs | $\gamma_h/\sigma^2$ |
+|---|---|---|
+| 1 | $(1)(-\theta) + (-\Theta)(\theta\Theta)$ | $-\theta(1 + \Theta^2)$ |
+| 11 | $(-\theta)(-\Theta)$ | $\theta\Theta$ |
+| 12 | $(1)(-\Theta) + (-\theta)(\theta\Theta)$ | $-\Theta(1 + \theta^2)$ |
+| 13 | $(1)(\theta\Theta)$ | $\theta\Theta$ |
+
+**Step 4. Divide by $\gamma_0$:**
+$$\rho_1 = -\frac{\theta}{1+\theta^2}, \quad \rho_{12} = -\frac{\Theta}{1+\Theta^2}, \quad \rho_{11} = \rho_{13} = \frac{\theta\Theta}{(1+\theta^2)(1+\Theta^2)},$$
+and 0 at every other lag.
+
+**Answer:** as in Step 4: the same shape as the plus-convention model, with the signs of $\rho_1$ and $\rho_{12}$ flipped.
 :::
 :::
 
 :::q Q2 · (Slide practice) Airline model with $\theta = -0.3$, $\Theta = -0.5$. Find $\rho_1$, $\rho_{11}$, $\rho_{12}$, $\rho_{13}$.
 :::ans
-$\rho_1 = -0.3/1.09 = -0.275$; $\rho_{12} = -0.5/1.25 = -0.4$; $\rho_{11} = \rho_{13} = (-0.275)(-0.4) = 0.110$.
+**Step 1. Lag 1:** $\rho_1 = \dfrac{\theta}{1 + \theta^2} = \dfrac{-0.3}{1 + 0.09} = \dfrac{-0.3}{1.09} = -0.275$.
+
+**Step 2. Lag 12:** $\rho_{12} = \dfrac{\Theta}{1 + \Theta^2} = \dfrac{-0.5}{1 + 0.25} = \dfrac{-0.5}{1.25} = -0.4$.
+
+**Step 3. Lags 11 and 13:** $\rho_{11} = \rho_{13} = \rho_1\rho_{12} = (-0.275)(-0.4) = 0.110$.
+
+**Answer:** $\boxed{\rho_1 = -0.275,\; \rho_{12} = -0.4,\; \rho_{11} = \rho_{13} = 0.110}$, zero elsewhere.
 :::
 :::
 
 :::q Q3 · (Madras School of Economics 2026) $Y_t = 1.5Y_{t-1} - 0.5Y_{t-2} + e_t$ is an ARIMA($p,d,q$). Find $p, d, q$.
 :::ans
-$1 - 1.5B + 0.5B^2$ at $B = 1$ is $0$: a unit root. Factor: $(1-B)(1-0.5B)$. So $(1 - 0.5B)\nabla Y_t = e_t$: **ARIMA(1,1,0)** with $\phi = 0.5$.
+**Step 1. AR polynomial:** $1 - 1.5B + 0.5B^2$.
+
+**Step 2. Plug in $B = 1$:** $1 - 1.5 + 0.5 = 0$: a unit root.
+
+**Step 3. Factor:** $(1 - B)(1 - cB) = 1 - (1 + c)B + cB^2$, so $c = 0.5$ (check: $1 + 0.5 = 1.5$ ✓).
+
+**Step 4. Rewrite:** $(1 - 0.5B)\nabla Y_t = e_t$: an AR(1) for $\nabla Y_t$, with no MA terms.
+
+**Answer:** $d = 1$, $p = 1$, $q = 0$: **ARIMA(1,1,0)** with $\phi = 0.5$.
 :::
 :::

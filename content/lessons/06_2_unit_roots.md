@@ -1,5 +1,7 @@
 **A unit root is a random walk hiding inside a bigger model: a factor $(1-B)$ in the AR polynomial. You find it by plugging $B = 1$ into the polynomial, you count how many there are to get $d$, and you remove each one with a difference.** This lesson also explains why a unit root is a problem, and why a deterministic trend needs a different cure.
 
+*You need:* [4.3 The Backshift Operator and Roots](/04_3_backshift_roots) and [6.1 Differencing](/06_1_differencing_trends).
+
 ## The Problem: Non-Stationarity You Can't See in the Equation
 
 The random walk $Y_t = Y_{t-1} + e_t$ is obviously non-stationary: you met it in [AR(1) and the Random Walk](/04_2_ar1_random_walk). But the slides give this model:
@@ -27,7 +29,11 @@ Think of $\phi(B)$ as a machine built from parts, each part an AR(1) "spring" $(
 $\phi(B) = 1 - 1.9B + 0.9B^2$.
 
 1. **Plug in $B = 1$:** $1 - 1.9 + 0.9 = 0$. A unit root.
-2. **Factor it out.** Since $(1 - B)$ is a factor, write $\phi(B) = (1-B)(1 - cB)$. Matching the $B^2$ coefficient: $c = 0.9$. Check the $B$ coefficient: $-1 - 0.9 = -1.9$. So
+2. **Factor it out.** Since $(1 - B)$ is a factor, write $\phi(B) = (1-B)(1 - cB)$ for some number $c$. Multiply out the right side: $(1-B)(1 - cB) = 1 - cB - B + cB^2 = 1 - (1 + c)B + cB^2$. Match it with $1 - 1.9B + 0.9B^2$:
+   - $B^2$ coefficient: $c = 0.9$;
+   - $B$ coefficient: $-(1 + c) = -1.9$, and indeed $1 + 0.9 = 1.9$. ✓
+
+   So
 
 $$(1 - 0.9B)(1 - B)Y_t = (1 - 0.5B)e_t.$$
 
@@ -101,6 +107,10 @@ What happens with the **wrong** cure? The slides simulated both (n = 200, 1000 r
 - Differencing a trend-stationary series does remove the trend, but it over-differences the noise and plants a non-invertible MA root (the $-0.5$-type pattern from [Differencing Away Trends](/06_1_differencing_trends)).
 - De-trending a random walk does **not** make it stationary: the leftover still has variance growing with $t$.
 
+Here are both kinds, and what each cure leaves behind:
+
+<<SVG:ts_vs_ds>>
+
 Since the two kinds of series can look alike on a plot, you need a formal test to choose. That is the [ADF test](/06_3_unit_root_tests).
 
 :::key
@@ -134,18 +144,43 @@ A process $\phi(B)Y_t = \theta(B)e_t$ has a **unit root** if $\phi(z) = 0$ at $z
 
 :::q Q1 · (STAT 520 final) Classify $(1+0.6B)(1-B)Y_t = (1 - B + 0.25B^2)e_t$. Stationary? Invertible?
 :::ans
-One factor $(1-B)$: $d = 1$. The remaining AR factor $(1+0.6B)$: $p = 1$. MA degree 2: $q = 2$. So **ARIMA(1,1,2)**. Not stationary (unit root). The MA polynomial is $1 - B + 0.25B^2 = (1 - 0.5B)^2$, a double root at $z = 2$, outside the unit circle: **invertible**. (The stationary part $(1+0.6B)$ has root $-1.67$, outside the circle, so $\nabla Y_t$ is a stationary ARMA(1,2).)
+**Step 1. Count unit roots.** One factor $(1-B)$: $d = 1$.
+
+**Step 2. Remaining AR part.** $(1 + 0.6B)$: $p = 1$. Its root: $1 + 0.6z = 0 \Rightarrow z = -1.67$, outside the unit circle.
+
+**Step 3. MA part.** $1 - B + 0.25B^2$ has degree 2: $q = 2$. It factors as $(1 - 0.5B)^2$ (check: $1 - 0.5B - 0.5B + 0.25B^2$ ✓), a double root at $z = 2$.
+
+**Step 4. Conclusions.**
+- **ARIMA(1,1,2)**.
+- **Not stationary**: there is a unit root.
+- **Invertible**: MA roots at $z = 2$, outside the unit circle.
+- $\nabla Y_t$ is a stationary ARMA(1,2).
 :::
 :::
 
 :::q Q2 · (UPES 2021) $Y_t$ is $I(1)$ and $X_t$ is $I(0)$. What is the order of integration of $Y_t + X_t$?
 :::ans
-$I(1)$. One difference gives $\nabla Y_t + \nabla X_t$: the first is stationary because $Y$ is $I(1)$, the second is stationary because differencing a stationary series keeps it stationary. Without differencing, the random-walk part of $Y$ has variance growing with $t$, and adding a stationary series cannot cancel it.
+**Step 1. Is $Y_t + X_t$ stationary as it stands?** No. $Y_t$ contains a random-walk part whose variance grows with $t$; adding a stationary $X_t$ (finite variance) cannot cancel that growth.
+
+**Step 2. Difference once:** $\nabla(Y_t + X_t) = \nabla Y_t + \nabla X_t$.
+- $\nabla Y_t$ is stationary, because $Y$ is $I(1)$.
+- $\nabla X_t$ is stationary, because differencing a stationary series keeps it stationary.
+- The sum of these two is stationary.
+
+**Answer:** **$I(1)$**: exactly one difference is needed.
 :::
 :::
 
 :::q Q3 · Is $Y_t = 1.2Y_{t-1} - 0.2Y_{t-2} + e_t$ stationary? If not, write it as an ARIMA model.
 :::ans
-$\phi(1) = 1 - 1.2 + 0.2 = 0$: a unit root. Factor: $1 - 1.2B + 0.2B^2 = (1-B)(1-0.2B)$. So $(1 - 0.2B)\nabla Y_t = e_t$: $\nabla Y_t$ is a stationary AR(1) with $\phi = 0.2$, and $Y_t$ is **ARIMA(1,1,0)**.
+**Step 1. AR polynomial:** $\phi(B) = 1 - 1.2B + 0.2B^2$.
+
+**Step 2. Plug in $B = 1$:** $1 - 1.2 + 0.2 = 0$. A unit root: **not stationary**.
+
+**Step 3. Factor:** $(1 - B)(1 - cB) = 1 - (1 + c)B + cB^2$, so $c = 0.2$. Check: $1 + 0.2 = 1.2$ ✓. So $\phi(B) = (1 - B)(1 - 0.2B)$.
+
+**Step 4. Rewrite:** $(1 - 0.2B)(1 - B)Y_t = e_t$, that is $(1 - 0.2B)\nabla Y_t = e_t$. The remaining root $1/0.2 = 5$ is outside the unit circle, so $\nabla Y_t$ is a stationary AR(1).
+
+**Answer:** **ARIMA(1,1,0)**.
 :::
 :::

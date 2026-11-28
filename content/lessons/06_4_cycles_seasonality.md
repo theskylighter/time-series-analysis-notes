@@ -1,5 +1,7 @@
 **A season repeats with a fixed, calendar-tied period; a cycle rises and falls with no fixed period. An AR(2) with complex roots produces cycles, and its pseudo-period comes straight from the roots. Seasonality, whatever its type, is removed by one seasonal difference $Y_t - Y_{t-s}$.** This lesson also settles the midsem question on additive versus multiplicative seasonality.
 
+*You need:* [3.1 Components](/03_1_components), [4.4 AR(2)](/04_4_ar2_yule_walker) (complex roots) and [6.1 Differencing](/06_1_differencing_trends).
+
 ## The Problem: Two Kinds of Repetition
 
 Monthly airline passengers peak every July. Sunspot numbers peak roughly every 11 years, but the gaps between peaks run from 8 to 13 years. Both series "repeat", yet:
@@ -18,6 +20,10 @@ Treating both the same way goes wrong. A lag-12 difference fixes the airline dat
 | Magnitude | a stable pattern | more variable |
 | Examples | AirPassengers, Nottingham temperature | sunspots, lynx trappings, business cycles |
 | Model | seasonal differencing, SARIMA | AR(2) with complex roots |
+
+Here are three series that "repeat", side by side. Only the first two are tied to the calendar:
+
+<<SVG:season_vs_cycle>>
 
 The slides' six phases of a business cycle (expansion, peak, recession, depression, trough, recovery) have no fixed timing, which is exactly what "cyclical" means.
 
@@ -59,7 +65,7 @@ $$P = \frac{2\pi}{\omega}$$
 
 time steps: the **pseudo-period**.
 
-For the example: $\phi_1^2 + 4\phi_2 = 1.44 - 2.8 = -1.36 < 0$, so cyclical. $\cos\omega = \frac{1.2}{2\sqrt{0.7}} = 0.717$, $\omega = 0.771$ rad, $P = 2\pi/0.771 = 8.15$. Damping $r = \sqrt{0.7} = 0.84$ per step. That matches the peak near lag 8 in the table. (The values $m$ are the reciprocals of the roots of $1 - \phi_1 z - \phi_2 z^2$; here $|z| = 1/0.84 = 1.195 > 1$, so the model is stationary.)
+For the example: $\phi_1^2 + 4\phi_2 = 1.44 - 2.8 = -1.36 < 0$, so cyclical. $\sqrt{0.7} = 0.837$, so $\cos\omega = \frac{1.2}{2 \times 0.837} = \frac{1.2}{1.673} = 0.717$; $\omega = \cos^{-1}(0.717) = 0.771$ rad (calculator in radian mode); $P = 2\pi/0.771 = 6.283/0.771 = 8.15$. Damping $r = \sqrt{0.7} = 0.84$ per step. That matches the peak near lag 8 in the table. (The values $m$ are the reciprocals of the roots of $1 - \phi_1 z - \phi_2 z^2$; here $|z| = 1/0.84 = 1.195 > 1$, so the model is stationary.)
 
 **Why only "pseudo"?** The ACF wave is regular, but the series itself keeps receiving new shocks $e_t$ that restart the swing with a random phase and size. The period is $P$ only on average, which is precisely "cyclical, not seasonal". For sunspots the slides fit $\hat\phi = (1.39, -0.69)$: $\cos\omega = 0.838$, $\omega = 0.577$, $P = 10.9$ years, close to the famous 11-year cycle.
 
@@ -179,18 +185,43 @@ Stationary. So the operator $\nabla_{12}^2 = (1 - B^{12})^2$ works. In practice 
 
 :::q Q1 · (Slide practice) Find the pseudo-period of $Y_t = 0.6Y_{t-1} - 0.5Y_{t-2} + e_t$.
 :::ans
-$\phi_1^2 + 4\phi_2 = 0.36 - 2 = -1.64 < 0$: complex roots, cyclical. $\cos\omega = \frac{0.6}{2\sqrt{0.5}} = 0.424$, so $\omega = 1.133$ rad and $P = 2\pi/1.133 = 5.55$ time units. Damping $\sqrt{0.5} = 0.71$ per step.
+**Step 1. Complex roots?** $\phi_1^2 + 4\phi_2 = 0.36 + 4(-0.5) = 0.36 - 2 = -1.64 < 0$: yes, so the model is cyclical.
+
+**Step 2. $\cos\omega$:** $\sqrt{-\phi_2} = \sqrt{0.5} = 0.707$, so
+$$\cos\omega = \frac{\phi_1}{2\sqrt{-\phi_2}} = \frac{0.6}{2 \times 0.707} = \frac{0.6}{1.414} = 0.424.$$
+
+**Step 3. $\omega$** (radians): $\omega = \cos^{-1}(0.424) = 1.133$.
+
+**Step 4. Period:** $P = \dfrac{2\pi}{\omega} = \dfrac{6.283}{1.133} = 5.55$.
+
+**Step 5. Damping:** $r = \sqrt{0.5} = 0.71$ per step.
+
+**Answer:** $\boxed{P \approx 5.55 \text{ time units}}$, with the wave shrinking by 0.71 per step.
 :::
 :::
 
 :::q Q2 · For deterministic quarterly seasonality with white-noise errors, what does the ACF of $\nabla_4 Y_t$ look like?
 :::ans
-$\nabla_4 Y_t = e_t - e_{t-4}$ (plus a constant if there is a trend). The shock lists overlap only at gap 4, so $\rho_4 = -\frac12$ and every other $\rho_k = 0$: a single negative spike at the seasonal lag.
+**Step 1. Difference.** With $Y_t = S_t + e_t$ and $S_t = S_{t-4}$: $\nabla_4Y_t = (S_t - S_{t-4}) + e_t - e_{t-4} = e_t - e_{t-4}$ (plus a constant if there is a trend).
+
+**Step 2. Shock list:** weight 1 on $e_t$ and $-1$ on $e_{t-4}$. So $\gamma_0 = \sigma^2(1 + 1) = 2\sigma^2$.
+
+**Step 3. Shared shocks.** $W_t$ and $W_{t+4}$ share $e_t$ (weights 1 and $-1$): $\gamma_4 = -\sigma^2$. At any other gap there is no shared shock: $\gamma_k = 0$.
+
+**Step 4.** $\rho_4 = -\sigma^2/2\sigma^2 = -\frac12$.
+
+**Answer:** a **single negative spike of $-0.5$ at lag 4**, zero elsewhere.
 :::
 :::
 
 :::q Q3 · Hourly electricity demand has ACF spikes at lags 24, 48, 72. What is $s$, and what other period might appear?
 :::ans
-$s = 24$ (a daily pattern in hourly data). A weekly pattern, $s = 7 \times 24 = 168$, may also show up as a spike at lag 168.
+**Step 1. Read the spikes.** Spikes at 24, 48, 72 are multiples of 24, so the pattern repeats every 24 observations.
+
+**Step 2. Interpret.** The data are hourly, so 24 observations is one day: a daily pattern, $s = 24$.
+
+**Step 3. Other calendar cycles.** Demand also differs between weekdays and weekends: a weekly pattern of $7 \times 24 = 168$ hours.
+
+**Answer:** $\boxed{s = 24}$; a weekly period of **168** may also appear as a spike at lag 168.
 :::
 :::

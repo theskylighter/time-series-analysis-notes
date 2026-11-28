@@ -1,5 +1,7 @@
 **The ADF test rewrites an AR model so that "is there a unit root?" becomes "is the coefficient on yesterday's level zero?", then tests that coefficient against special Dickey–Fuller critical values. KPSS asks the same question with the hypotheses swapped, and the variance-ratio test checks whether $q$-step changes are $q$ times as variable as one-step changes.** Each test is a short derivation plus one number to compare.
 
+*You need:* [6.2 Unit Roots](/06_2_unit_roots) and simple regression (slope $= S_{xy}/S_{xx}$, standard error $= \sqrt{s^2/S_{xx}}$).
+
 ## The Problem: Plugging In B = 1 Needs the True φ
 
 In [Random Walks and Unit Roots](/06_2_unit_roots) you detected a unit root by checking $\phi(1) = 0$. That works when the coefficients are given. With data, you only have **estimates**: you never get $\hat\phi = 1.000$ exactly. Is $\hat\phi = 0.96$ a unit root plus sampling noise, or a stationary but persistent series?
@@ -26,6 +28,10 @@ Now the question has a single number in it:
 :::analogy
 A ball in a bowl versus a ball on a flat table. In the bowl, the further the ball is from the centre, the harder it is pushed back ($\gamma < 0$). On the table nothing pushes it anywhere: every nudge moves it to a new resting place ($\gamma = 0$). The ADF test regresses "how far the ball moved" on "where it was" and asks whether there is any slope.
 :::
+
+Here is that regression on simulated data:
+
+<<SVG:adf_idea>>
 
 ## Deriving the ADF Regression from an AR(2)
 
@@ -78,12 +84,30 @@ Under $H_0$ the regressor $Y_{t-1}$ is itself a random walk: its variance grows 
 
 $y = 10, 12, 11, 13, 12, 14, 13, 15, 14, 16$ ($n = 10$). Regress $\nabla y_t$ on a constant and $y_{t-1}$ (9 pairs, $k = 0$):
 
-- $\nabla y = 2, -1, 2, -1, 2, -1, 2, -1, 2$ and $y_{t-1} = 10, 12, 11, 13, 12, 14, 13, 15, 14$.
-- $\bar y_{t-1} = 114/9 = 12.667$; mean of $\nabla y$ is $0.667$.
-- $S_{xx} = \sum(y_{t-1} - \bar y_{t-1})^2 = 20$; $S_{xy} = -10$.
-- $\hat\gamma = S_{xy}/S_{xx} = -0.5$; intercept $0.667 - (-0.5)(12.667) = 7.0$.
-- Residual sum of squares $= 15$, so $s^2 = 15/7 = 2.14$ and $\text{se}(\hat\gamma) = \sqrt{s^2/S_{xx}} = \sqrt{2.14/20} = 0.327$.
-- $\text{DF} = -0.5/0.327 = -1.53$.
+*Step 1. The pairs and their means.* $x = y_{t-1}$ and the response is the change $\nabla y_t$. $\bar x = 114/9 = 12.667$; the changes add to 6, so their mean is $6/9 = 0.667$.
+
+*Step 2. Deviations, squares and cross-products:*
+
+| $x = y_{t-1}$ | $\nabla y_t$ | $x - 12.667$ | $\nabla y - 0.667$ | $(x - \bar x)^2$ | product |
+|---|---|---|---|---|---|
+| 10 | 2 | $-2.667$ | 1.333 | 7.111 | $-3.556$ |
+| 12 | $-1$ | $-0.667$ | $-1.667$ | 0.444 | 1.111 |
+| 11 | 2 | $-1.667$ | 1.333 | 2.778 | $-2.222$ |
+| 13 | $-1$ | 0.333 | $-1.667$ | 0.111 | $-0.556$ |
+| 12 | 2 | $-0.667$ | 1.333 | 0.444 | $-0.889$ |
+| 14 | $-1$ | 1.333 | $-1.667$ | 1.778 | $-2.222$ |
+| 13 | 2 | 0.333 | 1.333 | 0.111 | 0.444 |
+| 15 | $-1$ | 2.333 | $-1.667$ | 5.444 | $-3.889$ |
+| 14 | 2 | 1.333 | 1.333 | 1.778 | 1.778 |
+| **sum** | | | | $S_{xx} = 20$ | $S_{xy} = -10$ |
+
+*Step 3. Slope and intercept:* $\hat\gamma = S_{xy}/S_{xx} = -10/20 = -0.5$; intercept $= 0.667 - (-0.5)(12.667) = 0.667 + 6.333 = 7.0$.
+
+*Step 4. Residuals* $\nabla y_t - (7 - 0.5x)$: $0, -2, 0.5, -1.5, 1, -1, 1.5, -0.5, 2$. Their squares add to $0 + 4 + 0.25 + 2.25 + 1 + 1 + 2.25 + 0.25 + 4 = 15$.
+
+*Step 5. Standard error.* Two coefficients were estimated from 9 points, so $s^2 = 15/(9 - 2) = 2.14$ and $\text{se}(\hat\gamma) = \sqrt{s^2/S_{xx}} = \sqrt{2.14/20} = \sqrt{0.107} = 0.327$.
+
+*Step 6. Statistic:* $\text{DF} = \hat\gamma/\text{se} = -0.5/0.327 = -1.53$.
 
 For $n = 10$ the 5% critical value is about $-3.0$ or lower. $-1.53$ is far above it: **do not reject** the unit root ($p = 0.52$). The saw-tooth data look mean-reverting, but ten points carry almost no evidence. (The slide prints the standard error as "2.14/20 = 0.327": the square root is missing in the formula, the number is right.)
 
@@ -189,18 +213,39 @@ The **augmented Dickey–Fuller test** fits $\nabla Y_t = \alpha + \beta t + \ga
 
 :::q Q1 · (Slide practice) An ADF regression with a constant gives $\hat\gamma = -0.08$, $\text{se} = 0.04$, $n = 250$. The 5% DF critical value is $-2.88$. Conclude.
 :::ans
-$\text{DF} = -0.08/0.04 = -2.0$. Since $-2.0 > -2.88$ (not negative enough), **do not reject** $H_0$: no evidence against a unit root. Note that $-2.0$ would have "rejected" with the normal table ($-1.645$): exactly the mistake the DF table prevents.
+**Step 1. Hypotheses:** $H_0: \gamma = 0$ (unit root) against $H_1: \gamma < 0$ (stationary). One-sided.
+
+**Step 2. Statistic:** $\text{DF} = \hat\gamma/\text{se}(\hat\gamma) = -0.08/0.04 = -2.0$.
+
+**Step 3. Compare:** reject only if DF is **below** $-2.88$. Here $-2.0 > -2.88$: not negative enough.
+
+**Answer:** **do not reject** $H_0$: no evidence against a unit root. Note that $-2.0$ would have "rejected" with the normal table ($-1.645$): exactly the mistake the DF table prevents.
 :::
 :::
 
 :::q Q2 · (UPES 2021) Write the ADF regression for a trending GDP series with optimal lag length 2, and state what you test.
 :::ans
-$\nabla Y_t = \alpha + \beta t + \gamma Y_{t-1} + \delta_1\nabla Y_{t-1} + \delta_2\nabla Y_{t-2} + e_t$. Test $H_0: \gamma = 0$ (unit root) against $H_1: \gamma < 0$ (trend-stationary), comparing $\hat\gamma/\text{se}(\hat\gamma)$ with the DF critical value **with trend** (about $-3.41$ at 5%).
+**Step 1. Deterministic terms.** GDP trends, so include a constant $\alpha$ and a trend $\beta t$.
+
+**Step 2. Augmentation.** Lag length 2 means two lagged differences.
+
+**Step 3. The regression:**
+$$\nabla Y_t = \alpha + \beta t + \gamma Y_{t-1} + \delta_1\nabla Y_{t-1} + \delta_2\nabla Y_{t-2} + e_t.$$
+
+**Step 4. The test.** $H_0: \gamma = 0$ (unit root) against $H_1: \gamma < 0$ (trend-stationary). Compare $\hat\gamma/\text{se}(\hat\gamma)$ with the DF critical value **with trend**, about $-3.41$ at 5%.
+
+**Answer:** the regression in Step 3, testing whether $\gamma = 0$.
 :::
 :::
 
 :::q Q3 · The one-step changes of a series have lag-1 autocorrelation $0.3$ and no other correlation. Find $VR(2)$ and interpret.
 :::ans
-$VR(2) = 1 + \rho_1 = 1.3 > 1$. Positive correlation in the changes: a rise tends to be followed by another rise (momentum), so two-step changes are more variable than twice a one-step change. Not a random walk.
+**Step 1. Formula:** $VR(2) = 1 + \rho_1$, where $\rho_1$ is the lag-1 autocorrelation of the one-step changes.
+
+**Step 2. Substitute:** $VR(2) = 1 + 0.3 = 1.3$.
+
+**Step 3. Interpret.** $1.3 > 1$: two-step changes are 30% more variable than twice a one-step change. That happens when a rise tends to be followed by another rise (positive correlation in the changes).
+
+**Answer:** $\boxed{VR(2) = 1.3}$: **momentum**, not a random walk.
 :::
 :::

@@ -1,5 +1,7 @@
 **Subtracting yesterday from today turns a straight-line trend into a constant, and a polynomial trend of degree $k$ into a constant after $k$ such subtractions.** That one fact is why ARIMA models difference the data before fitting ARMA, and the proof is nothing more than "subtract and watch things cancel".
 
+*You need:* [1.3 Stationarity](/01_3_stationarity), [0.3 Covariance](/00_3_covariance) (multiply out every term with every term) and the backshift operator from [4.3](/04_3_backshift_roots).
+
 ## The Problem: ARMA Needs a Series That Stays Put
 
 Everything in Chapters 2 to 5 assumed a **stationary** series: a fixed mean, a fixed variance, and covariances that depend only on the gap (see [Stationarity](/01_3_stationarity)). Real data rarely cooperate. Sales grow, prices drift, GDP climbs.
@@ -45,7 +47,9 @@ A car's odometer reading keeps climbing, so its average over a month depends on 
 | $\nabla$ | – | 3 | 5 | 7 | 9 | 11 |
 | $\nabla^2$ | – | – | 2 | 2 | 2 | 2 |
 
-After one difference the series still climbs. After two it is the constant $2$.
+After one difference the series still climbs. After two it is the constant $2$. Here is the same thing with noise added, on 100 points:
+
+<<SVG:differencing_demo>>
 
 **A cubic needs three.** $Y_t = t^3$:
 
@@ -92,7 +96,11 @@ The $a$ cancels, and $bt - b(t-1) = b$: the trend has become a constant.
 
 $$\text{Cov}(W_t, W_{t+h}) = \text{Cov}(S_t - S_{t-1},\ S_{t+h} - S_{t+h-1}).$$
 
-Expanding gives four terms, each a covariance of $S$ at some gap. Their gaps are $h$, $h-1$, $h+1$ and $h$, so
+Multiply out every term with every term:
+
+$$\begin{aligned} &\text{Cov}(S_t, S_{t+h}) - \text{Cov}(S_t, S_{t+h-1}) - \text{Cov}(S_{t-1}, S_{t+h}) + \text{Cov}(S_{t-1}, S_{t+h-1}) \\ &= \gamma_S(h) - \gamma_S(h-1) - \gamma_S(h+1) + \gamma_S(h). \end{aligned}$$
+
+Each covariance depends only on the gap between its two times: $t$ to $t + h$ is $h$; $t$ to $t + h - 1$ is $h - 1$; $t - 1$ to $t + h$ is $h + 1$; $t - 1$ to $t + h - 1$ is $h$. Collecting the two $\gamma_S(h)$ terms:
 
 :::formula diff-acov | Autocovariance of a differenced series
 $$\gamma_W(h) = 2\gamma_S(h) - \gamma_S(h-1) - \gamma_S(h+1).$$
@@ -169,21 +177,45 @@ The **difference operator** is $\nabla Y_t = Y_t - Y_{t-1} = (1-B)Y_t$, and $\na
 
 :::q Q1 · (Slide practice) $Y = 2, 5, 6, 10, 15, 21$. Compute $\nabla Y$ and $\nabla^2 Y$. What trend do they suggest?
 :::ans
-$\nabla Y = 3, 1, 4, 5, 6$ and $\nabla^2 Y = -2, 3, 1, 1$. The first differences still rise, the second differences are roughly constant (about 1) after the noisy start: a **quadratic** trend, so $d = 2$.
+**Step 1. First differences** (each value minus the one before):
+
+| $t$ | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| $Y_t$ | 2 | 5 | 6 | 10 | 15 | 21 |
+| $\nabla Y_t$ | – | $5 - 2 = 3$ | $6 - 5 = 1$ | $10 - 6 = 4$ | $15 - 10 = 5$ | $21 - 15 = 6$ |
+| $\nabla^2 Y_t$ | – | – | $1 - 3 = -2$ | $4 - 1 = 3$ | $5 - 4 = 1$ | $6 - 5 = 1$ |
+
+**Step 2. Read them.** The first differences $3, 1, 4, 5, 6$ still rise, so one difference is not enough. The second differences $-2, 3, 1, 1$ settle to roughly constant (about 1) after the noisy start.
+
+**Answer:** a **quadratic** trend, so $d = 2$.
 :::
 :::
 
 :::q Q2 · Without computing a table, what is $\nabla^2$ of $5t^2 + 2t + 1$?
 :::ans
-The constant $2! \times 5 = 10$. The linear and constant parts die after two differences; only the leading term survives, as $k!\,b$. (Check: $8, 25, 52, 89, \dots$ has differences $17, 27, 37, \dots$ and second differences $10, 10, \dots$.)
+**Step 1. Rule:** $k$ differences of $bt^k$ leave $k!\,b$, and kill every lower power.
+
+**Step 2. Apply with $k = 2$, $b = 5$:** $2! \times 5 = 2 \times 5 = 10$. The $2t$ and the $1$ are gone after two differences.
+
+**Step 3. Check with numbers.** $t = 1, 2, 3, 4$ give $8, 25, 52, 89$. First differences: $17, 27, 37$. Second differences: $10, 10$. ✓
+
+**Answer:** $\boxed{10}$.
 :::
 :::
 
 :::q Q3 · $Y_t = a + bt + S_t$ with $S_t$ an AR(1), $\rho_S(h) = \phi^h$. Find the lag-1 autocorrelation of $\nabla Y_t$.
 :::ans
-Use $\gamma_W(h) = 2\gamma_S(h) - \gamma_S(h-1) - \gamma_S(h+1)$ with $\gamma_S(h) = \gamma_0\phi^{|h|}$.
-$\gamma_W(0) = 2\gamma_0 - 2\gamma_0\phi = 2\gamma_0(1-\phi)$.
-$\gamma_W(1) = 2\gamma_0\phi - \gamma_0 - \gamma_0\phi^2 = -\gamma_0(1-\phi)^2$.
-So $\rho_W(1) = -\frac{1-\phi}{2}$. For $\phi = 0.5$ this is $-0.25$, matching the slides' simulation; for white noise ($\phi = 0$) it is the over-differencing value $-0.5$.
+**Step 1. The formula:** $\gamma_W(h) = 2\gamma_S(h) - \gamma_S(h-1) - \gamma_S(h+1)$, with $\gamma_S(h) = \gamma_0\phi^{|h|}$ (so $\gamma_S(-1) = \gamma_0\phi$).
+
+**Step 2. Lag 0:**
+$$\gamma_W(0) = 2\gamma_0 - \gamma_0\phi - \gamma_0\phi = 2\gamma_0(1 - \phi).$$
+
+**Step 3. Lag 1:**
+$$\gamma_W(1) = 2\gamma_0\phi - \gamma_0 - \gamma_0\phi^2 = -\gamma_0(1 - 2\phi + \phi^2) = -\gamma_0(1 - \phi)^2.$$
+
+**Step 4. Divide:**
+$$\rho_W(1) = \frac{-\gamma_0(1-\phi)^2}{2\gamma_0(1-\phi)} = -\frac{1 - \phi}{2}.$$
+
+**Answer:** $\boxed{\rho_W(1) = -\tfrac{1-\phi}{2}}$. For $\phi = 0.5$ this is $-0.25$, matching the slides' simulation; for white noise ($\phi = 0$) it is the over-differencing value $-0.5$.
 :::
 :::
