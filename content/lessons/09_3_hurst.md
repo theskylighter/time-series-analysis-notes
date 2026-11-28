@@ -1,5 +1,7 @@
 **The Hurst exponent $H$ measures memory directly from data: add up the deviations from the mean, see how far the running total wanders, and ask how fast that range grows with the length of the record. Independent data give growth like $n^{0.5}$; persistent data wander further, like $n^H$ with $H > 0.5$.** It connects to ARFIMA through one simple formula, $H = d + \frac12$.
 
+*You need:* [9.2 ARFIMA](/09_2_arfima) and fitting a straight line by least squares.
+
 ## The Problem: How Big Should the Dam Be?
 
 In the early 1900s the engineer H. E. Hurst was asked to size reservoirs on the Nile. A reservoir has to release the same average amount of water every year. In wet years the surplus is stored; in dry years the deficit is drawn from storage. So the reservoir must hold the **largest cumulative surplus minus the largest cumulative deficit** over its lifetime.
@@ -158,18 +160,45 @@ The **Hurst exponent** $H$ is defined by $E(R_n/S_n) \approx Cn^H$, where $R_n =
 
 :::q Q1 · Compute $R_n/S_n$ for $y = (1, 3, 2, 6)$.
 :::ans
-$\bar y = 3$; deviations $(-2, 0, -1, 3)$; running sums $Z = (-2, -2, -3, 0)$ (ends at 0). $R = 0 - (-3) = 3$. $S = \sqrt{(4 + 0 + 1 + 9)/4} = \sqrt{3.5} = 1.871$. $R/S = 1.604$.
+**Step 1. Mean:** $\bar y = (1 + 3 + 2 + 6)/4 = 3$.
+
+**Step 2. Deviations and running sums:**
+
+| $t$ | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| $y_t - 3$ | $-2$ | 0 | $-1$ | 3 |
+| running sum $Z_t$ | $-2$ | $-2$ | $-3$ | 0 |
+
+(The running sum always ends at 0.)
+
+**Step 3. Range:** $R = \max Z - \min Z = 0 - (-3) = 3$.
+
+**Step 4. Standard deviation** (divisor $n$): $S = \sqrt{\dfrac{4 + 0 + 1 + 9}{4}} = \sqrt{3.5} = 1.871$.
+
+**Answer:** $\boxed{R/S = 3/1.871 = 1.604}$.
 :::
 :::
 
 :::q Q2 · An R/S analysis gives $(\ln n, \ln R/S) = (2, 1.2), (3, 1.9), (4, 2.6), (5, 3.3)$. Estimate $H$ and $d$, and classify.
 :::ans
-The points rise by exactly 0.7 per unit of $\ln n$, so $\hat H = 0.7$ and $\hat d = 0.2$. Persistent: long memory, with $\rho_k \sim Ck^{-0.6}$.
+**Step 1. Slope.** Each step of 1 in $\ln n$ raises $\ln R/S$ by $1.9 - 1.2 = 0.7$, $2.6 - 1.9 = 0.7$, $3.3 - 2.6 = 0.7$. The points lie on a straight line of slope 0.7, so $\hat H = 0.7$.
+
+**Step 2. Link to $d$:** $d = H - 0.5 = 0.7 - 0.5 = 0.2$.
+
+**Step 3. Classify:** $H > 0.5$, so **persistent** (long memory), with $\rho_k \sim Ck^{2d - 1} = Ck^{-0.6}$.
+
+**Answer:** $\boxed{\hat H = 0.7,\; \hat d = 0.2}$: persistent long memory.
 :::
 :::
 
 :::q Q3 · Find $H$, the ACF decay exponent and $\rho_1$ for ARFIMA(0, 0.15, 0).
 :::ans
-$H = 0.15 + 0.5 = 0.65$. $\rho_k \sim Ck^{2(0.15)-1} = Ck^{-0.7}$. $\rho_1 = \frac{0.15}{0.85} = 0.176$.
+**Step 1.** $H = d + 0.5 = 0.15 + 0.5 = 0.65$.
+
+**Step 2. Decay exponent:** $\rho_k \sim Ck^{2d - 1} = Ck^{0.3 - 1} = Ck^{-0.7}$.
+
+**Step 3.** $\rho_1 = \dfrac{d}{1 - d} = \dfrac{0.15}{0.85} = 0.176$.
+
+**Answer:** $\boxed{H = 0.65,\; \rho_k \sim Ck^{-0.7},\; \rho_1 = 0.176}$.
 :::
 :::

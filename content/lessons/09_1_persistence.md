@@ -1,5 +1,7 @@
 **An ARMA process forgets a shock exponentially fast: each extra lag multiplies its correlation by the same factor less than 1. A long-memory process forgets like a power of the lag, so correlations linger for hundreds of lags and, added up, are infinite.** Two processes can agree at lag 1 and still have completely different memories; you only see the difference in the tail of the ACF.
 
+*You need:* [4.2 AR(1)](/04_2_ar1_random_walk) and [2.5 Variance of the Sample Mean](/02_5_mean_variance_tricks).
+
 ## The Problem: Same Start, Very Different Memory
 
 Here are two stationary processes. Both have lag-1 autocorrelation $\rho_1 = \frac23$.
@@ -142,18 +144,40 @@ A stationary process has **short memory** if $\sum_k|\rho_k| < \infty$, typicall
 
 :::q Q1 · An MA(1) has $\rho_1 = 0.4$ and $\rho_k = 0$ for $k \ge 2$. For $n = 50$, find $\text{Var}(\bar y_n)/\sigma^2$ and $n_{\text{eff}}$.
 :::ans
-Only $k = 1$ contributes: bracket $= 1 + 2\left(1 - \frac{1}{50}\right)(0.4) = 1.784$. So $\text{Var}(\bar y)/\sigma^2 = 1.784/50 = 0.0357$ and $n_{\text{eff}} = 50/1.784 = 28.0$. Positive correlation means each new point repeats some old information.
+**Step 1. Formula:** $\text{Var}(\bar y) = \dfrac{\sigma^2}{n}\Big[1 + 2\sum_{k=1}^{n-1}\Big(1 - \dfrac kn\Big)\rho_k\Big]$, with $\sigma^2 = \gamma_0$.
+
+**Step 2. Only $k = 1$ contributes:**
+$$1 + 2\Big(1 - \frac{1}{50}\Big)(0.4) = 1 + 2(0.98)(0.4) = 1 + 0.784 = 1.784.$$
+
+**Step 3. Variance of the mean:** $\text{Var}(\bar y)/\sigma^2 = 1.784/50 = 0.0357$.
+
+**Step 4. Effective sample size:** $n_{\text{eff}} = \dfrac{\sigma^2}{\text{Var}(\bar y)} = \dfrac{50}{1.784} = 28.0$.
+
+**Answer:** $\boxed{0.0357,\; n_{\text{eff}} = 28.0}$. Positive correlation means each new point repeats some old information.
 :::
 :::
 
 :::q Q2 · An AR(1) has $\phi = 0.8$. Find the half-life of a shock and its effect after 10 periods. Compare with $\psi_{10} = 0.066$ and $\psi_{20} = 0.041$ for FI(0.3).
 :::ans
-Half-life: $0.8^k = 0.5$ gives $k = \frac{\ln 0.5}{\ln 0.8} = 3.1$ periods. After 10 periods $0.8^{10} = 0.107$, larger than 0.066. But at 20 periods $0.8^{20} = 0.012$ against 0.041: the power-law weight $\psi_j \sim j^{-0.7}$ overtakes the exponential and stays ahead forever.
+**Step 1. Half-life:** solve $0.8^k = 0.5$. Take logs: $k\ln 0.8 = \ln 0.5$, so
+$$k = \frac{\ln 0.5}{\ln 0.8} = \frac{-0.693}{-0.223} = 3.1 \text{ periods}.$$
+
+**Step 2. Effect after 10 periods:** $0.8^{10} = 0.107$, larger than FI(0.3)'s $0.066$.
+
+**Step 3. Effect after 20 periods:** $0.8^{20} = 0.107^2 = 0.012$, now smaller than FI(0.3)'s $0.041$.
+
+**Answer:** half-life 3.1 periods; the AR weight leads at lag 10 but falls behind by lag 20. The power-law weight $\psi_j \sim j^{-0.7}$ overtakes the exponential $0.8^j$ and stays ahead forever.
 :::
 :::
 
 :::q Q3 · Classify: (a) 0.62, 0.38, 0.24, 0.15, 0.09, … ≈ 0 by lag 10; (b) 0.45, 0.38, 0.35, 0.33, … still 0.20 at lag 80; (c) −0.25, −0.07, −0.04, −0.02, …; (d) all inside $\pm 2/\sqrt n$.
 :::ans
-(a) Short memory: each lag multiplies by about 0.62, an AR(1)-like geometric decay. (b) Long memory: hyperbolic decay, still large at lag 80. (c) Anti-persistent ($d < 0$): small negative values. (d) No memory: white noise ($d = 0$, $H = 0.5$).
+**(a)** Ratios of neighbours: $0.38/0.62 = 0.61$, $0.24/0.38 = 0.63$, $0.15/0.24 = 0.63$: a constant factor, so geometric decay. **Short memory** (AR(1)-like, $\phi \approx 0.62$).
+
+**(b)** Ratios $0.84, 0.92, 0.94, \dots$ creep towards 1, and $\rho_{80} = 0.20$ is still large: hyperbolic decay. **Long memory**.
+
+**(c)** Small negative values shrinking slowly. **Anti-persistent** ($d < 0$).
+
+**(d)** Nothing outside the band. **No memory**: white noise ($d = 0$, $H = 0.5$).
 :::
 :::

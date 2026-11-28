@@ -1,5 +1,7 @@
 **ARFIMA lets the number of differences $d$ be a fraction. $(1-B)^{d}$ is expanded with the ordinary binomial series, which gives weights that fade like a power of the lag, and that power-law fading is exactly the long memory of the [previous lesson](/09_1_persistence).** Every formula in this lesson comes from one trick: take the ratio of two consecutive terms.
 
+*You need:* [9.1 Persistence](/09_1_persistence), [4.3 The Backshift Operator](/04_3_backshift_roots) and [4.5 ψ- and π-weights](/04_5_arma_weights).
+
 ## The Problem: Integer Differencing Is Too Blunt
 
 You know two settings for the difference operator ([backshift operator](/04_3_backshift_roots), $BY_t = Y_{t-1}$):
@@ -128,6 +130,10 @@ equivalently, $x_t = (1-B)^dY_t$ follows an ARMA($p$, $q$). There is a clean **d
 | $0.5 \le d < 1$ | non-stationary (infinite variance), but still mean-reverting: shocks eventually die out |
 | $d = 1$ | ARIMA: unit root, shocks are permanent |
 
+Here is what different values of $d$ look like, all built from the same shocks:
+
+<<SVG:arfima_paths>>
+
 ## The ACF of ARFIMA(0, d, 0)
 
 The slides give (you are not asked to derive these):
@@ -220,20 +226,47 @@ An **ARFIMA($p$, $d$, $q$)** process satisfies $\phi(B)(1-B)^dY_t = \theta(B)e_t
 
 :::q Q1 · For $d = 0.2$, compute $\psi_1, \psi_2, \psi_3$ and $\pi_1, \pi_2, \pi_3$.
 :::ans
-$\psi$: $0.2$; $0.2\times\frac{1.2}{2} = 0.12$; $0.12\times\frac{2.2}{3} = 0.088$. $\pi$: $-0.2$; $-0.2\times\frac{0.8}{2} = -0.08$; $-0.08\times\frac{1.8}{3} = -0.048$.
+**Step 1. Ratio rules:** $\psi_j = \psi_{j-1}\dfrac{j - 1 + d}{j}$ and $\pi_j = \pi_{j-1}\dfrac{j - 1 - d}{j}$, starting from $\psi_0 = \pi_0 = 1$.
+
+**Step 2. ψ-weights** ($d = 0.2$):
+- $\psi_1 = 1 \times \dfrac{0 + 0.2}{1} = 0.2$
+- $\psi_2 = 0.2 \times \dfrac{1.2}{2} = 0.12$
+- $\psi_3 = 0.12 \times \dfrac{2.2}{3} = 0.088$
+
+**Step 3. π-weights:**
+- $\pi_1 = 1 \times \dfrac{0 - 0.2}{1} = -0.2$
+- $\pi_2 = -0.2 \times \dfrac{0.8}{2} = -0.08$
+- $\pi_3 = -0.08 \times \dfrac{1.8}{3} = -0.048$
+
+**Answer:** $\boxed{\psi = 0.2,\; 0.12,\; 0.088;\quad \pi = -0.2,\; -0.08,\; -0.048}$.
 :::
 :::
 
 :::q Q2 · With $d = 0.5$ and $y_1, \dots, y_4 = 4, 6, 5, 8$, compute the truncated $x_4 = (1-B)^{0.5}y_4$.
 :::ans
-$\pi_1 = -0.5$, $\pi_2 = -0.5\times\frac{0.5}{2} = -0.125$, $\pi_3 = -0.125\times\frac{1.5}{3} = -0.0625$. So $x_4 = 8 - 0.5(5) - 0.125(6) - 0.0625(4) = 8 - 2.5 - 0.75 - 0.25 = 4.5$.
+**Step 1. π-weights for $d = 0.5$:**
+- $\pi_1 = -0.5$
+- $\pi_2 = -0.5 \times \dfrac{1 - 0.5}{2} = -0.5 \times 0.25 = -0.125$
+- $\pi_3 = -0.125 \times \dfrac{2 - 0.5}{3} = -0.125 \times 0.5 = -0.0625$
+
+**Step 2. Apply** $x_4 = y_4 + \pi_1y_3 + \pi_2y_2 + \pi_3y_1$ (stop at the first observation):
+$$x_4 = 8 - 0.5(5) - 0.125(6) - 0.0625(4) = 8 - 2.5 - 0.75 - 0.25 = 4.5.$$
+
+**Answer:** $\boxed{x_4 = 4.5}$.
 :::
 :::
 
 :::q Q3 · ARFIMA(0, −0.2, 0): find $\rho_1$, $\rho_2$. Persistent or anti-persistent? And for $d = 0.25$, find $\gamma_0/\sigma_e^2$ given $\Gamma(0.5) = 1.7725$ and $\Gamma(0.75) = 1.2254$.
 :::ans
-$\rho_1 = \frac{-0.2}{1.2} = -0.167$; $\rho_2 = -0.167\times\frac{0.8}{2.2} = -0.061$. Negative correlations: anti-persistent (an above-average value tends to be followed by below-average ones).
+**Step 1. $\rho_1$:** $\rho_1 = \dfrac{d}{1 - d} = \dfrac{-0.2}{1.2} = -0.167$.
 
-$\gamma_0/\sigma_e^2 = \frac{\Gamma(0.5)}{\Gamma(0.75)^2} = \frac{1.7725}{1.5016} = 1.180$, much smaller than 2.070 at $d = 0.4$: the variance explodes only near $d = 0.5$.
+**Step 2. $\rho_2$** (ratio rule $\rho_k = \rho_{k-1}\frac{k - 1 + d}{k - d}$):
+$$\rho_2 = -0.167 \times \frac{1 - 0.2}{2 + 0.2} = -0.167 \times \frac{0.8}{2.2} = -0.061.$$
+
+**Step 3. Classify:** negative correlations, so **anti-persistent**: an above-average value tends to be followed by below-average ones.
+
+**Step 4. Variance for $d = 0.25$:** $\dfrac{\gamma_0}{\sigma_e^2} = \dfrac{\Gamma(1 - 2d)}{\Gamma(1 - d)^2} = \dfrac{\Gamma(0.5)}{\Gamma(0.75)^2} = \dfrac{1.7725}{1.2254^2} = \dfrac{1.7725}{1.5016} = 1.180$.
+
+**Answer:** $\boxed{\rho_1 = -0.167,\; \rho_2 = -0.061}$ (anti-persistent); $\boxed{\gamma_0/\sigma_e^2 = 1.180}$, much smaller than 2.070 at $d = 0.4$: the variance explodes only near $d = 0.5$.
 :::
 :::

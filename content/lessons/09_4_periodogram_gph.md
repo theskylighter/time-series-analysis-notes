@@ -1,5 +1,7 @@
 **The periodogram splits a series' total variation into pieces, one per frequency, by measuring how well the data match a wave of each frequency. Long memory shows up as a spike at frequency zero shaped like $\lambda^{-2d}$, so on a log–log plot the lowest frequencies fall on a straight line of slope $-2d$. Regressing on them is the GPH estimator of $d$.** This lesson builds the periodogram from four data points, proves the key identity, and runs GPH.
 
+*You need:* [9.2 ARFIMA](/09_2_arfima), [6.4 Cycles](/06_4_cycles_seasonality) and the idea that a wave of frequency $f$ completes $f$ cycles per time step (period $1/f$).
+
 ## The Problem: Is There a Rhythm in Here?
 
 You have monthly data and suspect a cycle, but the ACF is messy. Questions the time-domain tools answer badly:
@@ -174,18 +176,41 @@ The **periodogram** of $y_0, \dots, y_{T-1}$ is $I(f) = \frac1T\left|\sum_{t}y_t
 
 :::q Q1 · BIT Mesra 2025. A series is believed to have a cycle of length 60, but its periodogram peaks at frequency 0.04. Conclusion?
 :::ans
-A peak at $f = 0.04$ means the dominant cycle has period $1/0.04 = 25$ time units, not 60. A 60-period cycle would show at $f = 1/60 = 0.0167$; if it exists, it is weaker than the 25-period cycle.
+**Step 1. Frequency and period are reciprocals:** period $= 1/f$.
+
+**Step 2. The observed peak:** $1/0.04 = 25$ time units.
+
+**Step 3. Where a 60-period cycle would show:** $f = 1/60 = 0.0167$.
+
+**Answer:** the dominant cycle has period **25**, not 60. A 60-period cycle, if it exists, is weaker than the 25-period one.
 :::
 :::
 
 :::q Q2 · Compute the periodogram of $y = (1, -1, 1, -1)$ at $f = \frac14, \frac12, \frac34$ and verify Parseval.
 :::ans
-$f = \frac12$: wave $1, -1, 1, -1$, sum $1 + 1 + 1 + 1 = 4$, $I = 16/4 = 4$. $f = \frac14$: wave $1, -i, -1, i$, sum $1 + i - 1 - i = 0$, $I = 0$; by symmetry $I(\frac34) = 0$. Total $4 = \sum y_t^2$. All the variation is at period 2.
+**Step 1. Formula:** $I(f) = \dfrac{1}{T}\Big|\sum_{t=0}^{T-1} y_t e^{-i2\pi f t}\Big|^2$ with $T = 4$.
+
+**Step 2. $f = \frac12$:** the wave $e^{-i\pi t}$ for $t = 0, 1, 2, 3$ is $1, -1, 1, -1$. Multiply by $y$ term by term: $1, 1, 1, 1$; sum $4$. $I = 4^2/4 = 4$.
+
+**Step 3. $f = \frac14$:** the wave $e^{-i\pi t/2}$ is $1, -i, -1, i$. Multiply by $y$: $1, i, -1, -i$; sum $0$. $I = 0$. By the mirror rule $I(1 - f) = I(f)$, $I(\frac34) = 0$ too.
+
+**Step 4. Parseval:** $\sum y_t^2 = 1 + 1 + 1 + 1 = 4$, and the ordinates add to $0 + 4 + 0 = 4$. ✓
+
+**Answer:** $\boxed{I(\tfrac14) = 0,\; I(\tfrac12) = 4,\; I(\tfrac34) = 0}$. All the variation is at period 2.
 :::
 :::
 
 :::q Q3 · BIT Mesra 2025. How is the spectral density estimated from a discrete periodogram?
 :::ans
-The raw periodogram is asymptotically unbiased but **not consistent**: each ordinate scatters like $f(\lambda)\chi^2_2/2$ however long the series. So it is smoothed: average neighbouring ordinates (a Daniell or moving-average kernel), or taper the data and apply a lag window to the sample autocovariances (Bartlett, Parzen), or average the periodograms of segments (Welch). Wider smoothing lowers variance but raises bias, the same bandwidth trade-off as in GPH.
+**Step 1. The problem with the raw periodogram.** It is asymptotically unbiased but **not consistent**: each ordinate scatters like $f(\lambda)\chi^2_2/2$, however long the series.
+
+**Step 2. The fix: smooth it.** Three standard ways:
+- average neighbouring ordinates (a Daniell or moving-average kernel);
+- taper the data and apply a lag window to the sample autocovariances (Bartlett, Parzen);
+- split the series into segments and average their periodograms (Welch).
+
+**Step 3. The trade-off.** Wider smoothing lowers variance but raises bias: the same bandwidth trade-off as in GPH.
+
+**Answer:** estimate the spectral density by a **smoothed** periodogram, choosing the bandwidth to balance variance against bias.
 :::
 :::
