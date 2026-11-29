@@ -61,6 +61,21 @@ def unpractised(text: str) -> list[str]:
     return out
 
 
+def unpaired_dollars(text: str) -> list[int]:
+    """Lines with an odd number of inline $ (a broken math span, e.g. a lost backslash split it)."""
+    out, code = [], False
+    for n, line in enumerate(text.split("\n"), 1):
+        if line.startswith("```"):
+            code = not code
+            continue
+        if code:
+            continue
+        t = re.sub(r"`[^`]*`", "", line).replace("\\$", "").replace("$$", "")
+        if t.count("$") % 2:
+            out.append(n)
+    return out
+
+
 def lint(filter_text: str | None = None) -> int:
     total = 0
     for path in sorted(config.LESSONS_DIR.glob("*.md")):
@@ -93,4 +108,12 @@ def lint(filter_text: str | None = None) -> int:
         print(f"{slug}:{line}: '{concept}' used before its lesson: ...{text}...")
     print(f"{len(early)} unreviewed forward reference(s) "
           "(add a pointer such as '(lesson X.Y)' or a one-line definition; if it is fine as is, run: lint --accept)")
-    return total + len(bare) + len(early)
+    broken = 0
+    for path in sorted(config.LESSONS_DIR.glob("*.md")):
+        if filter_text and filter_text not in path.name:
+            continue
+        for n in unpaired_dollars(path.read_text(encoding="utf-8")):
+            broken += 1
+            print(f"{path.stem}:{n}: unpaired $ (math will show as raw text)")
+    print(f"{broken} line(s) with unpaired $")
+    return total + len(bare) + len(early) + broken

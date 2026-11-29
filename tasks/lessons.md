@@ -44,3 +44,7 @@
 - Found: after 118k words of lessons (about 10 hours of reading), the user found the professor's 8 slide decks easier, because they have "just enough content". Each fix round (depth rule, work boxes, Try-its, pointers) added length, and nobody measured the total.
 - Rule: the slides set the scope and the length budget. A lesson's main path should be about as long as its slides; extra steps go in collapsed boxes. Measure total word count after every content round.
 - Done the night before the exam: `p7_slide_companion`, one short card per deck (must-know results, likely questions, site links), built from each deck's Key takeaways slides. A full rewrite of the lessons is deferred until after the exam.
+
+## 2026-11-29 · A lost backslash broke math (user report)
+- Found: an edit script wrote `$\nabla_{12}$` inside a normal Python string, so `\n` became a newline and the page showed "$ abla_{12}$" as raw text. The math check missed it because no TeX command was left to detect.
+- Rule: scripts that insert TeX use raw strings (`r"..."`) or are written with the Write tool. The lint now flags any line with an unpaired `$`.

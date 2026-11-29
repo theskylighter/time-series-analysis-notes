@@ -27,8 +27,7 @@ These ranks are an estimate. The midsem followed Problem Sheet 01 closely (sheet
 **The seven {{T1}} topics, in the order to revise them tonight.**
 1. **ACF of an MA(q) in symbols.** Multiply the shock lists and keep only the matching pairs. L02 slides 84–86 and 89–91.
 2. **Stationary or invertible?** Write it in $B$ notation, then use the roots or the AR(2) triangle. L02 slides 39–40, L03 slide 60.
-3. **Differencing and seasonal products.** Expand $(1-B)(1-B^{12})$ and show that $
-abla_{12}$ removes the season. L03 slides 8, 10, 17, 87 and 89.
+3. **Differencing and seasonal products.** Expand $(1-B)(1-B^{12})$ and show that $\nabla_{12}$ removes the season. L03 slides 8, 10, 17, 87 and 89.
 4. **ψ- and π-weights** by matching coefficients. L05 slide 13.
 5. **AR(1): mean, variance, ACF, forecasts and intervals.** L02 slides 71–72 and 79–80, L05 slides 10 and 24.
 6. **ADL to ECM, and the half-life.** L08 slides 29–30 and 34.
