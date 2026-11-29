@@ -152,6 +152,8 @@ $$\nabla_{12}^2 X_t = 12b(S_t - S_{t-12}) + \varepsilon_t - 2\varepsilon_{t-12} 
 
 Stationary. So the operator $\nabla_{12}^2 = (1 - B^{12})^2$ works. In practice you would rather take logs (if $\varepsilon$ is also multiplicative), which turns the model additive, and then a single $\nabla_{12}$ works.
 
+**The general rule.** $\nabla_d$ leaves $S_t$ alone and differences its coefficient, so each $\nabla_d$ lowers the degree of every polynomial by one. For (degree $m$ trend) + (degree $k$ polynomial)$\cdot S_t$ you need $r = \max(m, k+1)$ seasonal differences: $k$ to make the coefficient constant, and one more to remove $cS_t$. Above, $m = 1$, $k = 1$, so $r = 2$. Midsem 2026 Q4 had $t^3 + (1 + t + t^2)S_t$, so $r = 3$; see [Midsem Q4, solved](/p6_predicted_endterm).
+
 :::key
 - Seasonal = fixed calendar period; cyclical = varying period, usually longer than a year.
 - AR(2) with $\phi_1^2 + 4\phi_2 < 0$ has a damped-wave ACF with $\cos\omega = \frac{\phi_1}{2\sqrt{-\phi_2}}$, $P = 2\pi/\omega$, damping $\sqrt{-\phi_2}$ per step.

@@ -300,6 +300,11 @@
       "title": "Final Revision",
       "lessons": [
         {
+          "slug": "p6_predicted_endterm",
+          "title": "Endterm Tomorrow: Midsem Solved and Predicted Questions",
+          "syllabus": "Revision"
+        },
+        {
           "slug": "p4_mock_endterm",
           "title": "Mock Endterm Paper",
           "syllabus": "Practice"

@@ -12,6 +12,10 @@ Every lesson follows the same rhythm:
 4. **Key takeaways**, **common mistakes** and **how it's asked in exams**.
 5. **Quick check** questions with hidden answers. Try them before you click.
 
+:::tip
+**Endterm tomorrow?** Start with [Endterm Tomorrow: Midsem Solved and Predicted Questions](/p6_predicted_endterm). It solves the real Midsem 2026 paper and gives predicted endterm questions in the professor's style (his notation, general symbols, full exam answers).
+:::
+
 ## Course Roadmap
 
 <<ROADMAP>>

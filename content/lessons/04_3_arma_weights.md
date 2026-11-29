@@ -97,6 +97,8 @@ So the MA part only affects the **first** lag; after that the AR recursion takes
 With $\phi = 0.5$ and $\theta = -0.5$ the model is $(1 - 0.5B)Y_t = (1 - 0.5B)e_t$. The factors cancel and $Y_t = e_t$: plain white noise. The formulas agree: $\gamma_0 = \frac{1 - 0.5 + 0.25}{0.75} = 1$ and $\phi + \theta = 0$, so $\rho_1 = 0$. Whenever the AR and MA polynomials share a root, the ARMA is over-parameterised; always cancel common factors first.
 :::
 
+The real midsem asked exactly this with quadratic polynomials (factor both sides, compare roots); see [Midsem 2026 Q3, solved](/p6_predicted_endterm). The same page derives the general **ARMA(2,2)** ACF with letters instead of numbers (Midsem Q2, 10 marks), using the moves of this lesson.
+
 ## ψ-Weights: Rewriting ARMA as MA(∞)
 
 In operator form, $\phi(B)Y_t = \theta(B)e_t$, so formally $Y_t = \frac{\theta(B)}{\phi(B)}e_t = \psi(B)e_t$ with $\psi(B) = 1 + \psi_1B + \psi_2B^2 + \cdots$. Do not try to divide polynomials. Instead **multiply out** and match powers of $B$:

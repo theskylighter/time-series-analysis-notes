@@ -236,6 +236,8 @@ Three practical reasons: it makes the model **unique** (one $\theta$ per ACF), i
 
 The sentence in bold in step 3 is the part that earns the marks.
 
+**A smoother is an MA too.** The 3-point average $v_t = \frac13(w_{t-1} + w_t + w_{t+1})$ is an MA(2) with all weights $\frac13$ (it looks forward, but the bookkeeping is the same). Count shared shocks: $\gamma(h) = \frac{(3 - |h|)\sigma^2}{9}$ for $|h| \le 2$, so $\rho = 1, \frac23, \frac13, 0$. This was Midsem 2026 Q1(d); see [the solved paper](/p6_predicted_endterm).
+
 :::key
 - MA($q$): $Y_t = c + e_t + \theta_1e_{t-1} + \dots + \theta_qe_{t-q}$; mean $c$, variance $\sigma^2\sum\theta_j^2$ with $\theta_0 = 1$.
 - Always stationary: a finite sum of shocks, nothing depends on $t$.

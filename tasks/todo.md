@@ -30,3 +30,11 @@
 - [x] Lint guard for new results without working, with a reviewed baseline
 - [x] Fixed a broken `\rho` (became a line break) in 3.1
 - [x] Review: lint 0/0, smoke 64/64, math check all pages OK, work boxes fit at 390 px
+
+## Endterm-eve: midsem paper analysis + predicted questions (2026-11-29)
+- [x] Analyse real Midsem 2026 paper (Shumway & Stoffer style: symbols, x_t/w_t, +θ, operator iteration)
+- [x] Verify every new formula numerically (scratchpad verify/check.py: ARMA(2,2) closed form vs ψ-sum, smoother/diff ACF by simulation, sympy for redundancy and ∇_d^r, ARFIMA weights, VAR Γ(0), VMA Γ(1), ECM identity)
+- [x] New page p6_predicted_endterm: notation bridge, tonight plan, M1–M4 solved, E1–E8 predicted with full answers
+- [x] Pointers from index, 3.2 (smoother is an MA), 4.3 (redundancy, ARMA(2,2)), 6.4 (r = max(m, k+1))
+- [x] Phone width: all 22 wide displays split; 0 overflow with every answer open
+- [ ] After the exam: relabel problem-sheet "Midsem Q…" refs; fold ARMA(2,2)/redundancy into 4.3 proper
