@@ -83,7 +83,7 @@ Here are the same lists for the midsem MA(2), drawn as a grid. Each row is one v
 
 <<SVG:ma2_shock_lists>>
 
-Notice what just happened: the ACF **cut off** after lag 1 because the lists stopped overlapping. An MA($q$) is a list of $q+1$ consecutive shocks, so two values more than $q$ apart share nothing. That is the whole reason **the ACF of an MA($q$) cuts off after lag $q$**. You did not have to memorise it.
+Notice what just happened: the ACF **cut off** as soon as the lists stopped overlapping. For the MA(1), $\gamma(2)$ is the first zero, so it cuts off after lag 1. For the MA(2) in the grid, lags 1 and 2 still share shocks but $\gamma(3) = 0$, so it cuts off after lag 2. "Cuts off after lag $q$" means lag $q$ is the last nonzero one and lag $q+1$ is the first zero. An MA($q$) is a list of $q+1$ consecutive shocks, so two values more than $q$ apart share nothing. That is the whole reason **the ACF of an MA($q$) cuts off after lag $q$**. You did not have to memorise it.
 
 ## The Shortcut: Slide and Multiply
 
