@@ -58,3 +58,4 @@
 - [x] `p7_slide_companion`: one card per deck, first in Final Revision; linked from index and the p6 plan
 - [x] Lint 0, smoke 64/64, mathcheck all OK, no overflow at 390px
 - [ ] After the exam: shorten each lesson to a slide-length main path, with details collapsed
+- [x] ROI tiers on the Slide Companion: `{{T1}}`–`{{T4}}` badges (markdown.py + styles.css), a "Where the Easy Marks Are" legend, the seven Tier-1 topics in revision order, and a badge plus slide numbers on every likely question (47 badges)

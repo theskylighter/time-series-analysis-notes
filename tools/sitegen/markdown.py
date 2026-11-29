@@ -33,6 +33,15 @@ def math_span(tex: str, display: bool = False) -> str:
     return f'<span class="math" data-tex="{esc}">{esc}</span>'
 
 
+# {{T1}}..{{T4}}: exam-return tier badges (Slide Companion)
+ROI_BADGE = {
+    "1": '<span class="roi roi1">\u2b50 High ROI</span>',
+    "2": '<span class="roi roi2">Easy marks</span>',
+    "3": '<span class="roi roi3">If time</span>',
+    "4": '<span class="roi roi4">Theory</span>',
+}
+
+
 def inline(text: str) -> str:
     """Render inline formatting. Code spans are stashed first so their contents stay literal."""
     codes: list[str] = []
@@ -52,6 +61,7 @@ def inline(text: str) -> str:
     s = re.sub(r"(?<![\w*])\*(?=[^\s*])([^*\n]+?)(?<=[^\s*])\*(?![\w*])", r"<em>\1</em>", s)
     s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', s)
     s = s.replace("&lt;br&gt;", "<br>")
+    s = re.sub(r"\{\{T([1-4])\}\}", lambda m: ROI_BADGE[m.group(1)], s)
     return re.sub(r"\x00(\d+)\x00", lambda m: codes[int(m.group(1))], s)
 
 

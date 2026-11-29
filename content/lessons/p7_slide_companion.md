@@ -12,6 +12,29 @@
 **MA sign convention changes between decks.** L02 and L03 write MA terms with a **plus** ($e_t + \theta e_{t-1}$, so $\rho_1 = \theta/(1+\theta^2)$). L05 and L07 write them with a **minus** ($e_t - \theta e_{t-1}$). The algebra is the same, but the sign of every $\theta$ term flips. In the exam, write one line saying which form you use.
 :::
 
+## Where the Easy Marks Are
+
+Each likely question below has a badge. "Slide 58" means page 58 of that deck's PDF (the number in the slide's footer).
+
+- {{T1}} **Highest return.** Very likely to come up, worth many marks, and the steps are plain. Do all of these first.
+- {{T2}} **Easy marks.** Plug numbers into one formula, often as part of a bigger question.
+- {{T3}} **If time is left.** Longer or more tedious work for the same kind of marks.
+- {{T4}} **Theory.** A one- or two-line answer. Read it once.
+
+These ranks are an estimate. The midsem followed Problem Sheet 01 closely (sheet Q5 became midsem Q1, Q9 became Q2, Q3 became Q4), but there is no sheet for the endterm. So the ranking comes from that paper, the slides' practice problems, and what each deck stresses.
+
+:::exam
+**The seven {{T1}} topics, in the order to revise them tonight.**
+1. **ACF of an MA(q) in symbols.** Multiply the shock lists and keep only the matching pairs. L02 slides 84–86 and 89–91.
+2. **Stationary or invertible?** Write it in $B$ notation, then use the roots or the AR(2) triangle. L02 slides 39–40, L03 slide 60.
+3. **Differencing and seasonal products.** Expand $(1-B)(1-B^{12})$ and show that $
+abla_{12}$ removes the season. L03 slides 8, 10, 17, 87 and 89.
+4. **ψ- and π-weights** by matching coefficients. L05 slide 13.
+5. **AR(1): mean, variance, ACF, forecasts and intervals.** L02 slides 71–72 and 79–80, L05 slides 10 and 24.
+6. **ADL to ECM, and the half-life.** L08 slides 29–30 and 34.
+7. **Forecast scores: MAE, RMSE, MAPE and Theil's $U_2$.** L05 slides 33 and 36.
+:::
+
 ## L01 · Introduction and Stationarity
 
 **About:** why ordered, dependent data need their own tools, and what "stationary" means.
@@ -26,7 +49,9 @@
 - **White noise and MA(1):** stationary.
 - Non-stationarity has three main sources: trend, seasonality or cycles, and changing variance. The remedies are detrending or differencing, logs, and modelling the season.
 
-**Likely question:** "Is this process stationary?" Answer with the four-step checklist: mean, variance, covariance, then whether the covariance depends on $t$ or only on the lag. Typical cases are a random walk, a trend plus noise, an MA, or a random-phase cosine.
+**Likely questions**
+- {{T2}} "Is this process stationary?" Answer with the four-step checklist: mean, variance, covariance, then whether the covariance depends on $t$ or only on the lag. Typical cases are a random walk, a trend plus noise, an MA, or a random-phase cosine. Slides 61–66.
+- {{T4}} "Strict versus weak stationarity: give an example of each without the other." Slides 67–70.
 
 **On this site:** [1.1](/01_1_why_time_series), [1.2](/01_2_four_functions), [1.3](/01_3_stationarity).
 
@@ -63,9 +88,13 @@
   - ARMA: both tail off.
 
 **Likely questions**
-- "Derive the ACF of MA(q), AR(1), AR(2) or ARMA" with symbols, not numbers. The midsem asked ARMA(2,2) for 10 of 30 marks.
-- "Compute $\alpha_2$ from given $\rho$'s."
-- "Identify the model from this correlogram."
+- {{T1}} "Derive the ACF of MA(q)" with symbols, not numbers. Slides 84–86 and 89–91.
+- {{T1}} "Is this AR or MA stationary, or invertible?" Use the triangle or the roots. Slides 39–40.
+- {{T1}} "AR(1): find the mean, variance and ACF." Slides 71–72 and 79–80.
+- {{T2}} "Compute $\alpha_2$ from given $\rho$'s." Slides 61–62.
+- {{T2}} "Identify the model from this correlogram." Slides 69 and 95–96.
+- {{T3}} "Derive the ACF of ARMA(1,1) or ARMA(2,2)." The midsem asked ARMA(2,2) for 10 of 30 marks, so expect a different model this time. ARMA(1,1) is on slide 92; the multiply-and-take-expectations method is on slide 83 (AR(2)).
+- {{T3}} "Normalise these seasonal indices." Short arithmetic, but rarely in his style. Slides 15–17.
 
 **On this site:**
 - Decomposition: [2.1](/02_1_components), [2.2](/02_2_ratio_to_moving_average)
@@ -112,12 +141,14 @@
   - The ACF of the differenced series is non-zero only at lags 1, 11, 12 and 13. The values are $\rho_1 = \theta/(1+\theta^2)$, $\rho_{12} = \Theta/(1+\Theta^2)$, and $\rho_{11} = \rho_{13} = \rho_1\rho_{12}$.
 
 **Likely questions**
-- "How many differences, and at which lag, make this clean?" The midsem's Q4 asked this.
-- "Expand a seasonal product."
-- "Find the roots: is it stationary, and what is the order of integration?"
-- "Compute the cycle length of an AR(2)."
-- "Do one Dickey–Fuller test by hand."
-- "Write down the airline model and its ACF."
+- {{T1}} "How many differences, and at which lag, make this clean?" The midsem's Q4 asked this. Slides 8, 10 and 17.
+- {{T1}} "Expand a seasonal product." Slides 87 and 89.
+- {{T1}} "Find the roots: is it stationary, and what is the order of integration?" Slide 60.
+- {{T2}} "Write down the airline model and its ACF." Slide 91.
+- {{T2}} "Do one Dickey–Fuller test by hand." Compute the $t$-ratio and compare it with $-2.86$. Slide 67.
+- {{T3}} "Compute the cycle length of an AR(2)." Slide 58.
+- {{T3}} "Variance ratio by hand." Slide 73.
+- {{T4}} "Why can't the ordinary $t$ table be used for a unit-root test?" Slide 66.
 
 **On this site:** [6.1](/06_1_differencing_trends), [6.2](/06_2_unit_roots), [6.3](/06_3_unit_root_tests), [6.4](/06_4_cycles_seasonality), [6.5](/06_5_arima_sarima).
 
@@ -147,10 +178,11 @@
 - **Changing variance (heteroscedasticity):** look at the ACF of $\hat e_t^2$, or use White's or Breusch–Pagan's test (both $nR^2 \sim \chi^2_m$). The fix is ARCH/GARCH.
 
 **Likely questions**
-- "Compute AIC and SBC for these fits and choose one."
-- "Yule–Walker estimates from given $r_1, r_2$."
-- "Invert $r_1$ to get $\theta$ for an MA(1)."
-- "Ljung–Box by hand: does the model pass?"
+- {{T2}} "Compute AIC and SBC for these fits and choose one." Slide 13.
+- {{T2}} "Yule–Walker estimates from given $r_1, r_2$." Slides 30–31.
+- {{T2}} "Invert $r_1$ to get $\theta$ for an MA(1)." Slide 32.
+- {{T2}} "Ljung–Box or Box–Pierce by hand: does the model pass?" Slide 62. Jarque–Bera works the same way: slide 55.
+- {{T4}} "What does heteroscedasticity cost, and how do you detect it?" Slides 76–85.
 
 **On this site:** [7.1](/07_1_information_criteria), [7.2](/07_2_estimation), [7.3](/07_3_diagnostics).
 
@@ -184,10 +216,11 @@
 - **Holt–Winters:** adds a seasonal factor (smoothing constant $\gamma$, period $L$). Additive when the swings are constant, multiplicative when they grow with the level.
 
 **Likely questions**
-- "Forecast an AR(1), MA or ARMA(1,1) for 1, 2 and 3 steps, with 95% intervals."
-- "Compute the ψ-weights."
-- "Compute MAE, RMSE, MAPE and $U_2$ from a small table."
-- "Do one Holt or Holt–Winters update by hand."
+- {{T1}} "Forecast an AR(1) or MA for 1, 2 and 3 steps, with 95% intervals." Slides 10, 14 and 24.
+- {{T1}} "Compute the ψ-weights." Slide 13.
+- {{T1}} "Compute MAE, RMSE, MAPE and $U_2$ from a small table." Slides 33 and 36.
+- {{T2}} "Do one exponential smoothing or Holt update by hand." Slides 52 and 67.
+- {{T3}} "Do one Holt–Winters update (additive or multiplicative)." Slides 74–75.
 
 **On this site:** [8.1](/08_1_mmse_forecasts), [8.2](/08_2_accuracy_measures), [8.3](/08_3_exponential_smoothing), [8.4](/08_4_holt_winters). ψ-weights: [4.3](/04_3_arma_weights).
 
@@ -223,11 +256,11 @@
 - **Moment estimate:** $\hat d = \hat\rho_1/(1+\hat\rho_1)$, from $\rho_1 = d/(1-d)$.
 
 **Likely questions**
-- "Compute the first few $\pi_j$ or $\psi_j$ for $d = 0.4$."
-- "Find $\rho_1, \rho_2$ of ARFIMA(0, d, 0)."
-- "Convert between $H$ and $d$."
-- "Is it long memory or AR(1)? Compare $\rho_{10}$ or $\rho_{50}$."
-- "Do an R/S calculation by hand."
+- {{T2}} "Compute the first few $\pi_j$ or $\psi_j$ for $d = 0.4$." Slide 24.
+- {{T2}} "Find $\rho_1, \rho_2$ of ARFIMA(0, d, 0)." Slide 27.
+- {{T2}} "Convert between $H$ and $d$." Slide 45.
+- {{T3}} "Do an R/S or GPH calculation by hand." Slides 43 and 62.
+- {{T4}} "Is it long memory or AR(1)? Compare the tail of the ACF." Slides 7 and 30.
 
 **On this site:** [9.1](/09_1_persistence), [9.2](/09_2_arfima), [9.3](/09_3_hurst), [9.4](/09_4_periodogram_gph).
 
@@ -259,11 +292,11 @@
 - **Bivariate VAR(1):** each component on its own is an ARMA(2,1).
 
 **Likely questions**
-- "Is this VAR(1) stationary?" Find the eigenvalues, or the roots of $\det(I - \Phi z)$.
-- "Find $\Gamma(0)$ and $\Gamma(1)$ of a VMA(1)."
-- "Solve for $\Gamma(0)$ of a VAR(1) by hand."
-- "Mean and forecasts of a VAR(1)."
-- "Who leads whom, from a cross-correlation table?"
+- {{T2}} "Is this VAR(1) stationary?" Find the eigenvalues, or the roots of $\det(I - \Phi z)$. Slides 24–25 and 71.
+- {{T2}} "Mean and forecasts of a VAR(1)." Slides 89 and 97.
+- {{T2}} "Find $\Gamma(0)$ and $\Gamma(1)$ of a VMA(1)." Slides 76–77 and 85.
+- {{T3}} "Solve for $\Gamma(0)$ of a VAR(1) by hand." Slide 92.
+- {{T4}} "Who leads whom, from a cross-correlation table?" Slide 47.
 
 **On this site:** [10.1](/10_1_matrix_toolkit), [10.2](/10_2_cross_covariance), [10.3](/10_3_vma), [10.4](/10_4_var).
 
@@ -298,10 +331,11 @@
 - **Haugh–Pierce:** pre-whiten each series, then $Q = T\sum_{k}\hat\rho^2(k) \sim \chi^2_K$ on the residual cross-correlations.
 
 **Likely questions**
-- "Turn this ADL into an ECM: find $\alpha, \beta, \gamma$ and the half-life."
-- "Engle–Granger with a given $t$-ratio: cointegrated or not?" The trap is the critical value.
-- "Granger F-test from two RSS values."
-- "Why is this regression spurious?"
+- {{T1}} "Turn this ADL into an ECM: find $\alpha, \beta, \gamma$ and the half-life." Slides 29–30 and 34.
+- {{T2}} "Engle–Granger with a given $t$-ratio: cointegrated or not?" The trap is the critical value. Slide 47.
+- {{T2}} "Granger F-test from two RSS values." Slide 68.
+- {{T3}} "Johansen trace test: find the rank." Slide 50.
+- {{T4}} "Why is this regression spurious?" and "When would you use CRDW or the ARDL bounds test?" Slides 6–11 and 52–56.
 
 **On this site:** [11.1](/11_1_spurious_cointegration), [11.2](/11_2_ecm), [11.3](/11_3_cointegration_tests), [11.4](/11_4_granger_causality).
 
