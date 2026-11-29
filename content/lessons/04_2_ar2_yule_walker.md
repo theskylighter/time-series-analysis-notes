@@ -175,7 +175,7 @@ so $\omega = \cos^{-1}(0.8485) = 0.5576$ radians.
 **Step 5. Period:** $P = \dfrac{2\pi}{\omega} = \dfrac{6.2832}{0.5576} = 11.27 \approx 11.3$ steps.
 :::
 
-## Worked: Midsem Q10, All Three Parts
+## Worked: Problem Sheet Q10, All Three Parts
 
 First, what the three models look like. Each has a different kind of root, and the ACF shape follows:
 
@@ -321,7 +321,7 @@ The two bold reasons are what separate full marks from half marks.
 
 :::exam
 - "Derive the Yule–Walker equations for an AR(2) and hence find $\rho_1$, $\rho_2$ and $\gamma_0$" (classic 8 to 10 marks).
-- "Plot $\gamma(h)$ for $h \le 5$" for given AR(2)'s (midsem Q10), with a comment on the shape.
+- "Plot $\gamma(h)$ for $h \le 5$" for given AR(2)'s (Problem Sheet Q10), with a comment on the shape.
 - "Find the period of the pseudo-cycle of $Y_t = 1.2Y_{t-1} - 0.7Y_{t-2} + e_t$" (slides: $P = 8.15$).
 - Estimation direction: "$\hat\rho_1 = 0.6$, $\hat\rho_2 = 0.2$: write Yule–Walker in matrix form and solve" (Madras School of Economics 2026).
 - "Show that $\gamma(1) = 0$ for $X_t = \alpha X_{t-2} + Z_t - \beta Z_{t-2}$" (midsem Problem Sheet Q9, Quick Check Q4 below): the same move on a model that jumps two steps at a time.
@@ -381,7 +381,7 @@ $$\gamma_0 = \frac{1}{1 - 0.6(0.75) - 0.2(0.65)} = \frac{1}{1 - 0.45 - 0.13} = \
 :::
 :::
 
-:::q Q4 · Midsem Q9. For $X_t = \alpha X_{t-2} + Z_t - \beta Z_{t-2}$, show that $\gamma(1) = 0$.
+:::q Q4 · Problem Sheet Q9. For $X_t = \alpha X_{t-2} + Z_t - \beta Z_{t-2}$, show that $\gamma(1) = 0$.
 :::ans
 **Step 1. Multiply by $X_{t-1}$ and take expectations:**
 $$E(X_tX_{t-1}) = \alpha E(X_{t-2}X_{t-1}) + E(Z_tX_{t-1}) - \beta E(Z_{t-2}X_{t-1}).$$

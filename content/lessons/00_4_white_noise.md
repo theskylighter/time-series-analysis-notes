@@ -25,6 +25,10 @@ Two consequences you will use constantly:
 - $E(e_t^2) = \text{Var}(e_t) + [E(e_t)]^2 = \sigma^2 + 0 = \sigma^2$ (shortcut formula, lesson 0.2).
 - $E(e_t e_s) = \text{Cov}(e_t, e_s) + E(e_t)E(e_s) = 0$ for $t \neq s$.
 
+:::note Same thing, other letters
+Books and exam papers name these differently. The series may be $Y_t$, $X_t$ or $x_t$; the white noise may be $e_t$, $Z_t$, $a_t$, $\varepsilon_t$ or $w_t$ (with variance $\sigma_w^2$). Shumway and Stoffer's textbook, whose notation this course's papers use, writes $x_t$ and $w_t$. Read them all as the same objects.
+:::
+
 **A familiar example.** Roll a die every day and let $e_t = (\text{roll}_t) - 3.5$. Then $E(e_t) = 3.5 - 3.5 = 0$, $\text{Var}(e_t) = \frac{35}{12}$ (lesson 0.2), and different days' rolls are independent, so uncorrelated. That is white noise with $\sigma^2 = \frac{35}{12}$.
 
 ## What White Noise Looks Like

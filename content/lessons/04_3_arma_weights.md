@@ -1,4 +1,4 @@
-**An ARMA(1,1) has both memory (an AR term) and an echo (an MA term). Its variance and ACF come from multiplying by past values, exactly as for an AR, except that one extra covariance, $E(e_{t-1}Y_t) = (\phi + \theta)\sigma^2$, must be worked out first. Any ARMA can also be rewritten as an MA($\infty$) (ψ-weights) or an AR($\infty$) (π-weights), and you find those weights by multiplying out polynomials in $B$ and matching powers.** The midsem's hardest question (Q7) is exactly this, done correctly here.
+**An ARMA(1,1) has both memory (an AR term) and an echo (an MA term). Its variance and ACF come from multiplying by past values, exactly as for an AR, except that one extra covariance, $E(e_{t-1}Y_t) = (\phi + \theta)\sigma^2$, must be worked out first. Any ARMA can also be rewritten as an MA($\infty$) (ψ-weights) or an AR($\infty$) (π-weights), and you find those weights by multiplying out polynomials in $B$ and matching powers.** The problem sheet's hardest question (Q7) is exactly this, done correctly here.
 
 *You need:* [3.4 The Future-News Rule](/03_4_future_news) (especially pattern 3), [4.2 Multiply and Take Expectations](/04_2_ar2_yule_walker) and [4.1 The Backshift Operator](/04_1_backshift_roots).
 
@@ -15,7 +15,7 @@ Then many students (and the older course notes) write $E(e_{t-1}Y_t) = \sigma^2$
 - $Y_t$ does contain $e_{t-1}$, but not only through the "$\theta e_{t-1}$" term. It also contains it **inside $\phi Y_{t-1}$**, because $Y_{t-1}$ contains $e_{t-1}$ with coefficient 1.
 - So the coefficient of $e_{t-1}$ in $Y_t$ is $\phi + \theta$, not $\theta$ and not 1.
 
-The same mistake breaks the ψ-weights, the forecast variance and midsem Q9. This lesson fixes it at the root.
+The same mistake breaks the ψ-weights, the forecast variance and Problem Sheet Q9. This lesson fixes it at the root.
 
 ## The Idea: How Much of Each Old Shock Is Still Inside Today?
 
@@ -93,11 +93,24 @@ So the MA part only affects the **first** lag; after that the AR recursion takes
 
 **Independent check.** For $(0.5, 0.3)$ the ψ-weights (found below) are $1, 0.8, 0.4, 0.2, 0.1, \dots$. Shock bookkeeping gives $\gamma_0 = \sigma^2\sum\psi_j^2 = 1 + 0.64 + 0.16 + 0.04 + \dots = 1.853$ and $\gamma_1 = \sigma^2\sum\psi_j\psi_{j+1} = 1.227$. Same answers by a completely different route. With the wrong helper ($\sigma^2$ instead of $(\phi + \theta)\sigma^2$) you would get $\gamma_0 = 1.933$, which fails this check.
 
-:::note A trap: cancelling factors
-With $\phi = 0.5$ and $\theta = -0.5$ the model is $(1 - 0.5B)Y_t = (1 - 0.5B)e_t$. The factors cancel and $Y_t = e_t$: plain white noise. The formulas agree: $\gamma_0 = \frac{1 - 0.5 + 0.25}{0.75} = 1$ and $\phi + \theta = 0$, so $\rho_1 = 0$. Whenever the AR and MA polynomials share a root, the ARMA is over-parameterised; always cancel common factors first.
-:::
+## Parameter Redundancy: Cancel Common Factors First
 
-The real midsem asked exactly this with quadratic polynomials (factor both sides, compare roots); see [Midsem 2026 Q3, solved](/p6_predicted_endterm). The same page derives the general **ARMA(2,2)** ACF with letters instead of numbers (Midsem Q2, 10 marks), using the moves of this lesson.
+With $\phi = 0.5$ and $\theta = -0.5$ the model is $(1 - 0.5B)Y_t = (1 - 0.5B)e_t$. The factors cancel and $Y_t = e_t$: plain white noise. The formulas agree: $\gamma_0 = \frac{1 - 0.5 + 0.25}{0.75} = 1$ and $\phi + \theta = 0$, so $\rho_1 = 0$.
+
+Whenever the AR and MA polynomials **share a root**, the model has more parameters than it needs (it is *over-parameterised*). The two versions produce exactly the same series, the same ψ-weights and the same ACF, so the data could never tell them apart. The method:
+
+1. Write the model as $\phi(B)Y_t = \theta(B)e_t$.
+2. Factor both polynomials ([lesson 4.1](/04_1_backshift_roots)): find the roots, or test a suspected factor by plugging in its root.
+3. Cancel every common factor. What is left is the honest (parsimonious) model.
+4. Only then classify it: unit roots, stationarity, invertibility.
+
+**Worked (Midsem 2026 Q3).** $Y_t = 0.8Y_{t-1} - 0.15Y_{t-2} + e_t - 0.3e_{t-1}$, that is $(1 - 0.8B + 0.15B^2)Y_t = (1 - 0.3B)e_t$.
+
+- AR roots: $z = \frac{0.8 \pm \sqrt{0.64 - 0.6}}{0.3} = \frac{0.8 \pm 0.2}{0.3}$, so $z = \frac{10}{3}$ or $2$, and $1 - 0.8B + 0.15B^2 = (1 - 0.3B)(1 - 0.5B)$.
+- MA root: $1 - 0.3z = 0$ gives $z = \frac{10}{3}$, the same as an AR root.
+- Cancel $(1 - 0.3B)$: $(1 - 0.5B)Y_t = e_t$, an **AR(1)** with $\phi = 0.5$.
+
+By contrast, $(1 - B + 0.5B^2)Y_t = (1 - B)e_t$ is **not** redundant: plugging the MA root $z = 1$ into the AR side gives $1 - 1 + 0.5 = 0.5 \neq 0$, so $(1 - B)$ is not an AR factor. The full solution, with a second worked pair, is in [Midsem 2026 Q3, solved](/p6_predicted_endterm).
 
 ## ψ-Weights: Rewriting ARMA as MA(∞)
 
@@ -169,10 +182,10 @@ $$\pi(B) = 1 - (\phi + \theta)B + \theta(\phi + \theta)B^2 - \theta^2(\phi + \th
 For $(0.5, 0.3)$: $1, -0.8, 0.24, -0.072, \dots$. They shrink like $\theta^j$, so they converge only if $|\theta| < 1$: the invertibility condition again.
 
 :::warn Two conventions for π
-Here $\pi_j$ are the coefficients of the polynomial $\pi(B)$ with $\pi(B)Y_t = e_t$, which is the convention used in the midsem solutions. Many textbooks instead write $Y_t = \pi_1Y_{t-1} + \pi_2Y_{t-2} + \dots + e_t$, which flips the sign of every $\pi_j$ for $j \ge 1$. State your convention in the exam; the magnitudes are the same.
+Here $\pi_j$ are the coefficients of the polynomial $\pi(B)$ with $\pi(B)Y_t = e_t$, which is the convention used in the problem-sheet solutions. Many textbooks instead write $Y_t = \pi_1Y_{t-1} + \pi_2Y_{t-2} + \dots + e_t$, which flips the sign of every $\pi_j$ for $j \ge 1$. State your convention in the exam; the magnitudes are the same.
 :::
 
-## Worked: Midsem Q7, Done Correctly
+## Worked: Problem Sheet Q7, Done Correctly
 
 $$(1 - 0.2B)(1 - B)X_t = (1 - 0.5B)Z_t$$
 
@@ -209,7 +222,7 @@ Each row: move every known term to the right. For example at $B^2$: $\psi_2 = 1.
 - The ψ-weights **do not die out**; they settle at $\frac{\theta(1)}{1 - 0.2} = \frac{0.5}{0.8} = 0.625$. A unit root makes every shock **permanent**: 62.5% of any shock stays in the level forever. If your ψ's decay to zero for this model, you have made an error.
 - The π-weights **do** decay (each is half the previous from $\pi_3$ on), because the MA root is outside the unit circle: the model is invertible. They even sum to zero, $1 - 0.7 - 0.15 - 0.075 - \dots = 0$, which is $\pi(1) = \phi(1)/\theta(1) = 0$, another fingerprint of the unit root.
 
-**Midsem Q8(a) for comparison.** $X_t = 0.3X_{t-1} + Z_t$ is a stationary AR(1), so $\psi_j = 0.3^j$: $X_t = Z_t + 0.3Z_{t-1} + 0.09Z_{t-2} + 0.027Z_{t-3} + \cdots$, weights dying out geometrically. Contrast that with Q7.
+**Problem Sheet Q8(a) for comparison.** $X_t = 0.3X_{t-1} + Z_t$ is a stationary AR(1), so $\psi_j = 0.3^j$: $X_t = Z_t + 0.3Z_{t-1} + 0.09Z_{t-2} + 0.027Z_{t-3} + \cdots$, weights dying out geometrically. Contrast that with Q7.
 
 ## The Proof Is What You Just Did
 
@@ -220,6 +233,17 @@ Each row: move every known term to the right. For example at $B^2$: $\psi_2 = 1.
 3. **Lag 1.** Multiply by $Y_{t-1}$: $\gamma_1 = \phi\gamma_0 + \theta\sigma^2$, using $E(e_tY_{t-1}) = 0$ (future news).
 4. **Solve:** $\gamma_0 = \sigma^2\frac{1 + 2\phi\theta + \theta^2}{1 - \phi^2}$, $\gamma_1 = \sigma^2\frac{(\phi + \theta)(1 + \phi\theta)}{1 - \phi^2}$.
 5. **Lag $k \ge 2$.** Both $e_t$ and $e_{t-1}$ are future news for $Y_{t-k}$, so $\gamma_k = \phi\gamma_{k-1}$ and $\rho_k = \phi^{k-1}\rho_1$.
+
+## Any ARMA(p, q): the Same Four Moves
+
+The exam can ask for a bigger model with letters, as Midsem 2026 Q2 did with ARMA(2,2) for 10 marks. Nothing new is needed; the ARMA(1,1) proof generalises step for step.
+
+1. **ψ-weights.** Match powers of $B$ in $\phi(B)\psi(B) = \theta(B)$, as in the ψ-weights section above.
+2. **Helpers.** $Y_{t-h}$ contains $e_{t-j}$ only if $j \ge h$, with weight $\psi_{j-h}$. So $E(e_{t-j}Y_{t-h}) = \sigma^2\psi_{j-h}$ when $j \ge h$, and $0$ otherwise (future news).
+3. **Multiply by $Y_{t-h}$ and take $E$** for $h = 0, 1, \dots, q$. Each equation is the AR part, $\phi_1\gamma(h-1) + \dots + \phi_p\gamma(h-p)$, plus the helper terms from step 2. Solve these linear equations for the first values $\gamma(0), \dots$.
+4. **For $h > q$** every shock in the equation is future news, so only the AR recursion is left: $\gamma(h) = \phi_1\gamma(h-1) + \dots + \phi_p\gamma(h-p)$. Divide by $\gamma(0)$ for the ACF.
+
+**Shape.** The MA part changes only the first $q$ values; after that the ACF follows the AR recursion and tails off (damped exponentials, or a damped sine for complex roots). The full ARMA(2,2) derivation, with the closed form for $\gamma(0)$ and a check against the AR(2) formula, is [Midsem 2026 Q2, solved](/p6_predicted_endterm).
 
 :::key
 - $E(e_{t-j}Y_t) = \psi_j\sigma^2$: the covariance of today's value with an old shock is $\sigma^2$ times that shock's weight.
@@ -240,9 +264,9 @@ Each row: move every known term to the right. For example at $B^2$: $\psi_2 = 1.
 
 :::exam
 - "Derive the variance and ACF of an ARMA(1,1)" (8 to 10 marks): the five-step proof above; the helper covariance is where marks are won or lost.
-- Midsem Q7: ARIMA order, stationarity and invertibility, first ψ and π weights, and "is this behaviour expected?".
-- Midsem Q8(a): "find the equivalent MA representation" of an AR(1).
-- Midsem Q9 is an ARMA(1,1) "in steps of 2" and uses the same helper idea: see [Practice 1](/p1_midsem_problem_sheet).
+- Problem Sheet Q7: ARIMA order, stationarity and invertibility, first ψ and π weights, and "is this behaviour expected?".
+- Problem Sheet Q8(a): "find the equivalent MA representation" of an AR(1).
+- Problem Sheet Q9 is an ARMA(1,1) "in steps of 2" and uses the same helper idea: see [Practice 1](/p1_midsem_problem_sheet).
 - Later: ψ-weights give forecast-error variances; π-weights explain why an invertible MA has a PACF that never cuts off.
 :::
 

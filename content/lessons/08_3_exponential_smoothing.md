@@ -191,7 +191,7 @@ That is exactly the SES rule. So SES gives the optimal forecast whenever the dat
 - Average age $\frac{1-\alpha}{\alpha}$; equivalent SMA window $k = \frac{2}{\alpha} - 1$.
 - Small $\alpha$ = smoother, longer memory; large $\alpha$ = follows the data.
 - As a forecast: $\hat Y_{t+1} = \hat Y_t + \alpha(Y_t - \hat Y_t)$ (error correction); forecasts are flat.
-- Choose $\alpha$ by minimum one-step MSE; $\alpha \to 1$ on trending data means use Holt.
+- Choose $\alpha$ by minimum one-step MSE; $\alpha \to 1$ on trending data means use Holt (next lesson).
 - SES is the MMSE forecast for ARIMA(0,1,1) $Y_t - Y_{t-1} = a_t - (1-\alpha)a_{t-1}$.
 :::
 

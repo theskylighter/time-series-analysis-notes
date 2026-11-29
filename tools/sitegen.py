@@ -30,8 +30,10 @@ def cmd_check(args: argparse.Namespace) -> int:
 def cmd_lint(args: argparse.Namespace) -> int:
     if args.accept:
         from sitegen import unworked
+        from sitegen import order
         unworked.unreviewed(config.LESSONS_DIR, args.filter, accept=True)
-        print("recorded the current results-without-working as reviewed")
+        order.unreviewed(config.LESSONS_DIR, accept=True)
+        print("recorded the current results-without-working and forward references as reviewed")
     return 1 if lint.lint(args.filter) else 0
 
 
@@ -45,7 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     p_lint = sub.add_parser("lint", help="flag Quick Check answers without step-by-step working")
     p_lint.add_argument("filter", nargs="?", help="only lessons whose file name contains this text")
     p_lint.add_argument("--accept", action="store_true",
-                        help="mark the current results-without-working as reviewed (after checking each one)")
+                        help="mark the current results-without-working and forward references as reviewed (after checking each one)")
     p_lint.set_defaults(func=cmd_lint)
     args = parser.parse_args(argv)
     return args.func(args)

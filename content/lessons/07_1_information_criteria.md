@@ -59,7 +59,7 @@ Hiring for a team. Each new hire (parameter) improves output a little (lower $\h
 
 ## Where n ln σ̂² Comes From (a Short Derivation)
 
-AIC is defined as $-2\ln(\text{maximum likelihood}) + 2M$. For an ARMA with $n$ observations and normal errors, the log-likelihood is
+AIC is defined as $-2\ln(\text{maximum likelihood}) + 2M$. The **likelihood** $L$ is the probability density of the observed data, read as a function of the parameters; the maximum-likelihood estimates are the parameter values that make it largest ([Estimation](/07_2_estimation), next lesson, treats this in full). For an ARMA with $n$ observations and normal errors, the log-likelihood is
 
 $$\ln L = -\frac{n}{2}\ln(2\pi\sigma^2) - \frac{S}{2\sigma^2},$$
 

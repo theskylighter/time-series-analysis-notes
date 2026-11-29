@@ -153,7 +153,7 @@ So always plot the remainder. A remainder that fans out, or that is still autoco
 - Seasonal = fixed, calendar-tied period. Cyclical = irregular length, usually longer than a year.
 - Constant swings → additive (effects sum to 0). Swings growing with the level → multiplicative (indices average 1).
 - $\ln$ turns a multiplicative model into an additive one.
-- The irregular part should look like white noise; if not, model it with ARMA, or revisit the decomposition.
+- The irregular part should look like white noise; if not, model it with ARMA ([Chapter 4](/04_3_arma_weights)), or revisit the decomposition.
 :::
 
 :::mistakes

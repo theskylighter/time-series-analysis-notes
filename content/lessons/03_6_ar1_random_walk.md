@@ -162,7 +162,7 @@ $$\text{Corr}(Y_t, Y_{t+k}) = \frac{t\sigma^2}{\sqrt{t\sigma^2\,(t+k)\sigma^2}} 
 - Taking the intercept $c$ as the mean. The mean is $c/(1-\phi)$.
 - Saying "constant mean, so stationary" about a random walk. The variance also has to be constant.
 - Forgetting to justify $\text{Cov}(Y_{t-1}, e_t) = 0$ in the variance derivation. That sentence is the proof.
-- Thinking the AR(1) ACF cuts off after lag 1. It is the **PACF** that cuts off; the ACF decays.
+- Thinking the AR(1) ACF cuts off after lag 1. It is the **PACF** (partial autocorrelation, [lesson 5.2](/05_2_pacf_identification)) that cuts off; the ACF decays.
 :::
 
 :::exam

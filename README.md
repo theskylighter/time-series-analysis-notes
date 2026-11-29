@@ -33,8 +33,8 @@ npm run build                         # typecheck + production build into web/di
 npm run e2e                           # browser tests (needs Chrome; starts its own preview server)
 python tools/sitegen.py check         # run every code example and compare with its ```output block
 python tools/sitegen.py check 01_     # only lessons whose file name contains "01_"
-python tools/sitegen.py lint          # thin Quick Check answers + results stated without working (must print 0 and 0)
-python tools/sitegen.py lint --accept # after checking each flagged result is fine as is: record it as reviewed
+python tools/sitegen.py lint          # thin Quick Check answers + results stated without working + concepts named before their lesson (must print 0, 0, 0)
+python tools/sitegen.py lint --accept # after checking each flagged item is fine as is: record it as reviewed
 ```
 
 After editing a lesson, run `export` again (or restart `npm run dev`).

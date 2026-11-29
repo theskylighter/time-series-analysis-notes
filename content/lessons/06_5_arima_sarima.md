@@ -12,13 +12,9 @@ Log airline passengers trend upward **and** repeat every 12 months. After $\nabl
 
 ## Step 1: ARIMA(p, d, q)
 
-$Y_t$ is **ARIMA($p, d, q$)** if differencing it $d$ times gives a stationary ARMA($p, q$):
+Recall from [lesson 4.1](/04_1_backshift_roots): $Y_t$ is **ARIMA($p, d, q$)** if differencing it $d$ times gives a stationary ARMA($p, q$):
 
-:::formula arima | ARIMA(p, d, q)
 $$\phi(B)(1-B)^d Y_t = \theta(B)e_t.$$
-
-*Derive it:* an ARMA($p$, $q$) for the $d$-times differenced series $(1-B)^dY_t$.
-:::
 
 - ARIMA(0,1,0) is the random walk.
 - ARIMA(1,1,0) is a random walk whose steps follow an AR(1).
@@ -26,7 +22,7 @@ $$\phi(B)(1-B)^d Y_t = \theta(B)e_t.$$
 
 Fitting ARIMA($p$,1,$q$) to $Y_t$ is the same as fitting ARMA($p,q$) to $\nabla Y_t$: the slides' simulated ARIMA(1,1,1) gave identical estimates ($\hat\phi = 0.541$, $\hat\theta = 0.454$) both ways.
 
-**Classifying a model** (midsem Q7): $(1 - 0.2B)(1 - B)X_t = (1 - 0.5B)Z_t$.
+**Classifying a model** (Problem Sheet Q7): $(1 - 0.2B)(1 - B)X_t = (1 - 0.5B)Z_t$.
 
 - Count the $(1-B)$ factors: one, so $d = 1$.
 - What is left of the AR side, $(1 - 0.2B)$, has degree 1: $p = 1$.
@@ -137,7 +133,7 @@ $$\rho_1 = \frac{\theta}{1+\theta^2}, \qquad \rho_{12} = \frac{\Theta}{1+\Theta^
 
 **Reading.** The model behaves like a monthly MA(1) times a yearly MA(1), and the correlations multiply. The lag-1 value is what an MA(1) with $\theta$ would give, and the lag-12 value what an MA(1) with $\Theta$ would give.
 
-**With the slides' numbers**, $\theta = -0.4$, $\Theta = -0.6$: $\rho_1 = -0.4/1.16 = -0.345$, $\rho_{12} = -0.6/1.36 = -0.441$, $\rho_{11} = \rho_{13} = \frac{\theta\Theta}{(1+\theta^2)(1+\Theta^2)} = \frac{(-0.4)(-0.6)}{(1.16)(1.36)} = \frac{0.24}{1.5776} = 0.152$. Fitting the model to AirPassengers gave $\hat\theta = -0.402$, $\hat\Theta = -0.557$, whose theoretical ACF ($-0.346$, $0.147$, $-0.425$, $0.147$ at lags 1, 11, 12, 13) matches the sample ACF of $\nabla\nabla_{12}\log Y$ ($-0.341$, $0.064$, $-0.387$, $0.152$) closely. It also won on both AIC and BIC against every alternative the slides tried; dropping the seasonal part cost 235 AIC points.
+**With the slides' numbers**, $\theta = -0.4$, $\Theta = -0.6$: $\rho_1 = -0.4/1.16 = -0.345$, $\rho_{12} = -0.6/1.36 = -0.441$, $\rho_{11} = \rho_{13} = \frac{\theta\Theta}{(1+\theta^2)(1+\Theta^2)} = \frac{(-0.4)(-0.6)}{(1.16)(1.36)} = \frac{0.24}{1.5776} = 0.152$. Fitting the model to AirPassengers gave $\hat\theta = -0.402$, $\hat\Theta = -0.557$, whose theoretical ACF ($-0.346$, $0.147$, $-0.425$, $0.147$ at lags 1, 11, 12, 13) matches the sample ACF of $\nabla\nabla_{12}\log Y$ ($-0.341$, $0.064$, $-0.387$, $0.152$) closely. It also won on both AIC and BIC ([lesson 7.1](/07_1_information_criteria)) against every alternative the slides tried; dropping the seasonal part cost 235 AIC points.
 
 The whole theoretical correlogram for $\theta = -0.4$, $\Theta = -0.6$: four spikes and nothing anywhere else.
 
@@ -177,7 +173,7 @@ $$\hat Y_n(1) = Y_n + Y_{n-11} - Y_{n-12} + \theta\hat e_n + \Theta\hat e_{n-11}
 :::
 
 :::exam
-- "Classify as ARIMA($p,d,q$); stationary? invertible?" (midsem Q7, STAT 520, Madras School of Economics 2026).
+- "Classify as ARIMA($p,d,q$); stationary? invertible?" (Problem Sheet Q7, STAT 520, Madras School of Economics 2026).
 - "Expand $(1-0.4B)(1+0.5B^{12})$ and state the MA coefficients" (slide practice: $1 - 0.4B + 0.5B^{12} - 0.2B^{13}$).
 - "Derive the ACF of the airline model" (STAT 520 final; slide practice with $\theta = -0.3$, $\Theta = -0.5$): the table above, with the reason that other lags share no shocks.
 - "Write the one-step forecast of the airline model and compute it."

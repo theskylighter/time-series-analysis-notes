@@ -160,7 +160,7 @@ For B, $\hat\theta$ is the invertible root of $\frac{\theta}{1+\theta^2} = 0.45$
 - $\alpha_1 = \rho_1$; $\alpha_2 = \frac{\rho_2 - \rho_1^2}{1 - \rho_1^2}$ (the excess of $\rho_2$ over the middle-man's $\rho_1^2$).
 - AR($p$): PACF cuts off after $p$, with $\alpha_p = \phi_p$. MA($q$): ACF cuts off after $q$, PACF tails off.
 - MA(1) PACF alternates in sign when $\theta > 0$, stays negative when $\theta < 0$.
-- Both tail off → ARMA; choose orders with AIC/BIC.
+- Both tail off → ARMA; choose orders with AIC/BIC ([lesson 7.1](/07_1_information_criteria)).
 :::
 
 :::mistakes

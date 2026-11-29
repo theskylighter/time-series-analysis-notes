@@ -1,4 +1,4 @@
-**A season repeats with a fixed, calendar-tied period; a cycle rises and falls with no fixed period. An AR(2) with complex roots produces cycles, and its pseudo-period comes straight from the roots. Seasonality, whatever its type, is removed by one seasonal difference $Y_t - Y_{t-s}$.** This lesson also settles the midsem question on additive versus multiplicative seasonality.
+**A season repeats with a fixed, calendar-tied period; a cycle rises and falls with no fixed period. An AR(2) with complex roots produces cycles, and its pseudo-period comes straight from the roots. Seasonality, whatever its type, is removed by one seasonal difference $Y_t - Y_{t-s}$.** This lesson also settles the problem-sheet question on additive versus multiplicative seasonality.
 
 *You need:* [2.1 Components](/02_1_components), [4.2 AR(2)](/04_2_ar2_yule_walker) (complex roots) and [6.1 Differencing](/06_1_differencing_trends).
 
@@ -19,7 +19,7 @@ Treating both the same way goes wrong. A lag-12 difference fixes the airline dat
 | Length | less than a year | usually longer than a year |
 | Magnitude | a stable pattern | more variable |
 | Examples | AirPassengers, Nottingham temperature | sunspots, lynx trappings, business cycles |
-| Model | seasonal differencing, SARIMA | AR(2) with complex roots |
+| Model | seasonal differencing, SARIMA (next lesson) | AR(2) with complex roots |
 
 Here are three series that "repeat", side by side. Only the first two are tied to the calendar:
 
@@ -85,7 +85,7 @@ Additive indices sum to zero because they are deviations **around** the level; i
 
 **Additive or multiplicative?** If the seasonal swing stays the same size as the level rises, use additive $Y = T + S + e$. If the swing grows with the level, use multiplicative $Y = T \times S \times e$, and **take logs** to make it additive. AirPassengers is the textbook multiplicative case: July minus January was $148 - 112 = 36$ in 1949 but $622 - 417 = 205$ in 1960.
 
-**Five graphical tools** from the slides: run-sequence plot, seasonal plot (one line per year), seasonal sub-series plot (one mini-series per month), box plots by month, and the ACF (spikes at $s, 2s, 3s$) or periodogram (spike at frequency $1/s$).
+**Five graphical tools** from the slides: run-sequence plot, seasonal plot (one line per year), seasonal sub-series plot (one mini-series per month), box plots by month, and the ACF (spikes at $s, 2s, 3s$) or periodogram (spike at frequency $1/s$; [lesson 9.4](/09_4_periodogram_gph)).
 
 ## One Seasonal Difference Fixes All Three Types
 
@@ -124,7 +124,7 @@ Watch each quarter being compared with the same quarter a year earlier.
 
 <<ANIM:seasonal_difference>>
 
-## The Midsem Question: Additive vs Multiplicative Seasonality
+## The Problem Sheet Question: Additive vs Multiplicative Seasonality
 
 > (Problem Sheet Q3) Monthly $X_t$ with $S_t = S_{t-12}$ and stationary deviations $\varepsilon_t$. (a) $X_t = a + bt + S_t + \varepsilon_t$: show $\nabla_{12}X_t$ is stationary. (b) $X_t = (a + bt)S_t + \varepsilon_t$: does $\nabla_{12}$ give stationarity? If not, which differencing operator does?
 
@@ -152,7 +152,7 @@ $$\nabla_{12}^2 X_t = 12b(S_t - S_{t-12}) + \varepsilon_t - 2\varepsilon_{t-12} 
 
 Stationary. So the operator $\nabla_{12}^2 = (1 - B^{12})^2$ works. In practice you would rather take logs (if $\varepsilon$ is also multiplicative), which turns the model additive, and then a single $\nabla_{12}$ works.
 
-**The general rule.** $\nabla_d$ leaves $S_t$ alone and differences its coefficient, so each $\nabla_d$ lowers the degree of every polynomial by one. For (degree $m$ trend) + (degree $k$ polynomial)$\cdot S_t$ you need $r = \max(m, k+1)$ seasonal differences: $k$ to make the coefficient constant, and one more to remove $cS_t$. Above, $m = 1$, $k = 1$, so $r = 2$. Midsem 2026 Q4 had $t^3 + (1 + t + t^2)S_t$, so $r = 3$; see [Midsem Q4, solved](/p6_predicted_endterm).
+**The general rule.** $\nabla_d$ leaves $S_t$ alone and differences its coefficient, so each $\nabla_d$ lowers the degree of every polynomial by one. For (degree $m$ trend) + (degree $k$ polynomial)$\cdot S_t$ you need $r = \max(m, k+1)$ seasonal differences: $k$ to make the coefficient constant, and one more to remove $cS_t$. Above, $m = 1$, $k = 1$, so $r = 2$. Midsem 2026 Q4 had $t^3 + (1 + t + t^2)S_t$, so $r = 3$; see [Midsem 2026 Q4, solved](/p6_predicted_endterm).
 
 :::key
 - Seasonal = fixed calendar period; cyclical = varying period, usually longer than a year.
@@ -160,14 +160,14 @@ Stationary. So the operator $\nabla_{12}^2 = (1 - B^{12})^2$ works. In practice 
 - Additive indices sum to 0; multiplicative average 1; growing swings mean multiplicative, so take logs.
 - $\nabla_s = 1 - B^s$ makes deterministic, stationary-evolving and seasonal-random-walk seasonality all stationary.
 - On deterministic seasonality it leaves $e_t - e_{t-s}$ with $\rho_s = -\frac12$: the reason for a seasonal MA term.
-- Midsem Q3: additive needs $\nabla_{12}$; multiplicative with trend needs $\nabla_{12}^2$ (or logs).
+- Problem Sheet Q3: additive needs $\nabla_{12}$; multiplicative with trend needs $\nabla_{12}^2$ (or logs).
 :::
 
 :::mistakes
 - Calling a business cycle "seasonal" because it repeats. No fixed period means cyclical.
 - Using $\cos\omega = \phi_1/(2\sqrt{\phi_2})$ with $\phi_2 < 0$ under the root. It is $\sqrt{-\phi_2}$.
 - Giving $\omega$ in degrees and then dividing $2\pi$ by it. Keep $\omega$ in radians.
-- In midsem Q3(b), concluding "stationary" because the trend cancelled. Check the mean: $12bS_t$ still depends on the month.
+- In Problem Sheet Q3(b), concluding "stationary" because the trend cancelled. Check the mean: $12bS_t$ still depends on the month.
 - Writing $\nabla^{12}$ for the seasonal difference. It is $\nabla_{12}$.
 :::
 

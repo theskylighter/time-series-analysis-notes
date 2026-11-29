@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from . import config, unworked
+from . import config, order, unworked
 
 MIN_LINES = 3
 ANS_RE = re.compile(r"^:::ans\s*\n(.*?)\n:::\s*$", re.S | re.M)
@@ -54,4 +54,9 @@ def lint(filter_text: str | None = None) -> int:
         print(f"{slug}:{line}: result without working: ${math[:80]}$")
     print(f"{len(bare)} unreviewed result(s) without working "
           "(add a :::work box or the steps; if it is fine as is, run: lint --accept)")
-    return total + len(bare)
+    early = [] if filter_text else order.unreviewed(config.LESSONS_DIR)
+    for slug, line, concept, text in early:
+        print(f"{slug}:{line}: '{concept}' used before its lesson: ...{text}...")
+    print(f"{len(early)} unreviewed forward reference(s) "
+          "(add a pointer such as '(lesson X.Y)' or a one-line definition; if it is fine as is, run: lint --accept)")
+    return total + len(bare) + len(early)

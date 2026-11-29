@@ -97,7 +97,7 @@ Read the last rows. Each universe has probability $\frac18$, so "÷ 8" is the ex
 2. **Variance function.** The means are 0, so $\text{Var}(Y_t) = E(Y_t^2) - 0^2 = E(Y_t^2)$ (shortcut, lesson 0.2). That gives $\text{Var}(Y_1) = 1$, $\text{Var}(Y_2) = 2$, $\text{Var}(Y_3) = 3$. The spread **grows with time**: $\sigma_t^2 = t$.
 3. **Autocovariance.** The means are 0, so $\text{Cov}(Y_t, Y_s) = E(Y_tY_s) - 0 \cdot 0 = E(Y_tY_s)$ (shortcut, lesson 0.3). That gives $\text{Cov}(Y_1, Y_2) = 1$, $\text{Cov}(Y_1, Y_3) = 1$, $\text{Cov}(Y_2, Y_3) = 2$. The pattern: $\gamma_{t,s} = \min(t, s)$, the smaller of the two times.
 
-Notice: $\text{Cov}(Y_1, Y_2) = 1$ but $\text{Cov}(Y_2, Y_3) = 2$. Both pairs are one step apart, yet their covariances differ. **The link between two values depends on where they sit in time, not only on the gap.** Keep that in mind; it is exactly what stationarity will forbid.
+Notice: $\text{Cov}(Y_1, Y_2) = 1$ but $\text{Cov}(Y_2, Y_3) = 2$. Both pairs are one step apart, yet their covariances differ. **The link between two values depends on where they sit in time, not only on the gap.** Keep that in mind; it is exactly what stationarity ([next lesson](/01_3_stationarity)) will forbid.
 
 ## The Proof Is What You Just Did
 

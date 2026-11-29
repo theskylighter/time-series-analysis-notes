@@ -61,7 +61,7 @@ For example, $Y_t = 1.5Y_{t-1} - 0.5Y_{t-2} + e_t$ has $\gamma = 1.5 - 0.5 - 1 =
 
 ## The Test
 
-**Regression** (with $k$ lagged differences, $k$ usually chosen by AIC):
+**Regression** (with $k$ lagged differences, $k$ usually chosen by AIC, [lesson 7.1](/07_1_information_criteria)):
 
 :::formula adf | ADF regression
 $$\nabla Y_t = \alpha + \beta t + \gamma Y_{t-1} + \sum_{i=1}^{k}\delta_i \nabla Y_{t-i} + e_t.$$

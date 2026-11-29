@@ -175,7 +175,7 @@ At $t = 1, 2, 3$ that is $\sigma^2, 4\sigma^2, 9\sigma^2$: the spread grows with
 :::
 
 :::exam
-"Find $\text{Var}(Y_t)$" is step 2 of every stationarity check. Write the expansion with the cross terms visible, then say **why** each cross term is zero ("$e_t$ and $e_{t-1}$ are at different times, so uncorrelated"). That sentence earns the marks.
+"Find $\text{Var}(Y_t)$" is step 2 of every stationarity check ([lesson 1.3](/01_3_stationarity)). Write the expansion with the cross terms visible, then say **why** each cross term is zero ("$e_t$ and $e_{t-1}$ are at different times, so uncorrelated"). That sentence earns the marks.
 :::
 
 ## Quick Check

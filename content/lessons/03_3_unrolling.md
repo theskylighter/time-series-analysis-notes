@@ -9,7 +9,7 @@ Meet the **AR(1)**, the autoregressive process of order 1: $Y_t = \phi Y_{t-1} +
 - [Shock bookkeeping](/03_1_shock_bookkeeping) needs $Y_t$ written as a list of shocks, and here the shocks are hidden inside $Y_{t-1}$.
 - You can't see *why* $|\phi| < 1$ is the stationarity condition, or what goes wrong at $\phi = 1$, from the one-line recursion.
 
-The same shape appears again and again in the course: exponential smoothing $S_t = \alpha y_t + (1 - \alpha)S_{t-1}$, error correction, forecast errors. One move handles all of them.
+The same shape appears again and again in the course: exponential smoothing $S_t = \alpha y_t + (1 - \alpha)S_{t-1}$, error correction, forecast errors (all met later: [8.3](/08_3_exponential_smoothing), [11.2](/11_2_ecm), [8.1](/08_1_mmse_forecasts)). One move handles all of them.
 
 ## The Idea: Substitute, Substitute, Substitute
 
@@ -218,7 +218,7 @@ Taking $E$ of the unrolled form, every shock has mean 0, so $E(Y_t) = 4$: the me
 :::
 :::
 
-:::q Q3 · An error-correction model closes 25% of the gap each period. Find the half-life and the fraction left after 4 periods.
+:::q Q3 · An error-correction model ([lesson 11.2](/11_2_ecm)) closes 25% of the gap each period. Find the half-life and the fraction left after 4 periods.
 :::ans
 **Step 1. The factor.** Closing 25% leaves 75%: the gap is multiplied by $0.75$ each period, so after $k$ periods $0.75^k$ of it remains.
 

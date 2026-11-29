@@ -127,7 +127,7 @@ The diagnostics slides write the Ljung–Box factor as $n^2$; it is $n(n+2)$. Th
 
 **5% critical values** you will need: $\chi^2_1 = 3.84$, $\chi^2_2 = 5.99$, $\chi^2_3 = 7.81$, $\chi^2_4 = 9.49$, $\chi^2_5 = 11.07$, $\chi^2_{10} = 18.31$.
 
-### Worked: midsem Q2 (400 "random" numbers)
+### Worked: Problem Sheet Q2 (400 "random" numbers)
 
 $r_1, \dots, r_{10} = 0.02, 0.05, -0.09, 0.08, -0.02, 0.00, 0.12, 0.06, 0.02, -0.08$, $n = 400$.
 
@@ -147,7 +147,7 @@ $\sum r_k^2 = 0.0426$, so $Q_{BP} = 400 \times 0.0426 = 17.04$. For Ljung–Box 
 | What you see | What it suggests |
 |---|---|
 | all bars inside the band | white noise; nothing to model |
-| very slow, almost linear decay from near 1 | trend or unit root (non-stationary); difference first |
+| very slow, almost linear decay from near 1 | trend or unit root (non-stationary); difference first ([Chapter 6](/06_1_differencing_trends)) |
 | geometric decay | AR-type persistence (AR(1): $\rho_k = \phi^k$) |
 | sign flips every lag | negative $\phi$, or a zig-zag series |
 | sharp cut-off after lag $q$ | MA($q$) |
@@ -186,8 +186,8 @@ There is no long derivation here, but "compute $r_k$ and test it" questions are 
 :::
 
 :::exam
-- "Compute $r_1$ (and $r_2$) for the following observations" (midsem Q1; slides: $y = 4, 6, 5, 8, 7, 9$).
-- "Is there evidence of non-randomness?" given a list of $r_k$ (midsem Q2): band, then Box–Pierce or Ljung–Box.
+- "Compute $r_1$ (and $r_2$) for the following observations" (Problem Sheet Q1; slides: $y = 4, 6, 5, 8, 7, 9$).
+- "Is there evidence of non-randomness?" given a list of $r_k$ (Problem Sheet Q2): band, then Box–Pierce or Ljung–Box.
 - "What is a correlogram? How is it used?" Short answer with the reading table.
 - "State the null hypothesis of the Ljung–Box test. Why is df $= h - p - q$?"
 :::
@@ -198,7 +198,7 @@ The **sample autocorrelation at lag $k$** is $r_k = c_k/c_0$ with $c_k = \frac1n
 
 ## Quick Check
 
-:::q Q1 · Midsem Q1. For 1.6, 0.8, 1.2, 0.5, 0.9, 1.1, 1.1, 0.6, 1.5, 0.8, 0.9, 1.2, 0.5, 1.3, 0.8, 1.2, guess the sign of $r_1$ from the data, then compute it.
+:::q Q1 · Problem Sheet Q1. For 1.6, 0.8, 1.2, 0.5, 0.9, 1.1, 1.1, 0.6, 1.5, 0.8, 0.9, 1.2, 0.5, 1.3, 0.8, 1.2, guess the sign of $r_1$ from the data, then compute it.
 :::ans
 **Step 0. Guess.** The values zig-zag (high, low, high, low...), so a high value tends to be followed by a low one: expect **negative** $r_1$.
 

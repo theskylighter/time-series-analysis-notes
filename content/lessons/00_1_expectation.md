@@ -171,7 +171,7 @@ At $t = 10$: $E(Y_{10}) = 2 + 0.5 \times 10 = 7$. At $t = 20$: $E(Y_{20}) = 12$.
 :::
 
 :::exam
-You will rarely be asked "find $E(X)$ for a die". You will be asked "find $E(Y_t)$" as the first step of almost every stationarity or ACF question. Write each step with its rule, as in Examples A and B: split the sum, pull out constants, use $E(e_t) = 0$.
+You will rarely be asked "find $E(X)$ for a die". You will be asked "find $E(Y_t)$" as the first step of almost every stationarity or ACF question (Chapter 1 onward). Write each step with its rule, as in Examples A and B: split the sum, pull out constants, use $E(e_t) = 0$.
 :::
 
 ## Quick Check

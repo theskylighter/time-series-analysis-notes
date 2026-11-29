@@ -37,4 +37,13 @@
 - [x] New page p6_predicted_endterm: notation bridge, tonight plan, M1–M4 solved, E1–E8 predicted with full answers
 - [x] Pointers from index, 3.2 (smoother is an MA), 4.3 (redundancy, ARMA(2,2)), 6.4 (r = max(m, k+1))
 - [x] Phone width: all 22 wide displays split; 0 overflow with every answer open
-- [ ] After the exam: relabel problem-sheet "Midsem Q…" refs; fold ARMA(2,2)/redundancy into 4.3 proper
+- [x] Relabel problem-sheet "Midsem Q…" refs to "Problem Sheet Q…" (33 lines; real-paper refs say "Midsem 2026")
+- [x] 4.3: Parameter Redundancy section + "Any ARMA(p, q)" recipe; 0.4: notation note (x_t, w_t, Z_t, a_t)
+
+## Order review: implicit forward references (2026-11-29)
+- [x] Concept map scan over all lessons (124 raw hits → triaged)
+- [x] ARIMA defined in 4.1 (first use); 6.5 recaps it
+- [x] 7.1 likelihood one-line definition; 10.3 VAR one-line definition
+- [x] ~24 pointers/glosses added (ARMA in 2.1, airline model in 3.1, VAR/long memory in 3.5, PACF in 3.6, AIC in 5.2/6.3/6.5, …)
+- [x] Guard: `tools/sitegen/order.py` wired into `lint` (+ `--accept` baseline `order_reviewed.txt`); tested by planting a reference
+- [x] lint 0/0/0, build, smoke 64/64, mathcheck OK, no page overflow on changed lessons

@@ -1,0 +1,3 @@
+01_3_stationarity | seasonal differencing
+08_3_exponential_smoothing | long memory
+10_1_matrix_toolkit | VAR

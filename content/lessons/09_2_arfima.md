@@ -207,7 +207,7 @@ For FI(0.4), the [forecast error variance](/08_1_mmse_forecasts) $\sigma_e^2\sum
 - Forgetting that $\pi_0 = 1$ multiplies the newest value in a fractional difference.
 - Saying ARFIMA is stationary for $d < 1$. It needs $d < 0.5$; between 0.5 and 1 it is non-stationary but mean-reverting.
 - Copying the slide's $\psi_j \sim j^{-d-1}/\Gamma(-d)$ for the MA weights; that is the AR-weight rate.
-- Writing $\rho_k \sim Ck^{\alpha}$ with $\alpha = 2d - 1 > 0$ (another slide slip, corrected in the Hurst lecture). The exponent $2d - 1$ is negative for $d < 0.5$: the ACF decays.
+- Writing $\rho_k \sim Ck^{\alpha}$ with $\alpha = 2d - 1 > 0$ (another slide slip, corrected in the Hurst lecture, [lesson 9.3](/09_3_hurst)). The exponent $2d - 1$ is negative for $d < 0.5$: the ACF decays.
 :::
 
 :::exam

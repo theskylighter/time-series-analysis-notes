@@ -153,7 +153,7 @@ Almost every real series is non-stationary in some way. The slides name three so
 | **Seasonality / cycles** | mean repeats a pattern | monthly temperature | seasonal differencing or seasonal indices |
 | **Changing variance** (heteroscedasticity) | variance moves | S&P 500 returns: daily sd 0.62% in 2006, 2.58% in 2008 | log transform, volatility models |
 
-A random walk is a fourth kind, hidden inside "trend": its mean is constant but its variance grows. Its remedy is differencing: $Y_t - Y_{t-1} = e_t$ is white noise.
+A random walk is a fourth kind, hidden inside "trend": its mean is constant but its variance grows. Its remedy is differencing: $Y_t - Y_{t-1} = e_t$ is white noise. Chapter 6 develops each remedy ([Differencing](/06_1_differencing_trends), [Seasonal Differencing](/06_4_cycles_seasonality)).
 
 ## The Proof Is What You Just Did
 

@@ -46,7 +46,7 @@ $$\phi(B) = 1 - \phi_1B - \dots - \phi_pB^p, \qquad \theta(B) = 1 + \theta_1B + 
 Note the signs: the AR coefficients move to the left-hand side, so they appear with a **minus**. The MA polynomial uses the **plus** convention of this chapter (in the forecasting chapter it is $1 - \theta_1B - \dots$).
 
 :::warn Read the signs off carefully
-$X_t + 1.6X_{t-1} + 0.64X_{t-2} = Z_t$ is $(1 + 1.6B + 0.64B^2)X_t = Z_t$, so $\phi_1 = -1.6$ and $\phi_2 = -0.64$. Getting this sign wrong is the commonest error in midsem Q10.
+$X_t + 1.6X_{t-1} + 0.64X_{t-2} = Z_t$ is $(1 + 1.6B + 0.64B^2)X_t = Z_t$, so $\phi_1 = -1.6$ and $\phi_2 = -0.64$. Getting this sign wrong is the commonest error in Problem Sheet Q10.
 :::
 
 :::analogy
@@ -104,6 +104,16 @@ $$\phi(1) = 1 - \phi_1 - \dots - \phi_p = 0 \;\Longleftrightarrow\; \text{unit r
 
 *Derive it:* treat $B$ as a number and plug in $B = 1$. If the AR polynomial vanishes, $(1 - B)$ is a factor.
 :::
+
+**Naming the result: ARIMA.** A factor $(1 - B)$ says "difference first": $(1 - B)Y_t = \nabla Y_t$. If differencing $d$ times leaves a stationary ARMA($p, q$), the model is called **ARIMA($p, d, q$)**. The "I" stands for *integrated*, the opposite of differencing.
+
+:::formula arima | ARIMA(p, d, q)
+$$\phi(B)(1-B)^d Y_t = \theta(B)e_t.$$
+
+*Derive it:* an ARMA($p$, $q$) for the $d$-times differenced series $(1-B)^dY_t$, with $\phi(B)$ having no unit root.
+:::
+
+Why differencing is the right cure, and how to test for a unit root, is Chapter 6 ([Unit Roots](/06_2_unit_roots)); the seasonal version is in [lesson 6.5](/06_5_arima_sarima).
 
 - $1 - 1.9B + 0.9B^2$: $1 - 1.9 + 0.9 = 0$, so $(1 - B)$ is a factor. The other factor is $(1 - 0.9B)$; check: $(1 - B)(1 - 0.9B) = 1 - 0.9B - B + 0.9B^2 = 1 - 1.9B + 0.9B^2$. ✓ Roots $1$ and $1/0.9 = 1.11$. Differencing once leaves a stationary AR(1) in $\nabla Y_t$:
 
@@ -172,7 +182,7 @@ The derivation of $\cos\omega$ is in [AR(2) and the Yule–Walker Equations](/04
 |---|---|---|---|---|---|
 | (1.2, −0.5) | $1.44 - 2 = -0.56$ | $1/\sqrt{0.5} = 1.414$ | $\frac{1.2}{2(0.707)} = 0.849$ | 0.558 | $\frac{6.283}{0.558} = 11.3$ |
 | (1.2, −0.7) | −1.36 | 1.195 | 0.717 | 0.771 | 8.15 |
-| (1.2, −0.85), midsem Q10(c) | −1.96 | 1.085 | 0.651 | 0.862 | 7.29 |
+| (1.2, −0.85), Problem Sheet Q10(c) | −1.96 | 1.085 | 0.651 | 0.862 | 7.29 |
 
 :::note Slide typo
 One slide says the roots for $(1.2, -0.5)$ are $1.2 \pm 0.75i$ "with modulus 2". The roots are right but the modulus is $\sqrt{1.2^2 + 0.748^2} = \sqrt{2} = 1.41$, as the slide's own table says (and as $1/\sqrt{0.5} = 1.41$ confirms).
@@ -194,7 +204,7 @@ Two free facts:
 - An MA($q$) is **always stationary** (its AR polynomial is just 1, with no roots).
 - An AR($p$) is **always invertible** (its MA polynomial is just 1).
 
-**Midsem Q6.** $X_t = Z_t - 1.3Z_{t-1} + 0.4Z_{t-2} = (1 - 1.3B + 0.4B^2)Z_t$. It is an MA(2), so it is stationary automatically. For invertibility, factor the MA polynomial: $1 - 1.3z + 0.4z^2 = (1 - 0.5z)(1 - 0.8z)$. Check: $1 - 0.8z - 0.5z + 0.4z^2 = 1 - 1.3z + 0.4z^2$. ✓ Each factor is zero when $z = 1/0.5 = 2$ or $z = 1/0.8 = 1.25$; both are outside the unit circle: **invertible**. (Older notes called this a "stationarity" check; it is the MA polynomial, so it is invertibility.)
+**Problem Sheet Q6.** $X_t = Z_t - 1.3Z_{t-1} + 0.4Z_{t-2} = (1 - 1.3B + 0.4B^2)Z_t$. It is an MA(2), so it is stationary automatically. For invertibility, factor the MA polynomial: $1 - 1.3z + 0.4z^2 = (1 - 0.5z)(1 - 0.8z)$. Check: $1 - 0.8z - 0.5z + 0.4z^2 = 1 - 1.3z + 0.4z^2$. ✓ Each factor is zero when $z = 1/0.5 = 2$ or $z = 1/0.8 = 1.25$; both are outside the unit circle: **invertible**. (Older notes called this a "stationarity" check; it is the MA polynomial, so it is invertibility.)
 
 ## The Proof Is What You Just Did
 
@@ -223,7 +233,7 @@ Two free facts:
 :::
 
 :::exam
-- "Express the model in B notation and determine whether it is stationary and/or invertible" (midsem Q6, Q8): factor, find roots, state which polynomial tests what.
+- "Express the model in B notation and determine whether it is stationary and/or invertible" (Problem Sheet Q6, Q8): factor, find roots, state which polynomial tests what.
 - "Classify $(1 + 0.6B)(1 - B)Y_t = (1 - B + 0.25B^2)e_t$ as ARIMA($p, d, q$). Stationary? Invertible?" (STAT 520 final). See Quick Check Q2.
 - "$Y_t = 1.5Y_{t-1} - 0.5Y_{t-2} + e_t$ is ARIMA($p, d, q$); find $p, d, q$" (Madras School of Economics 2026): ARIMA(1,1,0).
 - "Why must the roots lie outside the unit circle?" Answer with the AR(1) geometric-series argument and the factorisation.
@@ -273,7 +283,7 @@ All three hold: **stationary**.
 :::
 :::
 
-:::q Q3 · Midsem Q8(c). Write $X_t = 0.5X_{t-1} + Z_t - 1.3Z_{t-1} + 0.4Z_{t-2}$ in $B$ notation. Stationary? Invertible?
+:::q Q3 · Problem Sheet Q8(c). Write $X_t = 0.5X_{t-1} + Z_t - 1.3Z_{t-1} + 0.4Z_{t-2}$ in $B$ notation. Stationary? Invertible?
 :::ans
 **Step 1. Move AR terms left:** $X_t - 0.5X_{t-1} = Z_t - 1.3Z_{t-1} + 0.4Z_{t-2}$.
 

@@ -20,6 +20,7 @@
 - Rule: a lesson may use a model or name only after the lesson that introduces it. A derivation move goes right before the first model that needs it (just-in-time), not in a separate "toolkit" chapter. Revision-note order is not learning order.
 - Unavoidable forward mentions get a one-line definition plus "full lesson in X.Y".
 - Check: list links that point to a later lesson and read each one (a script that walks `course.json` order); every one must be an explicit "later/see" pointer.
+- Implicit references count too (user correction, 2026-11-29): naming a later concept without a link (ARIMA in 4.1, likelihood in 7.1, VAR in 10.3) is the same mistake. `lint` now runs `tools/sitegen/order.py`: a concept map (pattern → introducing lesson) that flags the first unpointed mention per lesson. When adding a new concept or lesson, add it to `CONCEPTS`. Define a model where it is first *used* (ARIMA moved from 6.5 to 4.1), not where its big lesson is.
 
 ## 2026-11-29 · Read-off results need their formal working (user correction)
 - Mistake: lesson 3.1 "read off" γ(0), γ(1), γ(2) from a shock table with no formal calculation. The user could follow the idea but not write the exam answer.

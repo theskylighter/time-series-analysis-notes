@@ -6,14 +6,14 @@
 
 ## The Problem: "Show that the ACF is…"
 
-A typical midsem question:
+A typical problem-sheet question:
 
 > Show that the ACF of $X_t = Z_t + 0.7Z_{t-1} - 0.2Z_{t-2}$ is $\rho(1) = 0.37$, $\rho(2) = -0.13$, and $0$ for higher lags.
 
 Most students start expanding $\text{Cov}(Z_t + 0.7Z_{t-1} - 0.2Z_{t-2},\; Z_{t-1} + 0.7Z_{t-2} - 0.2Z_{t-3})$ into nine terms, lose a sign, and run out of time. What's wrong with that approach?
 
 - It hides the structure: eight of the nine terms are zero, and you only find that out after writing them.
-- It doesn't scale: an MA(3) gives sixteen terms, the airline model even more.
+- It doesn't scale: an MA(3) gives sixteen terms, the airline model (a seasonal model, [lesson 6.5](/06_5_arima_sarima)) even more.
 - It gives no intuition for *why* MA models have an ACF that cuts off.
 
 ## The Idea: Only Shared Shocks Matter
@@ -79,7 +79,7 @@ $$\rho(k) = \frac{0}{1.25\sigma^2} = 0 \quad (k \ge 2)$$
 **Answer:** $\gamma(0) = 1.25\sigma^2$, $\gamma(1) = 0.5\sigma^2$, $\rho(1) = 0.4$, and $\rho(k) = 0$ for $k \ge 2$. In Step 2 only one of the four products survived, the shared shock $e_t$. That is what "read off the shared shocks" means.
 :::
 
-Here are the same lists for the midsem MA(2), drawn as a grid. Each row is one value of the series; a coloured cell is a shock it contains, with its weight:
+Here are the same lists for the problem-sheet MA(2), drawn as a grid. Each row is one value of the series; a coloured cell is a shock it contains, with its weight:
 
 <<SVG:ma2_shock_lists>>
 
@@ -91,7 +91,7 @@ For any MA with coefficient list $(\theta_0 = 1, \theta_1, \dots, \theta_q)$, sl
 
 $$\gamma(k) = \sigma^2 \sum_{j} \theta_j \theta_{j+k}, \qquad \gamma(k) = 0 \text{ for } k > q$$
 
-Now the midsem question takes three lines. The list is $(1,\ 0.7,\ -0.2)$:
+Now the problem-sheet question takes three lines. The list is $(1,\ 0.7,\ -0.2)$:
 
 | Lag | Overlapping pairs | $\gamma(k)/\sigma^2$ | $\rho(k)$ |
 |---|---|---|---|
@@ -108,7 +108,7 @@ Step through the same calculation: the second row slides one place per lag, the 
 
 ## The Proof Is What You Just Did
 
-**First, the long way once, so you see where the shortcut comes from.** Lag 1 of the midsem MA(2), $X_t = Z_t + 0.7Z_{t-1} - 0.2Z_{t-2}$:
+**First, the long way once, so you see where the shortcut comes from.** Lag 1 of the problem-sheet MA(2), $X_t = Z_t + 0.7Z_{t-1} - 0.2Z_{t-2}$:
 
 $$X_t = Z_t + 0.7Z_{t-1} - 0.2Z_{t-2}, \qquad X_{t+1} = Z_{t+1} + 0.7Z_t - 0.2Z_{t-1}.$$
 
@@ -161,7 +161,7 @@ For an MA($q$) process $X_t = \sum_{j=0}^{q}\theta_j e_{t-j}$ with $\theta_0 = 1
 
 ## Quick Check
 
-:::q Q1 · Equal-weight MA (midsem Q5). Find $\rho(h)$ for $X_t = \frac{1}{m+1}\sum_{j=0}^{m} Z_{t-j}$.
+:::q Q1 · Equal-weight MA (Problem Sheet Q5). Find $\rho(h)$ for $X_t = \frac{1}{m+1}\sum_{j=0}^{m} Z_{t-j}$.
 :::ans
 **Step 1. Write out the list.** Let $c = \frac{1}{m+1}$. Then
 $$X_t = cZ_t + cZ_{t-1} + \cdots + cZ_{t-m}:$$
@@ -183,7 +183,7 @@ For $h > m$ there is no shared shock, so $\rho(h) = 0$.
 :::
 :::
 
-:::q Q2 · Over-differencing. Find $\rho(1)$ for $W_t = e_t - e_{t-1}$.
+:::q Q2 · Over-differencing. Find $\rho(1)$ for $W_t = e_t - e_{t-1}$, the step-to-step change of white noise.
 :::ans
 **Step 1. Lists:** $W_t$ has weights $1$ on $e_t$ and $-1$ on $e_{t-1}$. $W_{t+1} = e_{t+1} - e_t$ has $1$ on $e_{t+1}$ and $-1$ on $e_t$.
 
@@ -193,7 +193,7 @@ For $h > m$ there is no shared shock, so $\rho(h) = 0$.
 
 **Step 4. Divide:** $\rho(1) = \dfrac{-\sigma^2}{2\sigma^2} = -\dfrac12$.
 
-**Answer:** $\boxed{\rho(1) = -0.5}$. This $-0.5$ is the fingerprint of differencing a series that was already stationary.
+**Answer:** $\boxed{\rho(1) = -0.5}$. This $-0.5$ is the fingerprint of differencing (taking $Y_t - Y_{t-1}$, [lesson 6.1](/06_1_differencing_trends)) a series that was already stationary.
 :::
 :::
 

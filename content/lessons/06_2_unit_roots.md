@@ -117,7 +117,7 @@ Since the two kinds of series can look alike on a plot, you need a formal test t
 - Unit root = a factor $(1-B)$ in the AR polynomial = an AR root at $z = 1$.
 - Detect it: $\phi(1) = 0$. Factor it out; what remains tells you $p$.
 - Number of unit roots $= d$; each one is removed by one difference.
-- Unit roots mean permanent shocks, variance $\propto t$, ever-widening forecast intervals and spurious regressions.
+- Unit roots mean permanent shocks, variance $\propto t$, ever-widening forecast intervals and spurious regressions ([lesson 11.1](/11_1_spurious_cointegration)).
 - $\phi = 0.99$ is stationary but looks like a unit root in short samples.
 - Trend-stationary: de-trend. Difference-stationary: difference. The wrong cure leaves damage.
 :::

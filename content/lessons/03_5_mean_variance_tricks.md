@@ -63,7 +63,7 @@ $$\begin{aligned} \gamma_0 &= \phi^2\gamma_0 + \sigma^2 + \theta^2\sigma^2 + 2\p
 
 [Lesson 4.3](/04_3_arma_weights) reaches the same answer the long way, with three equations. With $\phi = 0.7$, $\theta = 0.5$, $\sigma^2 = 1$: $1.95/0.51 = 3.82$.
 
-**When it fails.** For a random walk ($\phi = 1$) the closed equation reads $\gamma_0 = \gamma_0 + \sigma^2$: no solution, because there is no stationary variance. The matrix version, $\Gamma(0) = \Phi\Gamma(0)\Phi' + \Sigma$ for a VAR(1), is this same line with matrices.
+**When it fails.** For a random walk ($\phi = 1$) the closed equation reads $\gamma_0 = \gamma_0 + \sigma^2$: no solution, because there is no stationary variance. The matrix version, $\Gamma(0) = \Phi\Gamma(0)\Phi' + \Sigma$ for a VAR(1) (the vector AR(1), [Chapter 10](/10_4_var)), is this same line with matrices.
 
 ## Shortcut 3: Variance of a Sum = Add Up the Covariance Table
 
@@ -167,7 +167,7 @@ A thousand observations carry the information of about 200 independent ones. A s
 :::exam
 - "Find the mean and variance of $Y_t = c + \phi Y_{t-1} + e_t$." (Shortcuts 1 and 2; several marks each.)
 - "Derive $\text{Var}(\bar y)$ for a stationary series. Why is it larger than $\sigma^2/n$ under positive autocorrelation?" (Ladder L19.)
-- "Why are averages unreliable for long-memory series?" Use the same formula with slowly decaying $\rho_k$.
+- "Why are averages unreliable for long-memory series?" ([Chapter 9](/09_1_persistence)) Use the same formula with slowly decaying $\rho_k$.
 - "Find the mean vector and $\Gamma(0)$ of a VAR(1)" later uses the matrix versions of Shortcuts 1 and 2.
 :::
 
