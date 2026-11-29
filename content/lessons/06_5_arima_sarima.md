@@ -137,7 +137,7 @@ $$\rho_1 = \frac{\theta}{1+\theta^2}, \qquad \rho_{12} = \frac{\Theta}{1+\Theta^
 
 **Reading.** The model behaves like a monthly MA(1) times a yearly MA(1), and the correlations multiply. The lag-1 value is what an MA(1) with $\theta$ would give, and the lag-12 value what an MA(1) with $\Theta$ would give.
 
-**With the slides' numbers**, $\theta = -0.4$, $\Theta = -0.6$: $\rho_1 = -0.4/1.16 = -0.345$, $\rho_{12} = -0.6/1.36 = -0.441$, $\rho_{11} = \rho_{13} = 0.152$. Fitting the model to AirPassengers gave $\hat\theta = -0.402$, $\hat\Theta = -0.557$, whose theoretical ACF ($-0.346$, $0.147$, $-0.425$, $0.147$ at lags 1, 11, 12, 13) matches the sample ACF of $\nabla\nabla_{12}\log Y$ ($-0.341$, $0.064$, $-0.387$, $0.152$) closely. It also won on both AIC and BIC against every alternative the slides tried; dropping the seasonal part cost 235 AIC points.
+**With the slides' numbers**, $\theta = -0.4$, $\Theta = -0.6$: $\rho_1 = -0.4/1.16 = -0.345$, $\rho_{12} = -0.6/1.36 = -0.441$, $\rho_{11} = \rho_{13} = \frac{\theta\Theta}{(1+\theta^2)(1+\Theta^2)} = \frac{(-0.4)(-0.6)}{(1.16)(1.36)} = \frac{0.24}{1.5776} = 0.152$. Fitting the model to AirPassengers gave $\hat\theta = -0.402$, $\hat\Theta = -0.557$, whose theoretical ACF ($-0.346$, $0.147$, $-0.425$, $0.147$ at lags 1, 11, 12, 13) matches the sample ACF of $\nabla\nabla_{12}\log Y$ ($-0.341$, $0.064$, $-0.387$, $0.152$) closely. It also won on both AIC and BIC against every alternative the slides tried; dropping the seasonal part cost 235 AIC points.
 
 The whole theoretical correlogram for $\theta = -0.4$, $\Theta = -0.6$: four spikes and nothing anywhere else.
 

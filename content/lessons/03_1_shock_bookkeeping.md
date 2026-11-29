@@ -49,6 +49,36 @@ Read off the answers:
 3. **Lag 2.** $Y_t$ and $Y_{t+2}$ share **nothing**: $\gamma(2) = 0$.
 4. **ACF.** $\rho(1) = 0.5/1.25 = 0.4$, and $\rho(k) = 0$ for $k \ge 2$.
 
+:::work the four results above, written as an exam answer
+**Given:** $Y_t = e_t + 0.5e_{t-1}$ with $e_t \sim WN(0, \sigma^2)$, so $\text{Var}(e_t) = \sigma^2$ and $\text{Cov}(e_s, e_u) = 0$ whenever $s \neq u$.
+
+**Step 1. Variance.** Use the variance of a sum (lesson 0.2):
+
+$$\begin{aligned} \gamma(0) &= \text{Var}(e_t + 0.5e_{t-1}) \\ &= \text{Var}(e_t) + 0.5^2\,\text{Var}(e_{t-1}) \\ &\quad + 2(0.5)\,\text{Cov}(e_t, e_{t-1}) \\ &= \sigma^2 + 0.25\sigma^2 + 0 \\ &= 1.25\sigma^2 \end{aligned}$$
+
+The covariance is 0 because $e_t$ and $e_{t-1}$ are white noise at different times.
+
+**Step 2. Lag 1.** Write both values as shock lists: $Y_t = e_t + 0.5e_{t-1}$ and $Y_{t+1} = e_{t+1} + 0.5e_t$. Multiply every term of one by every term of the other (lesson 0.3):
+
+$$\begin{aligned} \gamma(1) &= \text{Cov}(e_t + 0.5e_{t-1},\; e_{t+1} + 0.5e_t) \\ &= \text{Cov}(e_t, e_{t+1}) \\ &\quad + 0.5\,\text{Cov}(e_t, e_t) \\ &\quad + 0.5\,\text{Cov}(e_{t-1}, e_{t+1}) \\ &\quad + 0.25\,\text{Cov}(e_{t-1}, e_t) \\ &= 0 + 0.5\sigma^2 + 0 + 0 \\ &= 0.5\sigma^2 \end{aligned}$$
+
+Three of the four pairs are at different times, so they are 0. The survivor is $\text{Cov}(e_t, e_t) = \text{Var}(e_t) = \sigma^2$: the shared shock.
+
+**Step 3. Lag 2.** $Y_{t+2} = e_{t+2} + 0.5e_{t+1}$:
+
+$$\begin{aligned} \gamma(2) &= \text{Cov}(e_t + 0.5e_{t-1},\; e_{t+2} + 0.5e_{t+1}) \\ &= \text{Cov}(e_t, e_{t+2}) \\ &\quad + 0.5\,\text{Cov}(e_t, e_{t+1}) \\ &\quad + 0.5\,\text{Cov}(e_{t-1}, e_{t+2}) \\ &\quad + 0.25\,\text{Cov}(e_{t-1}, e_{t+1}) \\ &= 0 + 0 + 0 + 0 = 0 \end{aligned}$$
+
+Every pair is at different times. For any lag $k \ge 2$ the same happens: $Y_{t+k}$ contains only shocks dated $t+k-1$ or later, all after $t$.
+
+**Step 4. ACF.** Divide each autocovariance by the variance:
+
+$$\rho(1) = \frac{\gamma(1)}{\gamma(0)} = \frac{0.5\sigma^2}{1.25\sigma^2} = 0.4$$
+
+$$\rho(k) = \frac{0}{1.25\sigma^2} = 0 \quad (k \ge 2)$$
+
+**Answer:** $\gamma(0) = 1.25\sigma^2$, $\gamma(1) = 0.5\sigma^2$, $\rho(1) = 0.4$, and $\rho(k) = 0$ for $k \ge 2$. In Step 2 only one of the four products survived, the shared shock $e_t$. That is what "read off the shared shocks" means.
+:::
+
 Here are the same lists for the midsem MA(2), drawn as a grid. Each row is one value of the series; a coloured cell is a shock it contains, with its weight:
 
 <<SVG:ma2_shock_lists>>
@@ -94,8 +124,7 @@ Seven of the nine cells pair shocks at different times, so they are 0 by white n
 
 $$\gamma(1) = 0.7\sigma^2 - 0.14\sigma^2 = 0.56\sigma^2.$$
 
-That is exactly the "slide and multiply" row for lag 1. With $\gamma(0) = 1.53\sigma^2$: $
-ho(1) = 0.56/1.53 = 0.366$.
+That is exactly the "slide and multiply" row for lag 1. With $\gamma(0) = 1.53\sigma^2$: $\rho(1) = 0.56/1.53 = 0.366$.
 
 **Now the general proof.** When an exam says "show that", write the same steps with the reason for each:
 

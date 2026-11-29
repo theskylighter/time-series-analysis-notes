@@ -41,7 +41,7 @@ The divisor-$n$ convention looks odd but is deliberate: it keeps the estimated a
 
 ### Discover it: the slides' 10-point example
 
-$y = 5, 7, 6, 9, 8, 10, 12, 9, 11, 13$, so $\bar y = 9$ and the deviations are
+$y = 5, 7, 6, 9, 8, 10, 12, 9, 11, 13$, so $\bar y = \frac{5 + 7 + 6 + 9 + 8 + 10 + 12 + 9 + 11 + 13}{10} = \frac{90}{10} = 9$ and the deviations are
 
 $$d = -4,\ -2,\ -3,\ 0,\ -1,\ 1,\ 3,\ 0,\ 2,\ 4.$$
 

@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from . import config
+from . import config, unworked
 
 MIN_LINES = 3
 ANS_RE = re.compile(r"^:::ans\s*\n(.*?)\n:::\s*$", re.S | re.M)
@@ -49,4 +49,9 @@ def lint(filter_text: str | None = None) -> int:
             for title, why in bad:
                 print(f"    - {title[:70]}  ({why})")
     print(f"{total} thin answer(s)")
-    return total
+    bare = unworked.unreviewed(config.LESSONS_DIR, filter_text)
+    for slug, line, math in bare:
+        print(f"{slug}:{line}: result without working: ${math[:80]}$")
+    print(f"{len(bare)} unreviewed result(s) without working "
+          "(add a :::work box or the steps; if it is fine as is, run: lint --accept)")
+    return total + len(bare)

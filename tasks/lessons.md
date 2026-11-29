@@ -20,3 +20,10 @@
 - Rule: a lesson may use a model or name only after the lesson that introduces it. A derivation move goes right before the first model that needs it (just-in-time), not in a separate "toolkit" chapter. Revision-note order is not learning order.
 - Unavoidable forward mentions get a one-line definition plus "full lesson in X.Y".
 - Check: list links that point to a later lesson and read each one (a script that walks `course.json` order); every one must be an explicit "later/see" pointer.
+
+## 2026-11-29 · Read-off results need their formal working (user correction)
+- Mistake: lesson 3.1 "read off" γ(0), γ(1), γ(2) from a shock table with no formal calculation. The user could follow the idea but not write the exam answer.
+- Rule: a result read off a table, a shock list or a recursion gets its full working in a collapsed `:::work` box right after it (keeps the lesson's flow). Short inline arithmetic (2–3 steps) stays inline instead.
+- Guard: `lint` also lists results whose value is new and has no working or `:::work` box nearby (`tools/sitegen/unworked.py`). Review each; fix it or `lint --accept`. Reviewed spots live in `tools/sitegen/unworked_reviewed.txt`.
+- Pitfall: inside a work box, long aligned lines overflow on phones. One Cov term per line, reasons in a sentence below rather than an annotation column.
+- Found while auditing: a `\rho` in 3.1 had become a line break (`$` + newline + `ho(1)`), invisible to the math check because the broken text is not math. Search for lines starting with `ho(`, `ext{`, `imes`, `heta` after any non-raw edit.

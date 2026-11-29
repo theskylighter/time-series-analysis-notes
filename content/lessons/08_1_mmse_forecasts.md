@@ -176,7 +176,7 @@ Watch the fan open: each step adds one more shock's worth of variance, and the b
 
 - **ARMA(1,1)** $Y_t = \phi Y_{t-1} + a_t - \theta a_{t-1}$: match powers of $B$ in $(1 - \phi B)\psi(B) = 1 - \theta B$. The $B^1$ terms give $\psi_1 - \phi = -\theta$, so $\psi_1 = \phi - \theta$; the higher powers give $\psi_j = \phi\psi_{j-1}$, so $\psi_j = \phi^{j-1}(\phi - \theta)$. For $\phi = 0.7$, $\theta = 0.4$: $\psi = 0.3, 0.21, 0.147, \dots$, and $\text{Var}[e_n(2)] = \sigma_a^2(1 + 0.3^2) = 1.09\sigma_a^2$. The limit is $1 + \frac{0.09}{0.51} = 1.176$ times $\sigma_a^2$.
 - **AR(2)**: $\psi_1 = \phi_1$, $\psi_j = \phi_1\psi_{j-1} + \phi_2\psi_{j-2}$.
-- **MA(q)**: the ψ's are just the MA coefficients with their signs, $\psi_j = -\theta_j$, and zero after $q$. For the MA(2) above, $\psi_1 = -0.5$, $\psi_2 = 0.3$, so the variances are $1, 1.25, 1.34, 1.34, \dots$. They stop growing after $q$ steps, just like the forecasts stop changing.
+- **MA(q)**: the ψ's are just the MA coefficients with their signs, $\psi_j = -\theta_j$, and zero after $q$. For the MA(2) above, $\psi_1 = -0.5$, $\psi_2 = 0.3$, so the variances $\sum_{j=0}^{l-1}\psi_j^2$ (in units of $\sigma_a^2$) are $1$ for $l = 1$, $1 + 0.25 = 1.25$ for $l = 2$, $1 + 0.25 + 0.09 = 1.34$ for $l = 3$, and $1.34$ from then on, since $\psi_3 = \psi_4 = \cdots = 0$. They stop growing after $q$ steps, just like the forecasts stop changing.
 
 ## The Random Walk: When "Same as Today" Is Optimal
 

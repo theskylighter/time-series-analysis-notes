@@ -66,7 +66,7 @@ Two steps in detail:
 - $t = 2$: expected $12 + 2 = 14$ but saw 15. Level $s_2 = 0.5(15) + 0.5(14) = 14.5$. Observed change $14.5 - 12 = 2.5$, so slope $b_2 = 0.3(2.5) + 0.7(2) = 2.15$: revised up.
 - $t = 3$: expected $14.5 + 2.15 = 16.65$ but saw only 16. Level $s_3 = 0.5(16) + 0.5(16.65) = 16.325$. Change $1.825$, so $b_3 = 0.3(1.825) + 0.7(2.15) = 2.0525$: revised down.
 
-Forecasts from $t = 5$: $\hat y_6 = 21.417 + 2.321 = 23.74$, $\hat y_7 = 26.06$, $\hat y_8 = 28.38$.
+Forecasts from $t = 5$: $\hat y_6 = 21.417 + 2.321 = 23.74$, $\hat y_7 = 21.417 + 2(2.321) = 26.06$, $\hat y_8 = 21.417 + 3(2.321) = 28.38$ (level plus $h$ times the slope).
 
 ## Holt–Winters (Triple Exponential Smoothing)
 

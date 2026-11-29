@@ -1,0 +1,159 @@
+00_1_expectation | E(Y_t) = 5
+00_2_variance | \mu = 3.5
+00_2_variance | \text{Var}(S) = \frac{35}{12} + \frac{35}{12} + 0 = \frac{35}{6} \approx 5.83
+00_3_covariance | \rho = \dfrac{9}{\sqrt{2}\,\sqrt{46.8}} = \dfrac{9}{\sqrt{93.6}} = \dfrac{9}{9.675} = 0.930
+00_3_covariance | \rho(X, Y) = \dfrac{1}{\sqrt{1}\,\sqrt{2}} = \dfrac{1}{1.414} = 0.707
+00_3_covariance | \text{Cov}(x, y) = \frac{45}{5} = 9
+00_3_covariance | \text{Var}(Y_t) = \text{Var}(Y_{t+1}) = 1.64\sigma^2
+00_3_covariance | \text{Var}(y) = \frac{234}{5} = 46.8
+00_4_white_noise | \rho_1 = \frac{0.6}{1.29} = 0.465
+00_4_white_noise | \rho_2 = \frac{0.2}{1.29} = 0.155
+01_1_why_time_series | \bar y = \dfrac{100 + 102 + 101 + 105 + 107 + 106}{6} = \dfrac{621}{6} = 103.5
+01_1_why_time_series | r_1 = 0.04
+01_1_why_time_series | r_1 = \dfrac{-26.75}{41.5} = -0.64
+01_1_why_time_series | r_1 = \dfrac{19.25}{41.5} = 0.46
+01_2_four_functions | \gamma(6) = \frac12\cos\pi = -0.5
+01_3_stationarity | P(Y_t > 1) = P(Z > 1) = 0.159
+01_3_stationarity | P(Y_t > 1) = P(\text{Exp}(1) > 2) = e^{-2} = 0.135
+01_3_stationarity | \gamma_0 = \sigma^2/(1 - 0.36) = 1.5625\sigma^2
+01_3_stationarity | \rho_1 = \dfrac{-0.5\sigma^2}{1.25\sigma^2} = -0.4
+02_1_components | S_t = 1.25
+02_2_ratio_to_moving_average | \hat Y_{13} = 55.86 - 12.06 = 43.8
+03_1_shock_bookkeeping | \rho(1) = 0.37
+03_1_shock_bookkeeping | \rho(2) = -0.13
+03_2_ma_processes | \gamma_0 = 1 + 0.8^2 + 0.5^2 = 1 + 0.64 + 0.25 = 1.89
+03_2_ma_processes | \rho_1 = 1.2/1.89 = 0.635
+03_2_ma_processes | \rho_2 = 0.5/1.89 = 0.265
+03_2_ma_processes | r_1 = 0.45
+03_5_mean_variance_tricks | \gamma_0 = 1.25
+03_5_mean_variance_tricks | \gamma_0 = 1.5625
+03_5_mean_variance_tricks | \gamma_0 = 4/0.64 = 6.25
+03_5_mean_variance_tricks | \gamma_0/n = 1.25/3 = 0.417
+03_5_mean_variance_tricks | n_{\text{eff}} = 1.25/0.639 = 1.96
+03_6_ar1_random_walk | \gamma_0 = 1/(1 - 0.36) = 1/0.64 = 1.5625
+04_2_ar2_yule_walker | P = 7.29
+04_2_ar2_yule_walker | \gamma_0 = 1/0.02845 = 35.15
+04_2_ar2_yule_walker | \gamma_0 = 2.662
+04_2_ar2_yule_walker | \gamma_0 = 6.221
+04_2_ar2_yule_walker | \hat\phi_1 = 0.6 - 0.6(-0.25) = 0.6 + 0.15 = 0.75
+04_2_ar2_yule_walker | \hat\phi_2 = -0.25
+04_2_ar2_yule_walker | \hat\sigma^2 = \hat\gamma_0(1 - \hat\phi_1\hat\rho_1 - \hat\phi_2\hat\rho_2) = 4\big(1 - 0.75(0.6) - (-0.25)(0.2)\big) = 4(1 - 0.45 + 0.05) = 4(0.6) = 2.4
+04_2_ar2_yule_walker | \rho_1 = 0.714
+04_2_ar2_yule_walker | \rho_1 = \frac{-1.6}{1.64} = -0.976
+04_2_ar2_yule_walker | \rho_1 = \frac{0.4}{0.55} = 0.727
+04_2_ar2_yule_walker | \rho_1 = \frac{1.2}{1.85} = 0.649
+04_3_arma_weights | \gamma_0 = 1.933
+04_3_arma_weights | \pi_4 = 0.5\pi_3 = -0.0375
+04_3_arma_weights | \psi_4 = 1.2(0.628) - 0.2(0.64) = 0.7536 - 0.128 = 0.6256
+05_1_sample_acf | \bar y = \frac{5 + 7 + 6 + 9 + 8 + 10 + 12 + 9 + 11 + 13}{10} = \frac{90}{10} = 9
+05_1_sample_acf | r_2 = 18/60 = 0.30
+05_1_sample_acf | r_3 = 13/60 = 0.217
+05_1_sample_acf | r_4 = -5/60 = -0.083
+05_2_pacf_identification | \alpha_2 = \dfrac{\rho_2 - \rho_1^2}{1 - \rho_1^2} = \dfrac{0.5 - 0.64}{1 - 0.64} = \dfrac{-0.14}{0.36} = -0.389
+05_2_pacf_identification | \alpha_2 = \frac{0 - 0.16}{1 - 0.16} = \frac{-0.16}{0.84} = -0.190
+05_2_pacf_identification | \alpha_3 = 0.0556/0.3056 = 0.182
+05_2_pacf_identification | \hat\alpha_1 = 0.40
+05_2_pacf_identification | \hat\alpha_2 = \frac{0.3 - 0.16}{1 - 0.16} = \frac{0.14}{0.84} = 0.167
+05_2_pacf_identification | \hat\alpha_3 = \frac{0.2167 - 0.333(0.3) - 0.167(0.4)}{1 - 0.333(0.4) - 0.167(0.3)} = \frac{0.2167 - 0.1 - 0.0667}{1 - 0.1333 - 0.05} = \frac{0.05}{0.8167} = 0.061
+05_2_pacf_identification | \hat\phi_{21} = 0.4(1 - 0.167) = 0.333
+05_2_pacf_identification | \rho_3 - \phi_{21}\rho_2 - \phi_{22}\rho_1 = 0.3 - 1.111(0.5) - (-0.389)(0.8) = 0.3 - 0.556 + 0.311 = 0.0556
+06_3_unit_root_tests | \bar x = 114/9 = 12.667
+06_3_unit_root_tests | \hat\gamma = S_{xy}/S_{xx} = -10/20 = -0.5
+06_3_unit_root_tests | \hat\phi = 0.96
+06_3_unit_root_tests | \hat\phi = 1.000
+06_4_cycles_seasonality | P = 10.9
+06_4_cycles_seasonality | P = 2\pi/0.771 = 6.283/0.771 = 8.15
+06_4_cycles_seasonality | \rho_1 = \frac{\phi_1}{1 - \phi_2} = \frac{1.2}{1.7} = 0.706
+06_5_arima_sarima | \hat Y_n(1) = 6.2110
+06_5_arima_sarima | \hat Y_t = 5 + 8.4 - 3.6 = 9.8
+06_5_arima_sarima | \hat e_n = 0.02
+06_5_arima_sarima | \hat e_{n-11} = -0.03
+06_5_arima_sarima | \hat e_{n-12} = 0.01
+06_5_arima_sarima | \hat\Theta = -0.557
+06_5_arima_sarima | \hat\phi = 0.541
+06_5_arima_sarima | \hat\theta = -0.402
+06_5_arima_sarima | \hat\theta = 0.454
+06_5_arima_sarima | \rho_1 = -0.4/1.16 = -0.345
+06_5_arima_sarima | \rho_{11} = \rho_{13} = \frac{\theta\Theta}{(1+\theta^2)(1+\Theta^2)} = \frac{(-0.4)(-0.6)}{(1.16)(1.36)} = \frac{0.24}{1.5776} = 0.152
+06_5_arima_sarima | \rho_{12} = -0.6/1.36 = -0.441
+06_5_arima_sarima | \rho_{12} = 0.6
+06_5_arima_sarima | \rho_{24} = 0.36
+06_5_arima_sarima | \rho_{36} = 0.216
+07_1_information_criteria | \hat\sigma^2 = 1.40
+07_2_estimation | \bar y = 10
+07_2_estimation | \hat\gamma_0 = 30/8 = 3.75
+07_2_estimation | \hat\phi = 14/30 = 0.467
+07_2_estimation | \hat\phi = \frac{15}{18} = \frac56 = 0.833
+07_2_estimation | \hat\phi_1 = \frac{0.6(0.8)}{0.64} = 0.75
+07_2_estimation | \hat\phi_2 = \frac{0.2 - 0.36}{0.64} = -0.25
+07_2_estimation | \hat\phi_{\text{CLS}} = 14/29 = 0.483
+07_2_estimation | \hat\rho_1 = 0.4
+07_2_estimation | \hat\rho_1 = 0.55
+07_2_estimation | \hat\rho_1 = 0.6
+07_2_estimation | \hat\rho_2 = 0.2
+07_2_estimation | \hat\sigma^2 = (1 - 0.467^2)(3.75) = 2.93
+07_2_estimation | \hat\sigma^2 = 19.24/7 = 2.75
+07_2_estimation | \hat\sigma^2 = 4[1 - 0.75(0.6) + 0.25(0.2)] = 4(0.60) = 2.40
+07_3_diagnostics | \alpha_1 = 0.6
+07_3_diagnostics | \hat\beta_1 = 0.3
+07_3_diagnostics | \hat\beta_1 = 0.5
+07_3_diagnostics | \hat\beta_1 = \dfrac{10.8}{4.4^{1.5}} = \dfrac{10.8}{9.23} = 1.17
+07_3_diagnostics | \hat\beta_2 = 3.8
+07_3_diagnostics | \hat\beta_2 = 4.2
+07_3_diagnostics | \hat\beta_2 = \dfrac{54.8}{4.4^2} = \dfrac{54.8}{19.36} = 2.83
+08_1_mmse_forecasts | \hat Y_n(1) = 10 + 0 - 0.5(1.2) + 0.3(-0.8) = 10 - 0.6 - 0.24 = 9.16
+08_1_mmse_forecasts | \hat Y_n(1) = 2 + 0.6(8) + E(a_{n+1}) = 2 + 4.8 + 0 = 6.8
+08_1_mmse_forecasts | \hat Y_n(2) = 0.7\hat Y_n(1) - 0.4 \times 0 = 2.17
+08_1_mmse_forecasts | \hat Y_n(2) = 10 + 0 - 0.5(0) + 0.3(1.2) = 10.36
+08_1_mmse_forecasts | \hat Y_n(2) = 2 + 0.6\,\hat Y_n(1) = 2 + 0.6(6.8) = 6.08
+08_1_mmse_forecasts | \hat Y_n(3) = 2 + 0.6(6.08) = 5.648
+08_1_mmse_forecasts | \hat a_n = 1.2
+08_1_mmse_forecasts | \hat a_{n-1} = -0.8
+08_1_mmse_forecasts | \psi_1 = -0.5
+08_2_accuracy_measures | U_1 = \frac{7.141}{493.38} = 0.0145
+08_3_exponential_smoothing | S_1 = 0.3(12) + 0.7(10) = 3.6 + 7 = 10.6
+08_3_exponential_smoothing | S_2 = 0.3(13) + 0.7(10.6) = 3.9 + 7.42 = 11.32
+08_3_exponential_smoothing | S_3 = 0.3(12) + 0.7(11.32) = 3.6 + 7.924 = 11.524
+08_3_exponential_smoothing | S_4 = 0.3(15) + 0.7(11.524) = 4.5 + 8.067 = 12.567
+08_3_exponential_smoothing | S_5 = 0.3(16) + 0.7(12.567) = 4.8 + 8.797 = 13.597
+08_3_exponential_smoothing | S_6 = 0.3(18) + 0.7(13.597) = 5.4 + 9.518 = 14.918
+08_3_exponential_smoothing | S_7 = 0.3(17) + 0.7(14.918) = 5.1 + 10.442 = 15.542
+08_4_holt_winters | \gamma = 0.82
+08_4_holt_winters | \hat y = e^{6.1081} = 449.5
+08_4_holt_winters | \hat y_6 = 21.417 + 2.321 = 23.74
+08_4_holt_winters | \hat y_7 = 21.417 + 2(2.321) = 26.06
+08_4_holt_winters | \hat y_8 = 21.417 + 3(2.321) = 28.38
+09_1_persistence | \hat\rho_1 = 0.57
+09_1_persistence | \hat\rho_{10} = 0.28
+09_1_persistence | \hat\rho_{50} = 0.13
+09_2_arfima | \Gamma(0.4) = 2.2182
+09_2_arfima | \Gamma(4) = 3! = 6
+09_2_arfima | \hat\rho_1 = 0.50
+09_2_arfima | \hat\rho_2 = 0.41
+09_2_arfima | \hat\rho_3 = 0.36
+09_2_arfima | \psi_{50} \approx \frac{50^{-0.6}}{\Gamma(0.4)} = \frac{0.0956}{2.2182} = 0.0431
+09_2_arfima | \rho_1 = \frac{0.4}{0.6} = 0.667
+09_2_arfima | \rho_2 = 0.25
+09_2_arfima | \rho_2 = 0.5\times\frac{4/3}{5/3} = 0.40
+09_2_arfima | \rho_2 = 0.667\times\frac{1.4}{1.6} = 0.583
+09_2_arfima | \rho_3 = 0.125
+09_2_arfima | \rho_3 = 0.40\times\frac{7/3}{8/3} = 0.35
+09_2_arfima | \rho_3 = 0.583\times\frac{2.4}{2.6} = 0.538
+09_3_hurst | S_8^2 = \frac{18}{8} = 2.25
+09_3_hurst | \bar y = \frac{36}{8} = 4.5
+09_3_hurst | \hat H = 0.56
+09_3_hurst | \hat H = 0.58
+09_3_hurst | \hat H = 0.79
+09_3_hurst | \hat H = \frac{S_{xy}}{S_{xx}} = \frac{7.462}{8.408} = 0.89
+09_3_hurst | \hat H \approx \frac{\log 3}{\log 8} = 0.53
+09_3_hurst | \hat d = 0.39
+09_4_periodogram_gph | \hat H = \hat d + 0.5 = 0.8
+09_4_periodogram_gph | \hat b = -0.6
+09_4_periodogram_gph | \hat b = -1.864
+09_4_periodogram_gph | \hat d = 0.3
+09_4_periodogram_gph | \hat d = 0.503
+09_4_periodogram_gph | \hat d = 0.93
+11_1_spurious_cointegration | \hat\beta = -1.21
+11_2_ecm | \gamma = 0.3
+11_2_ecm | \hat u_t = 0.20
+11_3_cointegration_tests | \hat\gamma = -0.088

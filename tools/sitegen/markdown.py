@@ -284,6 +284,14 @@ def _render_container(kind: str, title: str, inner: list[str], ctx: RenderContex
         return (f'<details class="deep" id="{anchor}"><summary><span class="deep-label">Deep dive</span>'
                 f'<span class="deep-title">{inline(name)}</span>{meta_html}</summary>'
                 f'<div class="deepbody">{body}</div></details>')
+    if kind == "work":
+        # ":::work [Title]" - the full formal calculation behind a quick result, closed by default
+        # so the lesson keeps its flow. Same widget as a deep dive, labelled "Full working".
+        name = title or "the formal calculation"
+        anchor = slugify("work " + name, ctx.used_ids)
+        return (f'<details class="deep work" id="{anchor}"><summary><span class="deep-label">Full working</span>'
+                f'<span class="deep-title">{inline(name)}</span></summary>'
+                f'<div class="deepbody">{body}</div></details>')
     css_class, default_title = BOXES.get(kind, ("note", kind))
     heading = inline(title) if title else default_title
     return f'<div class="box {css_class}"><div class="boxtitle">{heading}</div>{body}</div>'

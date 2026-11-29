@@ -21,3 +21,12 @@
 - [x] Remap every link and "lesson X.Y" mention; old URLs redirect (vercel.json)
 - [x] Forward mentions get a definition and a pointer; "Move 5/6/7" renamed "Shortcut 1/2/3"
 - [x] Review: lint 0, 0 broken links, smoke 64/64, math check all pages OK
+
+## 2026-11-29 · Full working for read-off results
+- [x] `:::work` collapsible box in sitegen (reuses the deep-dive widget, labelled "Full working")
+- [x] Audit: finder over all lessons (162 candidates) + a scan of every Discover/Worked section
+- [x] Work boxes: 3.1 MA(1) γ/ρ, 3.2 MA(2) every term, 4.2 slide-example recursion and period, 10.3 both VMA examples (matrix entries, correlations)
+- [x] Inline steps: 5.1 mean, 6.5 airline ρ11, 8.1 forecast variances, 8.3 S4–S7, 8.4 Holt h-step, 9.2 Γ(0.4)
+- [x] Lint guard for new results without working, with a reviewed baseline
+- [x] Fixed a broken `\rho` (became a line break) in 3.1
+- [x] Review: lint 0/0, smoke 64/64, math check all pages OK, work boxes fit at 390 px

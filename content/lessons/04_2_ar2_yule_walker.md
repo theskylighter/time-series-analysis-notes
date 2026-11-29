@@ -149,6 +149,32 @@ $$P = \frac{2\pi}{\omega}.$$
 
 **Slide example** $\phi = (1.2, -0.5)$: $\rho_1 = 1.2/1.5 = 0.8$, then $0.46,\ 0.152,\ -0.048,\ -0.133,\ -0.136$. It turns negative at lag 4 and the period is $11.3$ steps.
 
+:::work the slide example's ACF and period
+**Given:** $Y_t = 1.2Y_{t-1} - 0.5Y_{t-2} + e_t$, so $\phi_1 = 1.2$, $\phi_2 = -0.5$.
+
+**Step 1. Starting value** (the $k = 1$ equation): $\rho_1 = \dfrac{\phi_1}{1 - \phi_2} = \dfrac{1.2}{1 - (-0.5)} = \dfrac{1.2}{1.5} = 0.8$, and $\rho_0 = 1$.
+
+**Step 2. Run the recursion** $\rho_k = 1.2\rho_{k-1} - 0.5\rho_{k-2}$:
+
+| $k$ | calculation | $\rho_k$ |
+|---|---|---|
+| 2 | $1.2(0.8) - 0.5(1) = 0.96 - 0.5$ | $0.46$ |
+| 3 | $1.2(0.46) - 0.5(0.8) = 0.552 - 0.4$ | $0.152$ |
+| 4 | $1.2(0.152) - 0.5(0.46) = 0.1824 - 0.23$ | $-0.0476$ |
+| 5 | $1.2(-0.0476) - 0.5(0.152) = -0.0571 - 0.076$ | $-0.1331$ |
+| 6 | $1.2(-0.1331) - 0.5(-0.0476) = -0.1597 + 0.0238$ | $-0.1359$ |
+
+**Step 3. Complex roots?** $\phi_1^2 + 4\phi_2 = 1.44 + 4(-0.5) = 1.44 - 2 = -0.56 < 0$: yes, so the ACF is a damped wave.
+
+**Step 4. Damping and frequency.** $r = \sqrt{-\phi_2} = \sqrt{0.5} = 0.7071$. Then, from $\cos\omega = \dfrac{\phi_1}{2\sqrt{-\phi_2}}$:
+
+$$\cos\omega = \frac{1.2}{2(0.7071)} = \frac{1.2}{1.4142} = 0.8485$$
+
+so $\omega = \cos^{-1}(0.8485) = 0.5576$ radians.
+
+**Step 5. Period:** $P = \dfrac{2\pi}{\omega} = \dfrac{6.2832}{0.5576} = 11.27 \approx 11.3$ steps.
+:::
+
 ## Worked: Midsem Q10, All Three Parts
 
 First, what the three models look like. Each has a different kind of root, and the ACF shape follows:

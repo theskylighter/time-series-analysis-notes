@@ -116,6 +116,38 @@ $Y_t = e_t + \theta_1 e_{t-1} + \theta_2 e_{t-2}$ and $Y_{t-1} = e_{t-1} + \thet
 - **Lag 2** shares only $e_{t-2}$ (coefficients $\theta_2$ and $1$): $\gamma_2 = \theta_2\sigma^2$.
 - **Lag 3 and beyond**: nothing shared, $\gamma_k = 0$.
 
+:::work every term of the MA(2) covariances
+**Given:** $Y_t = e_t + \theta_1e_{t-1} + \theta_2e_{t-2}$, $e_t \sim WN(0, \sigma^2)$.
+
+**Step 1. Variance.** The three terms are at different times, so every covariance between them is 0 and the variance of the sum is the sum of the variances:
+
+$$\begin{aligned} \gamma_0 &= \text{Var}(e_t) + \theta_1^2\text{Var}(e_{t-1}) + \theta_2^2\text{Var}(e_{t-2}) \\ &= \sigma^2(1 + \theta_1^2 + \theta_2^2) \end{aligned}$$
+
+**Step 2. Lag 1.** $\gamma_1 = \text{Cov}(Y_t, Y_{t-1})$ with $Y_{t-1} = e_{t-1} + \theta_1e_{t-2} + \theta_2e_{t-3}$. Multiply every term by every term: $3 \times 3 = 9$ cells. Each cell is (weight in $Y_t$) × (weight in $Y_{t-1}$) × (covariance of the two shocks):
+
+| $Y_t$ term ↓ / $Y_{t-1}$ term → | $e_{t-1}$ (1) | $e_{t-2}$ ($\theta_1$) | $e_{t-3}$ ($\theta_2$) |
+|---|---|---|---|
+| $e_t$ (1) | 0 | 0 | 0 |
+| $e_{t-1}$ ($\theta_1$) | $\theta_1 \times 1 \times \sigma^2$ | 0 | 0 |
+| $e_{t-2}$ ($\theta_2$) | 0 | $\theta_2 \times \theta_1 \times \sigma^2$ | 0 |
+
+The seven zeros pair shocks at different times (white noise). Add the two survivors:
+
+$$\gamma_1 = \theta_1\sigma^2 + \theta_1\theta_2\sigma^2 = \theta_1(1 + \theta_2)\sigma^2.$$
+
+**Step 3. Lag 2.** $Y_{t-2} = e_{t-2} + \theta_1e_{t-3} + \theta_2e_{t-4}$. The only date in both lists is $t-2$: weight $\theta_2$ in $Y_t$, weight 1 in $Y_{t-2}$. The other eight cells pair different times:
+
+$$\gamma_2 = \theta_2 \times 1 \times \sigma^2 = \theta_2\sigma^2.$$
+
+**Step 4. Lag 3.** $Y_{t-3}$ contains $e_{t-3}, e_{t-4}, e_{t-5}$; $Y_t$ contains $e_t, e_{t-1}, e_{t-2}$. No date in common, all nine cells are 0: $\gamma_3 = 0$, and likewise for every larger lag.
+
+**Step 5. ACF.** Divide by $\gamma_0$; the $\sigma^2$ cancels:
+
+$$\rho_1 = \frac{\theta_1(1+\theta_2)}{1+\theta_1^2+\theta_2^2}, \qquad \rho_2 = \frac{\theta_2}{1+\theta_1^2+\theta_2^2}$$
+
+and $\rho_k = 0$ for $k \ge 3$.
+:::
+
 $$\rho_1 = \frac{\theta_1(1+\theta_2)}{1+\theta_1^2+\theta_2^2}, \qquad \rho_2 = \frac{\theta_2}{1+\theta_1^2+\theta_2^2}.$$
 
 Slide example, $\theta = (0.8, 0.5)$, $\sigma^2 = 1$:

@@ -66,7 +66,12 @@ Your opinion of a restaurant. After each visit you shift your opinion part of th
 - $S_2 = 0.3(13) + 0.7(10.6) = 3.9 + 7.42 = 11.32$
 - $S_3 = 0.3(12) + 0.7(11.32) = 3.6 + 7.924 = 11.524$
 
-and on to $S_7 = 15.542$ while $Y_7 = 17$. It lags too.
+- $S_4 = 0.3(15) + 0.7(11.524) = 4.5 + 8.067 = 12.567$
+- $S_5 = 0.3(16) + 0.7(12.567) = 4.8 + 8.797 = 13.597$
+- $S_6 = 0.3(18) + 0.7(13.597) = 5.4 + 9.518 = 14.918$
+- $S_7 = 0.3(17) + 0.7(14.918) = 5.1 + 10.442 = 15.542$
+
+(Full precision is carried between rows; values are shown to 3 decimals.) So $S_7 = 15.542$ while $Y_7 = 17$. It lags too.
 
 ## Unroll It to See the Weights
 

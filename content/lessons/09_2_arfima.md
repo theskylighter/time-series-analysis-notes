@@ -90,7 +90,7 @@ Each factor is close to 1, so take logs and use $\ln(1-x) \approx -x$: $\ln\psi_
 
 $$\psi_j \sim \frac{j^{d-1}}{\Gamma(d)}, \qquad \pi_j \sim \frac{j^{-d-1}}{\Gamma(-d)}$$
 
-For $d = 0.4$: $\psi_{50} \approx \frac{50^{-0.6}}{\Gamma(0.4)} = 0.0431$, against the exact 0.0430. A power, not an exponential.
+For $d = 0.4$: $\psi_{50} \approx \frac{50^{-0.6}}{\Gamma(0.4)} = \frac{0.0956}{2.2182} = 0.0431$ (with $\Gamma(0.4) = 2.2182$ from a calculator), against the exact 0.0430. A power, not an exponential.
 
 (The lecture slide writes $\psi_j \sim j^{-d-1}/\Gamma(-d)$. That is the rate of the AR weights $\pi_j$; the corrected slide gives $\psi_j \sim j^{d-1}/\Gamma(d)$.)
 
