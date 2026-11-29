@@ -159,3 +159,6 @@
 11_2_ecm | \gamma = 0.3
 11_2_ecm | \hat u_t = 0.20
 11_3_cointegration_tests | \hat\gamma = -0.088
+p7_slide_companion | P = 2\pi/0.771 = 8.15
+p7_slide_companion | \hat\Theta = -0.56
+p7_slide_companion | \hat\theta = -0.40

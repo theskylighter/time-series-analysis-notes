@@ -22,6 +22,7 @@ The midsem paper (Sept 25, 2026, 30 marks) shows three habits. Expect them again
 
 :::tip
 **Tonight, in this order.**
+0. If you haven't been through the slides yet, do that first, one deck at a time, with the [Slide Companion](/p7_slide_companion).
 1. The four midsem questions below: cover each answer, write it yourself, then compare. (60 min)
 2. The predicted questions E1–E8, same way. (2–3 hours)
 3. [Mock Endterm](/p4_mock_endterm) Section B only. (60 min)

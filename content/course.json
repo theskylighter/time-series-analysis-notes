@@ -300,6 +300,11 @@
       "title": "Final Revision",
       "lessons": [
         {
+          "slug": "p7_slide_companion",
+          "title": "Slide Companion: the 8 Lecture Decks on One Page",
+          "syllabus": "Revision"
+        },
+        {
           "slug": "p6_predicted_endterm",
           "title": "Endterm Tomorrow: Midsem Solved and Predicted Questions",
           "syllabus": "Revision"

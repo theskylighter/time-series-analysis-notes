@@ -39,3 +39,8 @@
 - Found: questions testing a later lesson's skill (3.2 needed 5.1's band and 7.2's estimation; 8.2 asked an 8.1 interval question), a question duplicated word for word in 4.1 and 6.2, a question repeating another lesson's worked example (6.5), main sections with no question (redundancy 4.3, Ljung–Box 5.1, identification 5.2, KPSS 6.3, Engle–Granger 11.3), and new Try-its reusing a Quick Check's numbers.
 - Rule: each Quick Check question tests a skill taught in that lesson; every main section is tested by a Try-it or a Quick Check; no question repeats a worked example or another lesson's question; a Try-it never reuses its lesson's Quick Check numbers.
 - Check: dump each lesson's sections next to its Quick Check titles and read them together; run the shared-numbers detector between Try-its and Quick Checks.
+
+## 2026-11-29 · The site grew longer than the slides (user correction)
+- Found: after 118k words of lessons (about 10 hours of reading), the user found the professor's 8 slide decks easier, because they have "just enough content". Each fix round (depth rule, work boxes, Try-its, pointers) added length, and nobody measured the total.
+- Rule: the slides set the scope and the length budget. A lesson's main path should be about as long as its slides; extra steps go in collapsed boxes. Measure total word count after every content round.
+- Done the night before the exam: `p7_slide_companion`, one short card per deck (must-know results, likely questions, site links), built from each deck's Key takeaways slides. A full rewrite of the lessons is deferred until after the exam.

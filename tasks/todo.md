@@ -52,3 +52,9 @@
 - [x] `:::try` box (markdown.py + styles.css) and section-based lint rule
 - [x] 123 problems, one per result formula, every number computed first (Ch 6–11 pushed first, then 3–5, then 0–2)
 - [x] P4 points to the predicted-questions page (mock not rebuilt: P4 covers breadth, p6 covers the professor's style)
+
+## Slide Companion (2026-11-29)
+- [x] Extracted the 8 decks (pdftotext), read every Key takeaways slide and the main formula slides
+- [x] `p7_slide_companion`: one card per deck, first in Final Revision; linked from index and the p6 plan
+- [x] Lint 0, smoke 64/64, mathcheck all OK, no overflow at 390px
+- [ ] After the exam: shorten each lesson to a slide-length main path, with details collapsed
