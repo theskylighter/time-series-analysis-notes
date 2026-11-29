@@ -39,6 +39,16 @@ The two twists compared with an ordinary correlation:
 
 The divisor-$n$ convention looks odd but is deliberate: it keeps the estimated autocovariance matrix positive definite and makes $r_k$ shrink a little towards 0 at large lags, where few pairs exist. Do not "correct" it to $n - 1$ or $n - k$.
 
+:::try $y = 2, 5, 4, 7, 7$. Compute $r_1$ and $r_2$.
+:::ans
+**Step 1.** $\bar y = \frac{25}{5} = 5$; deviations $-3, 0, -1, 2, 2$; $\sum d^2 = 9 + 0 + 1 + 4 + 4 = 18$.
+
+**Step 2. Lag 1:** $(-3)(0) + (0)(-1) + (-1)(2) + (2)(2) = 0 + 0 - 2 + 4 = 2$, so $r_1 = \frac{2}{18} = 0.111$.
+
+**Step 3. Lag 2:** $(-3)(-1) + (0)(2) + (-1)(2) = 3 + 0 - 2 = 1$, so $r_2 = \frac{1}{18} = 0.056$.
+:::
+:::
+
 ### Discover it: the slides' 10-point example
 
 $y = 5, 7, 6, 9, 8, 10, 12, 9, 11, 13$, so $\bar y = \frac{5 + 7 + 6 + 9 + 8 + 10 + 12 + 9 + 11 + 13}{10} = \frac{90}{10} = 9$ and the deviations are
@@ -98,6 +108,16 @@ For the 10-point example the band is $\pm 1.96/\sqrt{10} = \pm 1.96/3.162 = \pm 
 
 **Multiple testing.** The band is a 5% test **per lag**. Look at 20 lags of pure noise and you expect $20 \times 0.05 = 1$ bar outside by chance; the probability that at least one pokes out is $1 - 0.95^{20} = 0.64$. So a single spike at a random lag (say lag 7 of 10) is usually nothing. Judge patterns, not single bars.
 
+:::try $n = 64$. The sample ACF has $r_1 = 0.30$ and $r_2 = -0.20$. Which are significant at 5%?
+:::ans
+**Step 1.** Band $= \pm\frac{1.96}{\sqrt{64}} = \pm\frac{1.96}{8} = \pm 0.245$.
+
+**Step 2.** $|0.30| > 0.245$: $r_1$ is **significant**.
+
+**Step 3.** $|-0.20| < 0.245$: $r_2$ is not.
+:::
+:::
+
 ## Testing All Lags at Once: Box–Pierce and Ljung–Box
 
 Instead of eyeballing each bar, combine them into one statistic. If each $\sqrt n\, r_k$ is roughly standard normal and they are roughly independent, the sum of their squares is chi-squared:
@@ -126,6 +146,26 @@ The diagnostics slides write the Ljung–Box factor as $n^2$; it is $n(n+2)$. Th
 :::
 
 **5% critical values** you will need: $\chi^2_1 = 3.84$, $\chi^2_2 = 5.99$, $\chi^2_3 = 7.81$, $\chi^2_4 = 9.49$, $\chi^2_5 = 11.07$, $\chi^2_{10} = 18.31$.
+
+:::try $n = 50$, $r_1 = 0.3$, $r_2 = 0.2$. Compute $Q_{BP}$ with $h = 2$. White noise at 5%? ($\chi^2_2 = 5.99$)
+:::ans
+**Step 1.** $r_1^2 + r_2^2 = 0.09 + 0.04 = 0.13$.
+
+**Step 2.** $Q_{BP} = 50 \times 0.13 = 6.5$.
+
+**Step 3.** $6.5 > 5.99$: reject white noise.
+:::
+:::
+
+:::try Same data ($n = 50$, $r_1 = 0.3$, $r_2 = 0.2$). Compute $Q_{LB}$.
+:::ans
+**Step 1. Scaled squares:** $\frac{0.09}{49} = 0.001837$ and $\frac{0.04}{48} = 0.000833$; sum $0.002670$.
+
+**Step 2.** $Q_{LB} = 50 \times 52 \times 0.002670 = 2600 \times 0.002670 = 6.94$.
+
+**Step 3.** $6.94 > 5.99$: reject. $Q_{LB}$ is a little bigger than $Q_{BP} = 6.5$, which corrects Box–Pierce's tendency to under-reject in small samples.
+:::
+:::
 
 ### Worked: Problem Sheet Q2 (400 "random" numbers)
 

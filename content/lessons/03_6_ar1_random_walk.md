@@ -69,6 +69,16 @@ $$\mu = c + \phi\mu + 0 \quad\Rightarrow\quad \mu = \frac{c}{1-\phi}.$$
 
 With $Y_t = 3 + 0.7Y_{t-1} + e_t$: $\mu = 3/(1 - 0.7) = 3/0.3 = 10$. The constant 3 is not the mean; the feedback multiplies it up.
 
+:::try Find the mean of $Y_t = 5 + 0.75Y_{t-1} + e_t$ and check it.
+:::ans
+**Step 1.** $\mu = \frac{5}{1 - 0.75} = \frac{5}{0.25} = 20$.
+
+**Step 2. Check:** $5 + 0.75(20) = 5 + 15 = 20$ ✓.
+
+**Step 3.** The constant 5 is not the mean: the feedback multiplies it by $\frac{1}{1 - \phi} = 4$.
+:::
+:::
+
 ### 2. Unroll it: AR(1) is secretly MA(∞)
 
 Substitute the equation into itself (take $c = 0$ to keep it clean):
@@ -101,6 +111,16 @@ Solving: $\gamma_0 - \phi^2\gamma_0 = \sigma^2$, so $\gamma_0(1 - \phi^2) = \sig
 
 With $\phi = 0.6$, $\sigma^2 = 1$: $\gamma_0 = 1/(1 - 0.36) = 1/0.64 = 1.5625$. As $\phi \to 1$ the variance blows up: the series wanders further and further.
 
+:::try AR(1) with $\phi = 0.6$, $\sigma^2 = 3.2$. Find $\gamma_0$.
+:::ans
+**Step 1.** $1 - \phi^2 = 1 - 0.36 = 0.64$.
+
+**Step 2.** $\gamma_0 = \frac{3.2}{0.64} = 5$.
+
+**Step 3. Check with the closed equation:** $\gamma_0 = \phi^2\gamma_0 + \sigma^2$: $0.36(5) + 3.2 = 1.8 + 3.2 = 5$ ✓.
+:::
+:::
+
 ### 4. The ACF (multiply and take expectations)
 
 Multiply $Y_t = \phi Y_{t-1} + e_t$ by $Y_{t-k}$ (with $k \ge 1$) and take expectations:
@@ -126,6 +146,16 @@ $$\rho_k = \phi^k.$$
 
 The ACF **decays geometrically but never cuts off**, because every past shock is still in there, just with a smaller weight. A negative $\phi$ makes it alternate in sign.
 
+:::try AR(1) with $\phi = -0.5$. Find $\rho_1$, $\rho_2$, $\rho_3$ and describe the shape.
+:::ans
+**Step 1.** $\rho_1 = -0.5$.
+
+**Step 2.** $\rho_2 = (-0.5)^2 = 0.25$, $\rho_3 = (-0.5)^3 = -0.125$.
+
+**Step 3. Shape:** the signs alternate and the size halves each lag: a zig-zag that dies out.
+:::
+:::
+
 ## The Random Walk: What Breaks When φ Reaches 1
 
 Before the algebra, look at the difference. Both panels below use the **same shocks**; the only change is $\phi = 0.7$ versus $\phi = 1$. The AR(1) paths stay inside a band that settles at about $\pm 2.8$ (it starts narrow because every path starts at 0). The random-walk paths fan out, and the band keeps widening like $\pm 2\sqrt{t}$.
@@ -150,6 +180,16 @@ $$\text{Corr}(Y_t, Y_{t+k}) = \frac{t\sigma^2}{\sqrt{t\sigma^2\,(t+k)\sigma^2}} 
 
 - **The fix:** difference it. $\nabla Y_t = Y_t - Y_{t-1} = (Y_{t-1} + e_t) - Y_{t-1} = e_t$, which is white noise.
 - **Best forecast:** today's value. Future steps average zero, so there is no pull back toward anything.
+
+:::try Random walk from $Y_0 = 0$. Find $\text{Var}(Y_{25})$ and $\text{Corr}(Y_{25}, Y_{36})$.
+:::ans
+**Step 1.** $Y_{25}$ is a sum of 25 shocks: $\text{Var} = 25\sigma^2$.
+
+**Step 2.** $Y_{25}$ and $Y_{36}$ share 25 shocks: $\text{Cov} = 25\sigma^2$, and $\text{Var}(Y_{36}) = 36\sigma^2$.
+
+**Step 3.** $\text{Corr} = \sqrt{\frac{25}{36}} = \frac56 = 0.833$.
+:::
+:::
 
 :::key
 - Mean of a stationary AR(1): $\mu = c/(1-\phi)$.

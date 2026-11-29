@@ -81,6 +81,16 @@ $$\text{Var}\Big(c + \sum_i a_i e_{t-i}\Big) = \sigma^2\sum_i a_i^2$$
 *Derive it:* write the variance as $\text{Cov}(Y, Y)$ and multiply out. Pairs of different shocks have covariance 0; each shock with itself gives $a_i^2\sigma^2$. The constant $c$ drops out.
 :::
 
+:::try $Y_t = 4 + e_t - 0.5e_{t-1} + 0.25e_{t-2}$ with $\sigma^2 = 4$. Find $\text{Var}(Y_t)$.
+:::ans
+**Step 1.** The constant 4 adds no variance.
+
+**Step 2. Squared weights:** $1 + 0.25 + 0.0625 = 1.3125$.
+
+**Step 3.** $\text{Var}(Y_t) = 4 \times 1.3125 = 5.25$.
+:::
+:::
+
 ## Rule C: Covariance Comes Only from Shared Shocks
 
 Same series, $Y_t = e_t + 0.5e_{t-1} + 0.2e_{t-2}$. Find $\text{Cov}(Y_t, Y_{t+1})$.
@@ -114,6 +124,16 @@ $$\text{Cov}(Y_t, Y_s) = \sigma^2 \times \sum_{\text{shared shocks}} (\text{weig
 :::
 
 **Correlations:** divide by the variance $1.29\sigma^2$: $\rho_1 = \frac{0.6}{1.29} = 0.465$, $\rho_2 = \frac{0.2}{1.29} = 0.155$, $\rho_3 = 0$.
+
+:::try Same $Y_t$. Find $\text{Cov}(Y_t, Y_{t+1})$, $\text{Cov}(Y_t, Y_{t+2})$ and $\text{Cov}(Y_t, Y_{t+3})$.
+:::ans
+**Step 1. Lag 1:** $Y_{t+1} = 4 + e_{t+1} - 0.5e_t + 0.25e_{t-1}$. Shared: $e_t$ (weights $1$, $-0.5$) and $e_{t-1}$ ($-0.5$, $0.25$): $4(-0.5 - 0.125) = -2.5$.
+
+**Step 2. Lag 2:** $Y_{t+2} = 4 + e_{t+2} - 0.5e_{t+1} + 0.25e_t$. Shared: $e_t$ ($1$, $0.25$): $4(0.25) = 1$.
+
+**Step 3. Lag 3:** $Y_{t+3}$ contains $e_{t+1}$ to $e_{t+3}$ only, nothing shared: $0$.
+:::
+:::
 
 ## The Whole Method in One Worked Example
 

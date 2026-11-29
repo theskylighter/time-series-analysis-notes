@@ -52,3 +52,8 @@ After editing a lesson, run `export` again (or restart `npm run dev`).
 **Full working boxes.** `:::work Title` … `:::` renders a collapsed "Full working" box: the formal,
 exam-style calculation behind a quick result, kept out of the main flow. Use one wherever a lesson
 reads a result off (a table, a shared-shock list, a recursion) without the written steps.
+
+**Try-it problems.** `:::try Question` with a nested `:::ans` … `:::` and a closing `:::` renders a toy
+problem with a hidden worked answer. Every result formula (a `:::formula` block with a `*Derive it:*`
+line) needs one after it in the same section, usually grouped at the end of the section; `lint` enforces
+this. Use small numbers, show each step, and only use ideas taught up to that lesson.

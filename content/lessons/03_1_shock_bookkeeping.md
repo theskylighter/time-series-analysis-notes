@@ -32,6 +32,16 @@ The variance is the special case where both lists are the same: $\text{Var} = \s
 Two friends' moods today. Friend A's mood depends on today's news and yesterday's news; friend B's mood depends on yesterday's news and the day before's. The only reason their moods move together is **yesterday's news**, which both of them heard. News only one of them heard can't make them agree. Covariance counts exactly that shared news.
 :::
 
+:::try $A = e_t + 2e_{t-1}$ and $B = e_{t-1} - e_{t-2}$ with $\sigma^2 = 3$. Find $\text{Cov}(A, B)$ and $\text{Var}(A)$.
+:::ans
+**Step 1. Shared shocks:** only $e_{t-1}$, with coefficient $2$ in $A$ and $1$ in $B$.
+
+**Step 2.** $\text{Cov}(A, B) = 3 \times (2 \times 1) = 6$. The pairs $(e_t, e_{t-1})$, $(e_t, e_{t-2})$, $(e_{t-1}, e_{t-2})$ are at different times, so they give 0.
+
+**Step 3.** $\text{Var}(A)$: $A$ with itself shares both shocks: $3(1^2 + 2^2) = 15$.
+:::
+:::
+
 ## Discover It with Small Numbers
 
 Take the MA(1) $Y_t = e_t + 0.5e_{t-1}$ and write the lists side by side:

@@ -62,6 +62,16 @@ $$\begin{aligned} \text{Cov}(X, Y) &= E\big[(X - \mu_X)(Y - \mu_Y)\big] && \text
 1. **Covariance with itself is the variance:** $\text{Cov}(X, X) = E[(X - \mu)^2] = \text{Var}(X)$.
 2. **Independent means zero covariance:** if $X, Y$ are independent, $E(XY) = E(X)E(Y)$ (lesson 0.1, Rule 4), so $\text{Cov}(X, Y) = \mu_X\mu_Y - \mu_X\mu_Y = 0$.
 
+:::try $(X, Y)$ is $(0, 0)$ with probability $0.5$, $(1, 1)$ with $0.3$ and $(1, 0)$ with $0.2$. Find $\text{Cov}(X, Y)$ with the shortcut.
+:::ans
+**Step 1.** $E(X) = 0.3 + 0.2 = 0.5$ and $E(Y) = 0.3$.
+
+**Step 2.** $XY = 1$ only at $(1, 1)$, so $E(XY) = 0.3$.
+
+**Step 3.** $\text{Cov}(X, Y) = 0.3 - 0.5 \times 0.3 = 0.15$: positive, they tend to be 1 together.
+:::
+:::
+
 ## A Random-Variable Example: Sharing a Coin
 
 Toss two fair coins, $Z_1, Z_2 = +1$ or $-1$ each with probability $\frac12$, independently. Let
@@ -113,6 +123,16 @@ $$\text{Cov}\Big(\sum_i a_i X_i,\; \sum_j b_j Y_j\Big) = \sum_i\sum_j a_i b_j\,\
 $$\begin{aligned} \text{Cov}(Z_1, Z_1 + Z_2) &= \text{Cov}(Z_1, Z_1) + \text{Cov}(Z_1, Z_2) && \text{Rule 4} \\ &= \text{Var}(Z_1) + 0 && Z_1, Z_2 \text{ independent} \\ &= 1 \end{aligned}$$
 
 Same answer as the table, in two lines.
+
+:::try $X_1$, $X_2$ are uncorrelated with variance 2 each. Find $\text{Cov}(X_1 + X_2,\ X_1 - 3X_2)$.
+:::ans
+**Step 1. Multiply out:** $\text{Cov}(X_1, X_1) - 3\,\text{Cov}(X_1, X_2) + \text{Cov}(X_2, X_1) - 3\,\text{Cov}(X_2, X_2)$.
+
+**Step 2.** The middle two are 0 (uncorrelated); $\text{Cov}(X_i, X_i) = \text{Var}(X_i) = 2$.
+
+**Step 3.** $2 - 0 + 0 - 3(2) = -4$.
+:::
+:::
 
 ## Uncorrelated Is Not the Same as Independent
 

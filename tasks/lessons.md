@@ -28,3 +28,9 @@
 - Guard: `lint` also lists results whose value is new and has no working or `:::work` box nearby (`tools/sitegen/unworked.py`). Review each; fix it or `lint --accept`. Reviewed spots live in `tools/sitegen/unworked_reviewed.txt`.
 - Pitfall: inside a work box, long aligned lines overflow on phones. One Cov term per line, reasons in a sentence below rather than an annotation column.
 - Found while auditing: a `\rho` in 3.1 had become a line break (`$` + newline + `ho(1)`), invisible to the math check because the broken text is not math. Search for lines starting with `ho(`, `ext{`, `imes`, `heta` after any non-raw edit.
+
+## 2026-11-29 · Every formula needs a toy problem (user correction)
+- Mistake: 123 result formulas and zero practice next to them; the only practice was the Quick Check at the end of each lesson, far from the formula.
+- Rule: right after each result formula (same section), a `:::try` toy problem with small numbers and a stepwise hidden answer. Compute every number in Python before writing it; use only concepts taught so far (the order lint checks this too).
+- Placement: group a section's problems at its end, so a lead-in like "At k = 2:" is never split from its formula. `lint` counts problems per section.
+- Pitfall: inserting boxes can push an existing `:::work` box out of `unworked.WORK_WINDOW`; re-run lint and review, don't blindly accept.

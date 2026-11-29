@@ -43,6 +43,16 @@ $$Y_t = \phi_{k1}Y_{t-1} + \phi_{k2}Y_{t-2} + \dots + \phi_{kk}Y_{t-k} + \text{e
 
 The **last** coefficient is the PACF: $\alpha_k = \phi_{kk}$. A coefficient in a multiple regression is exactly the effect of that variable "holding the others fixed", which is what "removing the middle-men" means. So the PACF at lag $k$ is: fit an AR($k$), and read off the coefficient on the furthest lag.
 
+:::try AR(1) $Y_t = 0.6Y_{t-1} + e_t$ has $\rho_2 = 0.36$. Explain why its PACF at lag 2 is 0 and give $\alpha_1$.
+:::ans
+**Step 1.** Lag 1 has nothing in between: $\alpha_1 = \rho_1 = 0.6$.
+
+**Step 2.** $Y_{t-2}$ affects $Y_t$ only through $Y_{t-1}$: $\rho_2 = 0.6 \times 0.6 = 0.36$ is all "via the middle-man".
+
+**Step 3.** Once $Y_{t-1}$ is known, $Y_{t-2}$ adds nothing: $\alpha_2 = 0$ (and $\alpha_k = 0$ for every $k \ge 2$).
+:::
+:::
+
 ## How It Works: α1, α2, α3 From the ACF
 
 ### Lag 2: the excess over the middle-man
@@ -65,6 +75,16 @@ $$\alpha_2 = \phi_{22} = \frac{\rho_2 - \rho_1^2}{1 - \rho_1^2}, \qquad \phi_{21
 
 **Feel the formula.** If the only route from lag 2 to today were through the middle-man (an AR(1) with $\phi = \rho_1$), you would see exactly $\rho_2 = \rho_1^2$. The numerator $\rho_2 - \rho_1^2$ is the **excess** lag-2 correlation beyond what the chain explains. The denominator just rescales it.
 
+:::try $\rho_1 = 0.5$, $\rho_2 = 0.4$. Find $\alpha_2 = \phi_{22}$ and $\phi_{21}$.
+:::ans
+**Step 1.** What the middle-man would give: $\rho_1^2 = 0.25$.
+
+**Step 2.** $\phi_{22} = \frac{0.4 - 0.25}{1 - 0.25} = \frac{0.15}{0.75} = 0.2$.
+
+**Step 3.** $\phi_{21} = 0.5(1 - 0.2) = 0.4$.
+:::
+:::
+
 ### Lag 3
 
 Fit an AR(3) (or use the Durbin–Levinson recursion, which reuses the lag-2 fit):
@@ -76,6 +96,16 @@ $$\alpha_3 = \frac{\rho_3 - \phi_{21}\rho_2 - \phi_{22}\rho_1}{1 - \phi_{21}\rho
 :::
 
 The numerator is again "what is left of $\rho_3$ after the best AR(2) prediction" ($\phi_{21}\rho_2 + \phi_{22}\rho_1$ is what the lag-2 fit predicts for $\rho_3$). The denominator is the share of the variance that the lag-2 fit leaves unexplained. You can quote this formula; it is the AR(3) Yule–Walker system solved for its last coefficient. Replace each $\rho_k$ by the sample $r_k$ to get the **sample PACF**.
+
+:::try Continue: $\rho_3 = 0.3$, with $\phi_{21} = 0.4$, $\phi_{22} = 0.2$. Find $\alpha_3$.
+:::ans
+**Step 1. Numerator:** $0.3 - 0.4(0.4) - 0.2(0.5) = 0.3 - 0.16 - 0.1 = 0.04$.
+
+**Step 2. Denominator:** $1 - 0.4(0.5) - 0.2(0.4) = 1 - 0.2 - 0.08 = 0.72$.
+
+**Step 3.** $\alpha_3 = \frac{0.04}{0.72} = 0.056$: small, so lag 3 adds little beyond an AR(2).
+:::
+:::
 
 ### Worked: the slides' example, ρ = 0.8, 0.5, 0.3
 
@@ -120,6 +150,16 @@ $$\alpha_k = -\frac{(-\theta)^k(1 - \theta^2)}{1 - \theta^{2(k+1)}}.$$
 Check the $\theta = 0.5$ row against the general lag-2 formula: an MA(1) has $\rho_1 = 0.4$ and $\rho_2 = 0$, so $\alpha_2 = \frac{0 - 0.16}{1 - 0.16} = \frac{-0.16}{0.84} = -0.190$. ✓
 
 With $\theta > 0$ the PACF **alternates** in sign while shrinking; with $\theta < 0$ it stays negative and shrinks. Either way it **tails off**. (The ACF of all three is a single spike at lag 1.)
+
+:::try MA(1) with $\theta = -0.4$. Find $\alpha_1$, $\alpha_2$, $\alpha_3$.
+:::ans
+**Step 1.** $k = 1$: $-\frac{(0.4)(0.84)}{1 - 0.4^4} = -\frac{0.336}{0.9744} = -0.345$ (equals $\rho_1 = \frac{-0.4}{1.16}$ ✓).
+
+**Step 2.** $k = 2$: $-\frac{(0.16)(0.84)}{1 - 0.4^6} = -\frac{0.1344}{0.9959} = -0.135$.
+
+**Step 3.** $k = 3$: $-\frac{(0.064)(0.84)}{1 - 0.4^8} = -0.054$. All negative and shrinking: the PACF decays, it does not cut off.
+:::
+:::
 
 ## The Identification Table
 

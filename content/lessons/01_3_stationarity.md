@@ -45,6 +45,16 @@ $$E(Y_t) = \mu, \qquad \text{Var}(Y_t) = \sigma^2 < \infty, \qquad \text{Cov}(Y_
 
 From now on in this course, "stationary" means weakly stationary.
 
+:::try $Y_t \sim N(0, 1)$ independently at even $t$, and $Y_t = \pm1$ with probability $\frac12$ each at odd $t$, all independent. Weakly stationary? Strictly stationary?
+:::ans
+**Step 1. Weak:** every $Y_t$ has $E(Y_t) = 0$ and $\text{Var}(Y_t) = 1$ (for the coin flip, $E(Y^2) = 1$), and different times are independent, so $\gamma(h) = 0$ for $h \neq 0$. **Weakly stationary.**
+
+**Step 2. Strict ($n = 1$):** the distribution of $Y_1$ (two points) differs from that of $Y_2$ (a normal curve).
+
+**Step 3.** Shifting time by $k = 1$ changes the distribution: **not strictly stationary**.
+:::
+:::
+
 ## Discover It with Small Numbers: The Checklist
 
 The slides give a checklist. One failure is enough to reject; all three must pass to accept.

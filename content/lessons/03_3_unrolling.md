@@ -79,6 +79,16 @@ $$Y_t = \phi^tY_0 + e_t + \phi e_{t-1} + \cdots + \phi^{t-1}e_1,$$
 
 so
 
+:::try Find $1 + 0.6 + 0.36 + \cdots$, the first three terms' sum, and $\sum_{j \ge 0}(0.6^2)^j$.
+:::ans
+**Step 1. Infinite sum:** $\frac{1}{1 - 0.6} = 2.5$.
+
+**Step 2. First three terms:** $\frac{1 - 0.6^3}{1 - 0.6} = \frac{0.784}{0.4} = 1.96$ (check: $1 + 0.6 + 0.36 = 1.96$ ✓).
+
+**Step 3. Squared ratio:** $\frac{1}{1 - 0.36} = 1.5625$. This is the AR(1) variance factor for $\phi = 0.6$.
+:::
+:::
+
 :::formula ar1-var-finite | AR(1) variance t steps after a fixed start
 $$\text{Var}(Y_t \mid Y_0) = \sigma^2\,\frac{1 - \phi^{2t}}{1 - \phi^2}.$$
 
@@ -88,6 +98,16 @@ $$\text{Var}(Y_t \mid Y_0) = \sigma^2\,\frac{1 - \phi^{2t}}{1 - \phi^2}.$$
 The steps: the shocks $e_t, e_{t-1}, \dots, e_1$ have weights $1, \phi, \dots, \phi^{t-1}$; $Y_0$ is fixed, so it adds no variance. The squared weights $1, \phi^2, \dots, \phi^{2(t-1)}$ are $t$ terms of a geometric series with $r = \phi^2$, which sum to $\frac{1 - (\phi^2)^t}{1 - \phi^2}$.
 
 For $\phi = 0.6$, $\sigma^2 = 1$ this is $1, 1.36, 1.4896, 1.5363, 1.5531$ for $t = 1, \dots, 5$: the same running sums as the table, climbing to the stationary value 1.5625. (The forecasting chapter reuses exactly this formula for the $l$-step forecast-error variance.)
+
+:::try AR(1) with $\phi = 0.5$, $\sigma^2 = 1$, started at a fixed $Y_0$. Find $\text{Var}(Y_t \mid Y_0)$ for $t = 1, 2, 3$ and the limit.
+:::ans
+**Step 1.** $t = 1$: $\frac{1 - 0.25}{0.75} = 1$ (one shock).
+
+**Step 2.** $t = 2$: $\frac{1 - 0.0625}{0.75} = 1.25$; $t = 3$: $\frac{1 - 0.015625}{0.75} = 1.3125$.
+
+**Step 3. Limit:** $\frac{1}{0.75} = 1.333$. The variance climbs to the stationary value as old start-up effects fade.
+:::
+:::
 
 ## Where the Stationarity Condition Comes From
 
@@ -147,6 +167,16 @@ Slide correction (forecasting lecture). The final line of the unrolled smoothing
 :::
 
 **Error correction.** If a fraction $\alpha$ of a gap closes each period, the gap after $k$ periods is $(1 - \alpha)^k$ of the original, and the half-life is $\ln 0.5/\ln(1 - \alpha)$. With $\alpha = 0.2$ a gap of 10 shrinks $10, 8, 6.4, 5.12, \dots$, half-life 3.1 periods.
+
+:::try Find the half-life of a shock for $\phi = 0.9$ and for $\phi = 0.5$.
+:::ans
+**Step 1.** $\phi = 0.9$: $k = \frac{\ln 0.5}{\ln 0.9} = \frac{-0.693}{-0.105} = 6.58$ steps.
+
+**Step 2.** $\phi = 0.5$: $k = \frac{\ln 0.5}{\ln 0.5} = 1$ step.
+
+**Step 3. Check** $\phi = 0.9$: $0.9^6 = 0.53$ and $0.9^7 = 0.48$, so half the effect is gone between steps 6 and 7 ✓.
+:::
+:::
 
 ## How to Write It in the Exam
 

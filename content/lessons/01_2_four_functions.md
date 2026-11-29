@@ -181,6 +181,16 @@ $$\begin{aligned} \rho_{t,s} &= \frac{\gamma_{t,s}}{\sqrt{\sigma_t^2}\sqrt{\sigm
 
 Look at the two rows with gap 50: $0.408$ versus $0.707$. Same gap, different correlation. The mean is constant, but the variance grows and the correlation depends on **where** the pair sits.
 
+:::try Random walk from $Y_0 = 0$ with $\sigma^2 = 2$. Find $\gamma_{3,7}$, $\text{Var}(Y_7)$ and $\text{Corr}(Y_3, Y_7)$.
+:::ans
+**Step 1.** $\gamma_{3,7} = \min(3, 7) \times 2 = 6$ (they share $e_1, e_2, e_3$).
+
+**Step 2.** $\text{Var}(Y_3) = 6$ and $\text{Var}(Y_7) = 7 \times 2 = 14$.
+
+**Step 3.** $\text{Corr} = \frac{6}{\sqrt{6 \times 14}} = \frac{6}{9.17} = 0.655$.
+:::
+:::
+
 ### 3. A wave with a random starting point
 
 $Y_t = \cos(\omega t + U)$, with $U \sim \text{Uniform}(0, 2\pi)$ chosen once per universe. Every path is a perfect cosine wave; only its starting point (phase) is random. The slides use $\omega = 2\pi/12$ (a wave that repeats every 12 steps).
@@ -221,6 +231,16 @@ $$\gamma(h) = \tfrac12\cos(\omega h).$$
 **Autocorrelation.** $\rho(h) = \dfrac{\frac12\cos(\omega h)}{\sqrt{\frac12 \cdot \frac12}} = \dfrac{\frac12\cos(\omega h)}{\frac12} = \cos(\omega h)$.
 
 With $\omega = 2\pi/12$: $\gamma(0) = \frac12\cos 0 = 0.5$; $\gamma(3) = \frac12\cos\frac{\pi}{2} = 0$; $\gamma(6) = \frac12\cos\pi = -0.5$. Nothing depends on $t$, only on the gap $h$. A wave that looks seasonal can still have a constant mean, constant variance and gap-only covariance, as long as its starting point is random.
+
+:::try Random-phase cosine with $\omega = \pi/2$. Find $\gamma(h)$ for $h = 0, 1, 2, 4$ and $\rho(2)$.
+:::ans
+**Step 1.** $\gamma(0) = \frac12\cos 0 = 0.5$ and $\gamma(1) = \frac12\cos\frac{\pi}{2} = 0$.
+
+**Step 2.** $\gamma(2) = \frac12\cos\pi = -0.5$ and $\gamma(4) = \frac12\cos 2\pi = 0.5$.
+
+**Step 3.** $\rho(2) = \frac{-0.5}{0.5} = -1$: half a cycle apart the wave is exactly opposite. The period is $\frac{2\pi}{\omega} = 4$.
+:::
+:::
 
 ## The Three Classics Side by Side
 

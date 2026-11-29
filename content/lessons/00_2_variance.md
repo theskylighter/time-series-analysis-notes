@@ -82,6 +82,16 @@ $$\text{Var}(X) = \frac{91}{6} - 3.5^2 = 15.167 - 12.25 = 2.917$$
 
 The same $\frac{35}{12}$ as the table. So $\text{Var}(X)$ is exactly the gap between $E(X^2)$ and $[E(X)]^2$ that we saw in lesson 0.1. Since a variance is never negative, $E(X^2) \geq [E(X)]^2$ always.
 
+:::try $X$ is 0, 1 or 2 with probabilities $0.25$, $0.5$, $0.25$. Find $\text{Var}(X)$ with the shortcut.
+:::ans
+**Step 1.** $E(X) = 0(0.25) + 1(0.5) + 2(0.25) = 1$.
+
+**Step 2.** $E(X^2) = 0(0.25) + 1(0.5) + 4(0.25) = 1.5$.
+
+**Step 3.** $\text{Var}(X) = 1.5 - 1^2 = 0.5$.
+:::
+:::
+
 ## The Rules of Variance
 
 ### Rule 1: A constant has no spread
@@ -112,6 +122,16 @@ $$\text{Var}(W) = \frac{70}{6} = 11.67, \qquad a^2\,\text{Var}(X) = 4 \times \fr
 
 Note $\text{Var}(-X) = (-1)^2\,\text{Var}(X) = \text{Var}(X)$. Flipping the sign does not change the spread.
 
+:::try With $\text{Var}(X) = 0.5$, find $\text{Var}(3X + 7)$ and $\text{Var}(-X)$.
+:::ans
+**Step 1.** $\text{Var}(3X + 7) = 3^2 \times 0.5 = 4.5$. The $+7$ shifts every value equally, so it adds no spread.
+
+**Step 2.** $\text{Var}(-X) = (-1)^2 \times 0.5 = 0.5$.
+
+**Step 3.** Flipping the sign mirrors the values but keeps the spread: variances are never negative.
+:::
+:::
+
 ### Rule 4: The variance of a sum has a cross term
 
 $$\begin{aligned} \text{Var}(X + Y) &= E\big[\big((X + Y) - (\mu_X + \mu_Y)\big)^2\big] && \text{definition} \\ &= E\big[\big((X - \mu_X) + (Y - \mu_Y)\big)^2\big] && \text{regroup} \\ &= E\big[(X - \mu_X)^2 + (Y - \mu_Y)^2 + 2(X - \mu_X)(Y - \mu_Y)\big] && (a+b)^2 = a^2 + b^2 + 2ab \\ &= \text{Var}(X) + \text{Var}(Y) + 2\,E\big[(X - \mu_X)(Y - \mu_Y)\big] && \text{split } E \end{aligned}$$
@@ -138,6 +158,16 @@ $$E(S^2) = \frac{1974}{36} = 54.83, \qquad \text{Var}(S) = 54.83 - 7^2 = 5.83 \;
 Putting Rules 3 and 4 together for constants $a, b$:
 
 $$\text{Var}(aX + bY) = a^2\,\text{Var}(X) + b^2\,\text{Var}(Y) + 2ab\,\text{Cov}(X, Y)$$
+
+:::try $\text{Var}(X) = 4$, $\text{Var}(Y) = 1$, $\text{Cov}(X, Y) = -1$. Find $\text{Var}(X + Y)$ and $\text{Var}(X - Y)$.
+:::ans
+**Step 1.** $\text{Var}(X + Y) = 4 + 1 + 2(-1) = 3$.
+
+**Step 2.** $\text{Var}(X - Y) = 4 + 1 - 2(-1) = 7$.
+
+**Step 3.** Negative covariance: the two partly cancel in a sum and reinforce in a difference.
+:::
+:::
 
 ## Using the Rules on a Time Series
 

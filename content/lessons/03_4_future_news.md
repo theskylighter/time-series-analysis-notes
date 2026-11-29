@@ -44,6 +44,16 @@ $$\text{Cov}(Y_{t-1}, e_t) = E(Y_{t-1}e_t) = 0.$$
 
 **Rule 2: how much of an old shock is in today.** If $Y_t = \sum_i \psi_i e_{t-i}$, then
 
+:::try $Y_t = 0.5Y_{t-1} + e_t$. Which are zero: $E(Y_{t-1}e_t)$, $E(Y_te_t)$, $E(Y_{t-2}e_{t-1})$, $E(Y_te_{t+1})$?
+:::ans
+**Step 1.** $E(Y_{t-1}e_t) = 0$: $e_t$ is future news for $Y_{t-1}$.
+
+**Step 2.** $E(Y_{t-2}e_{t-1}) = 0$ and $E(Y_te_{t+1}) = 0$: the same rule, one step shifted.
+
+**Step 3.** $E(Y_te_t) \neq 0$: $Y_t$ contains $e_t$ with weight 1, so it equals $\sigma^2$.
+:::
+:::
+
 :::formula shock-overlap | How much of an old shock is in today
 $$E(e_{t-j}\,Y_t) = \psi_j\,\sigma^2.$$
 
@@ -55,6 +65,16 @@ $$E(e_{t-j}\,Y_t) = \psi_j\,\sigma^2.$$
 $$\begin{aligned} E(e_{t-j}Y_t) &= E\big(e_{t-j}(\psi_0e_t + \psi_1e_{t-1} + \cdots + \psi_je_{t-j} + \cdots)\big) && \text{substitute } Y_t \\ &= \psi_0E(e_{t-j}e_t) + \psi_1E(e_{t-j}e_{t-1}) + \cdots + \psi_jE(e_{t-j}^2) + \cdots && \text{expectation of a sum} \\ &= 0 + 0 + \cdots + \psi_j\sigma^2 + 0 + \cdots && E(e_se_u) = 0 \text{ unless } s = u \\ &= \psi_j\sigma^2 \end{aligned}$$
 
 In words: **$E(\text{shock} \times Y_t) = \sigma^2 \times$ the weight of that shock in $Y_t$.** Rule 1 is the special case of a shock whose weight is 0 because it arrives later.
+
+:::try $Y_t = 0.5Y_{t-1} + e_t$ with $\sigma^2 = 2$, so $\psi_j = 0.5^j$. Find $E(e_tY_t)$, $E(e_{t-2}Y_t)$ and $E(e_{t+1}Y_t)$.
+:::ans
+**Step 1.** $E(e_tY_t) = \psi_0\sigma^2 = 1 \times 2 = 2$.
+
+**Step 2.** $E(e_{t-2}Y_t) = \psi_2\sigma^2 = 0.25 \times 2 = 0.5$.
+
+**Step 3.** $E(e_{t+1}Y_t) = 0$: a future shock is not inside $Y_t$ at all.
+:::
+:::
 
 ## Discover It with Small Numbers
 

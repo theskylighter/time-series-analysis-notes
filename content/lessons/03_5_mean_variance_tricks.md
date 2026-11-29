@@ -37,6 +37,16 @@ Slide example: AR(3) with $c = 1$, $\phi = (0.4, 0.3, -0.2)$. The denominator is
 The move assumes stationarity. For a random walk with drift, $Y_t = \delta + Y_{t-1} + e_t$, it would give $\mu = \delta + \mu$, which has no solution when $\delta \ne 0$. That is the algebra telling you there is no constant mean: unrolled, $E(Y_t) = Y_0 + \delta t$.
 :::
 
+:::try Find the mean of (a) $Y_t = 6 + 0.5Y_{t-1} + 0.3Y_{t-2} + e_t$ and (b) $Y_t = 2 + 0.6Y_{t-1} + e_t + 0.4e_{t-1}$.
+:::ans
+**Step 1. (a)** Denominator $1 - 0.5 - 0.3 = 0.2$, so $\mu = \frac{6}{0.2} = 30$.
+
+**Step 2. (b)** The MA term has mean 0 and adds nothing: $\mu = \frac{2}{1 - 0.6} = 5$.
+
+**Step 3. Check (a):** $30 = 6 + 0.5(30) + 0.3(30) = 6 + 15 + 9$ ✓.
+:::
+:::
+
 ## Shortcut 2: Stationarity Closes the Equation
 
 Take the variance of both sides of $Y_t = c + \phi Y_{t-1} + e_t$. The constant adds nothing, and $Y_{t-1}$ is uncorrelated with $e_t$ ([future-news rule](/03_4_future_news)), so there is no cross term:
@@ -77,6 +87,16 @@ $$\text{Var}(aX + bY) = a^2\,\text{Var}(X) + b^2\,\text{Var}(Y) + 2ab\,\text{Cov
 *Derive it:* the 2×2 covariance table: $a^2\,\text{Var}(X)$ and $b^2\,\text{Var}(Y)$ on the diagonal, $ab\,\text{Cov}(X, Y)$ twice off it.
 :::
 
+:::try $\text{Var}(X) = 4$, $\text{Var}(Y) = 9$, $\text{Cov}(X, Y) = 2$. Find $\text{Var}(2X - Y)$.
+:::ans
+**Step 1.** $a = 2$, $b = -1$: diagonal terms $4 \times 4 = 16$ and $1 \times 9 = 9$.
+
+**Step 2. Cross term:** $2ab\,\text{Cov} = 2(2)(-1)(2) = -8$.
+
+**Step 3.** $\text{Var}(2X - Y) = 16 + 9 - 8 = 17$.
+:::
+:::
+
 ### Discover it with small numbers
 
 Take the MA(1) $Y_t = e_t + 0.5e_{t-1}$ with $\sigma^2 = 1$, so $\gamma_0 = 1.25$, $\gamma_1 = 0.5$, $\gamma_k = 0$ for $k \ge 2$. For three consecutive values the table is
@@ -114,6 +134,16 @@ $$\text{Var}(\bar y) = \frac{\gamma_0}{n}\Big[1 + 2\sum_{k=1}^{n-1}\Big(1 - \fra
 
 For white noise every $\rho_k = 0$, the bracket is 1, and you recover $\sigma^2/n$. Positive autocorrelation makes the bracket bigger than 1.
 
+:::try MA(1) $Y_t = e_t + 0.5e_{t-1}$, $\sigma^2 = 1$ ($\gamma_0 = 1.25$, $\rho_1 = 0.4$). Find $\text{Var}(\bar y)$ for $n = 2$ with the formula, then directly.
+:::ans
+**Step 1. Formula:** $\frac{1.25}{2}\left[1 + 2\left(1 - \frac12\right)(0.4)\right] = 0.625 \times 1.4 = 0.875$.
+
+**Step 2. Directly:** $\text{Var}\left(\frac{y_1 + y_2}{2}\right) = \frac14(1.25 + 1.25 + 2 \times 0.5) = \frac{3.5}{4} = 0.875$ ✓ ($\gamma_1 = 0.5$).
+
+**Step 3.** Independent data would give $\frac{1.25}{2} = 0.625$: the correlation makes the mean 40% more variable.
+:::
+:::
+
 ### Effective sample size
 
 The **effective sample size** is the number of independent observations that would give the same precision:
@@ -135,6 +165,16 @@ For the three MA(1) values above, $n_{\text{eff}} = 1.25/0.639 = 1.96$: three de
 A thousand observations carry the information of about 200 independent ones. A simulation shows the effect directly:
 
 <<SVG:mean_wobble>> Under long memory it is far worse (about 4 for 1000 observations when $d = 0.4$); see [Short Memory vs Long Memory](/09_1_persistence).
+
+:::try For the same case ($n = 2$, $\text{Var}(\bar y) = 0.875$), find $n_{\text{eff}}$.
+:::ans
+**Step 1.** $n_{\text{eff}} = \frac{\gamma_0}{\text{Var}(\bar y)} = \frac{1.25}{0.875}$.
+
+**Step 2.** $n_{\text{eff}} = 1.43$.
+
+**Step 3.** Two positively correlated observations carry the information of about 1.4 independent ones.
+:::
+:::
 
 ### Two more uses
 

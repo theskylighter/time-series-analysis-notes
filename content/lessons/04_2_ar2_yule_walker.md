@@ -60,6 +60,16 @@ $$\gamma_k = \phi_1\gamma_{k-1} + \phi_2\gamma_{k-2}, \qquad \rho_k = \phi_1\rho
 *Derive it:* multiply the model by $Y_{t-k}$ and take $E$. For $k \ge 1$ the shock term $E(e_tY_{t-k})$ is 0.
 :::
 
+:::try AR(2) with $(\phi_1, \phi_2) = (0.5, 0.3)$ has $\rho_1 = 0.714$, $\rho_2 = 0.657$. Use the recursion for $\rho_3$ and $\rho_4$.
+:::ans
+**Step 1.** $\rho_3 = 0.5\rho_2 + 0.3\rho_1 = 0.5(0.657) + 0.3(0.714) = 0.329 + 0.214 = 0.543$.
+
+**Step 2.** $\rho_4 = 0.5\rho_3 + 0.3\rho_2 = 0.5(0.543) + 0.3(0.657) = 0.271 + 0.197 = 0.469$.
+
+**Step 3.** Real roots with positive $\phi$'s: a smooth decay, no sign changes.
+:::
+:::
+
 ### 2. The starting values (k = 1 and k = 2)
 
 At $k = 1$, use $\rho_0 = 1$ and $\rho_{-1} = \rho_1$:
@@ -79,6 +89,26 @@ $$\rho_2 = \phi_1\rho_1 + \phi_2 = \frac{\phi_1^2}{1 - \phi_2} + \phi_2.$$
 :::
 
 These two lines are what the textbooks call the **Yule–Walker equations**. Nothing more.
+
+:::try Find $\rho_1$ for the AR(2)'s $(0.5, 0.3)$ and $(1.0, -0.5)$.
+:::ans
+**Step 1.** $(0.5, 0.3)$: $\rho_1 = \frac{0.5}{1 - 0.3} = \frac{0.5}{0.7} = 0.714$.
+
+**Step 2.** $(1.0, -0.5)$: $\rho_1 = \frac{1.0}{1 + 0.5} = 0.667$.
+
+**Step 3. Check the first:** $\rho_1 = \phi_1 + \phi_2\rho_1 = 0.5 + 0.3(0.714) = 0.714$ ✓.
+:::
+:::
+
+:::try Find $\rho_2$ for the same two AR(2)'s.
+:::ans
+**Step 1.** $(0.5, 0.3)$: $\rho_2 = 0.5(0.714) + 0.3 = 0.657$, or $\frac{0.25}{0.7} + 0.3 = 0.357 + 0.3 = 0.657$ ✓.
+
+**Step 2.** $(1.0, -0.5)$: $\rho_2 = 1.0(0.667) - 0.5 = 0.167$.
+
+**Step 3.** The second model's ACF drops fast and will turn negative ($\rho_3 = 0.167 - 0.333 = -0.167$): the cycle from the complex roots.
+:::
+:::
 
 ### 3. The variance (k = 0)
 
@@ -105,6 +135,16 @@ $$1 - \phi_1\rho_1 - \phi_2\rho_2 = \frac{(1 - \phi_2) - \phi_1^2 - \phi_2\phi_1
 using $1 - \phi_2^2 = (1 - \phi_2)(1 + \phi_2)$ to pull out $(1 + \phi_2)$. Flip it over and multiply by $\sigma^2$.
 
 For $(0.5, 0.3)$ with $\sigma^2 = 1$: first form, $\dfrac{1}{1 - 0.5(0.714) - 0.3(0.657)} = \dfrac{1}{1 - 0.357 - 0.197} = \dfrac{1}{0.446} = 2.244$; closed form, $\dfrac{0.7}{1.3(0.49 - 0.25)} = \dfrac{0.7}{0.312} = 2.244$. In an exam, use the first form: it is easier to derive and to compute.
+
+:::try AR(2) $(0.5, 0.3)$ with $\sigma^2 = 1$. Find $\gamma_0$ two ways.
+:::ans
+**Step 1. Closed form:** $\gamma_0 = \frac{0.7}{1.3\,(0.49 - 0.25)} = \frac{0.7}{1.3 \times 0.24} = \frac{0.7}{0.312} = 2.244$.
+
+**Step 2. From the lag-0 equation:** $\gamma_0 = \frac{\sigma^2}{1 - \phi_1\rho_1 - \phi_2\rho_2} = \frac{1}{1 - 0.357 - 0.197} = \frac{1}{0.446} = 2.244$ ✓.
+
+**Step 3.** The second route is easier to remember: it is the $k = 0$ equation with $\rho_1$, $\rho_2$ plugged in.
+:::
+:::
 
 ### 4. The mean (with a constant)
 
@@ -264,6 +304,16 @@ $$0.6 = \phi_1 + 0.6\,\phi_2 \quad (k = 1), \qquad 0.2 = 0.6\,\phi_1 + \phi_2 \q
 From the first, $\phi_1 = 0.6 - 0.6\phi_2$. Substitute into the second: $0.2 = 0.6(0.6 - 0.6\phi_2) + \phi_2 = 0.36 - 0.36\phi_2 + \phi_2 = 0.36 + 0.64\phi_2$. So $0.64\phi_2 = -0.16$ and $\hat\phi_2 = -0.25$. Back-substitute: $\hat\phi_1 = 0.6 - 0.6(-0.25) = 0.6 + 0.15 = 0.75$. (The general versions are $\hat\phi_2 = \frac{\rho_2 - \rho_1^2}{1 - \rho_1^2}$ and $\hat\phi_1 = \frac{\rho_1(1 - \rho_2)}{1 - \rho_1^2}$.) The $k = 0$ equation gives the noise variance: $\hat\sigma^2 = \hat\gamma_0(1 - \hat\phi_1\hat\rho_1 - \hat\phi_2\hat\rho_2) = 4\big(1 - 0.75(0.6) - (-0.25)(0.2)\big) = 4(1 - 0.45 + 0.05) = 4(0.6) = 2.4$. This is Yule–Walker estimation, covered in [Estimation](/07_2_estimation).
 
 Notice $\hat\phi_2$ is exactly the formula for the lag-2 PACF $\alpha_2$. That is no coincidence: for an AR(2), $\alpha_2 = \phi_2$ and $\alpha_k = 0$ beyond, which is why the [PACF](/05_2_pacf_identification) identifies the AR order.
+
+:::try Sample $r_1 = 0.4$, $r_2 = 0.4$. Solve the Yule–Walker equations for $\hat\phi_1$, $\hat\phi_2$.
+:::ans
+**Step 1. Equations:** $\phi_1 + 0.4\phi_2 = 0.4$ and $0.4\phi_1 + \phi_2 = 0.4$.
+
+**Step 2. Solve:** $\hat\phi_1 = \frac{0.4(1 - 0.4)}{1 - 0.16} = \frac{0.24}{0.84} = 0.286$ and $\hat\phi_2 = \frac{0.4 - 0.16}{0.84} = 0.286$.
+
+**Step 3. Check:** $0.286 + 0.4(0.286) = 0.4$ ✓.
+:::
+:::
 
 ## The Move for Any AR or ARMA Model
 

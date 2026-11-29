@@ -47,3 +47,8 @@
 - [x] ~24 pointers/glosses added (ARMA in 2.1, airline model in 3.1, VAR/long memory in 3.5, PACF in 3.6, AIC in 5.2/6.3/6.5, …)
 - [x] Guard: `tools/sitegen/order.py` wired into `lint` (+ `--accept` baseline `order_reviewed.txt`); tested by planting a reference
 - [x] lint 0/0/0, build, smoke 64/64, mathcheck OK, no page overflow on changed lessons
+
+## Try-it toy problems (2026-11-29)
+- [x] `:::try` box (markdown.py + styles.css) and section-based lint rule
+- [x] 123 problems, one per result formula, every number computed first (Ch 6–11 pushed first, then 3–5, then 0–2)
+- [x] P4 points to the predicted-questions page (mock not rebuilt: P4 covers breadth, p6 covers the professor's style)

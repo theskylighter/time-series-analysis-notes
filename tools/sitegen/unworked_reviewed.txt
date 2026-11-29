@@ -22,6 +22,8 @@
 03_1_shock_bookkeeping | \rho(1) = 0.37
 03_1_shock_bookkeeping | \rho(2) = -0.13
 03_2_ma_processes | \gamma_0 = 1 + 0.8^2 + 0.5^2 = 1 + 0.64 + 0.25 = 1.89
+03_2_ma_processes | \gamma_0 = 2(1.25) = 2.5
+03_2_ma_processes | \rho_1 = -0.8/1.64 = -0.488
 03_2_ma_processes | \rho_1 = 1.2/1.89 = 0.635
 03_2_ma_processes | \rho_2 = 0.5/1.89 = 0.265
 03_2_ma_processes | r_1 = 0.45

@@ -122,6 +122,26 @@ Why differencing is the right cure, and how to test for a unit root, is Chapter 
 
 **Counting the ARIMA order:** remove every $(1 - B)$ factor first. The number removed is $d$; the AR factors left give $p$; the MA polynomial gives $q$. In Q7, $(1 - 0.2B)(1 - B)X_t = (1 - 0.5B)Z_t$ has $p = 1$, $d = 1$, $q = 1$: **ARIMA(1,1,1)**, not ARIMA(2,1,0) or ARIMA(2,0,1).
 
+:::try Does $\phi(B) = 1 - 1.3B + 0.3B^2$ have a unit root? And $1 - 0.5B - 0.4B^2$?
+:::ans
+**Step 1.** $\phi(1) = 1 - 1.3 + 0.3 = 0$: **unit root**. Factor: $(1 - B)(1 - 0.3B) = 1 - 0.3B - B + 0.3B^2$ ✓.
+
+**Step 2.** $1 - 0.5 - 0.4 = 0.1 \neq 0$: **no** unit root.
+
+**Step 3.** The test needs one subtraction, no quadratic formula.
+:::
+:::
+
+:::try Classify (a) $(1 - 0.4B)(1 - B)^2Y_t = (1 + 0.5B)e_t$ and (b) $Y_t = 1.3Y_{t-1} - 0.3Y_{t-2} + e_t$ as ARIMA$(p, d, q)$.
+:::ans
+**Step 1. (a)** Two factors $(1 - B)$: $d = 2$. AR factor left $(1 - 0.4B)$: $p = 1$. MA degree 1: $q = 1$. **ARIMA(1,2,1)**.
+
+**Step 2. (b)** From the previous problem, $1 - 1.3B + 0.3B^2 = (1 - B)(1 - 0.3B)$: $d = 1$, $p = 1$, $q = 0$.
+
+**Step 3.** **ARIMA(1,1,0)**: the changes $\nabla Y_t$ follow the AR(1) $\nabla Y_t = 0.3\nabla Y_{t-1} + e_t$.
+:::
+:::
+
 ## The AR(2) Triangle: A Test Without Solving the Quadratic
 
 For an AR(2), "both roots outside the unit circle" is equivalent to three simple inequalities:
@@ -153,6 +173,16 @@ Notice: whenever an inequality fails, at least one root has modulus below 1. The
 The same six models as points in the $(\phi_1, \phi_2)$ plane: the three stationary ones sit inside the triangle, and B sits under the parabola, where the roots are complex.
 
 <<SVG:ar2_stationarity_triangle>>
+
+:::try Use the triangle to check stationarity of AR(2)'s with $(\phi_1, \phi_2) = (0.5, 0.3)$ and $(0.6, 0.5)$.
+:::ans
+**Step 1. $(0.5, 0.3)$:** $\phi_1 + \phi_2 = 0.8 < 1$ ✓, $\phi_2 - \phi_1 = -0.2 < 1$ ✓, $|\phi_2| = 0.3 < 1$ ✓. **Stationary.**
+
+**Step 2. $(0.6, 0.5)$:** $\phi_1 + \phi_2 = 1.1 > 1$ ✗. **Not stationary**: one condition failing is enough.
+
+**Step 3. Why that condition:** $\phi(1) = 1 - 1.1 = -0.1 < 0$, so a root lies between 0 and 1, inside the unit circle.
+:::
+:::
 
 ## Complex Roots Make Cycles
 
@@ -189,6 +219,26 @@ One slide says the roots for $(1.2, -0.5)$ are $1.2 \pm 0.75i$ "with modulus 2".
 :::
 
 This is how an ARMA model produces a **cyclical** component (sunspots, lynx, business cycles): a cycle whose length is only "on average" $P$, because new shocks keep restarting it. See [Cycles and Seasonality](/06_4_cycles_seasonality).
+
+:::try Which AR(2) has complex roots (cycles): $(\phi_1, \phi_2) = (1.0, -0.5)$ or $(0.5, 0.3)$?
+:::ans
+**Step 1. $(1.0, -0.5)$:** $\phi_1^2 + 4\phi_2 = 1 - 2 = -1 < 0$: **complex roots**, a damped cycle.
+
+**Step 2. $(0.5, 0.3)$:** $0.25 + 1.2 = 1.45 > 0$: real roots, no cycle.
+
+**Step 3.** Complex roots need $\phi_2 < 0$: a positive $\phi_2$ can never give cycles.
+:::
+:::
+
+:::try Find the period of the cycle for $(\phi_1, \phi_2) = (1.0, -0.5)$.
+:::ans
+**Step 1.** $\cos\omega = \frac{1.0}{2\sqrt{0.5}} = \frac{1}{1.414} = 0.707$.
+
+**Step 2.** $\omega = \cos^{-1}(0.707) = \frac{\pi}{4} = 0.785$ radians.
+
+**Step 3.** $P = \frac{2\pi}{\pi/4} = 8$ periods per cycle.
+:::
+:::
 
 ## Invertibility: The Same Test on the MA Polynomial
 

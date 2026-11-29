@@ -48,6 +48,16 @@ $$T_t = \frac{1}{8}y_{t-2} + \frac{1}{4}y_{t-1} + \frac{1}{4}y_t + \frac{1}{4}y_
 
 The two end quarters are the **same** quarter of different years (for example Q1 of year 1 and Q1 of year 2), each with half weight, so every quarter still gets total weight $\frac14$ and the season still cancels. For monthly data the 2×12 average works the same way, with weights $\frac{1}{24}$ at the two ends and $\frac{1}{12}$ in between.
 
+:::try Quarterly $y = 10, 14, 18, 12, 11$. Find the centred 4-term moving average at the third value.
+:::ans
+**Step 1. Two 4-term averages:** $\frac{10 + 14 + 18 + 12}{4} = 13.5$ and $\frac{14 + 18 + 12 + 11}{4} = 13.75$.
+
+**Step 2. Centre them:** $\frac{13.5 + 13.75}{2} = 13.625$.
+
+**Step 3. With the weights:** $\frac{10}{8} + \frac{14 + 18 + 12}{4} + \frac{11}{8} = 1.25 + 11 + 1.375 = 13.625$ ✓.
+:::
+:::
+
 ## How It Works: The Full Worked Example
 
 ### Step 1. Four-quarter moving averages

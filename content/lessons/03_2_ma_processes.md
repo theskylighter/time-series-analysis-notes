@@ -85,6 +85,16 @@ With more terms every cross term vanishes for the same reason, leaving one $\the
 
 Example (slide): MA(3) with $\theta = (0.5, 0.4, 0.3)$, $\sigma^2 = 1$ gives $\gamma_0 = 1 + 0.5^2 + 0.4^2 + 0.3^2 = 1 + 0.25 + 0.16 + 0.09 = 1.5$.
 
+:::try MA(2) $Y_t = e_t + 0.6e_{t-1} - 0.3e_{t-2}$ with $\sigma^2 = 2$. Find $\gamma_0$.
+:::ans
+**Step 1. Coefficients:** $1, 0.6, -0.3$.
+
+**Step 2. Squares:** $1 + 0.36 + 0.09 = 1.45$ (the minus sign disappears when squared).
+
+**Step 3.** $\gamma_0 = 2 \times 1.45 = 2.9$.
+:::
+:::
+
 ### 3. MA(1) autocovariances
 
 Line up the lists:
@@ -107,6 +117,16 @@ $$\rho_1 = \frac{\gamma_1}{\gamma_0} = \frac{\theta}{1+\theta^2}, \qquad \rho_k 
 :::
 
 With $\theta = 0.5$, $\sigma^2 = 2$ (slide): $\gamma_0 = 2(1.25) = 2.5$, $\gamma_1 = 1$, $\rho_1 = 0.4$. With $\theta = -0.8$: $\rho_1 = -0.8/1.64 = -0.488$. A negative $\theta$ gives a negative lag-1 correlation, so the path zig-zags.
+
+:::try MA(1) with $\theta = -0.6$, $\sigma^2 = 1$. Find $\gamma_0$, $\gamma_1$, $\rho_1$ and $\rho_2$.
+:::ans
+**Step 1.** $\gamma_0 = 1 + 0.36 = 1.36$.
+
+**Step 2.** $\gamma_1 = \theta\sigma^2 = -0.6$ (the shared shock $e_{t-1}$, coefficients $1$ and $-0.6$).
+
+**Step 3.** $\rho_1 = \frac{-0.6}{1.36} = -0.441$; $\rho_2 = 0$: no shock is shared two steps apart.
+:::
+:::
 
 ### 4. MA(2): two shared shocks at lag 1
 
@@ -179,6 +199,16 @@ MA(3) with $\theta = (0.5, 0.4, 0.3)$:
 
 **Reading a real ACF:** the last lag with a significant spike tells you $q$.
 
+:::try MA(2) $Y_t = e_t + 0.6e_{t-1} - 0.3e_{t-2}$, $\sigma^2 = 1$. Slide the list to find $\gamma_1$, $\gamma_2$, $\gamma_3$ and the ACF.
+:::ans
+**Step 1. List** $(1, 0.6, -0.3)$; $\gamma_0 = 1.45$ from the squares.
+
+**Step 2. Slide by 1:** $1(0.6) + 0.6(-0.3) = 0.6 - 0.18 = 0.42$. **Slide by 2:** $1(-0.3) = -0.3$. **Slide by 3:** no overlap, $0$.
+
+**Step 3.** $\rho_1 = \frac{0.42}{1.45} = 0.290$, $\rho_2 = \frac{-0.3}{1.45} = -0.207$, $\rho_k = 0$ for $k \ge 3$.
+:::
+:::
+
 ## A Hard Ceiling: |ρ1| Can Never Exceed 1/2
 
 For any real $\theta$, $(1-|\theta|)^2 \ge 0$. Expand it:
@@ -192,6 +222,16 @@ $$|\rho_1| = \frac{|\theta|}{1+\theta^2} \le \frac{1}{2}$$
 :::
 
 Equality holds only at $\theta = \pm 1$. So if a sample shows $r_1 = 0.7$ with nothing beyond lag 1, it **cannot** be an MA(1); the data are telling you something else (an AR, or an MA of higher order).
+
+:::try Compute $\rho_1$ of an MA(1) for $\theta = 0.5$, $1$ and $2$. Could an MA(1) have $\rho_1 = 0.6$?
+:::ans
+**Step 1.** $\theta = 0.5$: $\frac{0.5}{1.25} = 0.4$. $\theta = 1$: $\frac{1}{2} = 0.5$. $\theta = 2$: $\frac{2}{5} = 0.4$.
+
+**Step 2.** The largest is $0.5$ at $\theta = 1$; $\theta$ and $1/\theta$ give the same value.
+
+**Step 3.** $0.6 > 0.5$, so **no** MA(1) has $\rho_1 = 0.6$.
+:::
+:::
 
 ## The Invertibility Puzzle: θ = 0.5 versus θ = 2
 

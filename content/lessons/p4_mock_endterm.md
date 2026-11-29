@@ -1,4 +1,4 @@
-**A full mock endterm: 3 hours, 100 marks, built from the professor's slide exercises, the midsem problem sheet, and real end-semester papers on the same syllabus (BIT Mesra 2025, Madras School of Economics 2026, UPES 2021, U. South Carolina STAT 520).** Sit it in one go, closed book, then mark yourself with the hidden answers.
+**A full mock endterm: 3 hours, 100 marks, built from the professor's slide exercises, the midsem problem sheet, and real end-semester papers on the same syllabus (BIT Mesra 2025, Madras School of Economics 2026, UPES 2021, U. South Carolina STAT 520).** Sit it in one go, closed book, then mark yourself with the hidden answers. For questions in **your professor's own style** (his notation, general symbols, the real midsem solved), see [Endterm Tomorrow](/p6_predicted_endterm).
 
 :::tip
 **Timing.** Section A: 25 minutes. Section B: 75 minutes (about 18 per question). Section C: 70 minutes. Keep 10 minutes to check signs. Assume $e_t\sim WN(0,\sigma^2)$ throughout, and MA terms written with $+\theta$ unless stated.

@@ -77,6 +77,26 @@ $$Y_t = T_t \times S_t \times C_t \times I_t$$
 
 Each seasonal effect is a **percentage** of the level ("Q3 sells 30% more than the trend", $S = 1.3$). The seasonal indices average $1$ over one period.
 
+:::try Additive model: trend $T = 200$, Q3 seasonal effect $S = +30$, $C = 0$, irregular $I = -5$. Find $Y$ and the deseasonalised value.
+:::ans
+**Step 1.** $Y = 200 + 30 + 0 - 5 = 225$.
+
+**Step 2. Deseasonalise** by subtracting the season: $225 - 30 = 195$.
+
+**Step 3.** $195 = T + I$: the trend plus the irregular part, with the Q3 effect removed.
+:::
+:::
+
+:::try Multiplicative model: $T = 200$, $S = 1.3$, $C = 1$, $I = 0.98$. Find $Y$ and the deseasonalised value.
+:::ans
+**Step 1.** $Y = 200 \times 1.3 \times 1 \times 0.98 = 254.8$.
+
+**Step 2. Deseasonalise** by dividing: $\frac{254.8}{1.3} = 196$.
+
+**Step 3.** In logs it is additive: $\ln Y = \ln 200 + \ln 1.3 + \ln 0.98$.
+:::
+:::
+
 ### Discover the difference with numbers
 
 Take the same seasonal shape at two trend levels, 100 (early years) and 400 (later years).

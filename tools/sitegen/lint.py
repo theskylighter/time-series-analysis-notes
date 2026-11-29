@@ -40,19 +40,24 @@ FORMULA_RE = re.compile(r"^:::formula ([a-z0-9-]+) \| (.*)$", re.M)
 
 
 def unpractised(text: str) -> list[str]:
-    """Titles of result formulas (those with a *Derive it:* line, not *Meaning:* definitions) in the lesson body
-    that have no :::try toy problem before the next formula or section heading."""
+    """Titles of result formulas (those with a *Derive it:* line, not *Meaning:* definitions) left without a
+    :::try toy problem. Each section (## or ### heading) needs at least one :::try per result formula in it,
+    placed after the formula; the problems usually sit together at the end of the section."""
     qc = text.find("## Quick Check")
     body = text[: qc if qc >= 0 else len(text)]
-    starts = [m.start() for m in FORMULA_RE.finditer(body)]
     out = []
-    for m in FORMULA_RE.finditer(body):
-        end = body.find("\n:::", m.end())
-        if "*Derive it:*" not in body[m.end(): end]:
-            continue
-        nxt = [p for p in starts if p > m.start()] + [p for p in [body.find("\n## ", m.end())] if p >= 0] + [len(body)]
-        if not re.search(r"^:::try ", body[m.end(): min(nxt)], re.M):
-            out.append(m.group(2))
+    for section in re.split(r"^#{2,3} ", body, flags=re.M):
+        derive = [m for m in FORMULA_RE.finditer(section)
+                  if "*Derive it:*" in section[m.end(): section.find("\n:::", m.end())]]
+        tries = [m.start() for m in re.finditer(r"^:::try ", section, re.M)]
+        # match each formula to a later, unused try (in order)
+        used = 0
+        for m in derive:
+            later = [p for p in tries[used:] if p > m.start()]
+            if later:
+                used = tries.index(later[0]) + 1
+            else:
+                out.append(m.group(2))
     return out
 
 
@@ -76,7 +81,7 @@ def lint(filter_text: str | None = None) -> int:
         for title in unpractised(path.read_text(encoding="utf-8")):
             missing += 1
             print(f"{path.stem}: formula without a Try-it problem: {title}")
-    print(f"{missing} formula(s) without a Try-it problem (add a :::try toy problem right after the formula)")
+    print(f"{missing} formula(s) without a Try-it problem (add a :::try toy problem after the formula, in the same section)")
     total += missing
     bare = unworked.unreviewed(config.LESSONS_DIR, filter_text)
     for slug, line, math in bare:

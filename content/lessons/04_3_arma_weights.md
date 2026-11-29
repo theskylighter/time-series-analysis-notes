@@ -70,6 +70,26 @@ $$\gamma_1 = \sigma^2\,\frac{(\phi + \theta)(1 + \phi\theta)}{1 - \phi^2}, \qqua
 *Derive it:* put $\gamma_0$ back into $\gamma_1 = \phi\gamma_0 + \theta\sigma^2$.
 :::
 
+:::try ARMA(1,1) with $\phi = 0.5$, $\theta = 0.4$, $\sigma^2 = 1$. Find $\gamma_0$.
+:::ans
+**Step 1. Numerator:** $1 + 2(0.5)(0.4) + 0.16 = 1 + 0.4 + 0.16 = 1.56$.
+
+**Step 2. Denominator:** $1 - 0.25 = 0.75$.
+
+**Step 3.** $\gamma_0 = \frac{1.56}{0.75} = 2.08$. (An AR(1) with the same $\phi$ would give only $1.33$: the MA term adds variance.)
+:::
+:::
+
+:::try Same model ($\phi = 0.5$, $\theta = 0.4$). Find $\gamma_1$ and $\rho_1$. Then find $\rho_1$ for $\phi = -0.5$, $\theta = 0.8$.
+:::ans
+**Step 1.** $\gamma_1 = \frac{(0.9)(1.2)}{0.75} = \frac{1.08}{0.75} = 1.44$.
+
+**Step 2.** $\rho_1 = \frac{1.44}{2.08} = 0.692$, or directly $\frac{0.9 \times 1.2}{1.56} = 0.692$ ✓.
+
+**Step 3.** $\phi = -0.5$, $\theta = 0.8$: $\rho_1 = \frac{(0.3)(0.6)}{1 - 0.8 + 0.64} = \frac{0.18}{0.84} = 0.214$.
+:::
+:::
+
 ### Step 4. Lags 2 and beyond
 
 Multiply by $Y_{t-k}$ with $k \ge 2$. Now **both** $e_t$ and $e_{t-1}$ are future news relative to $Y_{t-k}$, so both noise terms vanish:
@@ -83,6 +103,16 @@ $$\gamma_k = \phi\gamma_{k-1}, \qquad \rho_k = \phi\rho_{k-1} = \phi^{k-1}\rho_1
 So the MA part only affects the **first** lag; after that the AR recursion takes over. The ACF decays geometrically from lag 1 onwards, but starts from $\rho_1$ instead of $\phi$. No cut-off. Side by side with the AR(1) that has the same $\phi$:
 
 <<SVG:arma11_paths_acf>>
+
+:::try Continue $\phi = 0.5$, $\theta = 0.4$ with $\rho_1 = 0.692$: find $\rho_2$ and $\rho_3$.
+:::ans
+**Step 1.** $\rho_2 = \phi\rho_1 = 0.5 \times 0.692 = 0.346$.
+
+**Step 2.** $\rho_3 = 0.5 \times 0.346 = 0.173$.
+
+**Step 3.** From lag 1 on, each value halves. Only $\rho_1$ carries the MA's fingerprint.
+:::
+:::
 
 ### Numbers
 
@@ -122,6 +152,16 @@ $$\phi(B)\,\psi(B) = \theta(B).$$
 *Derive it:* $Y_t = \psi(B)e_t$ and $\phi(B)Y_t = \theta(B)e_t$; match coefficients of each power of $B$.
 :::
 
+:::try Use $\phi(B)\psi(B) = \theta(B)$ to find $\psi_1, \psi_2, \psi_3$ for the AR(2) $Y_t = 0.5Y_{t-1} + 0.3Y_{t-2} + e_t$.
+:::ans
+**Step 1.** Here $\theta(B) = 1$. Match $B^1$: $\psi_1 - 0.5 = 0$, so $\psi_1 = 0.5$.
+
+**Step 2.** $B^2$: $\psi_2 - 0.5\psi_1 - 0.3 = 0$, so $\psi_2 = 0.25 + 0.3 = 0.55$.
+
+**Step 3.** $B^3$: $\psi_3 = 0.5\psi_2 + 0.3\psi_1 = 0.275 + 0.15 = 0.425$.
+:::
+:::
+
 ### ARMA(1,1)
 
 $$(1 - \phi B)(1 + \psi_1B + \psi_2B^2 + \cdots) = 1 + \theta B.$$
@@ -157,6 +197,16 @@ The forecasting chapter follows the slides there and writes ARMA(1,1) as $Y_t = 
 
 The ψ-weights are what you need for forecast-error variances later ([The Best Forecast and Its Error](/08_1_mmse_forecasts)): $\text{Var}[e_n(l)] = \sigma^2\sum_{j<l}\psi_j^2$.
 
+:::try Find $\psi_1, \psi_2, \psi_3$ for ARMA(1,1) with $\phi = 0.8$, $\theta = -0.3$.
+:::ans
+**Step 1.** $\psi_1 = \phi + \theta = 0.8 - 0.3 = 0.5$.
+
+**Step 2.** $\psi_2 = 0.8 \times 0.5 = 0.4$.
+
+**Step 3.** $\psi_3 = 0.8 \times 0.4 = 0.32$. After $\psi_1$, each weight is $0.8$ times the last.
+:::
+:::
+
 ## π-Weights: Rewriting ARMA as AR(∞)
 
 If the model is invertible, you can go the other way: $e_t = \frac{\phi(B)}{\theta(B)}Y_t = \pi(B)Y_t$ with $\pi(B) = 1 + \pi_1B + \pi_2B^2 + \cdots$. Match powers in
@@ -183,6 +233,16 @@ For $(0.5, 0.3)$: $1, -0.8, 0.24, -0.072, \dots$. They shrink like $\theta^j$, s
 
 :::warn Two conventions for π
 Here $\pi_j$ are the coefficients of the polynomial $\pi(B)$ with $\pi(B)Y_t = e_t$, which is the convention used in the problem-sheet solutions. Many textbooks instead write $Y_t = \pi_1Y_{t-1} + \pi_2Y_{t-2} + \dots + e_t$, which flips the sign of every $\pi_j$ for $j \ge 1$. State your convention in the exam; the magnitudes are the same.
+:::
+
+:::try Find $\pi_1, \pi_2, \pi_3$ for ARMA(1,1) with $\phi = 0.5$, $\theta = 0.4$, using $\theta(B)\pi(B) = \phi(B)$.
+:::ans
+**Step 1.** $(1 + 0.4B)(1 + \pi_1B + \pi_2B^2 + \cdots) = 1 - 0.5B$. Match $B^1$: $\pi_1 + 0.4 = -0.5$, so $\pi_1 = -0.9$.
+
+**Step 2.** $B^2$: $\pi_2 + 0.4\pi_1 = 0$, so $\pi_2 = 0.36$. $B^3$: $\pi_3 = -0.4\pi_2 = -0.144$.
+
+**Step 3.** So $Y_t = 0.9Y_{t-1} - 0.36Y_{t-2} + 0.144Y_{t-3} - \cdots + e_t$: alternating weights that shrink by $0.4$ (invertible, $|\theta| < 1$).
+:::
 :::
 
 ## Worked: Problem Sheet Q7, Done Correctly
