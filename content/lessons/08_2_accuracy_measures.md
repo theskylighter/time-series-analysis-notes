@@ -120,6 +120,16 @@ $$U_2 = \sqrt{\frac{0.004036}{0.034210}} = \sqrt{0.1180} = 0.344$$
 
 The forecaster's errors are about a third of the naive forecast's. Only the sizes matter, so the signs inside the squares don't.
 
+:::try Actuals $a = 100, 110, 105$; your forecasts $f_2 = 108$, $f_3 = 107$. Find $U_2$. Did you beat the naive forecast?
+:::ans
+**Step 1. Numerator** (your relative errors): $\left(\frac{108 - 110}{100}\right)^2 + \left(\frac{107 - 105}{110}\right)^2 = 0.0004 + 0.000331 = 0.000731$.
+
+**Step 2. Denominator** (naive "same as last time"): $\left(\frac{110 - 100}{100}\right)^2 + \left(\frac{105 - 110}{110}\right)^2 = 0.01 + 0.002066 = 0.012066$.
+
+**Step 3.** $U_2 = \sqrt{\frac{0.000731}{0.012066}} = \sqrt{0.0606} = 0.246 < 1$: yes, much better than naive.
+:::
+:::
+
 ### U₁: a 0-to-1 score
 
 :::formula theil-u1 | Theil's U1
@@ -131,6 +141,16 @@ $$U_1 = \frac{\sqrt{\sum (a_t - f_t)^2}}{\sqrt{\sum a_t^2} + \sqrt{\sum f_t^2}}$
 Here $\sqrt{51} = 7.141$, $\sqrt{\sum a_t^2} = 246.48$, $\sqrt{\sum f_t^2} = 246.90$, so $U_1 = \frac{7.141}{493.38} = 0.0145$. Closer to 0 is better.
 
 **Why $0 \le U_1 \le 1$?** Think of the actuals and forecasts as vectors $\mathbf a$ and $\mathbf f$. The numerator is the length of $\mathbf a - \mathbf f$, and the triangle inequality says the length of a difference is at most the sum of the lengths: $\lVert\mathbf a - \mathbf f\rVert \le \lVert\mathbf a\rVert + \lVert\mathbf f\rVert$. So the ratio is at most 1, and it is 0 only for a perfect forecast.
+
+:::try Actuals $a = 3, 4$ and forecasts $f = 2, 5$. Find $U_1$.
+:::ans
+**Step 1. Errors:** $3 - 2 = 1$ and $4 - 5 = -1$, so $\sqrt{\sum(a - f)^2} = \sqrt2 = 1.414$.
+
+**Step 2. Sizes:** $\sqrt{9 + 16} = 5$ and $\sqrt{4 + 25} = 5.385$.
+
+**Step 3.** $U_1 = \frac{1.414}{5 + 5.385} = \frac{1.414}{10.385} = 0.136$. Close to 0 is good; 1 is the worst possible.
+:::
+:::
 
 ## Real Comparisons from the Slides
 

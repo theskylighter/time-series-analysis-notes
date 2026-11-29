@@ -41,6 +41,16 @@ The picture behind the idea: when $x$ moves first, its past helps forecast $y$.
 
 <<SVG:lead_lag:compact>>
 
+:::try Forecasting $Y$ from its own past gives MSE 2.0; adding $X$'s past gives 1.6. Forecasting $X$ from its own past gives 1.0; adding $Y$'s past also gives 1.0. Who Granger-causes whom?
+:::ans
+**Step 1.** For $Y$: $1.6 < 2.0$, a 20% cut. **$X$ Granger-causes $Y$.**
+
+**Step 2.** For $X$: $1.0 = 1.0$, no improvement. $Y$ does **not** Granger-cause $X$.
+
+**Step 3.** One-way causality from $X$ to $Y$. (It means "helps predict", not "physically causes".)
+:::
+:::
+
 ## The Test: Two Regressions
 
 **Unrestricted** (own lags and $X$'s lags):
@@ -64,6 +74,16 @@ $$F = \frac{(RSS_R - RSS_U)/p}{RSS_U/(T - 2p - 1)} \sim F_{p,\ T-2p-1}$$
 $$W = T\,\frac{RSS_R - RSS_U}{RSS_U} \sim \chi^2_p \text{ (large samples)}$$
 
 **Reading the formula.** The numerator is the drop in error per added lag of $X$. The denominator is the noise level per remaining degree of freedom. $T$ is the number of usable observations, and $T - 2p - 1$ is what is left after the unrestricted model spends $1 + p + p$ coefficients. Big $F$: $X$'s past explains much more than noise would, so reject $H_0$.
+
+:::try $T = 100$, $p = 2$ lags, $RSS_R = 120$, $RSS_U = 110$. Does $X$ Granger-cause $Y$ at 5%? ($F_{2,95} = 3.09$)
+:::ans
+**Step 1. Numerator:** $\frac{120 - 110}{2} = 5$.
+
+**Step 2. Denominator:** $\frac{110}{100 - 4 - 1} = \frac{110}{95} = 1.158$.
+
+**Step 3.** $F = \frac{5}{1.158} = 4.32 > 3.09$: reject "no causality". $X$ Granger-causes $Y$.
+:::
+:::
 
 ### Worked example
 
@@ -120,6 +140,16 @@ $$Q = 150(0.04 + 0.01 + 0.0025) = 7.875 > \chi^2_{3,0.95} = 7.81.$$
 
 Reject at 5%, but only just ($p \approx 0.049$): borderline evidence of causality.
 
+:::try $T = 100$; prewhitened cross-correlations at lags 1–3 are $0.25$, $-0.10$, $0.15$. Test for causality at 5% ($\chi^2_{3} = 7.81$).
+:::ans
+**Step 1. Squares:** $0.0625 + 0.01 + 0.0225 = 0.095$.
+
+**Step 2.** $Q = 100 \times 0.095 = 9.5$.
+
+**Step 3.** $9.5 > 7.81$: reject $H_0$; there is a lead–lag link. (Each $\hat\rho$ alone is compared with $\pm 2/\sqrt{100} = \pm 0.2$: only lag 1 sticks out.)
+:::
+:::
+
 ## Hsiao's FPE Procedure: Let the Data Pick the Lags
 
 The plain $F$-test needs you to choose $p$ arbitrarily. Hsiao (1981) chooses the lags with Akaike's **final prediction error**, an estimate of out-of-sample one-step MSE that penalises the number of coefficients $k$:
@@ -135,6 +165,16 @@ $$\text{FPE} = \frac{T + k}{T - k}\cdot\frac{RSS}{T}.$$
 3. If $\text{FPE}(m^*, n^*) < \text{FPE}(m^*)$, $X$ Granger-causes $Y$ (it improves predictions); otherwise not.
 
 Consumption and income (lecture): income $\to$ consumption cuts FPE from $0.5153$ to $0.5095$ (about 1%); consumption $\to$ income cuts it from $0.7623$ to $0.7004$ (about 8%). Feedback, dominated by consumption leading income, matching the $F$-tests and Haugh–Pierce.
+
+:::try $T = 50$. Model A: $k = 2$, $RSS = 100$. Model B: $k = 4$, $RSS = 95$. Which has the lower FPE?
+:::ans
+**Step 1. A:** $\frac{52}{48} \times \frac{100}{50} = 1.0833 \times 2 = 2.167$.
+
+**Step 2. B:** $\frac{54}{46} \times \frac{95}{50} = 1.1739 \times 1.9 = 2.230$.
+
+**Step 3.** **A wins**: B's lower RSS does not pay for its two extra parameters.
+:::
+:::
 
 :::key
 - $X$ Granger-causes $Y$ if lagged $X$ lowers the forecast MSE of $Y$ given $Y$'s own past. Predictive, not structural.

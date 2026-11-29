@@ -57,6 +57,18 @@ where $M$ is the number of ARMA parameters and $\hat\sigma^2$ is the estimated r
 Hiring for a team. Each new hire (parameter) improves output a little (lower $\hat\sigma^2$), but each costs a salary (the penalty). You hire only if the improvement is bigger than the salary. AIC pays a modest fixed salary; BIC pays a salary that rises with the size of the company ($\ln n$), so it hires fewer people.
 :::
 
+:::try $n = 100$. An AR(1) fit gives $\hat\sigma^2 = 1.50$ ($M = 1$); an AR(2) fit gives $\hat\sigma^2 = 1.45$ ($M = 2$). Compute AIC and BIC for both. Which model does each pick?
+:::ans
+**Step 1. Fit term** $n\ln\hat\sigma^2$: AR(1): $100\ln 1.50 = 40.547$; AR(2): $100\ln 1.45 = 37.156$.
+
+**Step 2. AIC** (add $2M$): AR(1): $40.547 + 2 = 42.547$; AR(2): $37.156 + 4 = 41.156$. AIC picks **AR(2)**.
+
+**Step 3. BIC** (add $M\ln n$, with $\ln 100 = 4.605$): AR(1): $40.547 + 4.605 = 45.152$; AR(2): $37.156 + 9.210 = 46.367$. BIC picks **AR(1)**.
+
+**Step 4. Why they disagree.** The second parameter cuts the fit term by $3.39$. That beats AIC's fee of 2 but not BIC's fee of $4.6$.
+:::
+:::
+
 ## Where n ln σ̂² Comes From (a Short Derivation)
 
 AIC is defined as $-2\ln(\text{maximum likelihood}) + 2M$. The **likelihood** $L$ is the probability density of the observed data, read as a function of the parameters; the maximum-likelihood estimates are the parameter values that make it largest ([Estimation](/07_2_estimation), next lesson, treats this in full). For an ARMA with $n$ observations and normal errors, the log-likelihood is

@@ -60,6 +60,16 @@ $$\text{Cov}(AX + b) = A\Sigma A'.$$
 
 3. **Variance of a combination:** take $A = a'$ (a single row). Then
 
+:::try $\text{Cov}(X) = \Sigma = \begin{pmatrix} 4 & 1 \\ 1 & 2 \end{pmatrix}$. Find the covariance matrix of the sum and difference, $A = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$.
+:::ans
+**Step 1.** $A\Sigma = \begin{pmatrix} 4 + 1 & 1 + 2 \\ 4 - 1 & 1 - 2 \end{pmatrix} = \begin{pmatrix} 5 & 3 \\ 3 & -1 \end{pmatrix}$.
+
+**Step 2.** $(A\Sigma)A'$: entry $(1,1) = 5 + 3 = 8$, $(1,2) = 5 - 3 = 2$, $(2,2) = 3 + 1 = 4$. So $A\Sigma A' = \begin{pmatrix} 8 & 2 \\ 2 & 4 \end{pmatrix}$.
+
+**Step 3. Check with scalar rules:** $\text{Var}(X_1 + X_2) = 4 + 2 + 2(1) = 8$ ✓, $\text{Var}(X_1 - X_2) = 4 + 2 - 2 = 4$ ✓, $\text{Cov}(X_1 + X_2, X_1 - X_2) = 4 - 2 = 2$ ✓.
+:::
+:::
+
 :::formula var-lincomb | Variance of a weighted sum a'X
 $$\text{Var}(a'X) = a'\Sigma a = \sum_i\sum_j a_ia_j\sigma_{ij}.$$
 
@@ -71,6 +81,16 @@ This is the matrix version of $\text{Var}(aX_1 + bX_2) = a^2\sigma_{11} + b^2\si
 4. **Positive semi-definite (PSD):** $a'\Sigma a \ge 0$ for every vector $a$. *Proof:* $a'\Sigma a = \text{Var}(a'X)$, and a variance cannot be negative. Consequences: every eigenvalue of $\Sigma$ is $\ge 0$ and $|\Sigma| \ge 0$.
 
 The **correlation matrix** divides each entry by the two standard deviations: $\rho_{ij} = \frac{\sigma_{ij}}{\sqrt{\sigma_{ii}\sigma_{jj}}}$, written $R = D^{-1/2}\Sigma D^{-1/2}$ with $D = \text{diag}(\sigma_{11}, \dots, \sigma_{pp})$.
+
+:::try Same $\Sigma$. Find $\text{Var}(2X_1 - X_2)$ with $a'\Sigma a$.
+:::ans
+**Step 1.** $a = (2, -1)'$. Weighted table: $a_1^2\sigma_{11} = 4 \times 4 = 16$, $a_2^2\sigma_{22} = 1 \times 2 = 2$.
+
+**Step 2. Cross terms** (both off-diagonal cells): $2a_1a_2\sigma_{12} = 2(2)(-1)(1) = -4$.
+
+**Step 3.** $\text{Var} = 16 + 2 - 4 = 14$.
+:::
+:::
 
 ### Discover it with small numbers
 
@@ -105,6 +125,16 @@ $$|A - \lambda I| = (a-\lambda)(d-\lambda) - bc = \lambda^2 - (\text{tr}A)\lambd
 
 So you only need the trace and the determinant. And because the quadratic factors as $(\lambda - \lambda_1)(\lambda-\lambda_2)$, matching coefficients gives two free checks: $\lambda_1 + \lambda_2 = \text{tr}A$ and $\lambda_1\lambda_2 = |A|$.
 
+:::try Find the eigenvalues of $A = \begin{pmatrix} 0.6 & 0.2 \\ 0.2 & 0.6 \end{pmatrix}$. Would a VAR(1) with this $\Phi$ be stable?
+:::ans
+**Step 1.** Trace $= 1.2$, determinant $= 0.36 - 0.04 = 0.32$.
+
+**Step 2.** $\lambda^2 - 1.2\lambda + 0.32 = 0$: $\lambda = \frac{1.2 \pm \sqrt{1.44 - 1.28}}{2} = \frac{1.2 \pm 0.4}{2}$, so $\lambda = 0.8$ or $0.4$.
+
+**Step 3.** Both have $|\lambda| < 1$: **stable**. Check: $0.8 + 0.4 = 1.2$ = trace, $0.8 \times 0.4 = 0.32$ = determinant ✓.
+:::
+:::
+
 ### Worked example: a VAR coefficient matrix
 
 $\Phi = \begin{pmatrix} 0.5 & 0.2 \\ 0.3 & 0.4 \end{pmatrix}$ (you will meet it again in [VAR](/10_4_var)).
@@ -133,6 +163,16 @@ $$\Phi^m = \begin{pmatrix} 0.6(0.7)^m + 0.4(0.2)^m & 0.4(0.7)^m - 0.4(0.2)^m \\ 
 At $m = 2$ this gives $\begin{pmatrix} 0.31 & 0.18 \\ 0.27 & 0.22 \end{pmatrix}$, the same as multiplying $\Phi\Phi$ directly.
 
 **Why a time-series student cares.** A VAR(1) $Y_t = \Phi Y_{t-1} + e_t$ iterates to $Y_{t+m} = \Phi^mY_t + \dots$, so a shock today is multiplied by $\Phi^m$ after $m$ periods. That dies out exactly when every $|\lambda_i| < 1$. The largest $|\lambda|$ sets the speed: here $(0.2)^m$ vanishes quickly and the decay follows $(0.7)^m$. This is the matrix version of "$|\phi| < 1$" from [AR(1)](/03_6_ar1_random_walk).
+
+:::try For the same $A$, eigenvectors are $(1, 1)'$ for $0.8$ and $(1, -1)'$ for $0.4$. Find $A^2$ with $Q\Lambda^2Q^{-1}$ and check by multiplying directly.
+:::ans
+**Step 1.** $\Lambda^2 = \text{diag}(0.64, 0.16)$; with $Q = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$, $Q^{-1} = \frac12 Q$.
+
+**Step 2.** $Q\Lambda^2Q^{-1}$: diagonal entries $\frac{0.64 + 0.16}{2} = 0.40$, off-diagonal $\frac{0.64 - 0.16}{2} = 0.24$.
+
+**Step 3. Directly:** $(1,1) = 0.36 + 0.04 = 0.40$, $(1,2) = 0.12 + 0.12 = 0.24$ ✓. So $A^2 = \begin{pmatrix} 0.40 & 0.24 \\ 0.24 & 0.40 \end{pmatrix}$.
+:::
+:::
 
 ## Symmetric Matrices and Principal Components
 

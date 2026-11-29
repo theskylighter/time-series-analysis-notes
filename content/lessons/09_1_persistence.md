@@ -77,6 +77,16 @@ $$\sum_k k^{2d-1} < \infty \iff 1 - 2d > 1 \iff d < 0$$
 
 So the sum **diverges** exactly when $d \ge 0$. Together with stationarity, which needs $d < 0.5$ (next lesson), **long memory means $0 < d < 0.5$**. You can watch the divergence for $d = 0.4$: the partial sums $\sum_{k=1}^{K}\rho_k$ are 5.0, 33, 210 and 1330 for $K = 10, 100, 1000, 10000$.
 
+:::try With $\rho_k \sim Ck^{2d-1}$, decide whether $\sum_k \rho_k$ is finite for $d = 0.3$ and for $d = -0.2$. Which is long memory?
+:::ans
+**Step 1. $d = 0.3$:** $\rho_k \sim Ck^{-0.4}$, a $p$-series with $p = 0.4 \le 1$. The sum **diverges**: long memory.
+
+**Step 2. $d = -0.2$:** $\rho_k \sim Ck^{-1.4}$, with $p = 1.4 > 1$. The sum **converges**: short memory (anti-persistent, since $\rho_1 < 0$).
+
+**Step 3. Rule:** the sum diverges exactly when $1 - 2d \le 1$, that is $d \ge 0$; with stationarity ($d < 0.5$), long memory means $0 < d < 0.5$.
+:::
+:::
+
 ## Where It Shows Up
 
 - **The Nile.** Annual minimum water levels at Roda, AD 622–1284 ($n = 663$), studied by H. E. Hurst when designing dams. Sample ACF $\hat\rho_1 = 0.57$, $\hat\rho_{10} = 0.28$, $\hat\rho_{50} = 0.13$: still well above the $\pm 2/\sqrt{663} = \pm0.078$ band at lag 50. Long runs of wet and dry years: the "Joseph effect" (seven fat years, seven lean years).

@@ -73,6 +73,16 @@ Your opinion of a restaurant. After each visit you shift your opinion part of th
 
 (Full precision is carried between rows; values are shown to 3 decimals.) So $S_7 = 15.542$ while $Y_7 = 17$. It lags too.
 
+:::try SES with $\alpha = 0.5$, $S_0 = Y_0 = 10$, then $Y_1 = 14$, $Y_2 = 8$. Find $S_1$, $S_2$ and the weights on $Y_2$, $Y_1$ and $S_0$.
+:::ans
+**Step 1.** $S_1 = 0.5(14) + 0.5(10) = 12$.
+
+**Step 2.** $S_2 = 0.5(8) + 0.5(12) = 10$. This is also the forecast of $Y_3$.
+
+**Step 3. Unrolled:** $S_2 = 0.5Y_2 + 0.25Y_1 + 0.25S_0 = 4 + 3.5 + 2.5 = 10$ ✓. The weights $0.5, 0.25, 0.25$ add up to 1.
+:::
+:::
+
 ## Unroll It to See the Weights
 
 Substitute the rule into itself ([unrolling](/03_3_unrolling)):
@@ -120,6 +130,16 @@ For $\alpha = 0.3$ that is 2.33 periods; for $\alpha = 0.1$ it is 9. The same nu
 
 **Matching an SMA.** Set the two average ages equal, $\frac{k-1}{2} = \frac{1-\alpha}{\alpha}$, and solve:
 
+:::try With $\alpha = 0.2$, what is the average age of the data in the smooth? If the series rises by 3 per period, how far behind is SES?
+:::ans
+**Step 1.** Average age $= \frac{1 - 0.2}{0.2} = 4$ periods.
+
+**Step 2.** On a straight-line trend, SES lags by that average age: 4 periods.
+
+**Step 3.** At 3 units per period, SES sits about $4 \times 3 = 12$ units below the current level.
+:::
+:::
+
 :::formula ses-sma | SMA length that matches an SES
 $$k = \frac{2}{\alpha} - 1$$
 
@@ -135,6 +155,16 @@ $\alpha = 0.1$ behaves like a 19-period SMA; $\alpha = 0.25$ like $k = 7$.
 Both cases on the same data:
 
 <<SVG:ses_smoothing>>
+
+:::try Which SMA length matches SES with $\alpha = 0.2$? Check that their average ages agree.
+:::ans
+**Step 1.** $k = \frac{2}{0.2} - 1 = 10 - 1 = 9$.
+
+**Step 2. SMA age:** the 9 values have ages $0, 1, \dots, 8$, average $\frac{9 - 1}{2} = 4$.
+
+**Step 3. SES age:** $\frac{0.8}{0.2} = 4$ ✓.
+:::
+:::
 
 ## Exponential Smoothing as a Forecast
 
@@ -184,6 +214,16 @@ $$\hat Y_t(1) = Y_t - (1-\alpha)a_t$$
 $$\hat Y_t(1) = Y_t - (1-\alpha)\big(Y_t - \hat Y_{t-1}(1)\big) = \alpha Y_t + (1-\alpha)\hat Y_{t-1}(1)$$
 
 That is exactly the SES rule. So SES gives the optimal forecast whenever the data follow an ARIMA(0,1,1): a **random walk observed with noise**. The level wanders (the unit root), and each observation adds noise around it (the MA term). Averaging recent values to estimate the current level is then the right thing to do. If the MA coefficient is 0 ($\alpha = 1$), it is a pure random walk, and the best forecast is the last value, matching the S&P 500 result.
+
+:::try The model is $Y_t = Y_{t-1} + a_t - 0.7a_{t-1}$. Which $\alpha$ is optimal? Last forecast $\hat Y_{t-1}(1) = 20$, new value $Y_t = 25$: find the next forecast both ways.
+:::ans
+**Step 1.** Match $1 - \alpha = 0.7$: $\alpha = 0.3$.
+
+**Step 2. Model route:** $a_t = 25 - 20 = 5$, so $\hat Y_t(1) = Y_t - 0.7a_t = 25 - 3.5 = 21.5$.
+
+**Step 3. SES route:** $0.3(25) + 0.7(20) = 7.5 + 14 = 21.5$ ✓. Same number.
+:::
+:::
 
 :::key
 - SMA: equal weights $\frac1k$ on the last $k$ values; lags a trend by $\frac{k-1}{2}$.

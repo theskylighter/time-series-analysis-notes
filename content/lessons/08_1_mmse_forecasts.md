@@ -62,6 +62,16 @@ $$\hat Y_n(l) = E(Y_{n+l} \mid Y_n, Y_{n-1}, \dots)$$
 
 Step 3 is where the marks are: say *why* the cross term is zero.
 
+:::try Given the data, $Y_{n+1}$ is equally likely to be 4 or 10. Find the MSE of the guesses $g = 7$ and $g = 8$ two ways: directly, and with $\text{Var} + (m - g)^2$.
+:::ans
+**Step 1. Conditional mean and variance:** $m = \frac{4 + 10}{2} = 7$; deviations are $\pm 3$, so $\text{Var} = 9$.
+
+**Step 2. Directly:** $g = 7$: $\frac{(4-7)^2 + (10-7)^2}{2} = 9$. $g = 8$: $\frac{16 + 4}{2} = 10$.
+
+**Step 3. With the formula:** $9 + (7 - 7)^2 = 9$ and $9 + (7 - 8)^2 = 10$ ✓. Any guess other than the mean adds its squared distance from the mean.
+:::
+:::
+
 ## The Recipe: What Happens to Each Piece
 
 Write the model at time $n + l$. Then take conditional expectations piece by piece, using the [future-news rule](/03_4_future_news):
@@ -93,6 +103,16 @@ The forecast slides back to the mean geometrically.
 $$\hat Y_n(l) = \mu + \phi^l\,(y_n - \mu)$$
 
 *Derive it:* replace each future shock by its mean 0. Every step keeps a fraction $\phi$ of the gap from the mean, so after $l$ steps $\phi^l$ of it is left.
+:::
+
+:::try AR(1) with $\mu = 20$, $\phi = 0.8$ and last value $y_n = 25$. Find $\hat Y_n(1)$, $\hat Y_n(2)$, $\hat Y_n(3)$ and the long-run forecast.
+:::ans
+**Step 1. The gap from the mean** is $25 - 20 = 5$; each step keeps $80\%$ of it.
+
+**Step 2.** $\hat Y_n(1) = 20 + 0.8(5) = 24$, $\hat Y_n(2) = 20 + 0.64(5) = 23.2$, $\hat Y_n(3) = 20 + 0.512(5) = 22.56$.
+
+**Step 3.** As $l \to \infty$, $0.8^l \to 0$, so the forecast settles at the mean, $20$.
+:::
 :::
 
 ### MA(q): forecasts hit the mean after q steps
@@ -145,6 +165,16 @@ Three consequences you should be able to state:
 2. **Each extra step adds one more term** $\sigma_a^2\psi_{l-1}^2$, so intervals widen with $l$.
 3. **Far ahead**, the sum becomes the whole list: $\sigma_a^2\sum_{i=0}^{\infty}\psi_i^2 = \gamma_0$, the variance of the series itself. At the same time $\hat Y_n(l) \to \mu$. Far ahead you know nothing beyond the mean, so ARMA forecasting is a **short-term** tool.
 
+:::try MA(1) $Y_t = a_t - 0.6a_{t-1}$ (minus convention). Write $e_n(1)$ and $e_n(2)$ in shocks and find their variances.
+:::ans
+**Step 1. ψ-weights:** $\psi_0 = 1$, $\psi_1 = -0.6$, and $\psi_i = 0$ after that.
+
+**Step 2.** $e_n(1) = a_{n+1}$, variance $\sigma_a^2$.
+
+**Step 3.** $e_n(2) = a_{n+2} - 0.6a_{n+1}$, variance $\sigma_a^2(1 + 0.36) = 1.36\sigma_a^2$. It stays $1.36\sigma_a^2$ for every $l \ge 2$.
+:::
+:::
+
 ### The AR(1) numbers
 
 For AR(1), $\psi_i = \phi^i$, so with $\phi = 0.6$ and $\sigma_a^2 = 1$ the variance adds $1, 0.36, 0.1296, \dots$. A 95% **prediction interval** (PI) for Gaussian shocks is
@@ -172,6 +202,16 @@ Watch the fan open: each step adds one more shock's worth of variance, and the b
 
 <<ANIM:forecast_fan>>
 
+:::try AR(1) with $\phi = 0.5$, $\sigma_a = 2$ and $\hat Y_n(2) = 12$. Find the 95% interval for $Y_{n+2}$.
+:::ans
+**Step 1.** $\psi_0 = 1$, $\psi_1 = 0.5$, so $\sum_{i<2}\psi_i^2 = 1.25$.
+
+**Step 2.** Error variance $= 4 \times 1.25 = 5$; standard deviation $\sqrt5 = 2.236$.
+
+**Step 3.** $12 \pm 1.96 \times 2.236 = 12 \pm 4.38$, that is $(7.62,\ 16.38)$.
+:::
+:::
+
 ### ψ-weights you will need
 
 - **ARMA(1,1)** $Y_t = \phi Y_{t-1} + a_t - \theta a_{t-1}$: match powers of $B$ in $(1 - \phi B)\psi(B) = 1 - \theta B$. The $B^1$ terms give $\psi_1 - \phi = -\theta$, so $\psi_1 = \phi - \theta$; the higher powers give $\psi_j = \phi\psi_{j-1}$, so $\psi_j = \phi^{j-1}(\phi - \theta)$. For $\phi = 0.7$, $\theta = 0.4$: $\psi = 0.3, 0.21, 0.147, \dots$, and $\text{Var}[e_n(2)] = \sigma_a^2(1 + 0.3^2) = 1.09\sigma_a^2$. The limit is $1 + \frac{0.09}{0.51} = 1.176$ times $\sigma_a^2$.
@@ -191,6 +231,16 @@ $$\text{Var}[e_n(l)] = l\,\sigma_a^2$$
 which grows **without bound**: there is no mean to settle at. So the **naive forecast** "tomorrow = today" is exactly the MMSE forecast for a random walk.
 
 For a *stationary* AR(1) it is not. The naive forecast ignores the pull back to $\mu$. In the example above, guessing 8 at $l = 2$ costs its error variance plus the squared bias: $1.36 + (8 - 6.08)^2 = 5.05$, compared with 1.36 for the MMSE forecast. (The slides confirmed this by simulating 20,000 futures: 5.03 vs 1.34.)
+
+:::try A random walk with $\sigma_a^2 = 4$ ends at $y_n = 50$. Give the forecast and 95% interval 9 steps ahead.
+:::ans
+**Step 1. Forecast:** every future shock has mean 0, so $\hat Y_n(9) = 50$.
+
+**Step 2. Variance:** $9 \times 4 = 36$, standard deviation $6$.
+
+**Step 3. Interval:** $50 \pm 1.96 \times 6 = 50 \pm 11.76$, that is $(38.24,\ 61.76)$. One step ahead it would be only $50 \pm 3.92$.
+:::
+:::
 
 :::key
 - The MMSE forecast is the conditional mean, because $E(Y-g)^2 = \text{Var}(Y \mid \text{data}) + (m-g)^2$.

@@ -255,6 +255,11 @@ def _render_container(kind: str, title: str, inner: list[str], ctx: RenderContex
     body = render_blocks(inner, ctx)
     if kind == "q":
         return f'<div class="q"><div class="qhead">{inline(title)}</div>{body}</div>'
+    if kind == "try":
+        # ":::try Question" + a nested :::ans - a toy problem right after a formula, so the reader
+        # practises it at once. Same widget as a Quick Check question, labelled "Try it".
+        return (f'<div class="q try"><div class="qhead"><span class="try-label">Try it</span> {inline(title)}</div>'
+                f'{body}</div>')
     if kind == "ans":
         label = inline(title) if title else "Show Answer"
         return f'<details class="ans"><summary>{label}</summary><div class="ansbody">{body}</div></details>'

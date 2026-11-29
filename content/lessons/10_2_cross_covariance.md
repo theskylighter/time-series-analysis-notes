@@ -44,6 +44,16 @@ $$\gamma_{ij}(l) = \gamma_{ji}(-l), \qquad\text{that is}\qquad \Gamma(-l) = \Gam
 *Derive it:* rename the time index: with $s = t + l$, $\text{Cov}(y_{it}, y_{j,t+l}) = \text{Cov}(y_{js}, y_{i,s-l})$.
 :::
 
+:::try $\Gamma(1) = \begin{pmatrix} 0.3 & 0.5 \\ 0.1 & 0.2 \end{pmatrix}$. Find $\Gamma(-1)$ and $\gamma_{12}(-1)$.
+:::ans
+**Step 1.** $\Gamma(-1) = \Gamma(1)' = \begin{pmatrix} 0.3 & 0.1 \\ 0.5 & 0.2 \end{pmatrix}$.
+
+**Step 2.** $\gamma_{12}(-1)$ is entry $(1,2)$ of $\Gamma(-1)$: $0.1$.
+
+**Step 3. Check by renaming:** $\gamma_{12}(-1) = \gamma_{21}(1)$, entry $(2,1)$ of $\Gamma(1)$, which is $0.1$ ✓.
+:::
+:::
+
 ### The proof is a renaming
 
 1. Start from the definition: $\gamma_{ij}(l) = \text{Cov}(y_{it},\ y_{j,t+l})$.
@@ -115,6 +125,16 @@ Two points to notice:
 $$\gamma_{12}(1) = \text{Cov}(y_{1t},\ y_{2,t+1}) = \text{Cov}(u_t,\ u_t) = 1 \ne 0.$$
 
 Component 1 today *is* component 2 tomorrow: $y_1$ predicts $y_2$ perfectly one step ahead. Not vector white noise. Always check the cross-correlations at non-zero lags, not just each ACF.
+
+:::try $e_t$, $u_t$ are independent WN(0, 1). Is $(y_{1t}, y_{2t}) = (e_t,\ 0.5e_t + u_t)$ vector white noise? What about $(e_t,\ e_{t-1})$?
+:::ans
+**Step 1. First pair:** $\Gamma(0) = \begin{pmatrix} 1 & 0.5 \\ 0.5 & 1.25 \end{pmatrix}$, and every lag $l \ne 0$ pairs different dates, so $\Gamma(l) = 0$. **Yes**: $\Sigma$ need not be diagonal.
+
+**Step 2. Second pair:** each component alone is white noise, but $\gamma_{12}(1) = \text{Cov}(y_{1t}, y_{2,t+1}) = \text{Cov}(e_t, e_t) = 1 \ne 0$.
+
+**Step 3.** **Not** vector white noise: $y_1$ leads $y_2$ by one period.
+:::
+:::
 
 ## Reading a Sample CCF Safely
 

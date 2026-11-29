@@ -49,6 +49,16 @@ So $H$ is the **slope** of $\log(R/S)$ against $\log n$.
 
 (The lecture's annotation writes $Z_2 = \sum_{j\le2}y_j - 2\bar y_2$ with a *running* mean $\bar y_t$. That would make every $Z_t = 0$. The mean subtracted is the overall mean $\bar y_n$ of the block, as the corrected slide says.)
 
+:::try An R/S analysis gives $\log_{10}(R/S) = 0.25$ at $n = 10$ and $1.65$ at $n = 1000$. Estimate $H$ and $d$.
+:::ans
+**Step 1.** $\log_{10} n$ goes from 1 to 3, a change of 2.
+
+**Step 2.** Slope $H = \frac{1.65 - 0.25}{3 - 1} = \frac{1.4}{2} = 0.7$.
+
+**Step 3.** $d = H - 0.5 = 0.2$: persistent, long memory. (A random walk's increments would give $H = 0.5$.)
+:::
+:::
+
 ### By hand: one block
 
 $y = (2, 4, 3, 5, 6, 4, 7, 5)$, $n = 8$, $\bar y = \frac{36}{8} = 4.5$.
@@ -116,6 +126,16 @@ Some translations:
 As $H \to 1$ the exponent $2H - 2 \to 0$ and the ACF becomes almost flat. For $H = 0.9$, doubling the lag multiplies $\rho_k$ by $2^{-0.2} = 0.87$.
 
 (The slide writes $\rho_k \sim Ck^{\alpha}$ with $\alpha = 2d - 1 > 0$, which would be a *growing* ACF. The exponent is negative: $\rho_k \sim Ck^{-\alpha}$ with $\alpha = 1 - 2d = 2 - 2H$.)
+
+:::try A series has $H = 0.85$. Find $d$, the decay exponent of $\rho_k$, and $\rho_1$ if it is ARFIMA(0, d, 0).
+:::ans
+**Step 1.** $d = H - 0.5 = 0.35$.
+
+**Step 2.** $\rho_k \sim Ck^{2d - 1} = Ck^{-0.3}$: very slow decay.
+
+**Step 3.** $\rho_1 = \frac{0.35}{0.65} = 0.538$.
+:::
+:::
 
 ## Applications and Cautions
 

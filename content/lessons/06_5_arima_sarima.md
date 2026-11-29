@@ -81,6 +81,16 @@ So $Y_t = 0.5Y_{t-1} + 0.6Y_{t-12} - 0.3Y_{t-13} + e_t$: an AR(13) with three no
 
 You lose $s + d = 5$ observations at the start, and the order of the two differences does not matter (polynomials in $B$ commute).
 
+:::try Classify $(1 - 0.5B)(1 - B^{12})Y_t = (1 + 0.3B)(1 - 0.6B^{12})e_t$ and expand its MA side.
+:::ans
+**Step 1. Regular part (powers of $B$):** AR $(1 - 0.5B)$ gives $p = 1$; no $(1 - B)$, so $d = 0$; MA $(1 + 0.3B)$ gives $q = 1$.
+
+**Step 2. Seasonal part (powers of $B^{12}$):** no seasonal AR, $P = 0$; $(1 - B^{12})$ once, $D = 1$; $(1 - 0.6B^{12})$, $Q = 1$.
+
+**Step 3.** SARIMA$(1, 0, 1)(0, 1, 1)_{12}$. MA side: $(1 + 0.3B)(1 - 0.6B^{12}) = 1 + 0.3B - 0.6B^{12} - 0.18B^{13}$.
+:::
+:::
+
 ## The Airline Model
 
 Box and Jenkins' model for log airline passengers is SARIMA(0,1,1)(0,1,1)$_{12}$:
@@ -138,6 +148,18 @@ $$\rho_1 = \frac{\theta}{1+\theta^2}, \qquad \rho_{12} = \frac{\Theta}{1+\Theta^
 The whole theoretical correlogram for $\theta = -0.4$, $\Theta = -0.6$: four spikes and nothing anywhere else.
 
 <<SVG:airline_acf>>
+
+:::try Airline model with $\theta = -0.5$, $\Theta = -0.8$. Find $\rho_1$, $\rho_{12}$, $\rho_{11} = \rho_{13}$ and $\rho_2$.
+:::ans
+**Step 1.** $\rho_1 = \frac{-0.5}{1 + 0.25} = \frac{-0.5}{1.25} = -0.4$.
+
+**Step 2.** $\rho_{12} = \frac{-0.8}{1 + 0.64} = \frac{-0.8}{1.64} = -0.488$.
+
+**Step 3.** $\rho_{11} = \rho_{13} = \rho_1\rho_{12} = (-0.4)(-0.488) = 0.195$.
+
+**Step 4.** $\rho_2 = 0$: no two terms of $W_t$ are 2 lags apart.
+:::
+:::
 
 ### One-step forecast by hand
 

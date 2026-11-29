@@ -14,7 +14,7 @@ from . import config, order, unworked
 
 MIN_LINES = 3
 ANS_RE = re.compile(r"^:::ans\s*\n(.*?)\n:::\s*$", re.S | re.M)
-Q_RE = re.compile(r"^:::q\s+(.*)$", re.M)
+Q_RE = re.compile(r"^:::(?:q|try)\s+(.*)$", re.M)
 
 
 def thin_answers(text: str) -> list[tuple[str, str]]:
@@ -36,6 +36,26 @@ def thin_answers(text: str) -> list[tuple[str, str]]:
     return out
 
 
+FORMULA_RE = re.compile(r"^:::formula ([a-z0-9-]+) \| (.*)$", re.M)
+
+
+def unpractised(text: str) -> list[str]:
+    """Titles of result formulas (those with a *Derive it:* line, not *Meaning:* definitions) in the lesson body
+    that have no :::try toy problem before the next formula or section heading."""
+    qc = text.find("## Quick Check")
+    body = text[: qc if qc >= 0 else len(text)]
+    starts = [m.start() for m in FORMULA_RE.finditer(body)]
+    out = []
+    for m in FORMULA_RE.finditer(body):
+        end = body.find("\n:::", m.end())
+        if "*Derive it:*" not in body[m.end(): end]:
+            continue
+        nxt = [p for p in starts if p > m.start()] + [p for p in [body.find("\n## ", m.end())] if p >= 0] + [len(body)]
+        if not re.search(r"^:::try ", body[m.end(): min(nxt)], re.M):
+            out.append(m.group(2))
+    return out
+
+
 def lint(filter_text: str | None = None) -> int:
     total = 0
     for path in sorted(config.LESSONS_DIR.glob("*.md")):
@@ -49,6 +69,15 @@ def lint(filter_text: str | None = None) -> int:
             for title, why in bad:
                 print(f"    - {title[:70]}  ({why})")
     print(f"{total} thin answer(s)")
+    missing = 0
+    for path in sorted(config.LESSONS_DIR.glob("[0-9]*.md")):
+        if filter_text and filter_text not in path.name:
+            continue
+        for title in unpractised(path.read_text(encoding="utf-8")):
+            missing += 1
+            print(f"{path.stem}: formula without a Try-it problem: {title}")
+    print(f"{missing} formula(s) without a Try-it problem (add a :::try toy problem right after the formula)")
+    total += missing
     bare = unworked.unreviewed(config.LESSONS_DIR, filter_text)
     for slug, line, math in bare:
         print(f"{slug}:{line}: result without working: ${math[:80]}$")

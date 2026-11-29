@@ -35,6 +35,16 @@ where $B$ is the backshift operator, $BY_t = Y_{t-1}$ (see [Backshift and Roots]
 A car's odometer reading keeps climbing, so its average over a month depends on which month you pick. The **distance driven each day** (today's reading minus yesterday's) hovers around the same number every day. Differencing is reading the trip meter instead of the odometer.
 :::
 
+:::try $Y = 3, 7, 13, 21, 31$. Compute $\nabla Y$ and $\nabla^2 Y$. What kind of trend is it?
+:::ans
+**Step 1. First differences** (each value minus the one before): $7 - 3 = 4$, $13 - 7 = 6$, $21 - 13 = 8$, $31 - 21 = 10$. So $\nabla Y = 4, 6, 8, 10$.
+
+**Step 2. Second differences:** $6 - 4 = 2$, $8 - 6 = 2$, $10 - 8 = 2$. So $\nabla^2 Y = 2, 2, 2$.
+
+**Step 3. Read it.** One difference still trends, two give a constant, so the trend is **quadratic** (degree 2). Indeed $Y_t = t^2 + t + 1$, and $\nabla^2$ of $ct^2$ is $2c = 2$.
+:::
+:::
+
 ## Discover It with Small Numbers
 
 **A straight line.** $Y_t = 3t$ for $t = 1, \dots, 5$ gives $3, 6, 9, 12, 15$. The differences are $3, 3, 3, 3$. The trend has become the constant $3$, which is the slope.
@@ -114,6 +124,18 @@ This depends only on $h$, never on $t$, because $S_t$ is stationary.
 
 The same argument with $\nabla^2$ handles $a + bt + ct^2 + S_t$: the polynomial part becomes $2c$ (that is $2! \times c$), and the noise part $S_t - 2S_{t-1} + S_{t-2}$ has mean $\mu_S(1 - 2 + 1) = 0$. So $\nabla^2 Y_t$ is stationary with mean $2c$. **Rule: a polynomial trend of degree $k$ needs $k$ differences.**
 
+:::try $Y_t = a + bt + S_t$ with $S_t$ an AR(1), $\phi = 0.5$, $\sigma^2 = 1$, so $\gamma_S(h) = \frac{0.5^{|h|}}{0.75}$. Find $\gamma_W(0)$, $\gamma_W(1)$ and $\rho_W(1)$ for $W_t = \nabla Y_t$.
+:::ans
+**Step 1. The values you need:** $\gamma_S(0) = \frac{1}{0.75} = 1.333$, $\gamma_S(1) = \frac{0.5}{0.75} = 0.667$, $\gamma_S(2) = \frac{0.25}{0.75} = 0.333$.
+
+**Step 2. Lag 0** (use $\gamma_S(-1) = \gamma_S(1)$): $\gamma_W(0) = 2(1.333) - 0.667 - 0.667 = 1.333$.
+
+**Step 3. Lag 1:** $\gamma_W(1) = 2(0.667) - 1.333 - 0.333 = -0.333$.
+
+**Step 4.** $\rho_W(1) = \frac{-0.333}{1.333} = -0.25$. Differencing turned a positive lag-1 correlation ($0.5$) into a negative one.
+:::
+:::
+
 ## Notation Trap: ∇ with a Subscript vs a Superscript
 
 These look almost the same and mean completely different things:
@@ -146,6 +168,18 @@ $$\rho_1 = -\tfrac{1}{2}.$$
 That $-0.5$ is the **fingerprint of over-differencing**. You have also created an MA(1) with $\theta = -1$, whose root sits exactly on the unit circle: the new series is **not invertible**, and its variance has doubled. In practice: if the lag-1 sample ACF of your differenced series is near or below $-0.5$, you differenced once too many.
 
 The same thing happens, more mildly, when you difference a trend-stationary series whose noise is an AR(1): the slides' simulation with $\phi = 0.5$ gives a lag-1 ACF of $-0.25$ after differencing (Quick Check Q3 derives this).
+
+:::try $Y_t = 5 + e_t$ with $\sigma^2 = 4$ is already stationary, but you difference it anyway. Find the mean, $\gamma_0$, $\gamma_1$ and $\rho_1$ of $\nabla Y_t$.
+:::ans
+**Step 1.** $\nabla Y_t = (5 + e_t) - (5 + e_{t-1}) = e_t - e_{t-1}$. The mean is $0$.
+
+**Step 2. Variance** (different-time shocks are uncorrelated): $\gamma_0 = 4 + 4 = 8$.
+
+**Step 3. Lag 1:** $\nabla Y_t$ and $\nabla Y_{t+1} = e_{t+1} - e_t$ share only $e_t$, with coefficients $1$ and $-1$: $\gamma_1 = -4$.
+
+**Step 4.** $\rho_1 = \frac{-4}{8} = -0.5$: the over-differencing fingerprint.
+:::
+:::
 
 :::key
 - $\nabla Y_t = Y_t - Y_{t-1} = (1-B)Y_t$; $\nabla^d = (1-B)^d$.

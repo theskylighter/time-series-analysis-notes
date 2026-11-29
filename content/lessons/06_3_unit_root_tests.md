@@ -76,6 +76,18 @@ Include $\alpha$ (a constant) if the series has a non-zero mean, and $\beta t$ i
 - **Compare with Dickey–Fuller critical values**, not the $t$-table. At 5%: about $-2.86$ with a constant (large $n$; $-2.89$ at $n = 100$), about $-3.41$ with a constant and trend.
 - **Reject $H_0$** when the statistic is **more negative** than the critical value. Then the series is stationary.
 
+:::try Rewrite the AR(2) $Y_t = 1.2Y_{t-1} - 0.2Y_{t-2} + e_t$ in ADF form. Find $\gamma$ and $\delta_1$. Is there a unit root?
+:::ans
+**Step 1. Subtract $Y_{t-1}$:** $\nabla Y_t = 0.2Y_{t-1} - 0.2Y_{t-2} + e_t$.
+
+**Step 2. Write $Y_{t-2} = Y_{t-1} - \nabla Y_{t-1}$:** $\nabla Y_t = 0.2Y_{t-1} - 0.2Y_{t-1} + 0.2\nabla Y_{t-1} + e_t = 0\cdot Y_{t-1} + 0.2\nabla Y_{t-1} + e_t$.
+
+**Step 3. Read off:** $\gamma = \phi_1 + \phi_2 - 1 = 1.2 - 0.2 - 1 = 0$ and $\delta_1 = -\phi_2 = 0.2$.
+
+**Answer:** $\gamma = 0$, so there **is** a unit root: $\nabla Y_t = 0.2\nabla Y_{t-1} + e_t$, an AR(1) in the changes (ARIMA(1,1,0)).
+:::
+:::
+
 ### Why not the t-table?
 
 Under $H_0$ the regressor $Y_{t-1}$ is itself a random walk: its variance grows with $t$. The usual argument that a $t$-ratio is approximately normal relies on stationary regressors, so it breaks down. The statistic follows the **Dickey–Fuller distribution**, which is skewed to the left. Its 5% point is about $-2.86$, far below the normal's $-1.645$. Using the $t$-table would reject a true unit root much too often.
@@ -158,6 +170,16 @@ $$\text{Var}(\nabla Y_t + \nabla Y_{t-1}) = \gamma_0 + \gamma_0 + 2\gamma_1 = 2\
 
 Divide by $2\gamma_0$:
 
+:::try $Y_t$ is a random walk with $\sigma^2 = 2$. Find $\text{Var}(Y_t - Y_{t-4})$ and $VR(4)$.
+:::ans
+**Step 1.** $Y_t - Y_{t-4} = e_t + e_{t-1} + e_{t-2} + e_{t-3}$, four uncorrelated shocks: variance $4 \times 2 = 8$.
+
+**Step 2.** One-step change $Y_t - Y_{t-1} = e_t$: variance $2$.
+
+**Step 3.** $VR(4) = \frac{8}{4 \times 2} = 1$, exactly what a random walk gives.
+:::
+:::
+
 :::formula vr2 | Variance ratio at q = 2
 $$VR(2) = 1 + \rho_1.$$
 
@@ -178,6 +200,16 @@ In general, summing the whole $q \times q$ covariance table gives $VR(q) = 1 + 2
 A second slide example, $y = 0, 1, 3, 2, 5, 4, 6, 9$: one-step variance $2.905$, two-step variance $2.267$, so $VR(2) = 2.267/(2 \times 2.905) = 0.39$.
 
 Strictly, rejecting $VR = 1$ only says "not a random walk", which covers stationary series but also trending or momentum series.
+
+:::try The one-step changes of a price have lag-1 autocorrelation $\rho_1 = -0.4$. Find $VR(2)$ and interpret it.
+:::ans
+**Step 1.** Two-step change $= \nabla Y_t + \nabla Y_{t-1}$: variance $\gamma_0 + \gamma_0 + 2\gamma_1 = 2\gamma_0(1 + \rho_1)$.
+
+**Step 2.** Divide by $2\gamma_0$: $VR(2) = 1 + \rho_1 = 1 - 0.4 = 0.6$.
+
+**Step 3. Interpret.** $VR < 1$: moves partly reverse (**mean reversion**). Two-step changes are smaller than two independent steps would be.
+:::
+:::
 
 :::key
 - ADF: subtract $Y_{t-1}$ to get $\nabla Y_t = \gamma Y_{t-1} + \sum \delta_i \nabla Y_{t-i} + e_t$, with $\gamma = \phi_1 + \cdots + \phi_p - 1 = -\phi(1)$.

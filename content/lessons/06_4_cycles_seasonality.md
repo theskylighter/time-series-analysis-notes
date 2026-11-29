@@ -124,6 +124,16 @@ Watch each quarter being compared with the same quarter a year earlier.
 
 <<ANIM:seasonal_difference>>
 
+:::try Quarterly data $Y_t = \mu + e_t$ (no seasonality, $\sigma^2 = 1$) is seasonally differenced anyway: $W_t = \nabla_4 Y_t$. Find $\gamma_0$, $\gamma_4$ and the ACF.
+:::ans
+**Step 1.** $W_t = e_t - e_{t-4}$; $\mu$ cancels.
+
+**Step 2.** $\gamma_0 = 1 + 1 = 2$. At gap 4, $W_t$ and $W_{t+4} = e_{t+4} - e_t$ share $e_t$ with coefficients $1$ and $-1$: $\gamma_4 = -1$. Every other gap shares nothing.
+
+**Step 3.** $\rho_4 = \frac{-1}{2} = -0.5$, and $\rho_k = 0$ otherwise: a lone negative spike at the seasonal lag.
+:::
+:::
+
 ## The Problem Sheet Question: Additive vs Multiplicative Seasonality
 
 > (Problem Sheet Q3) Monthly $X_t$ with $S_t = S_{t-12}$ and stationary deviations $\varepsilon_t$. (a) $X_t = a + bt + S_t + \varepsilon_t$: show $\nabla_{12}X_t$ is stationary. (b) $X_t = (a + bt)S_t + \varepsilon_t$: does $\nabla_{12}$ give stationarity? If not, which differencing operator does?
@@ -140,6 +150,16 @@ $a$ cancels, $bt - b(t-12) = 12b$, and $S_t - S_{t-12} = 0$. The mean is the con
 
 **(b)** Use $S_{t-12} = S_t$:
 
+:::try Quarterly $X_t = 10 + 2t + S_t + \varepsilon_t$ with $S_t = S_{t-4}$. Find $\nabla_4 X_t$ and its mean.
+:::ans
+**Step 1. Subtract the value 4 quarters back:** $\nabla_4X_t = [10 + 2t + S_t + \varepsilon_t] - [10 + 2(t-4) + S_{t-4} + \varepsilon_{t-4}]$.
+
+**Step 2. Cancel:** $10$ goes, $2t - 2(t-4) = 8$, and $S_t - S_{t-4} = 0$.
+
+**Answer:** $\nabla_4X_t = 8 + \varepsilon_t - \varepsilon_{t-4}$, mean $8 = 4 \times 2$ (period times slope). Stationary.
+:::
+:::
+
 :::formula seas-diff-mult | Seasonal difference: multiplicative season
 $$\nabla_{12}X_t = (a + bt)S_t - (a + b(t-12))S_t + \varepsilon_t - \varepsilon_{t-12} = 12b\,S_t + \varepsilon_t - \varepsilon_{t-12}.$$
 
@@ -153,6 +173,16 @@ $$\nabla_{12}^2 X_t = 12b(S_t - S_{t-12}) + \varepsilon_t - 2\varepsilon_{t-12} 
 Stationary. So the operator $\nabla_{12}^2 = (1 - B^{12})^2$ works. In practice you would rather take logs (if $\varepsilon$ is also multiplicative), which turns the model additive, and then a single $\nabla_{12}$ works.
 
 **The general rule.** $\nabla_d$ leaves $S_t$ alone and differences its coefficient, so each $\nabla_d$ lowers the degree of every polynomial by one. For (degree $m$ trend) + (degree $k$ polynomial)$\cdot S_t$ you need $r = \max(m, k+1)$ seasonal differences: $k$ to make the coefficient constant, and one more to remove $cS_t$. Above, $m = 1$, $k = 1$, so $r = 2$. Midsem 2026 Q4 had $t^3 + (1 + t + t^2)S_t$, so $r = 3$; see [Midsem 2026 Q4, solved](/p6_predicted_endterm).
+
+:::try Quarterly $X_t = (10 + 2t)S_t + \varepsilon_t$ with seasonal factors $S = 1.2, 0.8, 1.1, 0.9$ repeating. Find the mean of $\nabla_4X_t$ in quarter 1 and in quarter 2. Stationary?
+:::ans
+**Step 1.** $\nabla_4X_t = (10 + 2t)S_t - (10 + 2(t-4))S_t + \varepsilon_t - \varepsilon_{t-4} = 8S_t + \varepsilon_t - \varepsilon_{t-4}$.
+
+**Step 2. Means:** quarter 1: $8 \times 1.2 = 9.6$; quarter 2: $8 \times 0.8 = 6.4$.
+
+**Step 3.** The mean depends on the quarter, so it is **not stationary**. One more $\nabla_4$ gives $8(S_t - S_{t-4}) = 0$, leaving $\varepsilon_t - 2\varepsilon_{t-4} + \varepsilon_{t-8}$: stationary.
+:::
+:::
 
 :::key
 - Seasonal = fixed calendar period; cyclical = varying period, usually longer than a year.

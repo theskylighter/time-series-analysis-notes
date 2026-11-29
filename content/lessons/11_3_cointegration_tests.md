@@ -75,6 +75,16 @@ $$\nabla Y_t = \Pi Y_{t-1} + \sum_{i=1}^{p-1}\Gamma_i\nabla Y_{t-i} + \mu + e_t,
 
 In $\Pi = \alpha\beta'$, the columns of $\beta$ are the cointegrating vectors and $\alpha$ holds the adjustment speeds: the same "leash and speed" as the single-equation ECM, now for the whole system.
 
+:::try Bivariate VAR(1) $Y_t = \Phi Y_{t-1} + e_t$ with $\Phi = \begin{pmatrix} 0.8 & 0.2 \\ 0.1 & 0.9 \end{pmatrix}$. Find $\Pi$, its rank, and write $\Pi = \alpha\beta'$.
+:::ans
+**Step 1.** $\Pi = \Phi - I = \begin{pmatrix} -0.2 & 0.2 \\ 0.1 & -0.1 \end{pmatrix}$.
+
+**Step 2.** Row 2 $= -0.5 \times$ row 1, so **rank 1**: one cointegrating relation.
+
+**Step 3.** $\beta = (1, -1)'$, $\alpha = (-0.2, 0.1)'$: $\alpha\beta' = \begin{pmatrix} -0.2 & 0.2 \\ 0.1 & -0.1 \end{pmatrix}$ ✓. So $y_1 - y_2$ is stationary; $y_1$ falls and $y_2$ rises when $y_1 - y_2$ is positive. (Eigenvalues of $\Phi$: $1$ and $0.7$, one unit root.)
+:::
+:::
+
 ### The two statistics
 
 Johansen's method produces ordered eigenvalues $\hat\lambda_1 > \hat\lambda_2 > \cdots > \hat\lambda_k$ between 0 and 1. Each measures how strongly one combination of the levels predicts the changes (a squared canonical correlation). A $\hat\lambda_i$ **near 0** means that direction has no error correction: it is a non-cointegrating, random-walk direction. Since $-\ln(1 - \lambda) \approx \lambda$ for small $\lambda$, these terms add little.
@@ -88,6 +98,16 @@ $$\lambda_{\max}(r) = -T\ln(1 - \hat\lambda_{r+1}) \qquad H_0: \text{rank} = r \
 :::
 
 **Sequential procedure:** test $r = 0$; if rejected, test $r \le 1$; and so on. $\hat r$ is the **first** $r$ not rejected. Critical values are non-standard and depend on the deterministic terms (constant, trend).
+
+:::try $T = 100$, $k = 2$ series, eigenvalues $\hat\lambda = 0.20, 0.03$. 5% trace critical values: $15.49$ for $r = 0$, $3.84$ for $r \le 1$. Find $\hat r$.
+:::ans
+**Step 1. Test $r = 0$:** $-100[\ln 0.80 + \ln 0.97] = -100[-0.223 - 0.030] = 25.36 > 15.49$. Reject.
+
+**Step 2. Test $r \le 1$:** $-100\ln 0.97 = 3.05 < 3.84$. Do not reject.
+
+**Step 3.** $\hat r = 1$: one cointegrating vector.
+:::
+:::
 
 ### Worked example: T = 200
 

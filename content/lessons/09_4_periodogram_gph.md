@@ -30,6 +30,16 @@ This is the **periodogram**. A big $I(f)$ means a strong cycle of period $1/f$.
 A music equaliser display. The song is one wiggly sound wave, but the display shows a bar for each frequency band: how much bass, how much mid-range, how much treble. The periodogram is that display for a time series. Long memory is a series with a huge bass bar: slow, drawn-out swings dominate.
 :::
 
+:::try $y = 1, -1, 1, -1$ ($T = 4$). Compute $I(0.5)$ and $I(0.25)$. Where is the cycle?
+:::ans
+**Step 1. $f = 0.5$:** $\cos(\pi t) = -1, 1, -1, 1$ for $t = 1, \dots, 4$, so $\sum y_t\cos = -1 - 1 - 1 - 1 = -4$; $\sin(\pi t) = 0$. $I(0.5) = \frac{16}{4} = 4$.
+
+**Step 2. $f = 0.25$:** $\cos(\pi t/2) = 0, -1, 0, 1$ gives $\sum y_t\cos = 0 + 1 + 0 - 1 = 0$; $\sin(\pi t/2) = 1, 0, -1, 0$ gives $1 + 0 - 1 + 0 = 0$. $I(0.25) = 0$.
+
+**Step 3.** All the power is at $f = 0.5$: a cycle of period $1/0.5 = 2$, exactly the up–down pattern.
+:::
+:::
+
 ### The same thing with a complex exponential
 
 The slides write the periodogram in a more compact way:
@@ -103,6 +113,16 @@ A straight line in log–log coordinates with slope $-2d$.
 - $d > 0$: the spectrum shoots to infinity at frequency 0 (a **pole**). Slow swings dominate: long memory.
 - $d = 0$: finite at 0 (flat for white noise).
 - $d < 0$: the spectrum goes to 0 at frequency 0: anti-persistence suppresses slow swings.
+
+:::try A GPH regression of $\log I(\lambda_k)$ on $\log\lambda_k$ passes through $(-3, 1.8)$ and $(-1, 0.6)$. Estimate $d$ and $H$.
+:::ans
+**Step 1. Slope** $= \frac{0.6 - 1.8}{-1 - (-3)} = \frac{-1.2}{2} = -0.6$.
+
+**Step 2.** Slope $= -2d$, so $\hat d = 0.3$.
+
+**Step 3.** $H = 0.8$: long memory. The periodogram rises as $\lambda \to 0$, the pole at frequency zero.
+:::
+:::
 
 ## The GPH Estimator (Geweke and Porter-Hudak)
 

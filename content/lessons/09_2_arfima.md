@@ -47,6 +47,16 @@ $$\pi_0 = 1, \qquad \pi_j = \pi_{j-1}\cdot\frac{j-1-d}{j}$$
 
 **The inverse.** The model $(1-B)^d y_t = e_t$ can be turned round to $y_t = (1-B)^{-d}e_t$, the MA(∞) form. Expanding $(1-B)^{-d}$ is the same series with $d$ replaced by $-d$:
 
+:::try Find $\pi_1, \pi_2, \pi_3$ for $(1 - B)^{0.5}$.
+:::ans
+**Step 1.** $\pi_1 = 1 \cdot \frac{0 - 0.5}{1} = -0.5$.
+
+**Step 2.** $\pi_2 = -0.5 \cdot \frac{1 - 0.5}{2} = -0.5 \times 0.25 = -0.125$.
+
+**Step 3.** $\pi_3 = -0.125 \cdot \frac{2 - 0.5}{3} = -0.125 \times 0.5 = -0.0625$. Every weight is negative and they shrink slowly: a little of every past value is subtracted.
+:::
+:::
+
 :::formula arfima-psi | ARFIMA ψ-weights
 $$\psi_0 = 1, \qquad \psi_j = \psi_{j-1}\cdot\frac{j-1+d}{j}$$
 
@@ -63,6 +73,16 @@ $$\psi_0 = 1, \qquad \psi_j = \psi_{j-1}\cdot\frac{j-1+d}{j}$$
 The AR weights next to the ordinary difference $1 - B$:
 
 <<SVG:frac_diff_weights>>
+
+:::try Find $\psi_1, \psi_2, \psi_3$ for ARFIMA(0, 0.25, 0).
+:::ans
+**Step 1.** $\psi_1 = 1 \cdot \frac{0 + 0.25}{1} = 0.25$.
+
+**Step 2.** $\psi_2 = 0.25 \cdot \frac{1.25}{2} = 0.156$.
+
+**Step 3.** $\psi_3 = 0.156 \cdot \frac{2.25}{3} = 0.117$. They fall slowly, like $j^{d-1} = j^{-0.75}$, not geometrically.
+:::
+:::
 
 ### The gamma-function form, and why it gives the same recursion
 
@@ -171,6 +191,16 @@ For $d = 0.4$: $0.671 \times 100^{-0.2} = 0.267$ at lag 100, matching the exact 
 
 For $d = 0.4$: $\gamma_0 = \frac{\Gamma(0.2)}{\Gamma(0.6)^2} = \frac{4.5908}{1.4892^2} = 2.070$. The explosion marks the edge of stationarity.
 
+:::try For ARFIMA(0, 0.25, 0), find $\rho_1$, $\rho_2$ and $\rho_3$.
+:::ans
+**Step 1.** $\rho_1 = \frac{d}{1 - d} = \frac{0.25}{0.75} = 0.333$.
+
+**Step 2.** $\rho_2 = 0.333 \cdot \frac{1 + 0.25}{2 - 0.25} = 0.333 \times \frac{1.25}{1.75} = 0.238$.
+
+**Step 3.** $\rho_3 = 0.238 \cdot \frac{2.25}{2.75} = 0.195$. Compare an AR(1) with the same $\rho_1$: $0.333^3 = 0.037$ at lag 3. The ARFIMA ACF is five times larger.
+:::
+:::
+
 ### A moment estimator of d
 
 Invert $\rho_1 = \frac{d}{1-d}$: $\rho_1 - \rho_1 d = d$, so
@@ -187,6 +217,16 @@ $$\hat d = \frac{\hat\rho_1}{1 + \hat\rho_1}$$
 - AR(1) with $\phi = 0.5$: implied $\rho_2 = 0.25$, $\rho_3 = 0.125$.
 
 The sample decays slowly (each lag keeps about 80%), which ARFIMA matches and AR(1) cannot. The estimator is simple but uses only $\hat\rho_1$, which mixes short- and long-run effects; [GPH and local Whittle](/09_4_periodogram_gph) are better.
+
+:::try A series has $\hat\rho_1 = 0.4$. Estimate $d$ and $H$. Is it long memory?
+:::ans
+**Step 1.** $\hat d = \frac{0.4}{1 + 0.4} = \frac{0.4}{1.4} = 0.286$.
+
+**Step 2.** $H = d + 0.5 = 0.786$.
+
+**Step 3.** $0 < \hat d < 0.5$: stationary **long memory** (persistent). Check: $\frac{0.286}{1 - 0.286} = 0.4$ ✓.
+:::
+:::
 
 ### Long memory keeps forecasts useful
 

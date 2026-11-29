@@ -48,6 +48,18 @@ $$\hat y_{t+h} = s_t + h\,b_t$$
 - $\beta$ small: a steady slope that changes slowly. $\beta$ large: the slope reacts quickly to recent changes.
 - The forecast is a straight line from the current level with the current slope, so it keeps rising, unlike SES.
 
+:::try Holt with $\alpha = 0.5$, $\beta = 0.4$; $s_{t-1} = 20$, $b_{t-1} = 2$, new value $y_t = 25$. Find $s_t$, $b_t$ and the forecast 3 steps ahead.
+:::ans
+**Step 1. Expected today:** $s_{t-1} + b_{t-1} = 22$.
+
+**Step 2. Level:** $s_t = 0.5(25) + 0.5(22) = 23.5$.
+
+**Step 3. Slope:** $b_t = 0.4(23.5 - 20) + 0.6(2) = 1.4 + 1.2 = 2.6$.
+
+**Step 4. Forecast:** $\hat y_{t+3} = 23.5 + 3(2.6) = 31.3$.
+:::
+:::
+
 ### Worked example
 
 $y_0, \dots, y_5 = 10, 12, 15, 16, 19, 22$, $\alpha = 0.5$, $\beta = 0.3$, $s_0 = 10$, $b_0 = y_1 - y_0 = 2$.
@@ -104,6 +116,18 @@ Two notes from the corrected slides:
 - The lecture slide writes the level equation as "$s_t = \alpha + (y_t - c_{t-L}) + \dots$". The first "$+$" is a typo for multiplication: $\alpha(y_t - c_{t-L})$.
 - The seasonal update above uses the old expected level $s_{t-1} + b_{t-1}$, as on the lecture slide. R's `HoltWinters` uses the **new** level: $c_t = \gamma(y_t - s_t) + (1-\gamma)c_{t-L}$. Both are in use and give slightly different numbers. In the exam, use the lecture form and mention the other.
 
+:::try Additive Holt–Winters, quarterly ($L = 4$), $\alpha = 0.5$, $\beta = 0.2$, $\gamma = 0.3$. $s_{t-1} = 100$, $b_{t-1} = 2$, $c_{t-4} = 10$, $y_t = 115$. Update all three and forecast this quarter next year ($h = 4$).
+:::ans
+**Step 1. Level:** $s_t = 0.5(115 - 10) + 0.5(100 + 2) = 52.5 + 51 = 103.5$.
+
+**Step 2. Slope:** $b_t = 0.2(103.5 - 100) + 0.8(2) = 0.7 + 1.6 = 2.3$.
+
+**Step 3. Season:** $c_t = 0.3(115 - 100 - 2) + 0.7(10) = 3.9 + 7 = 10.9$.
+
+**Step 4. Forecast:** $\hat y_{t+4} = 103.5 + 4(2.3) + 10.9 = 123.6$.
+:::
+:::
+
 ### Worked additive update
 
 Quarterly ($L = 4$). Current state $s_{t-1} = 100$, $b_{t-1} = 2$; last year's factors $(c_{Q1}, c_{Q2}, c_{Q3}, c_{Q4}) = (-10, 5, 15, -10)$. Dials $\alpha = 0.4$, $\beta = 0.2$, $\gamma = 0.3$. A new Q1 value arrives: $y_t = 95$.
@@ -131,6 +155,18 @@ $$\hat y_{t+h} = (s_t + h\,b_t)\times c_{\text{same season, last cycle}}$$
 :::
 
 A factor $c = 1.15$ means 15% above the trend. (This is the slide's form, with the new level $s_t$ in the seasonal update.)
+
+:::try Multiplicative Holt–Winters, same smoothing constants ($0.5, 0.2, 0.3$). $s_{t-1} = 100$, $b_{t-1} = 2$, $c_{t-4} = 1.2$, $y_t = 126$. Update all three and forecast $h = 4$.
+:::ans
+**Step 1. Level:** deseasonalise $\frac{126}{1.2} = 105$; $s_t = 0.5(105) + 0.5(102) = 103.5$.
+
+**Step 2. Slope:** $b_t = 0.2(3.5) + 0.8(2) = 2.3$.
+
+**Step 3. Season:** $c_t = 0.3\cdot\frac{126}{103.5} + 0.7(1.2) = 0.365 + 0.84 = 1.205$.
+
+**Step 4. Forecast:** $\hat y_{t+4} = (103.5 + 4 \times 2.3) \times 1.205 = 112.7 \times 1.205 = 135.8$.
+:::
+:::
 
 ### Worked multiplicative update
 

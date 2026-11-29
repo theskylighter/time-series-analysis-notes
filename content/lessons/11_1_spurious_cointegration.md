@@ -47,6 +47,16 @@ a running sum of independent shocks: a random walk. No choice of $\beta$ makes t
 Two drunks leave the same bar and wander off independently. If you film both for an hour, there will be long stretches where both happen to drift north. A regression of one's position on the other's will find a "strong" link. Film them for a week and the coincidences pile up even more convincingly.
 :::
 
+:::try $x_t$ and $y_t$ are independent random walks from 0 with unit-variance shocks. Find the variance of $y_t - 0.5x_t$ at $t = 100$. Then compare $y_t = 2x_t + w_t$ with $w_t \sim WN(0, 1)$.
+:::ans
+**Step 1.** $y_t - 0.5x_t = \sum_{s \le t}(u_s - 0.5v_s)$, a sum of $t$ independent terms, each with variance $1 + 0.25 = 1.25$.
+
+**Step 2.** At $t = 100$: variance $100 \times 1.25 = 125$, and it keeps growing. The same happens for every $\beta$: spurious.
+
+**Step 3. Cointegrated case:** $y_t - 2x_t = w_t$ has variance 1 at every $t$. The right combination settles down.
+:::
+:::
+
 ### The Granger–Newbold rule of thumb
 
 The Durbin–Watson statistic is roughly $DW \approx 2(1 - \hat\rho_1)$, where $\hat\rho_1$ is the residuals' lag-1 autocorrelation. Residuals that behave like a random walk have $\hat\rho_1 \approx 1$, so $DW \approx 0$.

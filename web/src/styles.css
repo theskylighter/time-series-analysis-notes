@@ -253,6 +253,9 @@ code { background: var(--inline-code-bg); padding: .1em .35em; border-radius: 4p
 .qhead { position: relative; padding-left: 24px; font-weight: 600; color: var(--fg); }
 .q .qhead::before { position: absolute; left: 0; top: 6px; color: var(--c-q); -webkit-mask-image: url("./assets/icons/circle-help.svg"); mask-image: url("./assets/icons/circle-help.svg"); }
 details.ans { margin-top: 10px; }
+.q.try { margin: 12px 0 22px; border-style: dashed; }
+.try-label { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  letter-spacing: .02em; color: var(--c-q); background: color-mix(in srgb, var(--c-q) 12%, transparent); }
 details.ans summary {
   display: inline-flex; align-items: center; gap: 6px; list-style: none; cursor: pointer; user-select: none;
   padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px;

@@ -51,6 +51,16 @@ $$Q_{BP} \sim \chi^2_{h-p-q}.$$
 
 $H_0$: the residuals are uncorrelated (model adequate). **Reject** if $Q > \chi^2_{\alpha,\,h-p-q}$: the model has missed some correlation.
 
+:::try An ARMA(1,1) is fitted and the Ljung–Box statistic on 10 residual autocorrelations is $Q = 14.2$. Is the model adequate at 5%? ($\chi^2_{0.05,8} = 15.51$)
+:::ans
+**Step 1. Degrees of freedom:** $h - p - q = 10 - 1 - 1 = 8$.
+
+**Step 2. Compare:** $14.2 < 15.51$, so do **not** reject $H_0$.
+
+**Step 3. Conclude:** the residuals look like white noise; the model has captured the correlation. (Using 10 df, critical value 18.31, would make the test too lenient.)
+:::
+:::
+
 ### Ljung–Box: the small-sample fix
 
 The $\chi^2$ approximation is poor in short series: Box–Pierce comes out too small. Ljung and Box reweight each term:
@@ -117,6 +127,16 @@ Examples ($n = 100$): $\hat\beta_1 = 0.3$, $\hat\beta_2 = 3.8$ gives $JB = \frac
 
 Standardise residuals by $\hat\sigma_e$, not $\hat\sigma_e^2$ (another slide slip): $\hat e_t/\hat\sigma_e$ has no units, $\hat e_t/\hat\sigma_e^2$ depends on the measurement scale.
 
+:::try $n = 200$ residuals have skewness $\hat\beta_1 = 0.3$ and kurtosis $\hat\beta_2 = 3.8$. Compute JB. Are they normal at 5%?
+:::ans
+**Step 1.** $\hat\beta_1^2 = 0.09$ and $\frac{(3.8 - 3)^2}{4} = \frac{0.64}{4} = 0.16$.
+
+**Step 2.** $JB = \frac{200}{6}(0.09 + 0.16) = 33.33 \times 0.25 = 8.33$.
+
+**Step 3.** $8.33 > 5.99$: **reject normality**. Most of it comes from the fat tails (kurtosis term $0.16$).
+:::
+:::
+
 ## Check 3: Is the Variance Constant?
 
 **The key trick.** Since $E(e_t) = 0$,
@@ -153,6 +173,16 @@ $$\sigma_t^2 = \alpha_0 + \alpha_1 e_{t-1}^2.$$
 - **Unconditional variance** (take expectations, use stationarity): $\sigma^2 = \alpha_0 + \alpha_1\sigma^2$, so $\sigma^2 = \frac{\alpha_0}{1-\alpha_1}$ (needs $\alpha_1 < 1$). With $\alpha_0 = 0.2$, $\alpha_1 = 0.6$: $\sigma^2 = 0.5$.
 
 **GARCH(1,1):** $\sigma_t^2 = \alpha_0 + \alpha_1 e_{t-1}^2 + \beta_1\sigma_{t-1}^2$. The variance also remembers its own past, giving smooth, persistent volatility. Stationary if $\alpha_1 + \beta_1 < 1$, with unconditional variance $\frac{\alpha_0}{1 - \alpha_1 - \beta_1}$.
+
+:::try ARCH(1) with $\alpha_0 = 0.2$, $\alpha_1 = 0.5$. Find $\sigma_t^2$ after yesterday's shock $e_{t-1} = 2$, and after $e_{t-1} = 0$. Then find the long-run variance $E(e_t^2)$.
+:::ans
+**Step 1.** $e_{t-1} = 2$: $\sigma_t^2 = 0.2 + 0.5 \times 4 = 2.2$. A big shock makes today risky.
+
+**Step 2.** $e_{t-1} = 0$: $\sigma_t^2 = 0.2$. A calm day keeps today calm.
+
+**Step 3. Long run.** Take $E$ of $e_t^2$: $E(e_t^2) = \alpha_0 + \alpha_1E(e_{t-1}^2)$. Stationarity sets both equal to $v$: $v = 0.2 + 0.5v$, so $v = \frac{0.2}{0.5} = 0.4$.
+:::
+:::
 
 :::key
 - Residuals of an adequate model are white noise; each failed check names its own fix.

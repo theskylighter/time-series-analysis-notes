@@ -41,6 +41,16 @@ $$\hat\phi = \hat\rho_1 = \frac{\sum_{t=2}^{n} x_t x_{t-1}}{\sum_{t=1}^{n} x_t^2
 
 A bonus: because $|\hat\rho_1| < 1$ always, the Yule–Walker AR fit is **always stationary**. (The slide writes the numerator sum from $t = 1$; it must start at $t = 2$, since $x_0$ does not exist.)
 
+:::try Mean-zero data $x = 2, -1, 1, 0, -2$. Find the Yule–Walker estimates $\hat\phi$ and $\hat\sigma^2$ for an AR(1).
+:::ans
+**Step 1. Numerator** $\sum x_tx_{t-1}$: $(-1)(2) + (1)(-1) + (0)(1) + (-2)(0) = -2 - 1 + 0 + 0 = -3$.
+
+**Step 2. Denominator** $\sum x_t^2 = 4 + 1 + 1 + 0 + 4 = 10$, so $\hat\phi = \frac{-3}{10} = -0.3$.
+
+**Step 3.** $\hat\gamma_0 = \frac{10}{5} = 2$, so $\hat\sigma^2 = (1 - 0.09)(2) = 1.82$.
+:::
+:::
+
 ### AR(2): the matrix form
 
 Multiply $Y_t = \phi_1 Y_{t-1} + \phi_2 Y_{t-2} + e_t$ by $Y_{t-1}$ and by $Y_{t-2}$, take expectations, and divide by $\gamma_0$ ([Multiply and Take Expectations](/04_2_ar2_yule_walker)):
@@ -63,6 +73,16 @@ The last formula is the lag-0 equation (multiply by $Y_t$ instead). Notice $\hat
 
 **Example (Madras School of Economics 2026, Q13; also a slide example):** $\hat\rho_1 = 0.6$, $\hat\rho_2 = 0.2$, $\hat\gamma_0 = 4$. Then $\hat\phi_1 = \frac{0.6(0.8)}{0.64} = 0.75$, $\hat\phi_2 = \frac{0.2 - 0.36}{0.64} = -0.25$, $\hat\sigma^2 = 4[1 - 0.75(0.6) + 0.25(0.2)] = 4(0.60) = 2.40$. Stationary: $\phi_1 + \phi_2 = 0.5 < 1$, $\phi_2 - \phi_1 = -1 < 1$, $|\phi_2| = 0.25 < 1$ (the roots of $1 - 0.75z + 0.25z^2$ have modulus 2).
 
+:::try $\hat\rho_1 = 0.5$, $\hat\rho_2 = 0.1$, $\hat\gamma_0 = 2$. Find $\hat\phi_1$, $\hat\phi_2$ and $\hat\sigma^2$ for an AR(2).
+:::ans
+**Step 1.** $1 - \rho_1^2 = 1 - 0.25 = 0.75$.
+
+**Step 2.** $\hat\phi_1 = \frac{0.5(1 - 0.1)}{0.75} = \frac{0.45}{0.75} = 0.6$ and $\hat\phi_2 = \frac{0.1 - 0.25}{0.75} = -0.2$.
+
+**Step 3.** $\hat\sigma^2 = 2\big(1 - 0.6 \times 0.5 - (-0.2)(0.1)\big) = 2(1 - 0.3 + 0.02) = 1.44$.
+:::
+:::
+
 ### MA(1): where moments go wrong
 
 For $Y_t = e_t + \theta e_{t-1}$, theory says $\rho_1 = \frac{\theta}{1+\theta^2}$. Set it equal to $\hat\rho_1$ and multiply out:
@@ -82,6 +102,18 @@ $$\frac{|\theta|}{1+\theta^2} \le \frac12 \iff 2|\theta| \le 1 + \theta^2 \iff (
 
 which is always true. With $\hat\rho_1 = 0.55$, the discriminant is $1 - 4(0.3025) = -0.21$: the method simply fails. In the slides' simulation ($\theta = 0.5$, $n = 100$) it failed in 7.4% of samples.
 3. **So moments are trusted only for AR models**, or as starting values for something better.
+
+:::try (a) $r_1 = 0.4$: find the moment estimate of $\theta$ for an MA(1). (b) What if $r_1 = 0.6$?
+:::ans
+**(a) Step 1.** Set $\frac{\theta}{1 + \theta^2} = 0.4$: $0.4\theta^2 - \theta + 0.4 = 0$.
+
+**Step 2.** $\theta = \frac{1 \pm \sqrt{1 - 4(0.16)}}{0.8} = \frac{1 \pm 0.6}{0.8}$, so $\theta = 2$ or $\theta = 0.5$ (product 1, as expected).
+
+**Step 3.** Keep the invertible root: $\hat\theta = 0.5$. Check: $\frac{0.5}{1.25} = 0.4$ ✓.
+
+**(b)** $1 - 4(0.36) = -0.44 < 0$: no real root. An MA(1) cannot have $|\rho_1| > 0.5$, so the MA(1) is the wrong model.
+:::
+:::
 
 ## Method 2: Least Squares
 
@@ -104,6 +136,16 @@ This is just the regression slope of $Y_t$ on $Y_{t-1}$ through the origin. The 
 The sum of squares as a function of $\phi$ is a parabola, and the derivative step finds its bottom:
 
 <<SVG:ls_curve>>
+
+:::try $Y = 1, -1, 2, 1$. Find the least-squares $\hat\phi$ for an AR(1) and compare it with Yule–Walker.
+:::ans
+**Step 1. Numerator** $\sum_{t=2}^{4}Y_tY_{t-1} = (-1)(1) + (2)(-1) + (1)(2) = -1 - 2 + 2 = -1$.
+
+**Step 2. LS denominator** $\sum_{t=2}^{4}Y_{t-1}^2 = 1 + 1 + 4 = 6$, so $\hat\phi_{LS} = -\frac16 = -0.167$.
+
+**Step 3. Yule–Walker** divides by all four squares, $1 + 1 + 4 + 1 = 7$: $\hat\phi_{YW} = -\frac17 = -0.143$. Same numerator; only the denominator differs, and the gap shrinks as $n$ grows.
+:::
+:::
 
 ## Method 3: Maximum Likelihood
 
@@ -129,6 +171,16 @@ $$\ln L_{\max} = -\frac{n-1}{2}\left[\ln(2\pi\hat\sigma^2) + 1\right].$$
 :::
 
 With MA terms, $e_t$ depends on $\theta$ non-linearly (through $e_{t-1}$), so the maximisation is numerical. R's `arima` uses the exact likelihood by default.
+
+:::try An AR(1) fitted to $n = 11$ values gives $\hat\sigma^2 = 2$. Find $\ln L_{\max}$ and AIC (2 parameters: $\phi$ and $\sigma^2$).
+:::ans
+**Step 1.** $\ln(2\pi \times 2) = \ln 12.566 = 2.531$.
+
+**Step 2.** $\ln L_{\max} = -\frac{10}{2}(2.531 + 1) = -5 \times 3.531 = -17.655$.
+
+**Step 3.** AIC $= -2\ln L_{\max} + 2k = 35.310 + 4 = 39.310$.
+:::
+:::
 
 ### Past paper: Madras School of Economics 2026, Q15
 
