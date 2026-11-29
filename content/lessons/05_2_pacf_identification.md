@@ -75,13 +75,13 @@ $$\alpha_2 = \phi_{22} = \frac{\rho_2 - \rho_1^2}{1 - \rho_1^2}, \qquad \phi_{21
 
 **Feel the formula.** If the only route from lag 2 to today were through the middle-man (an AR(1) with $\phi = \rho_1$), you would see exactly $\rho_2 = \rho_1^2$. The numerator $\rho_2 - \rho_1^2$ is the **excess** lag-2 correlation beyond what the chain explains. The denominator just rescales it.
 
-:::try $\rho_1 = 0.5$, $\rho_2 = 0.4$. Find $\alpha_2 = \phi_{22}$ and $\phi_{21}$.
+:::try $\rho_1 = 0.4$, $\rho_2 = 0.3$. Find $\alpha_2 = \phi_{22}$ and $\phi_{21}$.
 :::ans
-**Step 1.** What the middle-man would give: $\rho_1^2 = 0.25$.
+**Step 1.** What the middle-man would give: $\rho_1^2 = 0.16$.
 
-**Step 2.** $\phi_{22} = \frac{0.4 - 0.25}{1 - 0.25} = \frac{0.15}{0.75} = 0.2$.
+**Step 2.** $\phi_{22} = \frac{0.3 - 0.16}{1 - 0.16} = \frac{0.14}{0.84} = 0.167$.
 
-**Step 3.** $\phi_{21} = 0.5(1 - 0.2) = 0.4$.
+**Step 3.** $\phi_{21} = 0.4(1 - 0.167) = 0.333$.
 :::
 :::
 
@@ -97,13 +97,13 @@ $$\alpha_3 = \frac{\rho_3 - \phi_{21}\rho_2 - \phi_{22}\rho_1}{1 - \phi_{21}\rho
 
 The numerator is again "what is left of $\rho_3$ after the best AR(2) prediction" ($\phi_{21}\rho_2 + \phi_{22}\rho_1$ is what the lag-2 fit predicts for $\rho_3$). The denominator is the share of the variance that the lag-2 fit leaves unexplained. You can quote this formula; it is the AR(3) Yule–Walker system solved for its last coefficient. Replace each $\rho_k$ by the sample $r_k$ to get the **sample PACF**.
 
-:::try Continue: $\rho_3 = 0.3$, with $\phi_{21} = 0.4$, $\phi_{22} = 0.2$. Find $\alpha_3$.
+:::try Continue: $\rho_3 = 0.1$, with $\phi_{21} = 0.333$, $\phi_{22} = 0.167$. Find $\alpha_3$.
 :::ans
-**Step 1. Numerator:** $0.3 - 0.4(0.4) - 0.2(0.5) = 0.3 - 0.16 - 0.1 = 0.04$.
+**Step 1. Numerator:** $0.1 - 0.333(0.3) - 0.167(0.4) = 0.1 - 0.1 - 0.067 = -0.067$.
 
-**Step 2. Denominator:** $1 - 0.4(0.5) - 0.2(0.4) = 1 - 0.2 - 0.08 = 0.72$.
+**Step 2. Denominator:** $1 - 0.333(0.4) - 0.167(0.3) = 1 - 0.133 - 0.05 = 0.817$.
 
-**Step 3.** $\alpha_3 = \frac{0.04}{0.72} = 0.056$: small, so lag 3 adds little beyond an AR(2).
+**Step 3.** $\alpha_3 = \frac{-0.067}{0.817} = -0.082$: small, so lag 3 adds little beyond an AR(2).
 :::
 :::
 
@@ -151,13 +151,13 @@ Check the $\theta = 0.5$ row against the general lag-2 formula: an MA(1) has $\r
 
 With $\theta > 0$ the PACF **alternates** in sign while shrinking; with $\theta < 0$ it stays negative and shrinks. Either way it **tails off**. (The ACF of all three is a single spike at lag 1.)
 
-:::try MA(1) with $\theta = -0.4$. Find $\alpha_1$, $\alpha_2$, $\alpha_3$.
+:::try MA(1) with $\theta = 0.6$. Find $\alpha_1$, $\alpha_2$, $\alpha_3$.
 :::ans
-**Step 1.** $k = 1$: $-\frac{(0.4)(0.84)}{1 - 0.4^4} = -\frac{0.336}{0.9744} = -0.345$ (equals $\rho_1 = \frac{-0.4}{1.16}$ ✓).
+**Step 1.** $k = 1$: $-\frac{(-0.6)(0.64)}{1 - 0.6^4} = \frac{0.384}{0.8704} = 0.441$ (equals $\rho_1 = \frac{0.6}{1.36}$ ✓).
 
-**Step 2.** $k = 2$: $-\frac{(0.16)(0.84)}{1 - 0.4^6} = -\frac{0.1344}{0.9959} = -0.135$.
+**Step 2.** $k = 2$: $-\frac{(0.36)(0.64)}{1 - 0.6^6} = -\frac{0.2304}{0.9533} = -0.242$.
 
-**Step 3.** $k = 3$: $-\frac{(0.064)(0.84)}{1 - 0.4^8} = -0.054$. All negative and shrinking: the PACF decays, it does not cut off.
+**Step 3.** $k = 3$: $-\frac{(-0.216)(0.64)}{1 - 0.6^8} = \frac{0.1382}{0.9832} = 0.141$. The signs alternate and the size shrinks: the PACF decays, it does not cut off.
 :::
 :::
 
@@ -264,5 +264,17 @@ $$\alpha_2 = \frac{0 - 0.119}{1 - 0.119} = \frac{-0.119}{0.881} = -0.135.$$
 **Step 4. Describe.** The closed form continues $-0.054, -0.022, \dots$: all negative (because $\theta < 0$), shrinking towards zero but never cutting off.
 
 **Answer:** $\boxed{\rho_1 = -0.345,\; \alpha_2 = -0.135}$. The PACF **tails off** (all negative), while the ACF is a single negative spike at lag 1: the MA(1) signature.
+:::
+:::
+
+:::q Q4 · $n = 100$. Sample ACF: $0.55, 0.30, 0.17, 0.09$. Sample PACF: $0.55, 0.02, -0.05, 0.03$. Identify the model and give a rough parameter.
+:::ans
+**Step 1. Band:** $\pm\frac{1.96}{\sqrt{100}} = \pm 0.196$.
+
+**Step 2. PACF:** only lag 1 ($0.55$) is outside the band: it **cuts off after lag 1**.
+
+**Step 3. ACF:** it **decays** like $0.55^k$: $0.55^2 = 0.30$, $0.55^3 = 0.17$, $0.55^4 = 0.09$ ✓.
+
+**Step 4.** ACF tails off, PACF cuts off after 1: an **AR(1)** with $\phi \approx r_1 = 0.55$.
 :::
 :::

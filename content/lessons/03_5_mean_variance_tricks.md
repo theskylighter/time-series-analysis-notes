@@ -134,13 +134,13 @@ $$\text{Var}(\bar y) = \frac{\gamma_0}{n}\Big[1 + 2\sum_{k=1}^{n-1}\Big(1 - \fra
 
 For white noise every $\rho_k = 0$, the bracket is 1, and you recover $\sigma^2/n$. Positive autocorrelation makes the bracket bigger than 1.
 
-:::try MA(1) $Y_t = e_t + 0.5e_{t-1}$, $\sigma^2 = 1$ ($\gamma_0 = 1.25$, $\rho_1 = 0.4$). Find $\text{Var}(\bar y)$ for $n = 2$ with the formula, then directly.
+:::try MA(1) $Y_t = e_t - 0.5e_{t-1}$, $\sigma^2 = 1$ ($\gamma_0 = 1.25$, $\rho_1 = -0.4$). Find $\text{Var}(\bar y)$ for $n = 2$ with the formula, then directly.
 :::ans
-**Step 1. Formula:** $\frac{1.25}{2}\left[1 + 2\left(1 - \frac12\right)(0.4)\right] = 0.625 \times 1.4 = 0.875$.
+**Step 1. Formula:** $\frac{1.25}{2}\left[1 + 2\left(1 - \frac12\right)(-0.4)\right] = 0.625 \times 0.6 = 0.375$.
 
-**Step 2. Directly:** $\text{Var}\left(\frac{y_1 + y_2}{2}\right) = \frac14(1.25 + 1.25 + 2 \times 0.5) = \frac{3.5}{4} = 0.875$ ✓ ($\gamma_1 = 0.5$).
+**Step 2. Directly:** $\text{Var}\left(\frac{y_1 + y_2}{2}\right) = \frac14(1.25 + 1.25 + 2 \times (-0.5)) = \frac{1.5}{4} = 0.375$ ✓ ($\gamma_1 = -0.5$).
 
-**Step 3.** Independent data would give $\frac{1.25}{2} = 0.625$: the correlation makes the mean 40% more variable.
+**Step 3.** Independent data would give $\frac{1.25}{2} = 0.625$: negative correlation makes the mean **less** variable, because neighbouring errors partly cancel.
 :::
 :::
 
@@ -166,13 +166,13 @@ A thousand observations carry the information of about 200 independent ones. A s
 
 <<SVG:mean_wobble>> Under long memory it is far worse (about 4 for 1000 observations when $d = 0.4$); see [Short Memory vs Long Memory](/09_1_persistence).
 
-:::try For the same case ($n = 2$, $\text{Var}(\bar y) = 0.875$), find $n_{\text{eff}}$.
+:::try For the same case ($n = 2$, $\text{Var}(\bar y) = 0.375$), find $n_{\text{eff}}$.
 :::ans
-**Step 1.** $n_{\text{eff}} = \frac{\gamma_0}{\text{Var}(\bar y)} = \frac{1.25}{0.875}$.
+**Step 1.** $n_{\text{eff}} = \frac{\gamma_0}{\text{Var}(\bar y)} = \frac{1.25}{0.375}$.
 
-**Step 2.** $n_{\text{eff}} = 1.43$.
+**Step 2.** $n_{\text{eff}} = 3.33$.
 
-**Step 3.** Two positively correlated observations carry the information of about 1.4 independent ones.
+**Step 3.** Two negatively correlated observations are worth more than two independent ones. (Positive correlation, as in Quick Check Q3, does the opposite.)
 :::
 :::
 

@@ -207,18 +207,14 @@ For $h > m$ there is no shared shock, so $\rho(h) = 0$.
 :::
 :::
 
-:::q Q3 · Can $\rho(1)$ of an MA(1) ever be 0.6?
+:::q Q3 · Use slide and multiply on $Y_t = e_t + 2e_{t-1} - e_{t-2}$, $\sigma^2 = 1$. Find $\gamma(0)$ to $\gamma(3)$. What is surprising about lag 1?
 :::ans
-**Step 1. The formula.** For $Y_t = e_t + \theta e_{t-1}$: $\gamma(0) = (1 + \theta^2)\sigma^2$ and $\gamma(1) = \theta\sigma^2$ (shared shock $e_t$), so
-$$\rho(1) = \frac{\theta}{1 + \theta^2}.$$
+**Step 1. The list** is $(1, 2, -1)$. **Lag 0:** $1^2 + 2^2 + (-1)^2 = 6$, so $\gamma(0) = 6$.
 
-**Step 2. A bound.** A square is never negative: $(1 - |\theta|)^2 \ge 0$. Expanding, $1 - 2|\theta| + \theta^2 \ge 0$, so $1 + \theta^2 \ge 2|\theta|$.
+**Step 2. Lag 1** (slide by one, multiply the overlapping pairs): $1 \times 2 + 2 \times (-1) = 2 - 2 = 0$, so $\gamma(1) = 0$.
 
-**Step 3. Divide** both sides by $2(1 + \theta^2)$ (positive):
-$$|\rho(1)| = \frac{|\theta|}{1 + \theta^2} \le \frac{1}{2}.$$
+**Step 3. Lag 2:** $1 \times (-1) = -1$, so $\gamma(2) = -1$. **Lag 3:** no overlap, $\gamma(3) = 0$.
 
-**Step 4. Check with numbers:** $\theta = 0.5 \Rightarrow 0.5/1.25 = 0.4$; $\theta = 1 \Rightarrow 1/2 = 0.5$ (the maximum); $\theta = 2 \Rightarrow 2/5 = 0.4$.
-
-**Answer:** **no**. An MA(1) always has $|\rho(1)| \le 0.5$, so a lag-1 autocorrelation of 0.6 with nothing beyond it cannot come from an MA(1).
+**Step 4. The surprise.** $Y_t$ and $Y_{t+1}$ **do** share two shocks ($e_t$ and $e_{t-1}$), but the two products cancel. Shared shocks are necessary for correlation, not sufficient. $\rho(1) = 0$ and $\rho(2) = -\frac16 = -0.167$.
 :::
 :::

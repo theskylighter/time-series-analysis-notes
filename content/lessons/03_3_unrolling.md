@@ -248,15 +248,14 @@ Taking $E$ of the unrolled form, every shock has mean 0, so $E(Y_t) = 4$: the me
 :::
 :::
 
-:::q Q3 · An error-correction model ([lesson 11.2](/11_2_ecm)) closes 25% of the gap each period. Find the half-life and the fraction left after 4 periods.
+:::q Q3 · $Y_t = 0.9Y_{t-1} + e_t$ with $\sigma^2 = 1$ starts from the fixed value $Y_0 = 5$. Unroll it to find $E(Y_3)$ and $\text{Var}(Y_3)$. What is the half-life of a shock?
 :::ans
-**Step 1. The factor.** Closing 25% leaves 75%: the gap is multiplied by $0.75$ each period, so after $k$ periods $0.75^k$ of it remains.
+**Step 1. Unroll three times:** $Y_3 = e_3 + 0.9e_2 + 0.81e_1 + 0.729Y_0$.
 
-**Step 2. Half-life:** solve $0.75^k = 0.5$. Take logs:
-$$k = \frac{\ln 0.5}{\ln 0.75} = \frac{-0.693}{-0.288} = 2.41 \text{ periods}.$$
+**Step 2. Mean:** shocks have mean 0 and $Y_0 = 5$ is fixed, so $E(Y_3) = 0.729 \times 5 = 3.645$. The start fades by $0.9$ each step.
 
-**Step 3. After 4 periods:** $0.75^4 = 0.75 \times 0.75 \times 0.75 \times 0.75 = 0.5625 \times 0.5625 = 0.316$.
+**Step 3. Variance:** the fixed $Y_0$ adds none; the shocks are uncorrelated, so $\text{Var}(Y_3) = 1 + 0.81 + 0.6561 = 2.466$. (Finite geometric sum: $\frac{1 - 0.9^6}{1 - 0.81} = 2.466$ ✓.)
 
-**Answer:** $\boxed{\text{half-life} = 2.41 \text{ periods};\; 31.6\% \text{ left after 4}}$.
+**Step 4. Half-life:** $k = \frac{\ln 0.5}{\ln 0.9} = 6.58$ steps.
 :::
 :::

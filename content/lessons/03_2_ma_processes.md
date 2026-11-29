@@ -223,13 +223,13 @@ $$|\rho_1| = \frac{|\theta|}{1+\theta^2} \le \frac{1}{2}$$
 
 Equality holds only at $\theta = \pm 1$. So if a sample shows $r_1 = 0.7$ with nothing beyond lag 1, it **cannot** be an MA(1); the data are telling you something else (an AR, or an MA of higher order).
 
-:::try Compute $\rho_1$ of an MA(1) for $\theta = 0.5$, $1$ and $2$. Could an MA(1) have $\rho_1 = 0.6$?
+:::try Compute $\rho_1$ of an MA(1) for $\theta = -0.25$, $-1$ and $-4$. Could an MA(1) have $\rho_1 = -0.45$? $\rho_1 = -0.55$?
 :::ans
-**Step 1.** $\theta = 0.5$: $\frac{0.5}{1.25} = 0.4$. $\theta = 1$: $\frac{1}{2} = 0.5$. $\theta = 2$: $\frac{2}{5} = 0.4$.
+**Step 1.** $\theta = -0.25$: $\frac{-0.25}{1.0625} = -0.235$. $\theta = -1$: $\frac{-1}{2} = -0.5$. $\theta = -4$: $\frac{-4}{17} = -0.235$.
 
-**Step 2.** The largest is $0.5$ at $\theta = 1$; $\theta$ and $1/\theta$ give the same value.
+**Step 2.** The most negative value is $-0.5$, at $\theta = -1$; $\theta$ and $1/\theta$ give the same value.
 
-**Step 3.** $0.6 > 0.5$, so **no** MA(1) has $\rho_1 = 0.6$.
+**Step 3.** $|-0.45| \le 0.5$: **yes**, some MA(1) has it. $|-0.55| > 0.5$: **no** MA(1) can.
 :::
 :::
 
@@ -342,19 +342,18 @@ The weights $0.5^j$ shrink because $|-0.5| < 1$.
 :::
 :::
 
-:::q Q3 · A sample of $n = 400$ has $r_1 = 0.38$ and every later $r_k$ inside $\pm 0.098$. Propose a model and estimate its parameter.
+:::q Q3 · Can $\rho(1)$ of an MA(1) ever be 0.6?
 :::ans
-**Step 1. Identify.** The band is $\pm 1.96/\sqrt{400} = \pm 0.098$. Only lag 1 is outside it, so the ACF cuts off after lag 1: an **MA(1)**.
+**Step 1. The formula.** For $Y_t = e_t + \theta e_{t-1}$: $\gamma(0) = (1 + \theta^2)\sigma^2$ and $\gamma(1) = \theta\sigma^2$ (shared shock $e_t$), so
+$$\rho(1) = \frac{\theta}{1 + \theta^2}.$$
 
-**Step 2. Set the theoretical $\rho_1$ equal to the sample value:**
-$$\frac{\theta}{1 + \theta^2} = 0.38 \;\Rightarrow\; \theta = 0.38 + 0.38\theta^2 \;\Rightarrow\; 0.38\theta^2 - \theta + 0.38 = 0.$$
+**Step 2. A bound.** A square is never negative: $(1 - |\theta|)^2 \ge 0$. Expanding, $1 - 2|\theta| + \theta^2 \ge 0$, so $1 + \theta^2 \ge 2|\theta|$.
 
-**Step 3. Quadratic formula** with $a = 0.38$, $b = -1$, $c = 0.38$:
-$$\theta = \frac{1 \pm \sqrt{1 - 4(0.38)(0.38)}}{2(0.38)} = \frac{1 \pm \sqrt{1 - 0.5776}}{0.76} = \frac{1 \pm 0.650}{0.76}.$$
-So $\theta = \dfrac{1.650}{0.76} = 2.171$ or $\theta = \dfrac{0.350}{0.76} = 0.461$. They multiply to 1, as expected.
+**Step 3. Divide** both sides by $2(1 + \theta^2)$ (positive):
+$$|\rho(1)| = \frac{|\theta|}{1 + \theta^2} \le \frac{1}{2}.$$
 
-**Step 4. Choose the invertible root**, $|\theta| < 1$.
+**Step 4. Check with numbers:** $\theta = 0.5 \Rightarrow 0.5/1.25 = 0.4$; $\theta = 1 \Rightarrow 1/2 = 0.5$ (the maximum); $\theta = 2 \Rightarrow 2/5 = 0.4$.
 
-**Answer:** $\boxed{\text{MA(1)},\; \hat\theta = 0.461}$.
+**Answer:** **no**. An MA(1) always has $|\rho(1)| \le 0.5$, so a lag-1 autocorrelation of 0.6 with nothing beyond it cannot come from an MA(1).
 :::
 :::

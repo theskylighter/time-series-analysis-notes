@@ -386,3 +386,15 @@ $$\frac{1 - 0.5}{1 - 0.2} = \frac{0.5}{0.8} = 0.625.$$
 **Answer:** 0.625 is $\theta(1)/\phi^*(1)$, the total effect of a shock on the changes. Each shock moves $X$ **permanently** by 62.5% of its size, which is why a unit-root process never returns to a fixed mean.
 :::
 :::
+
+:::q Q4 · Check $(1 - 0.9B + 0.2B^2)Y_t = (1 - 0.4B)e_t$ for parameter redundancy and reduce it.
+:::ans
+**Step 1. AR roots:** $1 - 0.9z + 0.2z^2 = 0$ gives $z = \frac{0.9 \pm \sqrt{0.81 - 0.8}}{0.4} = \frac{0.9 \pm 0.1}{0.4}$, so $z = 2.5$ or $2$.
+
+**Step 2. Factor:** $1 - 0.9B + 0.2B^2 = (1 - 0.4B)(1 - 0.5B)$. Check: $1 - 0.5B - 0.4B + 0.2B^2$ ✓.
+
+**Step 3. MA root:** $1 - 0.4z = 0$ gives $z = 2.5$, shared with the AR side.
+
+**Step 4. Cancel** $(1 - 0.4B)$: $(1 - 0.5B)Y_t = e_t$, the **AR(1)** $Y_t = 0.5Y_{t-1} + e_t$. The ARMA(2,1) was over-parameterised.
+:::
+:::

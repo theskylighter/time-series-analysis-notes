@@ -281,3 +281,15 @@ $$\nabla Y_t = \alpha + \beta t + \gamma Y_{t-1} + \delta_1\nabla Y_{t-1} + \del
 **Answer:** $\boxed{VR(2) = 1.3}$: **momentum**, not a random walk.
 :::
 :::
+
+:::q Q4 · You run both ADF ($H_0$: unit root) and KPSS ($H_0$: stationary). What do you conclude when (a) ADF does not reject and KPSS rejects; (b) ADF rejects and KPSS does not; (c) both reject?
+:::ans
+**(a)** Both point the same way: **unit root**. Difference the series.
+
+**(b)** Both point the same way: **stationary**. Model it in levels.
+
+**(c)** The tests conflict: each says the other's null is wrong. This often happens with **long memory** (between I(0) and I(1); see Chapter 9) or a structural break. Do not force a choice; look at the plot and consider fractional differencing.
+
+Using the two tests together guards against the ADF's low power: "ADF did not reject" alone is weak evidence of a unit root.
+:::
+:::

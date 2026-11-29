@@ -174,11 +174,11 @@ The same six models as points in the $(\phi_1, \phi_2)$ plane: the three station
 
 <<SVG:ar2_stationarity_triangle>>
 
-:::try Use the triangle to check stationarity of AR(2)'s with $(\phi_1, \phi_2) = (0.5, 0.3)$ and $(0.6, 0.5)$.
+:::try Use the triangle to check stationarity of AR(2)'s with $(\phi_1, \phi_2) = (0.5, 0.3)$ and $(0.7, 0.4)$.
 :::ans
 **Step 1. $(0.5, 0.3)$:** $\phi_1 + \phi_2 = 0.8 < 1$ ✓, $\phi_2 - \phi_1 = -0.2 < 1$ ✓, $|\phi_2| = 0.3 < 1$ ✓. **Stationary.**
 
-**Step 2. $(0.6, 0.5)$:** $\phi_1 + \phi_2 = 1.1 > 1$ ✗. **Not stationary**: one condition failing is enough.
+**Step 2. $(0.7, 0.4)$:** $\phi_1 + \phi_2 = 1.1 > 1$ ✗. **Not stationary**: one condition failing is enough.
 
 **Step 3. Why that condition:** $\phi(1) = 1 - 1.1 = -0.1 < 0$, so a root lies between 0 and 1, inside the unit circle.
 :::

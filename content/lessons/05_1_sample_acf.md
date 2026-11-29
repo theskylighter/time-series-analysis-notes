@@ -305,3 +305,15 @@ $r_2 = 6.0/17.5 = 0.343$.
 **Answer:** with $n$ this small, the divisor-$n$ convention and the missing end partners pull $r_k$ well below 1. The real fingerprint of a trend is a **slowly decaying** ACF in a long series.
 :::
 :::
+
+:::q Q4 · $n = 100$ and $r_1, r_2, r_3 = 0.25, 0.10, -0.05$. Which lags are individually significant? Does the Ljung–Box test with $h = 3$ reject white noise at 5% ($\chi^2_3 = 7.81$)?
+:::ans
+**Step 1. Band:** $\pm\frac{1.96}{\sqrt{100}} = \pm 0.196$. Only $r_1 = 0.25$ is outside.
+
+**Step 2. Ljung–Box terms:** $\frac{0.0625}{99} + \frac{0.01}{98} + \frac{0.0025}{97} = 0.000631 + 0.000102 + 0.000026 = 0.000759$.
+
+**Step 3.** $Q_{LB} = 100 \times 102 \times 0.000759 = 7.74$.
+
+**Step 4.** $7.74 < 7.81$: the joint test does **not** reject (just). One lag outside the band is weak evidence on its own: with 20 lags, about one falls outside by chance.
+:::
+:::

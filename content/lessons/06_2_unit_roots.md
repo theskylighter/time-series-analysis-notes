@@ -142,19 +142,15 @@ A process $\phi(B)Y_t = \theta(B)e_t$ has a **unit root** if $\phi(z) = 0$ at $z
 
 ## Quick Check
 
-:::q Q1 · (STAT 520 final) Classify $(1+0.6B)(1-B)Y_t = (1 - B + 0.25B^2)e_t$. Stationary? Invertible?
+:::q Q1 · Compare A: $Y_t = 2 + 0.5t + e_t$ and B: $Y_t = 0.5 + Y_{t-1} + e_t$ with $Y_0 = 2$, $\sigma^2 = 1$. Find the mean and variance of each, and the right cure for each.
 :::ans
-**Step 1. Count unit roots.** One factor $(1-B)$: $d = 1$.
+**Step 1. Means.** A: $2 + 0.5t$. B: unroll, $Y_t = 2 + 0.5t + (e_1 + \cdots + e_t)$, so also $2 + 0.5t$. On a plot they trend alike.
 
-**Step 2. Remaining AR part.** $(1 + 0.6B)$: $p = 1$. Its root: $1 + 0.6z = 0 \Rightarrow z = -1.67$, outside the unit circle.
+**Step 2. Variances.** A: $\text{Var} = 1$ at every $t$ (trend-stationary). B: $t$ shocks add up, $\text{Var} = t$ (unit root).
 
-**Step 3. MA part.** $1 - B + 0.25B^2$ has degree 2: $q = 2$. It factors as $(1 - 0.5B)^2$ (check: $1 - 0.5B - 0.5B + 0.25B^2$ ✓), a double root at $z = 2$.
+**Step 3. Cures.** A: **detrend** (subtract $2 + 0.5t$), leaving white noise. Differencing A gives $0.5 + e_t - e_{t-1}$, an over-differenced MA(1) with $\rho_1 = -0.5$. B: **difference**, $\nabla Y_t = 0.5 + e_t$, white noise.
 
-**Step 4. Conclusions.**
-- **ARIMA(1,1,2)**.
-- **Not stationary**: there is a unit root.
-- **Invertible**: MA roots at $z = 2$, outside the unit circle.
-- $\nabla Y_t$ is a stationary ARMA(1,2).
+**Step 4. Why it matters:** A's forecast intervals stay the same width; B's widen like $\sqrt{l}$.
 :::
 :::
 

@@ -44,13 +44,13 @@ $$\gamma_{ij}(l) = \gamma_{ji}(-l), \qquad\text{that is}\qquad \Gamma(-l) = \Gam
 *Derive it:* rename the time index: with $s = t + l$, $\text{Cov}(y_{it}, y_{j,t+l}) = \text{Cov}(y_{js}, y_{i,s-l})$.
 :::
 
-:::try $\Gamma(1) = \begin{pmatrix} 0.3 & 0.5 \\ 0.1 & 0.2 \end{pmatrix}$. Find $\Gamma(-1)$ and $\gamma_{12}(-1)$.
+:::try $\Gamma(1) = \begin{pmatrix} 0.4 & 0.2 \\ 0.6 & 0.1 \end{pmatrix}$. Find $\Gamma(-1)$ and $\gamma_{12}(-1)$.
 :::ans
-**Step 1.** $\Gamma(-1) = \Gamma(1)' = \begin{pmatrix} 0.3 & 0.1 \\ 0.5 & 0.2 \end{pmatrix}$.
+**Step 1.** $\Gamma(-1) = \Gamma(1)' = \begin{pmatrix} 0.4 & 0.6 \\ 0.2 & 0.1 \end{pmatrix}$.
 
-**Step 2.** $\gamma_{12}(-1)$ is entry $(1,2)$ of $\Gamma(-1)$: $0.1$.
+**Step 2.** $\gamma_{12}(-1)$ is entry $(1,2)$ of $\Gamma(-1)$: $0.6$.
 
-**Step 3. Check by renaming:** $\gamma_{12}(-1) = \gamma_{21}(1)$, entry $(2,1)$ of $\Gamma(1)$, which is $0.1$ ✓.
+**Step 3. Check by renaming:** $\gamma_{12}(-1) = \gamma_{21}(1)$, entry $(2,1)$ of $\Gamma(1)$, which is $0.6$ ✓.
 :::
 :::
 

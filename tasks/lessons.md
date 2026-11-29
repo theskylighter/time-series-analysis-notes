@@ -34,3 +34,8 @@
 - Rule: right after each result formula (same section), a `:::try` toy problem with small numbers and a stepwise hidden answer. Compute every number in Python before writing it; use only concepts taught so far (the order lint checks this too).
 - Placement: group a section's problems at its end, so a lead-in like "At k = 2:" is never split from its formula. `lint` counts problems per section.
 - Pitfall: inserting boxes can push an existing `:::work` box out of `unworked.WORK_WINDOW`; re-run lint and review, don't blindly accept.
+
+## 2026-11-29 · Quick Checks must test their own lesson (user correction)
+- Found: questions testing a later lesson's skill (3.2 needed 5.1's band and 7.2's estimation; 8.2 asked an 8.1 interval question), a question duplicated word for word in 4.1 and 6.2, a question repeating another lesson's worked example (6.5), main sections with no question (redundancy 4.3, Ljung–Box 5.1, identification 5.2, KPSS 6.3, Engle–Granger 11.3), and new Try-its reusing a Quick Check's numbers.
+- Rule: each Quick Check question tests a skill taught in that lesson; every main section is tested by a Try-it or a Quick Check; no question repeats a worked example or another lesson's question; a Try-it never reuses its lesson's Quick Check numbers.
+- Check: dump each lesson's sections next to its Quick Check titles and read them together; run the shared-numbers detector between Try-its and Quick Checks.

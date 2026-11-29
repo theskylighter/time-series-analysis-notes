@@ -321,3 +321,15 @@ $$\text{Var}[e_n(3)] = 1 + 0.5^2 + 0.55^2 = 1 + 0.25 + 0.3025 = 1.5525.$$
 **Answer:** they approach $\sqrt{\gamma_0}$, the **standard deviation of the series itself** (about 1.37 here).
 :::
 :::
+
+:::q Q4 · An MA(1) $Y_t = 20 + a_t - 0.5a_{t-1}$ has $\sigma_a = 2$. Give the 95% PI half-widths for $l = 1$ and for all $l \ge 2$.
+:::ans
+**Step 1. ψ-weights** (minus convention): $\psi_0 = 1$, $\psi_1 = -0.5$, $\psi_j = 0$ for $j \ge 2$.
+
+**Step 2. $l = 1$:** the error is $a_{n+1}$ alone, standard deviation $\sigma_a = 2$; half-width $1.96 \times 2 = 3.92$.
+
+**Step 3. $l \ge 2$:** the error is $a_{n+l} - 0.5a_{n+l-1}$, variance $\sigma_a^2(1 + 0.25) = 4 \times 1.25 = 5$; half-width $1.96\sqrt5 = 1.96 \times 2.236 = 4.38$. Later $\psi$'s are 0, so it stays there.
+
+**Answer:** $\boxed{3.92 \text{ for } l = 1,\; 4.38 \text{ for all } l \ge 2}$. An MA(1) forgets after one step, so for $l \ge 2$ the forecast is just $\mu = 20$.
+:::
+:::

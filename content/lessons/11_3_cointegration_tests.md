@@ -213,3 +213,13 @@ The **Engle–Granger test** regresses $Y_t$ on $X_t$ by OLS and applies an ADF 
 **Step 3. $F = 5.2$:** $4.94 < 5.2 < 5.73$: between the bounds, so **inconclusive**; pin down whether the regressors are I(0) or I(1) first.
 :::
 :::
+
+:::q Q4 · An Engle–Granger regression of $Y$ on $X$ gives residuals whose ADF statistic is $-3.1$. The ordinary DF 5% value is $-2.86$; the Engle–Granger 5% value for two variables is $-3.34$. Cointegrated?
+:::ans
+**Step 1. Right table:** the residuals come from an OLS fit that already made them look as stationary as possible, so use the stricter **Engle–Granger** value, $-3.34$.
+
+**Step 2. Compare:** $-3.1 > -3.34$: do **not** reject $H_0$ (no cointegration) at 5%.
+
+**Step 3. The trap:** with the ordinary DF value, $-3.1 < -2.86$ would wrongly suggest cointegration.
+:::
+:::

@@ -242,16 +242,15 @@ and 0 at every other lag.
 :::
 :::
 
-:::q Q3 · (Madras School of Economics 2026) $Y_t = 1.5Y_{t-1} - 0.5Y_{t-2} + e_t$ is an ARIMA($p,d,q$). Find $p, d, q$.
+:::q Q3 · After $\nabla\nabla_{12}$, a monthly series has significant sample autocorrelations only at lags 1, 11, 12 and 13, with $r_1 = -0.34$ and $r_{12} = -0.39$. Propose a model, write it in $B$ notation, and predict $\rho_{11}$.
 :::ans
-**Step 1. AR polynomial:** $1 - 1.5B + 0.5B^2$.
+**Step 1. Read the spikes.** Lag 1: a regular MA(1). Lag 12: a seasonal MA(1). Lags 11 and 13: their cross terms. Differencing used: $d = 1$, $D = 1$.
 
-**Step 2. Plug in $B = 1$:** $1 - 1.5 + 0.5 = 0$: a unit root.
+**Step 2. Model:** SARIMA$(0, 1, 1)(0, 1, 1)_{12}$, the airline model:
+$$(1 - B)(1 - B^{12})Y_t = (1 + \theta B)(1 + \Theta B^{12})e_t.$$
 
-**Step 3. Factor:** $(1 - B)(1 - cB) = 1 - (1 + c)B + cB^2$, so $c = 0.5$ (check: $1 + 0.5 = 1.5$ ✓).
+**Step 3. Expand the left side:** $(1 - B - B^{12} + B^{13})Y_t$, that is $Y_t - Y_{t-1} - Y_{t-12} + Y_{t-13}$.
 
-**Step 4. Rewrite:** $(1 - 0.5B)\nabla Y_t = e_t$: an AR(1) for $\nabla Y_t$, with no MA terms.
-
-**Answer:** $d = 1$, $p = 1$, $q = 0$: **ARIMA(1,1,0)** with $\phi = 0.5$.
+**Step 4. Check:** the airline model predicts $\rho_{11} = \rho_{13} = \rho_1\rho_{12} \approx (-0.34)(-0.39) = 0.13$. Small positive spikes at 11 and 13 confirm the choice.
 :::
 :::

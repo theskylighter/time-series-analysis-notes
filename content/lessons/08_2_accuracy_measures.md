@@ -246,14 +246,14 @@ For actual values $a_t$ and forecasts $f_t$ with errors $e_t = a_t - f_t$: $\tex
 :::
 :::
 
-:::q Q3 · An MA(1) $Y_t = 20 + a_t - 0.5a_{t-1}$ has $\sigma_a = 2$. Give the 95% PI half-widths for $l = 1$ and for all $l \ge 2$.
+:::q Q3 · Actuals $(100, 5)$, forecasts $(98, 7)$. Compute MAE, RMSE and MAPE. Why is MAPE misleading here?
 :::ans
-**Step 1. ψ-weights** (minus convention): $\psi_0 = 1$, $\psi_1 = -0.5$, $\psi_j = 0$ for $j \ge 2$.
+**Step 1. Errors:** $100 - 98 = 2$ and $5 - 7 = -2$.
 
-**Step 2. $l = 1$:** the error is $a_{n+1}$ alone, standard deviation $\sigma_a = 2$; half-width $1.96 \times 2 = 3.92$.
+**Step 2.** MAE $= \frac{2 + 2}{2} = 2$; RMSE $= \sqrt{\frac{4 + 4}{2}} = 2$.
 
-**Step 3. $l \ge 2$:** the error is $a_{n+l} - 0.5a_{n+l-1}$, variance $\sigma_a^2(1 + 0.25) = 4 \times 1.25 = 5$; half-width $1.96\sqrt5 = 1.96 \times 2.236 = 4.38$. Later $\psi$'s are 0, so it stays there.
+**Step 3.** MAPE $= \frac{1}{2}\left(\frac{2}{100} + \frac{2}{5}\right) \times 100\% = \frac{2\% + 40\%}{2} = 21\%$.
 
-**Answer:** $\boxed{3.92 \text{ for } l = 1,\; 4.38 \text{ for all } l \ge 2}$. An MA(1) forgets after one step, so for $l \ge 2$ the forecast is just $\mu = 20$.
+**Step 4. Why misleading:** both errors are the same size, but dividing by a small actual (5) inflates one of them twentyfold. MAPE breaks down when actuals are near 0; use MAE or RMSE, or a scaled measure such as Theil's $U$.
 :::
 :::
